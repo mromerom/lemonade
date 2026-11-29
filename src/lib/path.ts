@@ -1,10 +1,9 @@
 import { addonById, topicById } from './writing';
 import { curriculum, LEVELS, type Level, type Practice, type Unit } from '../content/curriculum';
+export { LEVELS };
 import { proofreadSeeds } from '../content/exercises';
 import { texts } from '../data/texts';
 import type { LearnerState, PathState, Text } from '../types';
-
-export type UnitStatus = 'new' | 'started' | 'practised';
 
 export interface PracticeItem {
   practice: Practice;
@@ -17,8 +16,22 @@ export interface PracticeItem {
   text?: Text;
 }
 
+/**
+ * The demo learner's checkpoints: the A1 units, so the path shows progress in
+ * the demo. Placeholder until the mastery assessment exists.
+ */
+export const DEMO_CHECKPOINTS = curriculum.units.filter((u) => u.level === 'A1').map((u) => u.id);
+
 export function pathState(state: LearnerState): PathState {
-  return state.path ?? { topics: [], pinned: [] };
+  return state.path ?? { topics: [] };
+}
+
+export function checkpoints(state: LearnerState): Set<string> {
+  return new Set(pathState(state).checkpoints ?? DEMO_CHECKPOINTS);
+}
+
+export function isReached(unit: Unit, state: LearnerState): boolean {
+  return checkpoints(state).has(unit.id);
 }
 
 const AREA_LABEL: Record<string, string> = {
@@ -87,58 +100,40 @@ export function unitPractice(unit: Unit, state: LearnerState): PracticeItem[] {
   return items.map((item, i) => ({ item, i })).sort((a, b) => rank(a.item) - rank(b.item) || a.i - b.i).map((x) => x.item);
 }
 
-export function unitStatus(unit: Unit, state: LearnerState): UnitStatus {
+/** Lessons done in a unit, out of all its lessons. */
+export function unitProgress(unit: Unit, state: LearnerState): { done: number; total: number } {
   const items = unitPractice(unit, state);
-  const done = items.filter((i) => i.done).length;
-  if (!done) return 'new';
-  // Practised: at least two things done (or everything, if there's less).
-  return done >= Math.min(2, items.length) ? 'practised' : 'started';
+  return { done: items.filter((i) => i.done).length, total: items.length };
 }
 
-/** Units before the learner's starting level are optional review. */
-export function isBelowStart(unit: Unit, state: LearnerState): boolean {
-  const start = pathState(state).start;
-  return !!start && LEVELS.indexOf(unit.level) < LEVELS.indexOf(start);
+/** The unit being worked on: the one the learner chose, or the first without its checkpoint. */
+export function currentUnit(state: LearnerState): Unit | undefined {
+  const chosen = curriculum.units.find((u) => u.id === pathState(state).current);
+  if (chosen && !isReached(chosen, state)) return chosen;
+  return curriculum.units.find((u) => !isReached(u, state));
 }
 
 function ready(unit: Unit, state: LearnerState): boolean {
-  return unit.requires.every((id) => {
-    const req = curriculum.units.find((u) => u.id === id);
-    return !req || isBelowStart(req, state) || unitStatus(req, state) !== 'new';
-  });
+  return unit.requires.every((id) => checkpoints(state).has(id));
 }
 
-export interface Suggestion {
-  unit: Unit;
-  status: UnitStatus;
-  /** The next thing to do in it */
-  next?: PracticeItem;
-  pinned: boolean;
+/** Other units that could come next: unreached, with their prerequisites reached, in path order. */
+export function alternatives(state: LearnerState, limit = 2): Unit[] {
+  const current = currentUnit(state);
+  return curriculum.units
+    .filter((u) => u !== current && !isReached(u, state) && ready(u, state))
+    .slice(0, limit);
 }
 
-/**
- * Up to `limit` units to work on next: the learner's pinned units first, then
- * the earliest unfinished units whose prerequisites have been started.
- */
-export function suggestions(state: LearnerState, limit = 3): Suggestion[] {
-  const { pinned } = pathState(state);
-  const open = curriculum.units.filter((u) => !isBelowStart(u, state) && unitStatus(u, state) !== 'practised');
-  const pinnedUnits = pinned
-    .map((id) => curriculum.units.find((u) => u.id === id))
-    .filter((u): u is Unit => !!u && unitStatus(u, state) !== 'practised');
-  // Started units before new ones, so work in progress isn't forgotten.
-  const rest = open
-    .filter((u) => !pinned.includes(u.id) && ready(u, state))
-    .sort((a, b) => Number(unitStatus(b, state) === 'started') - Number(unitStatus(a, state) === 'started'));
-  return [...pinnedUnits, ...rest].slice(0, limit).map((unit) => {
-    const items = unitPractice(unit, state);
-    return {
-      unit,
-      status: unitStatus(unit, state),
-      next: items.find((i) => !i.done) ?? items[0],
-      pinned: pinned.includes(unit.id),
-    };
-  });
+/** The next lesson to do in a unit. */
+export function nextLesson(unit: Unit, state: LearnerState): PracticeItem | undefined {
+  const items = unitPractice(unit, state);
+  return items.find((i) => !i.done) ?? items[0];
+}
+
+/** Units with their checkpoint reached, for Back to Basics. */
+export function reachedUnits(state: LearnerState): Unit[] {
+  return curriculum.units.filter((u) => isReached(u, state));
 }
 
 /** Readings grouped by topic, the learner's topics first; versions by level. */

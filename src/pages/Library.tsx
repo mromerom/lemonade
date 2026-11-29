@@ -9,7 +9,8 @@ import { bankGroups } from '../lib/wordBank';
 import { useLearner } from '../store/learnerStore';
 import type { LessonStage, Text } from '../types';
 import { curriculum } from '../content/curriculum';
-import { pathState, readingsByTopic, suggestions, unitStatus } from '../lib/path';
+import { currentUnit, isReached, nextLesson, readingsByTopic, unitProgress } from '../lib/path';
+import PathProgress, { UnitProgressBar } from '../components/PathProgress';
 import styles from './Library.module.css';
 
 const STAGE_LABEL: Record<LessonStage, string> = {
@@ -26,9 +27,9 @@ export default function Library() {
   const learning = bank.filter((e) => e.status !== 'known').length;
   const proofread = poolSize(state).total;
   const writing = currentSet(state);
-  const path = pathState(state);
-  const next = suggestions(state);
-  const practised = curriculum.units.filter((u) => unitStatus(u, state) === 'practised').length;
+  const current = currentUnit(state);
+  const lesson = current && nextLesson(current, state);
+  const reached = curriculum.units.filter((u) => isReached(u, state)).length;
   const groups = readingsByTopic(state);
 
   return (
@@ -47,33 +48,30 @@ export default function Library() {
         <Collapsible
           id="path"
           title="Your path"
-          summary={`${practised} of ${curriculum.units.length} units practised${path.start ? ` · starting at ${path.start}` : ''}`}
+          summary={`${reached} of ${curriculum.units.length} checkpoints${current ? ` · Now: ${current.title}` : ''}`}
           actions={
             <Link to="/path" className="btn">
               Open path
             </Link>
           }
         >
-          {!path.topics.length && !path.start && (
-            <p className={styles.pathNote}>
-              <Link to="/path">Choose where to start and what to read about</Link>, or pick one of these.
-            </p>
-          )}
-          <ul className={styles.exerciseLinks}>
-            {next.map((s, i) => (
-              <li key={s.unit.id}>
-                <Link to={s.next?.to ?? '/path'} className={styles.exerciseCard}>
-                  <span className={styles.nextLabel}>
-                    {s.pinned ? 'Pinned' : i === 0 ? 'Recommended' : 'Or'} · {s.unit.level} · {s.unit.title}
-                  </span>
-                  <span className={styles.exerciseTitle}>
-                    {s.next?.kind}: <span lang={s.next?.text ? 'es' : undefined}>{s.next?.label}</span>
-                  </span>
-                  <span className={styles.exerciseAbout}>{s.unit.about}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <div className={styles.pathBox}>
+            <PathProgress compact />
+            {current && (
+              <div className={styles.pathCurrent}>
+                <div className={styles.pathUnit}>
+                  <span className={styles.nextLabel}>Current unit · {current.level}</span>
+                  <span className={styles.pathTitle}>{current.title}</span>
+                  <UnitProgressBar {...unitProgress(current, state)} label={`Lessons done in ${current.title}`} />
+                </div>
+                {lesson && (
+                  <Link to={lesson.to} className={`btn btn-primary ${styles.pathGo}`}>
+                    Next: <span lang={lesson.text ? 'es' : undefined}>{lesson.label}</span>
+                  </Link>
+                )}
+              </div>
+            )}
+          </div>
         </Collapsible>
 
         <Collapsible id="library" title="Library" summary={`${texts.length} readings · ${groups.length} topics`}>

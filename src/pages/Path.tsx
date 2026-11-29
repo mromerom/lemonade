@@ -1,8 +1,22 @@
-import { Link } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import BackLink from '../components/BackLink';
 import Cited from '../components/Cited';
+import PathProgress, { UnitProgressBar } from '../components/PathProgress';
+import TestingBar, { TestButton } from '../components/TestingBar';
 import { curriculum, LEVELS, type Level, type Unit } from '../content/curriculum';
-import { isBelowStart, pathState, suggestions, unitPractice, unitStatus, type UnitStatus } from '../lib/path';
+import {
+  alternatives,
+  checkpoints,
+  currentUnit,
+  isReached,
+  nextLesson,
+  pathState,
+  reachedUnits,
+  unitPractice,
+  unitProgress,
+  type PracticeItem,
+} from '../lib/path';
 import { useLearner } from '../store/learnerStore';
 import styles from './Path.module.css';
 
@@ -12,17 +26,28 @@ const LEVEL_NAME: Record<Level, string> = {
   B1: 'Telling stories, giving reasons',
 };
 
-const STATUS_LABEL: Record<UnitStatus, string> = {
-  new: 'Not started',
-  started: 'Started',
-  practised: 'Practised',
-};
-
-/** The curriculum: units by level, the learner's choices, and why each unit is there. */
+/** The curriculum: where you are, what's next, every unit by level, and review. */
 export default function Path() {
   const { state, dispatch } = useLearner();
-  const path = pathState(state);
-  const next = suggestions(state);
+  const [params, setParams] = useSearchParams();
+  const current = currentUnit(state);
+  const others = alternatives(state);
+  const selected =
+    curriculum.units.find((u) => u.id === params.get('unit')) ?? current ?? curriculum.units[0];
+  const [level, setLevel] = useState<Level>(selected.level);
+  const shownLevel = params.get('unit') && selected.level !== level ? selected.level : level;
+  const basics = reachedUnits(state);
+
+  const select = (unit: Unit) => {
+    setLevel(unit.level);
+    setParams({ unit: unit.id }, { replace: true });
+    requestAnimationFrame(() => {
+      const el = document.getElementById('unit-detail');
+      el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      el?.focus({ preventScroll: true });
+    });
+  };
+  const reached = [...checkpoints(state)];
 
   return (
     <div className={styles.page}>
@@ -34,89 +59,167 @@ export default function Path() {
         </p>
       </section>
 
-      <section className={styles.choices} aria-labelledby="choices-title">
-        <h2 id="choices-title" className={styles.h2}>
-          Your choices
+      <TestingBar note="Checkpoints stand in for the mastery assessment, which isn't built yet.">
+        <TestButton
+          disabled={!current}
+          onClick={() => current && dispatch({ type: 'setCheckpoints', ids: [...reached, current.id] })}
+        >
+          Reach this checkpoint
+        </TestButton>
+        <TestButton disabled={!reached.length} onClick={() => dispatch({ type: 'setCheckpoints', ids: reached.slice(0, -1) })}>
+          Undo last checkpoint
+        </TestButton>
+        <TestButton onClick={() => dispatch({ type: 'setCheckpoints', ids: undefined })}>Demo checkpoints</TestButton>
+      </TestingBar>
+
+      <section aria-labelledby="where-title" className={styles.card}>
+        <h2 id="where-title" className={styles.h2}>
+          Where you are
         </h2>
-        <fieldset className={styles.field}>
-          <legend>Where are you starting?</legend>
-          <p className={styles.hint}>Units before your level stay open as optional review.</p>
-          <div className={styles.options}>
-            {([undefined, ...LEVELS] as (Level | undefined)[]).map((level) => (
-              <label key={level ?? 'start'} className={styles.option}>
-                <input
-                  type="radio"
-                  name="start"
-                  checked={path.start === level}
-                  onChange={() => dispatch({ type: 'setStartLevel', level })}
-                />
-                {level ? `${level} · ${LEVEL_NAME[level]}` : 'From the beginning'}
-              </label>
-            ))}
-          </div>
-        </fieldset>
-        <fieldset className={styles.field}>
-          <legend>What would you like to read about?</legend>
-          <p className={styles.hint}>Every topic has versions at different levels. Your topics come first.</p>
-          <div className={styles.options}>
-            {curriculum.topics.map((t) => (
-              <button
-                key={t.id}
-                type="button"
-                className={styles.topic}
-                aria-pressed={path.topics.includes(t.id)}
-                onClick={() => dispatch({ type: 'toggleTopic', id: t.id })}
-              >
-                <span aria-hidden="true">{path.topics.includes(t.id) ? '✓ ' : '+ '}</span>
-                <span className={styles.topicTitle}>{t.title}</span>
-                <span className={styles.topicAbout}>{t.about}</span>
-              </button>
-            ))}
-          </div>
-        </fieldset>
+        <PathProgress />
+        <details className={styles.disclosure}>
+          <summary>About levels and checkpoints</summary>
+          <p>
+            The levels (A1, A2, B1) are only a reference for how the path is organised, following the Plan Curricular
+            del Instituto Cervantes. Finishing a level here doesn’t mean you have that level officially: only an
+            exam such as the DELE can say that.
+          </p>
+          <p>
+            Each dot is a checkpoint. You reach it when you’ve done the unit’s lessons and scored 90% across a set of
+            exercises on it. That check isn’t built yet, so for now the demo learner starts with the A1 checkpoints
+            reached.
+          </p>
+        </details>
       </section>
 
-      {next.length > 0 && (
+      {current && (
         <section aria-labelledby="next-title">
           <h2 id="next-title" className={styles.h2}>
             Up next
           </h2>
-          <p className={styles.hint}>Pick one. Pin a unit below to see it here first.</p>
-          <ul className={styles.next}>
-            {next.map((s, i) => (
-              <li key={s.unit.id} className={styles.nextCard}>
-                <span className={styles.nextLabel}>
-                  {s.pinned ? 'Pinned' : i === 0 ? 'Recommended' : 'Or'} · {s.unit.level}
-                </span>
-                <a href={`#unit-${s.unit.id}`} className={styles.nextTitle} onClick={(e) => scrollTo(e, `unit-${s.unit.id}`)}>
-                  {s.unit.title}
-                </a>
-                <span className={styles.nextAbout}>{s.unit.about}</span>
-                {s.next && (
-                  <Link to={s.next.to} className={`btn ${i === 0 ? 'btn-primary' : ''} ${styles.nextAction}`}>
-                    {s.next.kind}: <span lang={s.next.text ? 'es' : undefined}>{s.next.label}</span>
-                  </Link>
-                )}
-              </li>
-            ))}
-          </ul>
+          <div className={styles.upNext}>
+            <CurrentCard unit={current} onOpen={() => select(current)} />
+            {others.length > 0 && (
+              <div className={styles.others}>
+                <h3 className={styles.othersTitle}>Or work on</h3>
+                <ul>
+                  {others.map((u) => (
+                    <li key={u.id}>
+                      <button type="button" className={styles.otherBtn} onClick={() => select(u)}>
+                        <span className={styles.otherName}>{u.title}</span>
+                        <span className={styles.tag}>{u.level}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
         </section>
       )}
 
-      {LEVELS.map((level) => (
-        <section key={level} aria-labelledby={`level-${level}`} className={styles.level}>
-          <h2 id={`level-${level}`} className={styles.h2}>
-            {level} <span className={styles.levelName}>{LEVEL_NAME[level]}</span>
-          </h2>
-          <ol className={styles.units}>
+      <section aria-labelledby="units-title">
+        <h2 id="units-title" className={styles.h2}>
+          All units
+        </h2>
+        <div className={styles.levels} role="group" aria-label="Level">
+          {LEVELS.map((l) => (
+            <button
+              key={l}
+              type="button"
+              className={styles.levelBtn}
+              aria-pressed={shownLevel === l}
+              onClick={() => {
+                setLevel(l);
+                setParams({}, { replace: true });
+              }}
+            >
+              <span className={styles.levelCode}>{l}</span>
+              <span className={styles.levelName}>{LEVEL_NAME[l]}</span>
+            </button>
+          ))}
+        </div>
+        <div className={styles.browser}>
+          <ol className={styles.unitList} aria-label={`${shownLevel} units`}>
             {curriculum.units
-              .filter((u) => u.level === level)
-              .map((unit) => (
-                <UnitCard key={unit.id} unit={unit} />
+              .filter((u) => u.level === shownLevel)
+              .map((u) => (
+                <li key={u.id}>
+                  <button
+                    type="button"
+                    className={styles.unitBtn}
+                    aria-pressed={u === selected}
+                    onClick={() => select(u)}
+                  >
+                    <StatusIcon unit={u} />
+                    <span>{u.title}</span>
+                  </button>
+                </li>
               ))}
           </ol>
-        </section>
-      ))}
+          {selected.level === shownLevel ? (
+            <UnitDetail unit={selected} />
+          ) : (
+            <p className={styles.pick}>Choose a unit to see its lessons.</p>
+          )}
+        </div>
+      </section>
+
+      <section aria-labelledby="basics-title">
+        <h2 id="basics-title" className={styles.h2}>
+          Back to Basics
+        </h2>
+        <p className={styles.hint}>
+          Units whose checkpoint you’ve reached. Come back to any of them if something feels shaky.
+        </p>
+        {basics.length ? (
+          <ul className={styles.basics}>
+            {basics.map((u) => {
+              const lesson = nextLesson(u, state);
+              return (
+                <li key={u.id} className={styles.basic}>
+                  <button type="button" className={styles.basicTitle} onClick={() => select(u)}>
+                    {u.title} <span className={styles.tag}>{u.level}</span>
+                  </button>
+                  <span className={styles.basicAbout}>{u.about}</span>
+                  {lesson && (
+                    <Link to={lesson.to} className={styles.basicLink}>
+                      Review: <span lang={lesson.text ? 'es' : undefined}>{lesson.label}</span>
+                    </Link>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <p className={styles.pick}>Nothing here yet: units move here once you reach their checkpoint.</p>
+        )}
+      </section>
+
+      <section aria-labelledby="topics-title">
+        <h2 id="topics-title" className={styles.h2}>
+          Reading topics
+        </h2>
+        <p className={styles.hint}>Every topic has readings at different levels. The ones you choose are suggested first.</p>
+        <div className={styles.topics}>
+          {curriculum.topics.map((t) => {
+            const on = pathState(state).topics.includes(t.id);
+            return (
+              <button
+                key={t.id}
+                type="button"
+                className={styles.topic}
+                aria-pressed={on}
+                onClick={() => dispatch({ type: 'toggleTopic', id: t.id })}
+              >
+                <span aria-hidden="true">{on ? '✓' : '+'}</span>
+                <span className={styles.topicTitle}>{t.title}</span>
+                <span className={styles.topicAbout}>{t.about}</span>
+              </button>
+            );
+          })}
+        </div>
+      </section>
 
       <section aria-labelledby="refs-title" className={styles.refs}>
         <h2 id="refs-title" className={styles.h2}>
@@ -136,61 +239,117 @@ export default function Path() {
   );
 }
 
-function UnitCard({ unit }: { unit: Unit }) {
+function StatusIcon({ unit }: { unit: Unit }) {
+  const { state } = useLearner();
+  const reached = isReached(unit, state);
+  const current = currentUnit(state) === unit;
+  return (
+    <span className={`${styles.icon} ${reached ? styles.iconDone : ''} ${current ? styles.iconCurrent : ''}`}>
+      <span aria-hidden="true">{reached ? '✓' : ''}</span>
+      <span className="sr-only">{reached ? 'Checkpoint reached: ' : current ? 'Current unit: ' : ''}</span>
+    </span>
+  );
+}
+
+/** The current unit: how far along it is, and its next lesson. */
+function CurrentCard({ unit, onOpen }: { unit: Unit; onOpen: () => void }) {
+  const { state } = useLearner();
+  const lesson = nextLesson(unit, state);
+  const { done, total } = unitProgress(unit, state);
+  return (
+    <article className={styles.current}>
+      <span className={styles.eyebrow}>Current unit · {unit.level}</span>
+      <h3 className={styles.currentTitle}>{unit.title}</h3>
+      <p className={styles.currentAbout}>{unit.about}</p>
+      <UnitProgressBar done={done} total={total} label={`Lessons done in ${unit.title}`} />
+      {lesson && (
+        <div className={styles.nextLesson}>
+          <span className={styles.eyebrow}>Next lesson</span>
+          <LessonLine item={lesson} />
+        </div>
+      )}
+      <div className={styles.currentActions}>
+        {lesson && (
+          <Link to={lesson.to} className="btn btn-primary">
+            {done ? 'Continue' : 'Start'}
+          </Link>
+        )}
+        <button type="button" className="btn" onClick={onOpen}>
+          See all lessons
+        </button>
+      </div>
+    </article>
+  );
+}
+
+function LessonLine({ item }: { item: PracticeItem }) {
+  return (
+    <span className={styles.lessonLine}>
+      <span lang={item.text ? 'es' : undefined} className={styles.lessonName}>
+        {item.label}
+      </span>
+      <span className={styles.lessonKind}>
+        {item.text ? `Reading at ${item.text.level}` : item.kind}
+      </span>
+    </span>
+  );
+}
+
+function UnitDetail({ unit }: { unit: Unit }) {
   const { state, dispatch } = useLearner();
-  const status = unitStatus(unit, state);
   const items = unitPractice(unit, state);
-  const pinned = pathState(state).pinned.includes(unit.id);
-  const optional = isBelowStart(unit, state);
+  const readings = items.filter((i) => i.text);
+  const exercises = items.filter((i) => !i.text);
+  const { done, total } = unitProgress(unit, state);
+  const reached = isReached(unit, state);
+  const isCurrent = currentUnit(state) === unit;
   const requires = unit.requires.map((id) => curriculum.units.find((u) => u.id === id)?.title).filter(Boolean);
 
   return (
-    <li id={`unit-${unit.id}`} tabIndex={-1} className={`${styles.unit} ${optional ? styles.optional : ''}`}>
-      <div className={styles.unitHead}>
-        <h3 className={styles.unitTitle}>{unit.title}</h3>
-        <span className={`${styles.status} ${styles[status]}`}>
-          <span aria-hidden="true">{status === 'practised' ? '✓ ' : status === 'started' ? '◐ ' : '○ '}</span>
-          {STATUS_LABEL[status]}
-          {optional ? ' · optional review' : ''}
-        </span>
-      </div>
-      <p className={styles.unitAbout}>{unit.about}</p>
-      {requires.length > 0 && <p className={styles.requires}>After: {requires.join(', ')}</p>}
+    <article id="unit-detail" tabIndex={-1} className={styles.detail} aria-labelledby="detail-title">
+      <span className={styles.eyebrow}>
+        {unit.level} unit
+        {reached ? ' · ✓ Checkpoint reached' : isCurrent ? ' · Current unit' : ''}
+      </span>
+      <h3 id="detail-title" className={styles.currentTitle}>
+        {unit.title}
+      </h3>
+      <p className={styles.currentAbout}>{unit.about}</p>
+      {requires.length > 0 && <p className={styles.hint}>Comes after: {requires.join(', ')}</p>}
+      <UnitProgressBar done={done} total={total} label={`Lessons done in ${unit.title}`} />
       <details className={styles.why}>
         <summary>Why</summary>
         <p>
           <Cited text={unit.why} />
         </p>
       </details>
-      <ul className={styles.practice} aria-label={`Practice for ${unit.title}`}>
-        {items.map((item) => (
-          <li key={item.to + item.label}>
-            <Link to={item.to}>
-              <span className={styles.practiceKind}>{item.kind}</span>{' '}
-              <span lang={item.text ? 'es' : undefined}>{item.label}</span>
-            </Link>
-            {item.done && <span className={styles.done}> ✓ Done</span>}
-          </li>
-        ))}
-      </ul>
-      {status !== 'practised' && (
-        <button
-          type="button"
-          className={`btn btn-quiet ${styles.pin}`}
-          aria-pressed={pinned}
-          onClick={() => dispatch({ type: 'togglePinned', id: unit.id })}
-        >
-          {pinned ? 'Pinned: unpin' : 'I want to work on this'}
+      {readings.length > 0 && <LessonList title="Readings" items={readings} />}
+      {exercises.length > 0 && <LessonList title="Exercises" items={exercises} />}
+      {!reached && !isCurrent && (
+        <button type="button" className="btn" onClick={() => dispatch({ type: 'setCurrentUnit', id: unit.id })}>
+          Make this my current unit
         </button>
       )}
-    </li>
+    </article>
   );
 }
 
-function scrollTo(e: React.MouseEvent, id: string) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  e.preventDefault();
-  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  el.focus({ preventScroll: true });
+function LessonList({ title, items }: { title: string; items: PracticeItem[] }) {
+  return (
+    <div>
+      <h4 className={styles.listTitle}>{title}</h4>
+      <ul className={styles.lessons}>
+        {items.map((item) => (
+          <li key={item.to + item.label}>
+            <Link to={item.to} className={styles.lesson}>
+              <LessonLine item={item} />
+              <span className={item.done ? styles.lessonDone : styles.lessonTodo}>
+                {item.done ? '✓ Done' : 'Not done'}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
 }

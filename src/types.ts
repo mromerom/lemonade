@@ -370,12 +370,17 @@ export interface LearnerState {
   path?: PathState;
 }
 
-/** The learner's choices on the path. */
+/** The learner's place on the path. */
 export interface PathState {
-  /** Where they said they're starting; earlier units are shown as optional */
-  start?: 'A1' | 'A2' | 'B1';
-  /** Curriculum topic ids they chose; their readings come first */
+  /** Reading-topic ids they chose; those readings come first */
   topics: string[];
-  /** Units they want to work on next ("I want to work on this") */
-  pinned: string[];
+  /** The unit they chose to work on next, if any (otherwise the first unreached one) */
+  current?: string;
+  /**
+   * Units whose checkpoint is reached. Placeholder: this will be set by the
+   * mastery assessment (lessons done + 90% across a set of exercises), which
+   * isn't designed yet; for now it comes from the demo data and testing tools.
+   * Undefined means "use the demo learner's checkpoints".
+   */
+  checkpoints?: string[];
 }

@@ -1,0 +1,150 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.summary {
+  margin: 0;
+}
+.lvl {
+  color: var(--muted);
+}
+
+.bar {
+  position: relative;
+  display: grid;
+  row-gap: 0.4rem;
+}
+/* The line runs from the centre of the first dot to the centre of the last. */
+.track {
+  position: absolute;
+  top: 13px;
+  left: calc(100% / 28);
+  right: calc(100% / 28);
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border);
+}
+.fill {
+  height: 100%;
+  border-radius: 2px;
+  background: var(--accent-strong);
+}
+.dots {
+  display: contents;
+  list-style: none;
+}
+.dotCell {
+  grid-row: 1;
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+.dot {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong, var(--muted));
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.dot:hover {
+  border-color: var(--accent-strong);
+}
+.dot:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.done {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+}
+/* Current: a thick ring, so it reads without colour too. */
+.current {
+  border-width: 4px;
+  border-color: var(--text);
+  box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--accent-strong);
+}
+.level {
+  grid-row: 2;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  border-top: 2px solid var(--border);
+  padding-top: 0.2rem;
+  margin: 0 3px;
+}
+
+.compact .dot {
+  width: 20px;
+  height: 20px;
+  font-size: 0.65rem;
+  border-width: 2px;
+}
+.compact .current {
+  border-width: 3px;
+}
+.compact .track {
+  top: 8px;
+  height: 3px;
+}
+
+@media (max-width: 480px) {
+  .dot {
+    width: 20px;
+    height: 20px;
+    font-size: 0.65rem;
+  }
+  .current {
+    border-width: 3px;
+  }
+  .track {
+    top: 8px;
+    height: 3px;
+  }
+}
+
+.unitBar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.unitTrack {
+  flex: 1;
+  min-width: 120px;
+  max-width: 220px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.unitFill {
+  height: 100%;
+  background: var(--accent-strong);
+}
+.unitText {
+  font-size: 0.85rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+@media (max-width: 400px) {
+  .dot,
+  .compact .dot {
+    width: 17px;
+    height: 17px;
+    font-size: 0.6rem;
+  }
+  .track,
+  .compact .track {
+    top: 7px;
+  }
+}
