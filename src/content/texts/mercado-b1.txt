@@ -1,0 +1,79 @@
+---
+id: aquel-sabado-en-el-mercado
+title: Aquel sábado en el mercado
+titleEn: That Saturday at the market
+level: B1
+topic: market
+summary: Years later, Lucía remembers the market she went to with her grandfather, and one cold Saturday.
+narrator: Lucía
+example: Lucía iba => iba
+---
+
+# The B1 version of "Un sábado en el mercado" (A2): the same people and
+# places, told years later. Tenses on purpose:
+#   present for Lucía now (paragraph 1, 4)
+#   imperfecto for habits and description back then ("iba", "estaba",
+#     "olía", "conocía", "decía") against indefinido for the one Saturday
+#     ("pasó", "vio", "se quitó", "se la dio")
+#   pretérito perfecto with "nunca" ("nunca ha olvidado")
+#   present subjunctive after "aunque" and "le gusta que"
+# Format: see un-sabado-en-el-mercado (mercado.txt).
+
+## Historia
+
+Lucía tiene treinta años y vive en Barcelona, pero creció en un pueblo cerca de Zaragoza. Cuando era pequeña, [todos los sábados] iba al mercado con su abuelo. El mercado estaba en una plaza pequeña, [cerca del] río, y [olía a] pan recién hecho y a flores.
+> Lucía is thirty and lives in Barcelona, but she grew up in a town near Zaragoza. When she was little, every Saturday she went to the market with her grandfather. The market was in a small square, near the river, and it smelled of fresh bread and flowers.
+Q: ¿Por qué ya no va Lucía a ese mercado todos los sábados?
+> Why doesn't Lucía go to that market every Saturday any more?
+A: Porque ahora vive en Barcelona, lejos del pueblo.
+> Because she lives in Barcelona now, far from the town.
+
+Su abuelo conocía a todos los vendedores por su nombre. Nunca compraba en el primer puesto: primero miraba los precios, comparaba y [solo entonces] elegía. —Las prisas no son buenas consejeras —decía.
+> Her grandfather knew all the sellers by name. He never bought at the first stall: first he looked at the prices, compared and only then chose. "Haste is a bad adviser," he used to say.
+Q: ¿Le gustaba al abuelo comprar deprisa?
+> Did the grandfather like to shop in a hurry?
+A: No, prefería mirar y comparar con calma.
+> No, he preferred to look and compare calmly.
+
+Un sábado de invierno, cuando Lucía tenía nueve años, pasó algo que nunca ha olvidado. [Hacía frío] y su abuelo quería naranjas para hacerle un pastel a su vecina. En el segundo puesto, la vendedora vio a Lucía temblando, se quitó su bufanda roja y se la dio.
+> One winter Saturday, when Lucía was nine, something happened that she has never forgotten. It was cold and her grandfather wanted oranges to make a cake for his neighbor. At the second stall, the seller saw Lucía shivering, took off her red scarf and gave it to her.
+Q: ¿Por qué le dio la vendedora su bufanda a Lucía?
+> Why did the seller give Lucía her scarf?
+A: Porque Lucía tenía mucho frío.
+> Because Lucía was very cold.
+
+[Desde entonces], Lucía lleva una bufanda roja [cada vez que] [hace frío]. Ahora, cuando vuelve al pueblo, va al mercado aunque no necesite nada. Le gusta que los vendedores todavía se acuerden de su abuelo.
+> Since then, Lucía wears a red scarf every time it's cold. Now, when she goes back to the town, she goes to the market even if she doesn't need anything. She likes that the sellers still remember her grandfather.
+Q: ¿Qué representa la bufanda roja para Lucía?
+> What does the red scarf mean to Lucía?
+A: Le recuerda a su abuelo y a aquel sábado.
+> It reminds her of her grandfather and of that Saturday.
+## Retelling
+
+Tengo treinta años y vivo en Barcelona, pero crecí en un pueblo cerca de Zaragoza. Cuando era pequeña, [todos los sábados] iba al mercado con mi abuelo. El mercado estaba en una plaza pequeña, [cerca del] río, y [olía a] pan recién hecho y a flores.
+> I'm thirty and I live in Barcelona, but I grew up in a town near Zaragoza. When I was little, every Saturday I went to the market with my grandfather. The market was in a small square, near the river, and it smelled of fresh bread and flowers.
+Q: ¿Qué es lo que más recuerdo del mercado?
+> What do I remember most about the market?
+A: Recuerdas el olor a pan y a flores.
+> You remember the smell of bread and flowers.
+
+Mi abuelo conocía a todos los vendedores por su nombre. Nunca compraba en el primer puesto: primero miraba los precios, comparaba y [solo entonces] elegía. —Las prisas no son buenas consejeras —decía.
+> My grandfather knew all the sellers by name. He never bought at the first stall: first he looked at the prices, compared and only then chose. "Haste is a bad adviser," he used to say.
+Q: ¿Por qué conocía mi abuelo a todos los vendedores?
+> Why did my grandfather know all the sellers?
+A: Porque iba al mercado todas las semanas.
+> Because he went to the market every week.
+
+Un sábado de invierno, cuando tenía nueve años, pasó algo que nunca he olvidado. [Hacía frío] y mi abuelo quería naranjas para hacerle un pastel a su vecina. En el segundo puesto, la vendedora me vio temblando, se quitó su bufanda roja y me la dio.
+> One winter Saturday, when I was nine, something happened that I have never forgotten. It was cold and my grandfather wanted oranges to make a cake for his neighbor. At the second stall, the seller saw me shivering, took off her red scarf and gave it to me.
+Q: ¿Qué tipo de persona era la vendedora?
+> What kind of person was the seller?
+A: Era una persona generosa y amable.
+> She was a generous, kind person.
+
+[Desde entonces], llevo una bufanda roja [cada vez que] [hace frío]. Ahora, cuando vuelvo al pueblo, voy al mercado aunque no necesite nada. Me gusta que los vendedores todavía se acuerden de mi abuelo.
+> Since then, I wear a red scarf every time it's cold. Now, when I go back to the town, I go to the market even if I don't need anything. I like that the sellers still remember my grandfather.
+Q: ¿Por qué voy al mercado si no necesito nada?
+> Why do I go to the market if I don't need anything?
+A: Porque allí todavía se acuerdan de tu abuelo.
+> Because there they still remember your grandfather.

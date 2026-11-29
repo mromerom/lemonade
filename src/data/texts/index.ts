@@ -1,8 +1,10 @@
 import type { Text } from '../../types';
 import { andres } from './andres';
+import { andresA2 } from './andresA2';
 import { mercado } from './mercado';
+import { mercadoB1 } from './mercadoB1';
 
-export const texts: Text[] = [mercado, andres];
+export const texts: Text[] = [mercado, andresA2, mercadoB1, andres];
 
 export function getText(id: string): Text | undefined {
   return texts.find((t) => t.id === id);

@@ -150,6 +150,7 @@ export interface ParsedStory {
   title: string;
   titleEn: string;
   level: string;
+  topic: string;
   summaryEn: string;
   story: Paragraph[];
   retelling: { narrator: string; example?: [string, string]; paragraphs: Paragraph[] };
@@ -261,7 +262,7 @@ export function parseStory(raw: string, file: string): { story: ParsedStory | nu
     }
     start = end + 1;
   }
-  for (const key of ['id', 'title', 'titleEn', 'level', 'summary', 'narrator']) {
+  for (const key of ['id', 'title', 'titleEn', 'level', 'topic', 'summary', 'narrator']) {
     if (!meta[key]) errors.push({ file, line: 1, message: `Front matter is missing "${key}"` });
   }
 
@@ -310,6 +311,7 @@ export function parseStory(raw: string, file: string): { story: ParsedStory | nu
       title: meta.title ?? '',
       titleEn: meta.titleEn ?? '',
       level: meta.level ?? '',
+      topic: meta.topic ?? '',
       summaryEn: meta.summary ?? '',
       story,
       retelling: { narrator: meta.narrator ?? '', example, paragraphs: retold },

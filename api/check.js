@@ -141,7 +141,7 @@ function parseStory(raw, file) {
     }
     start = end + 1;
   }
-  for (const key of ["id", "title", "titleEn", "level", "summary", "narrator"]) {
+  for (const key of ["id", "title", "titleEn", "level", "topic", "summary", "narrator"]) {
     if (!meta[key]) errors.push({ file, line: 1, message: `Front matter is missing "${key}"` });
   }
   const sections = {};
@@ -185,6 +185,7 @@ function parseStory(raw, file) {
       title: meta.title ?? "",
       titleEn: meta.titleEn ?? "",
       level: meta.level ?? "",
+      topic: meta.topic ?? "",
       summaryEn: meta.summary ?? "",
       story,
       retelling: { narrator: meta.narrator ?? "", example, paragraphs: retold }

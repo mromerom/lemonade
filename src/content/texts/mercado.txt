@@ -3,6 +3,7 @@ id: un-sabado-en-el-mercado
 title: Un sábado en el mercado
 titleEn: A Saturday at the market
 level: A2
+topic: market
 summary: Lucía and her grandfather go shopping for oranges.
 narrator: Lucía
 example: Lucía va => voy

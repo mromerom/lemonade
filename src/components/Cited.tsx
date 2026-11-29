@@ -1,0 +1,30 @@
+import { curriculum, shortCite } from '../content/curriculum';
+
+/** Text with {key} citations shown as (Author, year), linked to the references list on the same page. */
+export default function Cited({ text }: { text: string }) {
+  const parts = text.split(/(\{[a-z0-9-]+\})/);
+  return (
+    <>
+      {parts.map((part, i) => {
+        const key = /^\{([a-z0-9-]+)\}$/.exec(part)?.[1];
+        if (!key) return part;
+        const ref = curriculum.sources[key];
+        if (!ref) return part;
+        return (
+          <a key={i} href={`#ref-${key}`} title={ref} onClick={(e) => scrollToRef(e, key)}>
+            ({shortCite(ref)})
+          </a>
+        );
+      })}
+    </>
+  );
+}
+
+function scrollToRef(e: React.MouseEvent, key: string) {
+  // The app may use a hash router, so don't let the browser change the hash.
+  const el = document.getElementById(`ref-${key}`);
+  if (!el) return;
+  e.preventDefault();
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  el.focus({ preventScroll: true });
+}

@@ -163,6 +163,8 @@ export interface Text {
   title: string;
   titleEn: string;
   level: string;
+  /** Curriculum topic id; texts that share a topic are versions at different levels */
+  topic: string;
   summaryEn: string;
   /** Part 1: told about the character */
   story: Paragraph[];
@@ -365,4 +367,15 @@ export interface LearnerState {
   /** Words added from the learner's own writing that aren't in the lexicon */
   userWords?: Record<string, UserWord>;
   proofread?: ProofreadState;
+  path?: PathState;
+}
+
+/** The learner's choices on the path. */
+export interface PathState {
+  /** Where they said they're starting; earlier units are shown as optional */
+  start?: 'A1' | 'A2' | 'B1';
+  /** Curriculum topic ids they chose; their readings come first */
+  topics: string[];
+  /** Units they want to work on next ("I want to work on this") */
+  pinned: string[];
 }

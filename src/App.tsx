@@ -6,6 +6,7 @@ import WordBank from './pages/WordBank';
 import Exercises from './pages/Exercises';
 import Writing from './pages/Writing';
 import Proofread from './pages/Proofread';
+import Path from './pages/Path';
 
 export default function App() {
   return (
@@ -13,6 +14,7 @@ export default function App() {
       <Route element={<Layout />}>
         <Route index element={<Library />} />
         <Route path="read/:textId" element={<Lesson />} />
+        <Route path="path" element={<Path />} />
         <Route path="words" element={<WordBank />} />
         <Route path="exercises" element={<Exercises />} />
         <Route path="exercises/write" element={<Writing />} />

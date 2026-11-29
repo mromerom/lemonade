@@ -4,6 +4,7 @@ import type {
   LearnerState,
   LessonProgress,
   LessonStage,
+  PathState,
   ReadingCheck,
   ReviewItem,
   KeyWord,
@@ -144,7 +145,14 @@ type Action =
   | { type: 'resolveProofread'; id: string }
   | { type: 'setKeywords'; setId: string; keywords: KeyWord[][] }
   | { type: 'addExerciseWord'; word: KeyWord; sentence: string }
+  | { type: 'setStartLevel'; level?: 'A1' | 'A2' | 'B1' }
+  | { type: 'toggleTopic'; id: string }
+  | { type: 'togglePinned'; id: string }
   | { type: 'resetAll' };
+
+function emptyPath(state: LearnerState): PathState {
+  return state.path ?? { topics: [], pinned: [] };
+}
 
 function emptyLesson(): LessonProgress {
   return {
@@ -339,6 +347,18 @@ function reducer(state: LearnerState, action: Action): LearnerState {
       return updateSet(state, action.setId, (s) =>
         s.pos + 1 >= s.queue.length ? { ...s, pos: s.queue.length, stage: 'done', completedAt: now } : { ...s, pos: s.pos + 1 },
       );
+    case 'setStartLevel':
+      return { ...state, path: { ...emptyPath(state), start: action.level } };
+    case 'toggleTopic': {
+      const path = emptyPath(state);
+      const topics = path.topics.includes(action.id) ? path.topics.filter((t) => t !== action.id) : [...path.topics, action.id];
+      return { ...state, path: { ...path, topics } };
+    }
+    case 'togglePinned': {
+      const path = emptyPath(state);
+      const pinned = path.pinned.includes(action.id) ? path.pinned.filter((t) => t !== action.id) : [...path.pinned, action.id];
+      return { ...state, path: { ...path, pinned } };
+    }
     case 'resolveProofread': {
       const resolved = state.proofread?.resolved ?? [];
       return resolved.includes(action.id) ? state : { ...state, proofread: { resolved: [...resolved, action.id] } };

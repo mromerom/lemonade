@@ -325,6 +325,69 @@ seguiré trabajando
   form: yo, future
   words: seguiré, trabajando
 
+# ---------- Phrases: the A2 and B1 versions ----------
+
+le gustan
+  gloss: he likes; she likes (plural things)
+  pos: phrase
+  form: present
+  lemma: gustar
+  note: Gustan, plural, because what's liked is plural: "no le gustan las reuniones".
+  words: le, gustan
+
+me gustan
+  gloss: I like (plural things)
+  pos: phrase
+  form: present
+  lemma: gustar
+  note: Gustan, plural, because what's liked is plural: "no me gustan las reuniones".
+  words: me, gustan
+
+voy a
+  gloss: I'm going to
+  pos: phrase
+  lemma: ir a
+  form: yo, present
+  note: ir a + infinitive talks about plans: "voy a trabajar" = I'm going to work.
+  words: voy, a
+
+olía a
+  gloss: smelled of
+  pos: phrase
+  lemma: oler a
+  form: él/ella, imperfect
+  note: oler a + noun = to smell of something. Imperfecto: a description of how things were.
+  words: olía, a
+
+solo entonces
+  gloss: only then
+  pos: phrase
+  words: solo, entonces
+
+hacía frío
+  gloss: it was cold (weather)
+  pos: phrase
+  lemma: hacer frío
+  form: imperfect
+  note: Imperfecto: the weather is background to the story.
+  words: hacía, frío
+
+desde entonces
+  gloss: since then
+  pos: phrase
+  words: desde, entonces
+
+cada vez que
+  gloss: every time (that); whenever
+  pos: phrase
+  words: cada, vez, que
+
+oler a
+  gloss: to smell of
+  pos: phrase
+  form: infinitive
+  words: oler, a
+
 # ---------- Words ----------
 
 a
@@ -1312,6 +1375,346 @@ atención
   gloss: attention
   pos: noun
 
+# ---------- Words: the A2 and B1 versions ----------
+
+simpáticos
+  gloss: nice; friendly
+  pos: adjective
+  lemma: simpático
+  note: masculine plural
+simpático
+  gloss: nice; friendly
+  pos: adjective
+bueno
+  gloss: good
+  pos: adjective
+buenas
+  gloss: good
+  pos: adjective
+  lemma: bueno
+  note: feminine plural
+contento
+  gloss: happy; pleased
+  pos: adjective
+  note: With estar: "estoy contento" (how you feel right now)
+aburrido
+  gloss: boring; bored
+  pos: adjective
+  note: Ser aburrido = to be boring; estar aburrido = to be bored.
+nervioso
+  gloss: nervous
+  pos: adjective
+largas
+  gloss: long
+  pos: adjective
+  lemma: largo
+  note: feminine plural. Largo means long, not large (large is grande).
+largo
+  gloss: long
+  pos: adjective
+lee
+  gloss: reads
+  pos: verb
+  form: él/ella, present
+  lemma: leer
+leo
+  gloss: I read
+  pos: verb
+  form: yo, present
+  lemma: leer
+trabajos
+  gloss: jobs
+  pos: noun
+  lemma: trabajo
+toma
+  gloss: takes; has (food or drink)
+  pos: verb
+  form: él/ella, present
+  lemma: tomar
+  note: tomar un café = to have a coffee
+tomo
+  gloss: I take; I have (food or drink)
+  pos: verb
+  form: yo, present
+  lemma: tomar
+montas
+  gloss: you ride; you get on
+  pos: verb
+  form: tú, present
+  lemma: montar
+  sense setup: you set up (a business)
+    lemma: montar
+    note: "montar una empresa" = to set up a company
+tu
+  gloss: your
+  pos: determiner
+  note: No accent. Tú, with an accent, means "you".
+pregunta
+  gloss: asks
+  pos: verb
+  form: él/ella, present
+  lemma: preguntar
+piensa
+  gloss: thinks
+  pos: verb
+  form: él/ella, present
+  lemma: pensar
+  note: e → ie. Pensar en = to think about: "piensa en la idea".
+pienso
+  gloss: I think
+  pos: verb
+  form: yo, present
+  lemma: pensar
+  note: e → ie
+decide
+  gloss: decides
+  pos: verb
+  form: él/ella, present
+  lemma: decidir
+decido
+  gloss: I decide
+  pos: verb
+  form: yo, present
+  lemma: decidir
+barcelona
+  gloss: Barcelona
+  pos: name
+  name: yes
+zaragoza
+  gloss: Zaragoza
+  pos: name
+  name: yes
+creció
+  gloss: grew up
+  pos: verb
+  form: él/ella, preterite
+  lemma: crecer
+  note: Indefinido: her whole childhood, seen as finished.
+crecí
+  gloss: I grew up
+  pos: verb
+  form: yo, preterite
+  lemma: crecer
+pueblo
+  gloss: town; village
+  pos: noun
+  note: masculine. Also "a people", as in "el pueblo español".
+cuando
+  gloss: when
+  pos: conjunction
+  note: No accent here. ¿Cuándo?, with an accent, asks a question.
+era
+  gloss: was
+  pos: verb
+  form: él/ella, imperfect
+  lemma: ser
+  note: Same form for yo and él/ella. "Cuando era pequeña" = when I was / she was little.
+iba
+  gloss: used to go; went
+  pos: verb
+  form: él/ella, imperfect
+  lemma: ir
+  note: Imperfecto: a habit in the past. Same form for yo and él/ella.
+estaba
+  gloss: was (located)
+  pos: verb
+  form: él/ella, imperfect
+  lemma: estar
+recién
+  gloss: freshly; just
+  pos: adverb
+  note: "pan recién hecho" = freshly made bread
+hecho
+  gloss: made; done
+  pos: verb
+  form: participle
+  lemma: hacer
+  note: Irregular participle of hacer.
+conocía
+  gloss: knew (a person)
+  pos: verb
+  form: él/ella, imperfect
+  lemma: conocer
+  note: Conocer is for knowing people and places; saber is for facts.
+vendedores
+  gloss: sellers; vendors
+  pos: noun
+  lemma: vendedor
+vendedor
+  gloss: seller; vendor
+  pos: noun
+nombre
+  gloss: name
+  pos: noun
+  note: masculine
+compraba
+  gloss: used to buy; bought
+  pos: verb
+  form: él/ella, imperfect
+  lemma: comprar
+miraba
+  gloss: used to look at; looked at
+  pos: verb
+  form: él/ella, imperfect
+  lemma: mirar
+precios
+  gloss: prices
+  pos: noun
+  lemma: precio
+precio
+  gloss: price
+  pos: noun
+comparaba
+  gloss: used to compare; compared
+  pos: verb
+  form: él/ella, imperfect
+  lemma: comparar
+solo
+  gloss: only; alone
+  pos: adverb
+entonces
+  gloss: then; so
+  pos: adverb
+elegía
+  gloss: used to choose; chose
+  pos: verb
+  form: él/ella, imperfect
+  lemma: elegir
+prisas
+  gloss: haste; rush
+  pos: noun
+  lemma: prisa
+  note: "Las prisas no son buenas consejeras" is a saying: haste is a bad adviser.
+prisa
+  gloss: hurry; haste
+  pos: noun
+  note: tener prisa = to be in a hurry
+consejeras
+  gloss: advisers
+  pos: noun
+  lemma: consejero
+  note: feminine plural, to match "las prisas"
+consejero
+  gloss: adviser
+  pos: noun
+decía
+  gloss: used to say
+  pos: verb
+  form: él/ella, imperfect
+  lemma: decir
+sábado
+  gloss: Saturday
+  pos: noun
+invierno
+  gloss: winter
+  pos: noun
+tenía
+  gloss: had; was (age)
+  pos: verb
+  form: él/ella, imperfect
+  lemma: tener
+  note: Ages use tener: "tenía nueve años" = she was nine.
+nueve
+  gloss: nine
+  pos: number
+pasó
+  gloss: happened
+  pos: verb
+  form: él/ella, preterite
+  lemma: pasar
+olvidado
+  gloss: forgotten
+  pos: verb
+  form: participle
+  lemma: olvidar
+  note: "nunca ha olvidado" = she has never forgotten
+quería
+  gloss: wanted
+  pos: verb
+  form: él/ella, imperfect
+  lemma: querer
+hacerle
+  gloss: to make (for him / her)
+  pos: verb
+  form: infinitive
+  lemma: hacer
+  note: hacer + le: the le points ahead to "a su vecina".
+vio
+  gloss: saw
+  pos: verb
+  form: él/ella, preterite
+  lemma: ver
+  note: No accent: one syllable.
+temblando
+  gloss: shivering; trembling
+  pos: verb
+  form: gerund
+  lemma: temblar
+quitó
+  gloss: took off
+  pos: verb
+  form: él/ella, preterite
+  lemma: quitarse
+  note: "se quitó la bufanda" = she took off her scarf
+cada
+  gloss: each; every
+  pos: determiner
+vez
+  gloss: time (occasion)
+  pos: noun
+  note: feminine; plural veces
+vuelve
+  gloss: goes back; comes back
+  pos: verb
+  form: él/ella, present
+  lemma: volver
+  note: o → ue
+vuelvo
+  gloss: I go back; I come back
+  pos: verb
+  form: yo, present
+  lemma: volver
+  note: o → ue
+aunque
+  gloss: even if; although
+  pos: conjunction
+  note: With the subjunctive (aunque no necesite) it means "even if".
+necesite
+  gloss: needs (subjunctive)
+  pos: verb
+  form: él/ella, present subjunctive
+  lemma: necesitar
+  note: Subjunctive after "aunque" for "even if". Same form for yo and él/ella.
+nada
+  gloss: nothing; anything
+  pos: pronoun
+  note: "no necesita nada" = she doesn't need anything
+todavía
+  gloss: still; yet
+  pos: adverb
+acuerden
+  gloss: remember (subjunctive)
+  pos: verb
+  form: ellos/ellas, present subjunctive
+  lemma: acordarse
+  note: Subjunctive after "le gusta que". o → ue, like acuerdan.
+gustan
+  gloss: are pleasing
+  pos: verb
+  form: ellos/ellas, present
+  lemma: gustar
+olía
+  gloss: smelled
+  pos: verb
+  form: él/ella, imperfect
+  lemma: oler
+  note: Irregular: oler → huele in the present, olía in the imperfecto.
+hacía
+  gloss: made; did
+  pos: verb
+  form: él/ella, imperfect
+  lemma: hacer
+
 # ---------- Dictionary forms ----------
 # Entries other entries point to with "lemma:". The word bank groups every
 # form under its dictionary form and shows this meaning for the group.
@@ -1488,3 +1891,70 @@ llamar
   gloss: to call
   pos: verb
   form: infinitive
+leer
+  gloss: to read
+  pos: verb
+  form: infinitive
+pensar
+  gloss: to think
+  pos: verb
+  form: infinitive
+  note: e → ie. Pensar en = to think about.
+crecer
+  gloss: to grow; to grow up
+  pos: verb
+  form: infinitive
+conocer
+  gloss: to know (a person or place)
+  pos: verb
+  form: infinitive
+mirar
+  gloss: to look at
+  pos: verb
+  form: infinitive
+comparar
+  gloss: to compare
+  pos: verb
+  form: infinitive
+elegir
+  gloss: to choose
+  pos: verb
+  form: infinitive
+decir
+  gloss: to say; to tell
+  pos: verb
+  form: infinitive
+pasar
+  gloss: to happen; to pass; to spend (time)
+  pos: verb
+  form: infinitive
+olvidar
+  gloss: to forget
+  pos: verb
+  form: infinitive
+ver
+  gloss: to see
+  pos: verb
+  form: infinitive
+temblar
+  gloss: to shiver; to tremble
+  pos: verb
+  form: infinitive
+quitarse
+  gloss: to take off (clothes)
+  pos: verb
+  form: infinitive
+necesitar
+  gloss: to need
+  pos: verb
+  form: infinitive
+acordarse
+  gloss: to remember
+  pos: verb
+  form: infinitive
+  note: acordarse de algo / alguien. o → ue: me acuerdo.
+oler
+  gloss: to smell
+  pos: verb
+  form: infinitive
+  note: Irregular: huelo, hueles, huele.

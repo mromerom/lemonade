@@ -3,6 +3,7 @@ id: andres-quiere-emprender
 title: Andrés quiere emprender
 titleEn: Andrés wants to start a business
 level: B1
+topic: work
 summary: Andrés, a software engineer in Madrid, wants work that excites him.
 narrator: Andrés
 example: Andrés se armó de valor => me armé de valor

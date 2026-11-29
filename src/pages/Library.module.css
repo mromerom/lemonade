@@ -151,3 +151,41 @@
   font-size: 0.875rem;
   color: var(--muted);
 }
+
+.topics {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+.topicTitle {
+  font-size: 1.1rem;
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.chosen {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--learning);
+  color: var(--learning-ink);
+}
+.topicAbout {
+  margin: 0.15rem 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.pathNote {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+}
+.nextLabel {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}

@@ -10,7 +10,8 @@ import { texts } from '../src/data/texts';
 import { parseMarkup, plainText } from '../src/lib/markup';
 import { findEvidence, sentences, spanishStrings } from '../src/lib/textWords';
 import { tokenize } from '../src/lib/tokenize';
-import { exerciseErrors, proofreadSeeds } from '../src/content/exercises';
+import { addons, exerciseErrors, proofreadSeeds, topics } from '../src/content/exercises';
+import { citations, parseCurriculum } from '../src/content/curriculumParse';
 
 const errors: string[] = [];
 const warnings: string[] = [];
@@ -149,6 +150,44 @@ for (const text of texts) {
   console.log(`  ${phrases.size} phrases: ${[...phrases].map(([k, n]) => `[${k}]×${n}`).join(', ') || 'none'}`);
   console.log(`  senses used: ${[...senseUses].map(([k, n]) => `${k}×${n}`).join(', ') || 'none'}`);
   console.log(`  ${text.targets.length} targets: ${text.targets.map((t) => t.id).join(', ')}`);
+}
+
+// ---------- Curriculum ----------
+{
+  const file = 'curriculum.txt';
+  const cur = parseCurriculum(readFileSync(new URL('../src/content/curriculum.txt', import.meta.url), 'utf8'));
+  for (const e of cur.errors) errors.push(`${file}:${e.line}  ${e.message}`);
+  const unitIds = new Set<string>();
+  const cited = new Set(citations(cur.intro));
+  const areas = new Set(proofreadSeeds.map((p) => p.area).filter(Boolean));
+  cur.units.forEach((u, i) => {
+    if (unitIds.has(u.id)) errors.push(`${file}  unit "${u.id}" appears twice`);
+    for (const r of u.requires) {
+      if (!unitIds.has(r)) errors.push(`${file}  unit "${u.id}" requires "${r}", which isn't an earlier unit`);
+    }
+    unitIds.add(u.id);
+    for (const key of ['title', 'about', 'why'] as const) if (!u[key]) errors.push(`${file}  unit "${u.id}" has no ${key}`);
+    if (!citations(u.why).length) warnings.push(`${file}  unit "${u.id}": the why cites no source`);
+    citations(u.why).forEach((c) => cited.add(c));
+    if (!u.practice.length) warnings.push(`${file}  unit "${u.id}" has nowhere to practise`);
+    for (const p of u.practice) {
+      if (p.kind === 'reading' && !texts.some((t) => t.id === p.textId)) errors.push(`${file}  unit "${u.id}": no reading "${p.textId}"`);
+      if (p.kind === 'writing' && p.topic && !topics.some((t) => t.id === p.topic)) errors.push(`${file}  unit "${u.id}": no writing topic "${p.topic}"`);
+      if (p.kind === 'writing' && p.addon && !addons.some((a) => a.id === p.addon)) errors.push(`${file}  unit "${u.id}": no writing add-on "${p.addon}"`);
+      if (p.kind === 'proofread' && !areas.has(p.area)) errors.push(`${file}  unit "${u.id}": no proofread sentences have area "${p.area}"`);
+    }
+    if (i > 0 && 'A1A2B1'.indexOf(u.level) < 'A1A2B1'.indexOf(cur.units[i - 1].level)) {
+      errors.push(`${file}  unit "${u.id}" (${u.level}) comes after a ${cur.units[i - 1].level} unit`);
+    }
+  });
+  for (const c of cited) if (!cur.sources[c]) errors.push(`${file}  {${c}} is cited but has no source`);
+  for (const k of Object.keys(cur.sources)) if (!cited.has(k)) warnings.push(`${file}  source "${k}" isn't cited`);
+  for (const text of texts) {
+    if (!cur.topics.some((t) => t.id === text.topic)) errors.push(`${text.source}  topic "${text.topic}" isn't in curriculum.txt`);
+  }
+  for (const t of cur.topics) {
+    if (!texts.some((x) => x.topic === t.id)) warnings.push(`${file}  topic "${t.id}" has no readings`);
+  }
 }
 
 for (const term of Object.keys(lexicon)) {

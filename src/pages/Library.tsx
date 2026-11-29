@@ -7,7 +7,9 @@ import { statusCounts } from '../lib/textWords';
 import { currentSet } from '../lib/writing';
 import { bankGroups } from '../lib/wordBank';
 import { useLearner } from '../store/learnerStore';
-import type { LessonStage } from '../types';
+import type { LessonStage, Text } from '../types';
+import { curriculum } from '../content/curriculum';
+import { pathState, readingsByTopic, suggestions, unitStatus } from '../lib/path';
 import styles from './Library.module.css';
 
 const STAGE_LABEL: Record<LessonStage, string> = {
@@ -24,6 +26,10 @@ export default function Library() {
   const learning = bank.filter((e) => e.status !== 'known').length;
   const proofread = poolSize(state).total;
   const writing = currentSet(state);
+  const path = pathState(state);
+  const next = suggestions(state);
+  const practised = curriculum.units.filter((u) => unitStatus(u, state) === 'practised').length;
+  const groups = readingsByTopic(state);
 
   return (
     <>
@@ -38,48 +44,55 @@ export default function Library() {
       </section>
 
       <div className={styles.sections}>
-        <Collapsible id="library" title="Library" summary={`${texts.length} readings`}>
-          <ul className={styles.list}>
-            {texts.map((text) => {
-              const lesson = state.lessons[text.id];
-              const counts = statusCounts(text, state);
-              const action = lesson ? 'Continue' : 'Start';
-              return (
-                <li key={text.id} className={styles.card}>
-                  <div className={styles.meta}>
-                    <span className={styles.level}>{text.level}</span>
-                    {lesson && <span className={styles.stage}>{STAGE_LABEL[lesson.stage]}</span>}
-                  </div>
-                  <h2 lang="es" className={styles.title}>
-                    {text.title}
-                  </h2>
-                  <p className={styles.summary}>{text.summaryEn}</p>
-                  <div className={styles.counts} aria-label="Words in this text">
-                    <span className={styles.countNew}>{counts.new} new</span>
-                    <span className={styles.countLearning}>{counts.learning} learning</span>
-                    <span className={styles.countKnown}>{counts.known} known</span>
-                  </div>
-                  <div className={styles.actions}>
-                    {lesson?.stage === 'done' ? (
-                      <>
-                        <Link to={`/read/${text.id}?view=text`} className="btn btn-primary">
-                          Read again
-                        </Link>
-                        <Link to={`/read/${text.id}`} className="btn btn-quiet">
-                          See results
-                        </Link>
-                      </>
-                    ) : (
-                      <Link to={`/read/${text.id}`} className="btn btn-primary">
-                        {action}
-                      </Link>
-                    )}
-                  </div>
-                </li>
-              );
-            })}
-            <li className={`${styles.card} ${styles.placeholder}`}>More readings coming soon.</li>
+        <Collapsible
+          id="path"
+          title="Your path"
+          summary={`${practised} of ${curriculum.units.length} units practised${path.start ? ` · starting at ${path.start}` : ''}`}
+          actions={
+            <Link to="/path" className="btn">
+              Open path
+            </Link>
+          }
+        >
+          {!path.topics.length && !path.start && (
+            <p className={styles.pathNote}>
+              <Link to="/path">Choose where to start and what to read about</Link>, or pick one of these.
+            </p>
+          )}
+          <ul className={styles.exerciseLinks}>
+            {next.map((s, i) => (
+              <li key={s.unit.id}>
+                <Link to={s.next?.to ?? '/path'} className={styles.exerciseCard}>
+                  <span className={styles.nextLabel}>
+                    {s.pinned ? 'Pinned' : i === 0 ? 'Recommended' : 'Or'} · {s.unit.level} · {s.unit.title}
+                  </span>
+                  <span className={styles.exerciseTitle}>
+                    {s.next?.kind}: <span lang={s.next?.text ? 'es' : undefined}>{s.next?.label}</span>
+                  </span>
+                  <span className={styles.exerciseAbout}>{s.unit.about}</span>
+                </Link>
+              </li>
+            ))}
           </ul>
+        </Collapsible>
+
+        <Collapsible id="library" title="Library" summary={`${texts.length} readings · ${groups.length} topics`}>
+          <div className={styles.topics}>
+            {groups.map(({ topic, chosen, texts: versions }) => (
+              <section key={topic.id} aria-labelledby={`topic-${topic.id}`}>
+                <h2 id={`topic-${topic.id}`} className={styles.topicTitle}>
+                  {topic.title}
+                  {chosen && <span className={styles.chosen}>Your topic</span>}
+                </h2>
+                <p className={styles.topicAbout}>{topic.about}</p>
+                <ul className={styles.list}>
+                  {versions.map((text) => (
+                    <ReadingCard key={text.id} text={text} />
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
         </Collapsible>
 
         <Collapsible
@@ -125,5 +138,44 @@ export default function Library() {
         </Collapsible>
       </div>
     </>
+  );
+}
+
+function ReadingCard({ text }: { text: Text }) {
+  const { state } = useLearner();
+  const lesson = state.lessons[text.id];
+  const counts = statusCounts(text, state);
+  return (
+    <li className={styles.card}>
+      <div className={styles.meta}>
+        <span className={styles.level}>{text.level}</span>
+        {lesson && <span className={styles.stage}>{STAGE_LABEL[lesson.stage]}</span>}
+      </div>
+      <h3 lang="es" className={styles.title}>
+        {text.title}
+      </h3>
+      <p className={styles.summary}>{text.summaryEn}</p>
+      <div className={styles.counts} aria-label="Words in this text">
+        <span className={styles.countNew}>{counts.new} new</span>
+        <span className={styles.countLearning}>{counts.learning} learning</span>
+        <span className={styles.countKnown}>{counts.known} known</span>
+      </div>
+      <div className={styles.actions}>
+        {lesson?.stage === 'done' ? (
+          <>
+            <Link to={`/read/${text.id}?view=text`} className="btn btn-primary">
+              Read again
+            </Link>
+            <Link to={`/read/${text.id}`} className="btn btn-quiet">
+              See results
+            </Link>
+          </>
+        ) : (
+          <Link to={`/read/${text.id}`} className="btn btn-primary">
+            {lesson ? 'Continue' : 'Start'}
+          </Link>
+        )}
+      </div>
+    </li>
   );
 }

@@ -1,0 +1,83 @@
+---
+id: andres-busca-trabajo
+title: Andrés busca otro trabajo
+titleEn: Andrés looks for another job
+level: A2
+topic: work
+summary: Andrés, a software engineer in Madrid, is bored at work. A friend has an idea.
+narrator: Andrés
+example: Andrés trabaja => trabajo
+---
+
+# The A2 version of "Andrés quiere emprender" (B1): the same story, in the
+# present, with ir a + infinitive for his plans. Gustar with a plural
+# ("no le gustan las reuniones"), ser and estar side by side ("su trabajo
+# es aburrido", "Andrés no está contento").
+# Format: see un-sabado-en-el-mercado (mercado.txt).
+
+## Historia
+
+Andrés tiene [treinta y dos] años y vive en Madrid. [Trabaja como] ingeniero de software en una empresa grande. Sus compañeros son simpáticos y el sueldo es bueno. Pero Andrés no está contento: su trabajo es aburrido.
+> Andrés is thirty-two and lives in Madrid. He works as a software engineer at a big company. His colleagues are nice and the salary is good. But Andrés isn't happy: his job is boring.
+Q: ¿Cómo es el trabajo de Andrés?
+> What is Andrés's job like?
+A: Aburrido.
+> Boring.
+accept: es aburrido | muy aburrido
+
+[Todas las noches], después de cenar, Andrés lee [ofertas de empleo] en internet. Hay muchos trabajos, pero todos son iguales. A Andrés no [le gustan] las reuniones largas.
+> Every night, after dinner, Andrés reads job listings online. There are lots of jobs, but they're all the same. Andrés doesn't like long meetings.
+Q: ¿Qué no le gusta a Andrés?
+> What doesn't Andrés like?
+A: Las reuniones largas.
+> Long meetings.
+accept: las reuniones | reuniones | reuniones largas
+
+Un domingo, Andrés toma un café con su amiga Marta. Marta tiene una empresa pequeña de diseño. —¿Y [por qué] no [montas:setup] tu empresa? —le pregunta.
+> One Sunday, Andrés has a coffee with his friend Marta. Marta has a small design company. "So why don't you set up your own company?" she asks him.
+Q: ¿Con quién toma Andrés un café?
+> Who does Andrés have a coffee with?
+A: Con Marta.
+> With Marta.
+accept: marta | con su amiga | con su amiga marta | su amiga marta
+
+[Al principio], Andrés tiene miedo. Pero piensa mucho en la idea y, [al final], decide [dar el paso]. [Por ahora], [va a] seguir en su trabajo, y por las tardes [va a] trabajar en su proyecto. Está nervioso, pero también muy contento.
+> At first, Andrés is scared. But he thinks a lot about the idea and, in the end, he decides to take the step. For now, he's going to stay in his job, and in the evenings he's going to work on his project. He's nervous, but also very happy.
+Q: ¿Qué tiene Andrés al principio?
+> What does Andrés have at first?
+A: Miedo.
+> Fear.
+accept: tiene miedo | mucho miedo
+## Retelling
+
+Tengo [treinta y dos] años y vivo en Madrid. [Trabajo como] ingeniero de software en una empresa grande. Mis compañeros son simpáticos y el sueldo es bueno. Pero no estoy contento: mi trabajo es aburrido.
+> I'm thirty-two and I live in Madrid. I work as a software engineer at a big company. My colleagues are nice and the salary is good. But I'm not happy: my job is boring.
+Q: ¿Dónde vivo?
+> Where do I live?
+A: En Madrid.
+> In Madrid.
+accept: madrid | vives en madrid
+
+[Todas las noches], después de cenar, leo [ofertas de empleo] en internet. Hay muchos trabajos, pero todos son iguales. No [me gustan] las reuniones largas.
+> Every night, after dinner, I read job listings online. There are lots of jobs, but they're all the same. I don't like long meetings.
+Q: ¿Cuándo leo las ofertas de empleo?
+> When do I read the job listings?
+A: Por la noche.
+> At night.
+accept: por las noches | todas las noches | después de cenar | de noche
+
+Un domingo, tomo un café con mi amiga Marta. Marta tiene una empresa pequeña de diseño. —¿Y [por qué] no [montas:setup] tu empresa? —me pregunta.
+> One Sunday, I have a coffee with my friend Marta. Marta has a small design company. "So why don't you set up your own company?" she asks me.
+Q: ¿Qué tiene Marta?
+> What does Marta have?
+A: Una empresa.
+> A company.
+accept: una empresa de diseño | una empresa pequeña | empresa | tiene una empresa
+
+[Al principio], tengo miedo. Pero pienso mucho en la idea y, [al final], decido [dar el paso]. [Por ahora], [voy a] seguir en mi trabajo, y por las tardes [voy a] trabajar en mi proyecto. Estoy nervioso, pero también muy contento.
+> At first, I'm scared. But I think a lot about the idea and, in the end, I decide to take the step. For now, I'm going to stay in my job, and in the evenings I'm going to work on my project. I'm nervous, but also very happy.
+Q: ¿Cómo estoy al final?
+> How am I at the end?
+A: Nervioso y contento.
+> Nervous and happy.
+accept: contento | nervioso | muy contento | nervioso pero contento | estás contento | estás nervioso y contento
