@@ -1,5 +1,6 @@
 import type { Person, QuestionOption, Target } from '../types';
 import { gradeAnswer, normalize, stripAccents, type Grade } from './grade';
+import { plain } from './mixed';
 
 export interface TargetGrade extends Grade {
   /** For verb-form targets: the person whose form the learner typed instead */
@@ -103,5 +104,6 @@ export function optionTag(target: Target, option: QuestionOption | undefined): s
     ([, form]) => normalize(form) === normalize(option.text),
   );
   if (match) return `${match[0]} form`;
-  return target.wrongForms?.[normalize(option.text)] ?? null;
+  const label = target.wrongForms?.[normalize(option.text)];
+  return label ? plain(label) : null;
 }

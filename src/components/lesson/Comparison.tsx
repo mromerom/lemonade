@@ -33,6 +33,8 @@ import TargetPrompt from './TargetPrompt';
 import shared from './shared.module.css';
 import styles from './Comparison.module.css';
 import { unitsForTarget } from '../../lib/review';
+import Mixed from '../Mixed';
+import { plain } from '../../lib/mixed';
 
 interface Props {
   text: Text;
@@ -45,7 +47,7 @@ interface Props {
  * shown as a note under the answer.
  */
 function shortTense(label?: string): string {
-  return label?.split(/[.(:]/)[0].trim() ?? '';
+  return plain(label ?? '').split(/[.(:]/)[0].trim();
 }
 function tenseNote(label?: string): string | null {
   if (!label) return null;
@@ -547,8 +549,16 @@ function WordSlide({ text, row: r, n }: { text: Text; row: Row; n: number }) {
             <span lang={optionsLang(r.t)}>{r.guess?.text ?? '—'}</span>
             <Tags tags={guessTag ? [{ text: guessTag, bad: true }] : []} />
           </dd>
-          {r.guessNote && <p className={styles.answerNote}>{r.guessNote}</p>}
-          {guessTenseNote && !r.guessNote && <p className={styles.answerNote}>{guessTenseNote}</p>}
+          {r.guessNote && (
+            <p className={styles.answerNote}>
+              <Mixed text={r.guessNote} />
+            </p>
+          )}
+          {guessTenseNote && !r.guessNote && (
+            <p className={styles.answerNote}>
+              <Mixed text={guessTenseNote} />
+            </p>
+          )}
         </div>
         <div>
           <dt>From memory</dt>
@@ -557,8 +567,16 @@ function WordSlide({ text, row: r, n }: { text: Text; row: Row; n: number }) {
             <span lang="es">{r.typed || <em className={styles.blank}>left blank</em>}</span>
             <Tags tags={answerTags(r.grade)} />
           </dd>
-          {r.grade.trapNote && <p className={styles.answerNote}>{r.grade.trapNote}</p>}
-          {typedTenseNote && <p className={styles.answerNote}>{typedTenseNote}</p>}
+          {r.grade.trapNote && (
+            <p className={styles.answerNote}>
+              <Mixed text={r.grade.trapNote} />
+            </p>
+          )}
+          {typedTenseNote && (
+            <p className={styles.answerNote}>
+              <Mixed text={typedTenseNote} />
+            </p>
+          )}
           {r.confusions.map((c) => (
             <p key={c.id} className={styles.answerNote}>
               {c.explain}
@@ -575,13 +593,13 @@ function WordSlide({ text, row: r, n }: { text: Text; row: Row; n: number }) {
           <span className={styles.guessNoteLabel}>
             Why «<span lang={optionsLang(r.t)}>{r.why.answer}</span>»
           </span>
-          {r.why.note}
+          <Mixed text={r.why.note} />
         </p>
       )}
       {r.grade.variantNote && (
         <p className={styles.guessNote}>
           <span className={styles.guessNoteLabel}>Good to know</span>
-          {r.grade.variantNote}
+          <Mixed text={r.grade.variantNote} />
         </p>
       )}
 

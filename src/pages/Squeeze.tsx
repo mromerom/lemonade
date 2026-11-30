@@ -225,7 +225,11 @@ function Recall({
             <strong>{right ? (checked.verdict === 'accent' ? 'Right, but check the accent.' : 'Right.') : 'Not quite.'}</strong>
           </p>
           {!right || checked.verdict === 'accent' ? <WrongRight wrong={typed} right={targetAnswer(target)} /> : null}
-          {why && <p className={styles.note}>{why}</p>}
+          {why && (
+            <p className={styles.note}>
+              <Mixed text={why} />
+            </p>
+          )}
           <button type="button" className="btn btn-primary" onClick={onNext}>
             {last ? 'See how it went →' : 'Next →'}
           </button>

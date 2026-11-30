@@ -77,7 +77,7 @@ export function ownSentences(state: LearnerState): ProofreadItem[] {
         id: `t:${text.id}:${t.id}`,
         sentence: sentence.wrong,
         fixes: [sentence.right],
-        note: correctNote(t)?.note ?? `Here it’s «${targetAnswer(t)}».`,
+        note: correctNote(t)?.note ?? `Here it’s *${targetAnswer(t)}*.`,
         area:
           grade.verdict === 'form'
             ? grade.usedPerson

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { Link } from 'react-router-dom';
 import BackLink from '../components/BackLink';
+import Mixed from '../components/Mixed';
 import { FocusList } from '../components/Feedback';
 import TestingBar, { TestButton } from '../components/TestingBar';
 import { areaFor, focusCollector } from '../lib/focus';
@@ -408,7 +409,9 @@ function Feedback({
           <mark className={styles.mistake}>Highlighted</mark>: mistakes you missed.
         </p>
       )}
-      <p className={styles.note}>{item.note}</p>
+      <p className={styles.note}>
+        <Mixed text={item.note} />
+      </p>
       <div className={styles.actions}>
         <button type="button" className="btn btn-primary" onClick={onNext}>
           {nextLabel ?? (last ? 'See how it went →' : 'Next sentence →')}
