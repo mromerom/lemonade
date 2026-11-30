@@ -1,12 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
+import { useDevMode } from '../lib/devMode';
 import styles from './Welcome.module.css';
+
+/** Shown on the first slide only while Testing tools are on (demos and evaluation sessions). */
+const DEMO_NOTE =
+  'You’re using a demo learner who already has a few days of history, so you can see how things build up. “Reset demo” in the header starts it over.';
 
 const STEPS: { title: string; body: string[] }[] = [
   {
     title: 'Welcome to Lemonade',
     body: [
       'Lemonade teaches the Spanish of Spain through short stories, then gives you exercises built from your own mistakes. Mistakes are the raw material here: making lemonade.',
-      'You’re using a demo learner who already has a few days of history, so you can see how things build up. “Reset demo” in the header starts it over.',
     ],
   },
   {
@@ -26,8 +30,15 @@ const STEPS: { title: string; body: string[] }[] = [
   {
     title: 'You choose what’s next',
     body: [
-      'There are no streaks, points or leaderboards. The Personalized curriculum shows where you are, suggests what to do next, and says why each unit is there.',
+      'The Personalized curriculum shows where you are, suggests what to do next, and says why each unit is there.',
       'Pick the unit you want to work on and the topics you’d like to read about.',
+    ],
+  },
+  {
+    title: 'Learn on purpose',
+    body: [
+      'There are no streaks, points or leaderboards. They reward showing up, and showing up isn’t the goal: learning is.',
+      'So come when you can, and make the time count. Pick something you want to get better at, pay attention to what you get wrong, and come back to it when it’s due.',
     ],
   },
 ];
@@ -49,7 +60,9 @@ export default function Welcome({ open, onClose }: { open: boolean; onClose: () 
     if (!open && d.open) d.close();
   }, [open]);
 
+  const dev = useDevMode();
   const s = STEPS[step];
+  const body = step === 0 && dev ? [...s.body, DEMO_NOTE] : s.body;
   const last = step === STEPS.length - 1;
   return (
     <dialog ref={ref} className={styles.dialog} aria-labelledby="welcome-title" onClose={onClose}>
@@ -59,7 +72,7 @@ export default function Welcome({ open, onClose }: { open: boolean; onClose: () 
       <h2 id="welcome-title" className={styles.title}>
         {s.title}
       </h2>
-      {s.body.map((p) => (
+      {body.map((p) => (
         <p key={p} className={styles.body}>
           {p}
         </p>
