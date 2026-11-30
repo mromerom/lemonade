@@ -469,7 +469,11 @@ function ReadingSlide({
                 : slip
                   ? 'Right idea, with a slip'
                   : MEANING_LABEL[check.meaning]}
-            {check.comment && <span>. {check.comment}</span>}
+            {check.comment && (
+              <span>
+                . <Mixed text={check.comment} />
+              </span>
+            )}
           </p>
 
           {check.issues.length > 0 && (
@@ -478,7 +482,9 @@ function ReadingSlide({
                 <li key={i}>
                   <span className={`${styles.tag} ${styles.tagBad}`}>{issue.category}</span>
                   <WrongRight wrong={issue.wrong} right={issue.right} />
-                  <span className={styles.issueTip}>{issue.tip}</span>
+                  <span className={styles.issueTip}>
+                    <Mixed text={issue.tip} />
+                  </span>
                 </li>
               ))}
             </ul>

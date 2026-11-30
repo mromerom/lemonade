@@ -4,6 +4,7 @@ import { TABLE_PERSONS, TENSE_INFO, type HintTense } from '../lib/tenses';
 import type { AnswerIssue, TranslationCheck } from '../types';
 import { Tag } from './Feedback';
 import styles from './Hints.module.css';
+import Mixed from './Mixed';
 
 /**
  * Guidance for a second try: what to look at, never the fix itself. The tense
@@ -17,7 +18,9 @@ export function HintList({ check }: { check: TranslationCheck }) {
         {check.issues.map((issue, i) => (
           <li key={i}>
             <Tag text={issue.category} bad={issue.category !== 'accent'} />
-            <span>{hintFor(issue)}</span>
+            <span>
+              <Mixed text={hintFor(issue)} />
+            </span>
             {issue.tense && (
               <span className={styles.need}>
                 Tense you need: <TenseButton issue={issue} tense={issue.tense} />
@@ -29,7 +32,7 @@ export function HintList({ check }: { check: TranslationCheck }) {
       {check.pattern && (
         <p className={styles.pattern}>
           <span className={styles.label}>Pattern to follow</span>
-          {check.pattern}
+          <Mixed text={check.pattern} />
         </p>
       )}
     </div>

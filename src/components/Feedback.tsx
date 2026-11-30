@@ -41,7 +41,9 @@ export function IssueList({ issues }: { issues: AnswerIssue[] }) {
         <li key={i}>
           <Tag text={issue.category} bad={issue.category !== 'accent'} />
           <WrongRight wrong={issue.wrong} right={issue.right} />
-          <span className={styles.tip}>{issue.tip}</span>
+          <span className={styles.tip}>
+            <Mixed text={issue.tip} />
+          </span>
         </li>
       ))}
     </ul>

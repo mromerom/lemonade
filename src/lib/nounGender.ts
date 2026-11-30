@@ -10,9 +10,9 @@ const NOT_MASCULINE = ['mano', 'foto', 'moto', 'radio'];
 export function nounHint(noun?: string): string {
   if (!noun) return '';
   const n = noun.replace(/s$/, '');
-  if (NOT_FEMININE.includes(n)) return ` «${n}» ends in -a but is masculine: one of the exceptions.`;
-  if (NOT_MASCULINE.includes(n)) return ` «${n}» ends in -o but is feminine: one of the exceptions.`;
-  if (n.endsWith('a')) return ' Rule of thumb: nouns ending in -a are almost always feminine.';
-  if (n.endsWith('o')) return ' Rule of thumb: nouns ending in -o are almost always masculine.';
+  if (NOT_FEMININE.includes(n)) return ` *${n}* ends in *-a* but is masculine: one of the exceptions.`;
+  if (NOT_MASCULINE.includes(n)) return ` *${n}* ends in *-o* but is feminine: one of the exceptions.`;
+  if (n.endsWith('a')) return ' Rule of thumb: nouns ending in *-a* are almost always feminine.';
+  if (n.endsWith('o')) return ' Rule of thumb: nouns ending in *-o* are almost always masculine.';
   return '';
 }

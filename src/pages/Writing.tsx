@@ -233,7 +233,11 @@ function TranslationFeedback({ check }: { check: TranslationCheck }) {
     <div className={styles.feedback}>
       <p className={`${styles.verdict} ${right ? styles.good : slip ? styles.warn : styles.bad}`}>
         <strong>{right ? 'Right' : slip ? 'Right meaning, with mistakes' : VERDICT[check.meaning]}</strong>
-        {check.comment && <span>. {check.comment}</span>}
+        {check.comment && (
+          <span>
+            . <Mixed text={check.comment} />
+          </span>
+        )}
       </p>
       <IssueList issues={check.issues} />
       {check.corrected && (
@@ -261,7 +265,11 @@ function FirstTryHints({ check }: { check: TranslationCheck }) {
     <div className={styles.feedback}>
       <p className={`${styles.verdict} ${slip ? styles.warn : styles.bad}`}>
         <strong>{slip ? 'Right meaning, with mistakes' : VERDICT[check.meaning]}</strong>
-        {comment && <span>. {comment}</span>}
+        {comment && (
+          <span>
+            . <Mixed text={comment} />
+          </span>
+        )}
       </p>
       <HintList check={check} />
     </div>

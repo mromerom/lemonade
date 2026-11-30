@@ -268,8 +268,9 @@ function Summary({ round, results, onAgain }: { round: RoundItem[]; results: boo
         )}
         {practiceWrong > 0 && (
           <li>
-            {practiceWrong === 1 ? 'One practice item' : `${practiceWrong} practice items`} went wrong, so{' '}
-            {practiceWrong === 1 ? 'it counts' : 'they count'} as mistakes now and come back in {days(FIRST_GAP)} days.
+            {practiceWrong === 1
+              ? `There was a mistake in 1 practice item. You’ll revisit it in ${days(FIRST_GAP)} days.`
+              : `There were mistakes in ${practiceWrong} practice items. You’ll revisit them in ${days(FIRST_GAP)} days.`}
           </li>
         )}
         {probes.length > 0 && (

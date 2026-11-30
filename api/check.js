@@ -209,10 +209,10 @@ var NOT_MASCULINE = ["mano", "foto", "moto", "radio"];
 function nounHint(noun) {
   if (!noun) return "";
   const n = noun.replace(/s$/, "");
-  if (NOT_FEMININE.includes(n)) return ` \xAB${n}\xBB ends in -a but is masculine: one of the exceptions.`;
-  if (NOT_MASCULINE.includes(n)) return ` \xAB${n}\xBB ends in -o but is feminine: one of the exceptions.`;
-  if (n.endsWith("a")) return " Rule of thumb: nouns ending in -a are almost always feminine.";
-  if (n.endsWith("o")) return " Rule of thumb: nouns ending in -o are almost always masculine.";
+  if (NOT_FEMININE.includes(n)) return ` *${n}* ends in *-a* but is masculine: one of the exceptions.`;
+  if (NOT_MASCULINE.includes(n)) return ` *${n}* ends in *-o* but is feminine: one of the exceptions.`;
+  if (n.endsWith("a")) return " Rule of thumb: nouns ending in *-a* are almost always feminine.";
+  if (n.endsWith("o")) return " Rule of thumb: nouns ending in *-o* are almost always masculine.";
   return "";
 }
 
@@ -286,6 +286,7 @@ issues: only real mistakes in the learner's Spanish. Never add an issue for mean
 - "person": the verb's person is wrong. "tense": the tense or mood is wrong. "ser/estar": ser where estar is needed, or the other way round.
 - "word choice": a real word used with the wrong meaning. "word order", "missing word": as named.
 For each issue, "wrong" and "right" are just the few words involved, as written and fixed. "tip" is the rule behind the fix, in plain English, at most 20 words, for a learner at ${story.level}.
+Spanish inside your English: in "tip", "hint" and "comment", put every Spanish word or phrase between single asterisks, like *estar*, *el problema* or *-a*, so it can be shown in italics. Don't use \xAB\xBB or quotation marks for Spanish.
 
 corrected: the learner's answer with the smallest fixes for the issues listed, keeping their words. Empty when there are no issues.
 
@@ -453,13 +454,14 @@ issues: only real mistakes in the Spanish. Categories:
 - "number", "agreement", "person", "tense" (tense or mood, including si + imperfect subjunctive), "ser/estar", "word choice" (a real word with the wrong meaning, or an English word or false friend), "word order", "missing word".
 - "meaning": a part of the English that the Spanish leaves out or changes. Use it only when the grammar is fine but the meaning isn't.
 For each issue, "wrong" and "right" are just the few words involved; "tip" is the rule behind the fix, in plain English, at most 20 words.
+Spanish inside your English: in "tip", "hint" and "comment", put every Spanish word or phrase between single asterisks, like *estar*, *el problema* or *-a*, so it can be shown in italics. Don't use \xAB\xBB or quotation marks for Spanish.
 
 corrected: the learner's Spanish with the smallest fixes for the issues, keeping their words. Empty when there are no issues.
 alternative: a natural Castilian translation of the English, clearly different from the learner's and from corrected. Empty if the learner's is already the most natural way.
 comment: at most 20 words of English to the learner as "you": what they did well or the main thing to fix. Specific, never just "Great job".
 
 The learner gets a second try at wrong translations, guided only by hints, so the hints must make them think, never hand them the answer:
-- hint (each issue): at most 25 words of English that point at the problem without giving the fix. Never write the right word, form or ending, and never write "use \u2026" followed by the answer. Name what's wrong and what to think about. For a tense issue, say which tense they used and roughly what it means in English ("\xABiba\xBB is the imperfecto, roughly 'was going' or 'used to go'"), and why that doesn't fit; the tense they need is shown separately. For gender: which noun to check, and how to tell its gender. For ser/estar: what kind of thing is being said (a location, a state, a characteristic).
+- hint (each issue): at most 25 words of English that point at the problem without giving the fix. Never write the right word, form or ending, and never write "use \u2026" followed by the answer. Name what's wrong and what to think about. For a tense issue, say which tense they used and roughly what it means in English ("*iba* is the *imperfecto*, roughly 'was going' or 'used to go'"), and why that doesn't fit; the tense they need is shown separately. For gender: which noun to check, and how to tell its gender. For ser/estar: what kind of thing is being said (a location, a state, a characteristic).
 - tense (each issue): for a tense issue, the tense the sentence needs; otherwise "". 
 - verb (each issue): for a tense issue, the infinitive of the verb that needs to change (estar, ir\u2026); otherwise "".
 - forms (each issue): for a tense issue, that verb in that tense for yo, t\xFA, \xE9l/ella, nosotros, vosotros, ellos/ellas (Castilian, vosotros included); otherwise leave every person "".
