@@ -91,7 +91,6 @@
   box-sizing: border-box;
 }
 
-html,
 /* Anything clickable shows the hand, everywhere. Browsers give buttons the
    arrow by default, so moving across a page flicked between the two. */
 a[href],
@@ -113,6 +112,7 @@ a:hover {
   text-decoration-thickness: 2px;
 }
 
+html,
 body {
   margin: 0;
   background: var(--bg);
