@@ -54,3 +54,19 @@
   display: flex;
   gap: 0.5rem;
 }
+
+/* The tour keeps one size on every slide, so Next stays under the pointer. */
+.dialog.tour[open] {
+  display: flex;
+  flex-direction: column;
+  height: min(27rem, calc(100vh - 2rem));
+}
+.content {
+  flex: 1;
+  overflow-y: auto;
+}
+@media (max-width: 520px) {
+  .dialog.tour[open] {
+    height: min(36rem, calc(100vh - 2rem));
+  }
+}

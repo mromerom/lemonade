@@ -10,7 +10,7 @@ const STEPS: { title: string; body: string[] }[] = [
   {
     title: 'Welcome to Lemonade',
     body: [
-      'Lemonade teaches the Spanish of Spain through short stories, then gives you exercises built from your own mistakes. Mistakes are the raw material here: making lemonade.',
+      'Lemonade helps you learn a language through short readings, practice exercises, and making the most of your mistakes. That last part is where the name comes from: your mistakes are the lemons.',
     ],
   },
   {
@@ -37,8 +37,8 @@ const STEPS: { title: string; body: string[] }[] = [
   {
     title: 'Learn on purpose',
     body: [
-      'There are no streaks, points or leaderboards. They reward showing up, and showing up isn’t the goal: learning is.',
-      'So come when you can, and make the time count. Pick something you want to get better at, pay attention to what you get wrong, and come back to it when it’s due.',
+      'There are no streaks, points, or leaderboards. The goal isn’t to show up or collect points, but to make the most of your time spent learning.',
+      'So come when you can, and make the time count. Pick something you want to get better at, pay attention to what you get wrong, and remember that mistakes are just another part of learning.',
     ],
   },
 ];
@@ -65,18 +65,20 @@ export default function Welcome({ open, onClose }: { open: boolean; onClose: () 
   const body = step === 0 && dev ? [...s.body, DEMO_NOTE] : s.body;
   const last = step === STEPS.length - 1;
   return (
-    <dialog ref={ref} className={styles.dialog} aria-labelledby="welcome-title" onClose={onClose}>
+    <dialog ref={ref} className={`${styles.dialog} ${styles.tour}`} aria-labelledby="welcome-title" onClose={onClose}>
       <p className={styles.count}>
         {step + 1} of {STEPS.length}
       </p>
       <h2 id="welcome-title" className={styles.title}>
         {s.title}
       </h2>
-      {body.map((p) => (
-        <p key={p} className={styles.body}>
-          {p}
-        </p>
-      ))}
+      <div className={styles.content}>
+        {body.map((p) => (
+          <p key={p} className={styles.body}>
+            {p}
+          </p>
+        ))}
+      </div>
       <div className={styles.dots} aria-hidden="true">
         {STEPS.map((_, i) => (
           <span key={i} className={`${styles.dot} ${i === step ? styles.dotOn : ''}`} />
