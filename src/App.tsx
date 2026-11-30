@@ -7,6 +7,7 @@ import Exercises from './pages/Exercises';
 import Writing from './pages/Writing';
 import Proofread from './pages/Proofread';
 import Path from './pages/Path';
+import Squeeze from './pages/Squeeze';
 
 export default function App() {
   return (
@@ -20,6 +21,7 @@ export default function App() {
         <Route path="exercises/write" element={<Writing />} />
         <Route path="exercises/write/:setId" element={<Writing />} />
         <Route path="exercises/proofread" element={<Proofread />} />
+        <Route path="exercises/squeeze" element={<Squeeze />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

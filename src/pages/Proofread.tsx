@@ -84,18 +84,22 @@ export default function Proofread() {
 
 // ---------- One sentence ----------
 
-function Sentence({
+/** One sentence to proofread, with its feedback. Also used by The Squeeze. */
+export function Sentence({
   item,
   result,
   onResult,
   onNext,
   last,
+  nextLabel,
 }: {
   item: ProofreadItem;
   result?: ProofreadResult;
   onResult: (r: ProofreadResult) => void;
   onNext: () => void;
   last: boolean;
+  /** Text for the button after the feedback */
+  nextLabel?: string;
 }) {
   const tokens = tokenize(item.sentence);
   const [edits, setEdits] = useState<Edit[]>([]);
@@ -286,7 +290,7 @@ function Sentence({
           {!hasFix && edits.length > 0 && <p className={styles.hint}>Type the fix in the field, or × to put the words back.</p>}
         </>
       ) : (
-        <Feedback item={item} tokens={tokens} result={result!} onNext={onNext} last={last} />
+        <Feedback item={item} tokens={tokens} result={result!} onNext={onNext} last={last} nextLabel={nextLabel} />
       )}
     </div>
   );
@@ -337,12 +341,14 @@ function Feedback({
   result,
   onNext,
   last,
+  nextLabel,
 }: {
   item: ProofreadItem;
   tokens: Token[];
   result: ProofreadResult;
   onNext: () => void;
   last: boolean;
+  nextLabel?: string;
 }) {
   const v = VERDICT[result.verdict];
   const spans = mistakeSpans(item);
@@ -399,7 +405,7 @@ function Feedback({
       <p className={styles.note}>{item.note}</p>
       <div className={styles.actions}>
         <button type="button" className="btn btn-primary" onClick={onNext}>
-          {last ? 'See how it went →' : 'Next sentence →'}
+          {nextLabel ?? (last ? 'See how it went →' : 'Next sentence →')}
         </button>
       </div>
     </div>

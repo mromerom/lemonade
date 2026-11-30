@@ -14,6 +14,7 @@ import type {
   WritingSet,
 } from '../types';
 import { isRightTranslation } from '../lib/writing';
+import { demoHistory } from '../dev/demoHistory';
 
 const STORAGE_KEY = 'lemonade:learner:v2';
 const DAY = 24 * 60 * 60 * 1000;
@@ -64,6 +65,7 @@ function createDemoState(): LearnerState {
     ]),
     lessons: {},
     reviewQueue: [],
+    ...demoHistory(now),
   };
 }
 
@@ -146,6 +148,8 @@ type Action =
   | { type: 'setKeywords'; setId: string; keywords: KeyWord[][] }
   | { type: 'addExerciseWord'; word: KeyWord; sentence: string }
   | { type: 'toggleTopic'; id: string }
+  | { type: 'reviewAttempt'; id: string; correct: boolean; isMistake: boolean }
+  | { type: 'setOnboarded'; done: boolean }
   | { type: 'setCurrentUnit'; id?: string }
   /** Placeholder for the mastery assessment: testing tools set these */
   | { type: 'setCheckpoints'; ids?: string[] }
@@ -353,6 +357,15 @@ function reducer(state: LearnerState, action: Action): LearnerState {
       const topics = path.topics.includes(action.id) ? path.topics.filter((t) => t !== action.id) : [...path.topics, action.id];
       return { ...state, path: { ...path, topics } };
     }
+    case 'reviewAttempt': {
+      const review = state.review ?? { log: {}, extra: {} };
+      const log = { ...review.log, [action.id]: [...(review.log[action.id] ?? []), { at: now, correct: action.correct }] };
+      // A practice item that went wrong becomes a mistake, due in a few days.
+      const extra = !action.isMistake && !action.correct ? { ...review.extra, [action.id]: now } : review.extra;
+      return { ...state, review: { log: action.isMistake ? log : review.log, extra } };
+    }
+    case 'setOnboarded':
+      return { ...state, onboarded: action.done };
     case 'setCurrentUnit':
       return { ...state, path: { ...emptyPath(state), current: action.id } };
     case 'setCheckpoints':

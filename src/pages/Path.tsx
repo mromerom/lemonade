@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import BackLink from '../components/BackLink';
 import Cited from '../components/Cited';
@@ -17,6 +17,7 @@ import {
   unitProgress,
   type PracticeItem,
 } from '../lib/path';
+import { dueMistakes, waitingMistakes, whenLabel, type Mistake } from '../lib/review';
 import { useLearner } from '../store/learnerStore';
 import styles from './Path.module.css';
 import Mixed from '../components/Mixed';
@@ -119,6 +120,8 @@ export default function Path() {
           </div>
         </section>
       )}
+
+      <ReviewSection />
 
       <section aria-labelledby="units-title">
         <h2 id="units-title" className={styles.h2}>
@@ -238,6 +241,82 @@ export default function Path() {
         </ul>
       </section>
     </div>
+  );
+}
+
+/** The learner's mistakes, by unit, and when each comes back in The Squeeze. */
+function ReviewSection() {
+  const { state } = useLearner();
+  const [params] = useSearchParams();
+  const due = dueMistakes(state);
+  const waiting = waitingMistakes(state);
+  const all = [...due, ...waiting];
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (params.get('section') === 'review') ref.current?.scrollIntoView({ block: 'start' });
+  }, [params]);
+
+  const groups = new Map<string, { title: string; items: Mistake[] }>();
+  for (const m of all) {
+    const unit = m.units[0];
+    const key = unit?.id ?? 'words';
+    const g = groups.get(key) ?? { title: unit ? `${unit.title} (${unit.level})` : 'Words', items: [] };
+    g.items.push(m);
+    groups.set(key, g);
+  }
+
+  return (
+    <section id="review" ref={ref} aria-labelledby="review-title" className={styles.review}>
+      <div className={styles.reviewHead}>
+        <h2 id="review-title" className={styles.h2}>
+          To review
+        </h2>
+        <Link to="/exercises/squeeze" className={`btn ${due.length ? 'btn-primary' : ''}`}>
+          {due.length ? `Start The Squeeze (${due.length} due)` : 'Practise in The Squeeze'}
+        </Link>
+      </div>
+      <p className={styles.hint}>
+        Your mistakes come back in The Squeeze three days after you make them, even the ones you fixed on a second try,
+        so you can check they’ve stuck. Get one right twice in a row there and it’s done.
+      </p>
+      {all.length ? (
+        <div className={styles.reviewGroups}>
+          {[...groups.values()].map((g) => (
+            <div key={g.title}>
+              <h3 className={styles.listTitle}>
+                <Mixed text={g.title} />
+              </h3>
+              <ul className={styles.mistakes}>
+                {g.items.map((m) => {
+                  const isDue = m.dueAt <= Date.now();
+                  return (
+                    <li key={m.exercise.id} className={styles.mistake}>
+                      <span className={styles.mistakeLabel}>
+                        <Mixed text={m.label} />
+                      </span>
+                      <span className={styles.mistakeFrom}>
+                        From {m.from}
+                        {m.fixed ? ' · fixed on the second try' : ''}
+                        {m.attempts.length
+                          ? m.attempts[m.attempts.length - 1].correct
+                            ? ' · right once in review, one more to go'
+                            : ' · missed again in review'
+                          : ''}
+                      </span>
+                      <span className={isDue ? styles.dueNow : styles.dueLater}>
+                        {isDue ? 'Due now' : `Back ${whenLabel(m.dueAt)}`}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <p className={styles.pick}>No mistakes yet. When you get something wrong in a reading or an exercise, it shows up here.</p>
+      )}
+    </section>
   );
 }
 

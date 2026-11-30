@@ -3,12 +3,15 @@ import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { setDevMode, useDevMode } from '../lib/devMode';
 import { useLearner } from '../store/learnerStore';
 import styles from './Layout.module.css';
+import Welcome from './Welcome';
 
 export default function Layout() {
   const { state, dispatch } = useLearner();
   const navigate = useNavigate();
   const [confirming, setConfirming] = useState(false);
   const dev = useDevMode();
+  const [tour, setTour] = useState(false);
+  const showWelcome = tour || !state.onboarded;
 
   function reset() {
     dispatch({ type: 'resetAll' });
@@ -31,7 +34,8 @@ export default function Layout() {
             Exercises
           </NavLink>
           <NavLink to="/words" className={({ isActive }) => `${styles.nav} ${isActive ? styles.navActive : ''}`}>
-            Word bank
+            <span className={styles.long}>Word bank</span>
+            <span className={styles.short}>Words</span>
           </NavLink>
           {confirming ? (
             <div className={styles.confirm} role="group" aria-label="Confirm reset">
@@ -56,7 +60,17 @@ export default function Layout() {
       <main className={styles.main}>
         <Outlet />
       </main>
+      <Welcome
+        open={showWelcome}
+        onClose={() => {
+          setTour(false);
+          if (!state.onboarded) dispatch({ type: 'setOnboarded', done: true });
+        }}
+      />
       <footer className={styles.footer}>
+        <button type="button" className={styles.tourLink} onClick={() => setTour(true)}>
+          How Lemonade works
+        </button>
         <label className={styles.devToggle}>
           <input type="checkbox" checked={dev} onChange={(e) => setDevMode(e.target.checked)} />
           Testing tools

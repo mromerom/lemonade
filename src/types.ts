@@ -94,6 +94,8 @@ export type Person = 'yo' | 'tú' | 'él/ella' | 'nosotros' | 'ellos/ellas';
 
 interface TargetBase {
   id: string;
+  /** Curriculum unit this target practises; otherwise worked out from the tense */
+  unit?: string;
   /** Before reading: multiple choice, no feedback */
   pre: {
     prompt: string;
@@ -368,6 +370,23 @@ export interface LearnerState {
   userWords?: Record<string, UserWord>;
   proofread?: ProofreadState;
   path?: PathState;
+  review?: ReviewState;
+  /** The learner has seen (or skipped) the welcome tour */
+  onboarded?: boolean;
+}
+
+/** One attempt at a mistake when it came back in The Squeeze. */
+export interface ReviewAttempt {
+  at: number;
+  correct: boolean;
+}
+
+/** Spaced review of the learner's mistakes (The Squeeze). */
+export interface ReviewState {
+  /** Mistake id -> attempts in The Squeeze, oldest first */
+  log: Record<string, ReviewAttempt[]>;
+  /** Practice items that went wrong in The Squeeze: they become mistakes too. Id -> when */
+  extra: Record<string, number>;
 }
 
 /** The learner's place on the path. */

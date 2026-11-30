@@ -166,11 +166,42 @@
 }
 
 @media (max-width: 380px) {
+  .header {
+    padding: 0.5rem 0.75rem;
+  }
+  .brand {
+    font-size: 1.1rem;
+  }
   .right {
     gap: 0;
   }
   .nav,
   .right :global(.btn) {
-    padding: 0.4rem 0.3rem;
+    padding: 0.4rem 0.25rem;
+  }
+}
+
+.tourLink {
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  padding: 0;
+  text-decoration: underline;
+  text-decoration-color: var(--accent-strong);
+  text-underline-offset: 3px;
+  margin-right: auto;
+}
+.tourLink:hover {
+  color: var(--text);
+}
+
+.short {
+  display: none;
+}
+@media (max-width: 480px) {
+  .short {
+    display: inline;
   }
 }

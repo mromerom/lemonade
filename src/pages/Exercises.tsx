@@ -5,11 +5,14 @@ import { addonById, currentSet, topicById } from '../lib/writing';
 import { useLearner } from '../store/learnerStore';
 import styles from './Exercises.module.css';
 import Mixed from '../components/Mixed';
+import { dueMistakes, waitingMistakes, whenLabel } from '../lib/review';
 
 /** The exercises: practice that isn't a reading. */
 export default function Exercises() {
   const { state } = useLearner();
   const pool = poolSize(state);
+  const due = dueMistakes(state);
+  const waiting = waitingMistakes(state);
   const current = currentSet(state);
   const done = (state.writing?.sets ?? []).filter((s) => s.stage === 'done').reverse();
 
@@ -82,6 +85,26 @@ export default function Exercises() {
           <div className={styles.actions}>
             <Link to="/exercises/proofread" className="btn btn-primary">
               {pool.total ? 'Start proofreading' : 'Go through them again'}
+            </Link>
+          </div>
+        </li>
+
+        <li className={styles.card}>
+          <h2 className={styles.title}>The Squeeze</h2>
+          <p className={styles.about}>
+            A mixed round. Your mistakes come back three days after you make them, even the ones you fixed on a second
+            try, so you can check they’ve stuck. The rest is practice from the same units.
+          </p>
+          <p className={styles.status}>
+            {due.length
+              ? `${due.length} ${due.length === 1 ? 'mistake' : 'mistakes'} to try again`
+              : waiting.length
+                ? `No mistakes due yet; the next is back ${whenLabel(waiting[0].dueAt)}. You can still practise.`
+                : 'No mistakes to review yet. You can still practise.'}
+          </p>
+          <div className={styles.actions}>
+            <Link to="/exercises/squeeze" className="btn btn-primary">
+              Start a round
             </Link>
           </div>
         </li>

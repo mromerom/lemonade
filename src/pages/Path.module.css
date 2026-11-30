@@ -400,3 +400,66 @@
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
+
+/* To review */
+.reviewHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.reviewHead .h2 {
+  margin-bottom: 0.4rem;
+}
+.review {
+  scroll-margin-top: 5rem;
+}
+.reviewGroups {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.mistakes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.mistake {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 0.75rem;
+  padding: 0.55rem 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.mistakeLabel {
+  font-weight: 600;
+}
+.mistakeFrom {
+  grid-column: 1;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.dueNow,
+.dueLater {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+.dueNow {
+  font-weight: 700;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--learning);
+  color: var(--learning-ink);
+}
+.dueLater {
+  color: var(--muted);
+}

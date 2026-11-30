@@ -10,6 +10,7 @@ import { useLearner } from '../store/learnerStore';
 import type { LessonStage, Text } from '../types';
 import { curriculum } from '../content/curriculum';
 import { currentUnit, isReached, nextLesson, readingsByTopic, unitProgress } from '../lib/path';
+import { dueMistakes } from '../lib/review';
 import PathProgress, { UnitProgressBar } from '../components/PathProgress';
 import styles from './Library.module.css';
 import Mixed from '../components/Mixed';
@@ -33,6 +34,7 @@ export default function Library() {
   const lesson = current && nextLesson(current, state);
   const reached = curriculum.units.filter((u) => isReached(u, state)).length;
   const groups = readingsByTopic(state);
+  const due = dueMistakes(state).length;
 
   return (
     <>
@@ -108,7 +110,7 @@ export default function Library() {
         <Collapsible
           id="exercises"
           title="Exercises"
-          summary={`Write and translate${writing ? ' (in progress)' : ''} · Proofread (${proofread} sentences)`}
+          summary={`Write and translate${writing ? ' (in progress)' : ''} · Proofread (${proofread} sentences) · The Squeeze${due ? ` (${due} due)` : ''}`}
           actions={
             <Link to="/exercises" className="btn">
               Open exercises
@@ -128,6 +130,14 @@ export default function Library() {
               <Link to="/exercises/proofread" className={styles.exerciseCard}>
                 <span className={styles.exerciseTitle}>Proofread</span>
                 <span className={styles.exerciseAbout}>Find and fix the mistakes, some of them your own.</span>
+              </Link>
+            </li>
+            <li>
+              <Link to="/exercises/squeeze" className={styles.exerciseCard}>
+                <span className={styles.exerciseTitle}>The Squeeze</span>
+                <span className={styles.exerciseAbout}>
+                  {due ? `${due} of your mistakes are back to try again, plus practice.` : 'Your mistakes, back a few days later, plus practice.'}
+                </span>
               </Link>
             </li>
           </ul>

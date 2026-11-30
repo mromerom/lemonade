@@ -95,6 +95,7 @@ export const andresA2: Text = {
     },
     {
       id: 'gustar-plural',
+      unit: 'a1-gustar',
       kind: 'form',
       verb: 'gustar',
       person: 'ellos/ellas',
@@ -155,6 +156,7 @@ export const andresA2: Text = {
     },
     {
       id: 'ir-a-yo',
+      unit: 'a2-future-ir',
       kind: 'form',
       verb: 'ir',
       person: 'yo',
