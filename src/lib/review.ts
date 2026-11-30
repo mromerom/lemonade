@@ -360,7 +360,7 @@ export function whenLabel(at: number, now = Date.now()): string {
   const days = Math.ceil((at - now) / DAY);
   if (days <= 0) return 'now';
   if (days === 1) return 'tomorrow';
-  if (days < 7) return `in ${days} days`;
+  if (days <= 7) return `in ${days} days`;
   return `on ${new Date(at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}`;
 }
 

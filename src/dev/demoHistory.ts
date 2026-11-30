@@ -114,6 +114,8 @@ function writingSet(at: number): WritingSet {
 export function demoHistory(now: number): Partial<LearnerState> {
   const fourDaysAgo = now - 4 * DAY;
   const yesterday = now - DAY;
+  const tenDaysAgo = now - 10 * DAY;
+  const thisMorning = now - 2 * 60 * 60_000;
   const set = writingSet(fourDaysAgo + 60 * 60_000);
   return {
     lessons: Object.fromEntries([
@@ -127,7 +129,19 @@ export function demoHistory(now: number): Partial<LearnerState> {
       sets: [set],
       usedPrompts: set.items.map((i) => i.prompt),
     },
-    // One Proofread sentence missed four days ago: due in The Squeeze too.
-    proofread: { resolved: ['seed-2', 'seed-4'], missed: { 'seed-3': fourDaysAgo + 2 * 60 * 60_000 } },
+    // One Proofread sentence missed four days ago: due in The Squeeze too. Two
+    // more missed ten days ago and already right once in The Squeeze, this
+    // morning: they come back in seven days for the last time.
+    proofread: {
+      resolved: ['seed-2', 'seed-4'],
+      missed: { 'seed-3': fourDaysAgo + 2 * 60 * 60_000, 'seed-5': tenDaysAgo, 'seed-7': tenDaysAgo },
+    },
+    review: {
+      log: {
+        'p:seed-5': [{ at: thisMorning, correct: true }],
+        'p:seed-7': [{ at: thisMorning, correct: true }],
+      },
+      extra: {},
+    },
   };
 }
