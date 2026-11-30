@@ -385,8 +385,43 @@
   color: var(--muted);
 }
 
-.refs ul {
+.refs summary {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  list-style: none;
+  width: fit-content;
+}
+.refs summary::-webkit-details-marker {
+  display: none;
+}
+.refs summary::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease;
+  margin-right: 0.2rem;
+}
+.refs[open] summary::before {
+  transform: rotate(45deg);
+}
+.refs summary .h2 {
   margin: 0;
+}
+.refs summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.refsCount {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.refs ul {
+  margin: 0.75rem 0 0;
   padding-left: 1.2rem;
   display: flex;
   flex-direction: column;

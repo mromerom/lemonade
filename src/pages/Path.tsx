@@ -281,10 +281,11 @@ export default function Path() {
         </div>
       </section>
 
-      <section aria-labelledby="refs-title" className={styles.refs}>
-        <h2 id="refs-title" className={styles.h2}>
-          References
-        </h2>
+      <details className={styles.refs}>
+        <summary>
+          <h2 className={styles.h2}>References</h2>
+          <span className={styles.refsCount}>{Object.keys(curriculum.sources).length} sources</span>
+        </summary>
         <ul>
           {Object.entries(curriculum.sources)
             .sort(([, a], [, b]) => a.localeCompare(b))
@@ -294,7 +295,7 @@ export default function Path() {
               </li>
             ))}
         </ul>
-      </section>
+      </details>
     </div>
   );
 }

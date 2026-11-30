@@ -26,6 +26,9 @@ function scrollToRef(e: React.MouseEvent, key: string) {
   const el = document.getElementById(`ref-${key}`);
   if (!el) return;
   e.preventDefault();
+  // The references list is collapsed by default: open it first.
+  const details = el.closest('details');
+  if (details) details.open = true;
   el.scrollIntoView({ behavior: 'smooth', block: 'center' });
   el.focus({ preventScroll: true });
 }
