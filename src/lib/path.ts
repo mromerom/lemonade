@@ -102,33 +102,61 @@ export function unitPractice(unit: Unit, state: LearnerState): PracticeItem[] {
 
 // ---------- Starting point and the recommended order ----------
 
-export const PLACEMENTS: { id: Placement; label: string; about: string; reached: (u: Unit) => boolean }[] = [
-  { id: 'scratch', label: 'Starting from scratch', about: 'You’ve never studied Spanish.', reached: () => false },
+/**
+ * The tense ladder: where the learner says they are, in terms of what they can
+ * talk about. Tenses are the hardest part of Spanish for English speakers, so
+ * they make a recognisable yardstick. Each rung opens a range of units under
+ * the recommended order, and counts the units below it as reached (a
+ * placeholder until the mastery assessment exists).
+ */
+export const PLACEMENTS: {
+  id: Placement;
+  label: string;
+  /** The tenses behind the rung, with *Spanish* marked */
+  tenses: string;
+  reached: (u: Unit) => boolean;
+  opens: (u: Unit) => boolean;
+}[] = [
   {
-    id: 'some',
-    label: 'Some experience, but I don’t remember much',
-    about: 'Every A1 unit opens, so you can start with what feels shakiest.',
+    id: 'none',
+    label: 'I can’t say much',
+    tenses: 'Start from the beginning.',
     reached: () => false,
+    opens: (u) => u.level === 'A1',
   },
   {
-    id: 'basic',
-    label: 'Basic',
-    about: 'You can talk about yourself in the present: who you are, what you like.',
+    id: 'present',
+    label: 'I can talk about what I do in the moment',
+    tenses: 'The present tense.',
     reached: (u) => u.level === 'A1',
+    opens: (u) => u.level === 'A1' || u.level === 'A2',
   },
   {
-    id: 'early',
-    label: 'Early intermediate',
-    about: 'You can make plans and tell what happened, with some mistakes.',
+    id: 'past',
+    label: 'I can talk about what I did and what I’m going to do',
+    tenses: 'The *indefinido* and *ir a* + infinitive.',
     reached: (u) => u.level === 'A1' || ['a2-future-ir', 'a2-preterite'].includes(u.id),
+    opens: (u) => u.level !== 'B1' || EARLY_B1.includes(u.id),
   },
   {
-    id: 'advanced',
-    label: 'Advanced intermediate',
-    about: 'You’re comfortable with the past tenses and want to join ideas and use the subjunctive.',
+    id: 'story',
+    label: 'I can talk about what I used to do, what I did, and what I’ve done',
+    tenses: 'The *imperfecto*, the *indefinido* and the *pretérito perfecto*, and when to use each.',
     reached: (u) => u.level === 'A1' || u.level === 'A2',
+    opens: () => true,
   },
 ];
+
+/**
+ * The first part of B1. The Plan Curricular doesn't order units within a
+ * level, so this split is ours: connectors and the future come before the
+ * subjunctive, which needs complex sentences (Collentine, 1995).
+ */
+const EARLY_B1 = ['b1-connectors', 'b1-future-conditional'];
+
+export function placementOf(state: LearnerState) {
+  return PLACEMENTS.find((p) => p.id === pathState(state).placement);
+}
 
 /** Shown whatever the order says: a sticking point at every level. */
 export const ALWAYS_OPEN = ['a1-serestar'];
@@ -155,7 +183,7 @@ export function orderVisibility(unit: Unit, state: LearnerState): Visibility {
   if (ALWAYS_OPEN.includes(unit.id)) return 'always';
   if (path.claimed?.includes(unit.id)) return 'claimed';
   if (isEarned(unit, state)) return 'earned';
-  if (path.placement === 'some' && unit.level === 'A1') return 'open';
+  if (placementOf(state)?.opens(unit)) return 'open';
   const done = (id: string) => {
     const u = curriculum.units.find((x) => x.id === id);
     return !u || isReached(u, state) || !!path.claimed?.includes(id) || isEarned(u, state);

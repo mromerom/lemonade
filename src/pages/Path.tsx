@@ -10,7 +10,7 @@ import {
   alternatives,
   isVisible,
   orderVisibility,
-  PLACEMENTS,
+  placementOf,
   checkpoints,
   currentUnit,
   isReached,
@@ -55,7 +55,6 @@ export default function Path() {
     });
   };
   const reached = [...checkpoints(state)];
-  const path = pathState(state);
   const [placing, setPlacing] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const hiddenAt = (l: Level) => curriculum.units.filter((u) => u.level === l && !isVisible(u, state)).length;
@@ -89,17 +88,13 @@ export default function Path() {
         </h2>
         <PathProgress />
         <p className={styles.startLine}>
-          {path.placement ? (
-            <>
-              Starting point: {PLACEMENTS.find((p) => p.id === path.placement)?.label}.{' '}
-            </>
-          ) : null}
+          {placementOf(state) ? <>You said: “{placementOf(state)?.label}.” </> : null}
           <button type="button" className={styles.linkBtn} onClick={() => setPlacing(true)}>
-            {path.placement ? 'Change' : 'Tell us where you’re starting'}
+            {placementOf(state) ? 'Change' : 'Tell us where you’re starting'}
           </button>
         </p>
         <Placement
-          open={placing || (!!state.onboarded && !path.placement && !dismissed)}
+          open={placing || (!!state.onboarded && !placementOf(state) && !dismissed)}
           onClose={() => {
             setPlacing(false);
             setDismissed(true);

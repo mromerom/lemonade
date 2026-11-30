@@ -30,7 +30,8 @@ export default function Placement({ open, onClose }: { open: boolean; onClose: (
   }, [open]);
 
   const placement = PLACEMENTS.find((p) => p.id === choice);
-  const later = curriculum.units.filter((u) => !placement?.reached(u) && !ALWAYS_OPEN.includes(u.id));
+  // Units the rung doesn't open: the ones the learner might have touched on anyway.
+  const later = curriculum.units.filter((u) => !placement?.opens(u) && !ALWAYS_OPEN.includes(u.id));
 
   function save() {
     if (!placement) return;
@@ -45,28 +46,42 @@ export default function Placement({ open, onClose }: { open: boolean; onClose: (
 
   return (
     <dialog ref={ref} className={styles.dialog} aria-labelledby="placement-title" onClose={onClose}>
-      <p className={styles.count}>{step + 1} of 2</p>
+      <p className={styles.count}>{later.length || !choice ? `${step + 1} of 2` : '1 of 1'}</p>
       {step === 0 ? (
         <fieldset className={own.fieldset}>
           <legend>
             <h2 id="placement-title" className={styles.title}>
-              How would you describe your Spanish?
+              How much can you say in Spanish?
             </h2>
           </legend>
           <p className={styles.body}>
-            There’s no test: your answer just picks where your curriculum starts. You can change it later.
+            Pick the highest step you can manage, even with mistakes. There’s no test: it only sets where your curriculum
+            starts, and you can change it later.
           </p>
-          <div className={own.options}>
-            {PLACEMENTS.map((p) => (
-              <label key={p.id} className={own.option}>
-                <input type="radio" name="placement" checked={choice === p.id} onChange={() => setChoice(p.id)} />
-                <span>
-                  <span className={own.label}>{p.label}</span>
-                  <span className={own.about}>{p.about}</span>
-                </span>
-              </label>
+          <ol className={own.ladder}>
+            {PLACEMENTS.map((p, i) => (
+              <li key={p.id}>
+                <label className={own.option}>
+                  <input type="radio" name="placement" checked={choice === p.id} onChange={() => setChoice(p.id)} />
+                  <span className={own.meter} aria-hidden="true">
+                    {PLACEMENTS.map((_, j) => (
+                      <span key={j} className={`${own.bar} ${j <= i ? own.barOn : ''}`} style={{ height: `${6 + j * 4}px` }} />
+                    ))}
+                  </span>
+                  <span>
+                    <span className={own.step}>
+                      Step {i + 1} of {PLACEMENTS.length}
+                      {i === PLACEMENTS.length - 1 ? ' · most advanced' : ''}
+                    </span>
+                    <span className={own.label}>{p.label}</span>
+                    <span className={own.about}>
+                      <Mixed text={p.tenses} />
+                    </span>
+                  </span>
+                </label>
+              </li>
             ))}
-          </div>
+          </ol>
         </fieldset>
       ) : (
         <fieldset className={own.fieldset}>
@@ -104,8 +119,13 @@ export default function Placement({ open, onClose }: { open: boolean; onClose: (
           </button>
         )}
         {step === 0 ? (
-          <button type="button" className="btn btn-primary" disabled={!choice} onClick={() => setStep(1)}>
-            Next
+          <button
+            type="button"
+            className="btn btn-primary"
+            disabled={!choice}
+            onClick={() => (later.length ? setStep(1) : save())}
+          >
+            {choice && !later.length ? 'Done' : 'Next'}
           </button>
         ) : (
           <button type="button" className="btn btn-primary" onClick={save}>

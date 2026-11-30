@@ -412,4 +412,5 @@ export interface PathState {
   unlocked?: boolean;
 }
 
-export type Placement = 'scratch' | 'some' | 'basic' | 'early' | 'advanced';
+/** The rung of the tense ladder the learner picked on first visit */
+export type Placement = 'none' | 'present' | 'past' | 'story';

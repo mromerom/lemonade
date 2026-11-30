@@ -7,7 +7,14 @@
 .fieldset legend {
   padding: 0;
 }
-.options,
+.ladder {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
 .checks {
   display: flex;
   flex-direction: column;
@@ -55,4 +62,32 @@
   font-size: 0.75rem;
   font-weight: 700;
   color: var(--muted);
+}
+
+.meter {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 20px;
+  margin-top: 0.15rem;
+  flex: none;
+}
+.bar {
+  width: 5px;
+  border-radius: 1px;
+  background: var(--border);
+}
+.barOn {
+  background: var(--accent-strong);
+}
+.step {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+.option:has(input:checked) .step {
+  color: inherit;
 }
