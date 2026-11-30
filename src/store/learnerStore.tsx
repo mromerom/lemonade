@@ -15,7 +15,7 @@ import type {
   WritingSet,
 } from '../types';
 import { isRightTranslation } from '../lib/writing';
-import { demoHistory } from '../dev/demoHistory';
+import { demoHistory, weekLaterExamples } from '../dev/demoHistory';
 
 const STORAGE_KEY = 'lemonade:learner:v2';
 const DAY = 24 * 60 * 60 * 1000;
@@ -156,6 +156,8 @@ type Action =
   /** Testing tools: forget the starting point, touched-on units, the lock and unit scores */
   | { type: 'resetPlacement' }
   | { type: 'missProofread'; id: string }
+  /** Testing tools: add the demo's week-later examples to the current learner */
+  | { type: 'addWeekLaterExamples' }
   /** Answers tied to units, counted for "keep it unlocked" */
   | { type: 'unitAnswers'; answers: { unit: string; correct: boolean }[] }
   | { type: 'setCurrentUnit'; id?: string }
@@ -377,6 +379,16 @@ function reducer(state: LearnerState, action: Action): LearnerState {
         ...state,
         path: { ...emptyPath(state), placement: action.placement, checkpoints: action.checkpoints, claimed: action.claimed, current: undefined },
       };
+    case 'addWeekLaterExamples': {
+      const week = weekLaterExamples(Date.now());
+      const proofread = state.proofread ?? { resolved: [] };
+      const review = state.review ?? { log: {}, extra: {} };
+      return {
+        ...state,
+        proofread: { ...proofread, missed: { ...proofread.missed, ...week.missed } },
+        review: { ...review, log: { ...review.log, ...week.log } },
+      };
+    }
     case 'missProofread': {
       const proofread = state.proofread ?? { resolved: [] };
       // The first miss counts: when it was made decides when it comes back.

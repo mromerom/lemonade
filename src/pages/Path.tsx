@@ -83,6 +83,7 @@ export default function Path() {
           Undo last checkpoint
         </TestButton>
         <TestButton onClick={() => dispatch({ type: 'setCheckpoints', ids: undefined })}>Demo checkpoints</TestButton>
+        <TestButton onClick={() => dispatch({ type: 'addWeekLaterExamples' })}>Add two “back in 7 days” mistakes</TestButton>
         <TestButton
           onClick={() => {
             dispatch({ type: 'resetPlacement' });

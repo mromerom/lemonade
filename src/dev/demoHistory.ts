@@ -111,11 +111,26 @@ function writingSet(at: number): WritingSet {
   };
 }
 
+/**
+ * Two Proofread sentences missed ten days ago and already right once in The
+ * Squeeze this morning: they come back in seven days, for the last time.
+ */
+export function weekLaterExamples(now: number) {
+  const tenDaysAgo = now - 10 * DAY;
+  const thisMorning = now - 2 * 60 * 60_000;
+  return {
+    missed: { 'seed-5': tenDaysAgo, 'seed-7': tenDaysAgo },
+    log: {
+      'p:seed-5': [{ at: thisMorning, correct: true }],
+      'p:seed-7': [{ at: thisMorning, correct: true }],
+    },
+  };
+}
+
 export function demoHistory(now: number): Partial<LearnerState> {
   const fourDaysAgo = now - 4 * DAY;
   const yesterday = now - DAY;
-  const tenDaysAgo = now - 10 * DAY;
-  const thisMorning = now - 2 * 60 * 60_000;
+  const week = weekLaterExamples(now);
   const set = writingSet(fourDaysAgo + 60 * 60_000);
   return {
     lessons: Object.fromEntries([
@@ -134,14 +149,8 @@ export function demoHistory(now: number): Partial<LearnerState> {
     // morning: they come back in seven days for the last time.
     proofread: {
       resolved: ['seed-2', 'seed-4'],
-      missed: { 'seed-3': fourDaysAgo + 2 * 60 * 60_000, 'seed-5': tenDaysAgo, 'seed-7': tenDaysAgo },
+      missed: { 'seed-3': fourDaysAgo + 2 * 60 * 60_000, ...week.missed },
     },
-    review: {
-      log: {
-        'p:seed-5': [{ at: thisMorning, correct: true }],
-        'p:seed-7': [{ at: thisMorning, correct: true }],
-      },
-      extra: {},
-    },
+    review: { log: week.log, extra: {} },
   };
 }
