@@ -46,7 +46,9 @@ export default function Collapsible({ id, title, summary, actions, children }: P
           onClick={() => setOpen((o) => !o)}
         >
           <span className={`${styles.chevron} ${open ? styles.chevronOpen : ''}`} aria-hidden="true">
-            ›
+            <svg viewBox="0 0 16 16" width="14" height="14">
+              <path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
           </span>
           <span className={styles.titles}>
             <span className={styles.title}>{title}</span>

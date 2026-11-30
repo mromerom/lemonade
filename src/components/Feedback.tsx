@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { practiceLink, type Focus } from '../lib/focus';
 import type { AnswerIssue } from '../types';
 import styles from './Feedback.module.css';
+import Mixed from './Mixed';
 
 /** Pieces of feedback shared by the lesson results and the exercises. */
 
@@ -55,7 +56,7 @@ export function FocusList({ focus }: { focus: Focus[] }) {
         const link = practiceLink(f.area);
         return (
           <li key={f.area}>
-            <strong>{f.title}.</strong> {f.body}
+            <strong><Mixed text={f.title} />.</strong> <Mixed text={f.body} />
             {f.examples.length > 0 && (
               <span className={styles.examples}>
                 {f.examples.map((e, i) => (

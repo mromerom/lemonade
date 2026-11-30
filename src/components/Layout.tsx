@@ -25,7 +25,7 @@ export default function Layout() {
         </Link>
         <div className={styles.right}>
           <NavLink to="/path" className={({ isActive }) => `${styles.nav} ${isActive ? styles.navActive : ''}`}>
-            Path
+            Curriculum
           </NavLink>
           <NavLink to="/exercises" className={({ isActive }) => `${styles.nav} ${isActive ? styles.navActive : ''}`}>
             Exercises

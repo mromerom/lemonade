@@ -40,7 +40,7 @@ const AREA_LABEL: Record<string, string> = {
   number: 'singular and plural',
   person: 'the right person',
   tense: 'tenses',
-  'ser-estar': 'ser and estar',
+  'ser-estar': '*ser* and *estar*',
   accent: 'accents',
   spelling: 'spelling',
   'missing-word': 'missing words',

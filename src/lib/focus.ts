@@ -24,20 +24,20 @@ export type FocusArea =
   | 'meaning';
 
 export const FOCUS_TEXT: Record<FocusArea, { title: string; body: string }> = {
-  person: { title: 'Who’s doing it', body: 'Match the verb to its subject: yo, tú, él/ella, nosotros…' },
+  person: { title: 'Who’s doing it', body: 'Match the verb to its subject: *yo*, *tú*, *él/ella*, *nosotros*…' },
   tense: {
     title: 'Tenses',
-    body: 'What was going on (imperfecto), what happened once (indefinido), what will happen (futuro).',
+    body: 'What was going on (*imperfecto*), what happened once (*indefinido*), what will happen (*futuro*).',
   },
   verbs: { title: 'Verb forms', body: 'The forms of the new verbs in this reading.' },
-  gender: { title: 'Gender', body: 'Articles and adjectives take the gender of their noun: un pastel, una bufanda roja.' },
-  number: { title: 'Singular and plural', body: 'Articles and adjectives take the number of their noun: las naranjas caras.' },
+  gender: { title: 'Gender', body: 'Articles and adjectives take the gender of their noun: *un pastel*, *una bufanda roja*.' },
+  number: { title: 'Singular and plural', body: 'Articles and adjectives take the number of their noun: *las naranjas caras*.' },
   agreement: { title: 'Agreement', body: 'Words that go together share gender and number.' },
   spelling: { title: 'Spelling', body: 'Common mix-ups like b/v, ll/y and c/z.' },
-  accent: { title: 'Accent marks', body: 'Accents can change the meaning (tomo, tomó), so they’re worth getting right.' },
+  accent: { title: 'Accent marks', body: 'Accents can change the meaning (*tomo*, *tomó*), so they’re worth getting right.' },
   vocabulary: { title: 'New words', body: 'Words from this reading that didn’t stick yet.' },
   sentences: { title: 'Building sentences', body: 'Word order and the small words that hold a sentence together.' },
-  serestar: { title: 'Ser and estar', body: 'Ser for what something is like, estar for where it is and how it is right now.' },
+  serestar: { title: '*Ser* and *estar*', body: '*Ser* for what something is like, *estar* for where it is and how it is right now.' },
   meaning: {
     title: 'Reading for meaning',
     body: 'Look past the words to what the paragraph tells you: why things happen, what people feel.',

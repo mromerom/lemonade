@@ -7,6 +7,9 @@
 #   about: ...              one line: what the unit covers
 #   why: ...                why it's here, and why now. Cite sources inline
 #                           with their key in braces: {cervantes2006}
+#
+# In titles, abouts and whys, put Spanish between asterisks: Plans with *ir a*.
+# It's shown in italics and marked as Spanish for screen readers.
 #   requires: a, b          units that should come first (optional)
 #   practice: ...           where to practise it, separated by |
 #                             reading <text id>
@@ -30,7 +33,7 @@ text: The path follows the levels of the Common European Framework as the Plan C
 level: A1
 title: The present tense
 about: What you do, have and are: regular -ar, -er, -ir verbs and the common irregular ones.
-why: Most of what adults first want to say is in the present: who they are, what they do, what they have. The most frequent Spanish verbs are irregular ones such as ser, estar, tener, ir and hacer {davies2006}, so they come first, next to the regular patterns. The present is also where the Plan Curricular del Instituto Cervantes starts {cervantes2006}.
+why: Most of what adults first want to say is in the present: who they are, what they do, what they have. The most frequent Spanish verbs are irregular ones such as *ser*, *estar*, *tener*, *ir* and *hacer* {davies2006}, so they come first, next to the regular patterns. The present is also where the Plan Curricular del Instituto Cervantes starts {cervantes2006}.
 practice: reading un-sabado-en-el-mercado | reading andres-busca-trabajo | writing topic=present | writing addon=irregular
 # Review: Davies ranks ser, estar, tener, hacer, ir among the most frequent
 # verbs; worth checking exact ranks if you quote them.
@@ -38,15 +41,15 @@ practice: reading un-sabado-en-el-mercado | reading andres-busca-trabajo | writi
 ## unit a1-gender
 level: A1
 title: Gender and agreement
-about: El or la, un or una, and adjectives that match their noun.
+about: *El* or *la*, *un* or *una*, and adjectives that match their noun.
 why: Every Spanish noun has a gender, and the articles and adjectives around it have to match. English has nothing like it, and studies find English speakers still make agreement mistakes at advanced levels, most of all when speaking {montrul2008}. That's why it starts early and keeps coming back as a small add-on, instead of being finished in one unit.
 practice: reading un-sabado-en-el-mercado | writing addon=gender | writing addon=adjectives | proofread gender | proofread agreement
 
 ## unit a1-serestar
 level: A1
-title: Ser and estar, the basics
-about: Ser for who and what something is, estar for where it is.
-why: English has one verb, to be; Spanish has two. Learners go through predictable stages with them, and estar with adjectives (está cansada) tends to come last {vanpatten2010}. So this unit starts with the clearest uses, ser for identity, origin and jobs and estar for location, and how something is right now comes back later.
+title: *Ser* and *estar*, the basics
+about: *Ser* for who and what something is, *estar* for where it is.
+why: English has one verb, to be; Spanish has two. Learners go through predictable stages with them, and *estar* with adjectives (*está cansada*) tends to come last {vanpatten2010}. So this unit starts with the clearest uses, *ser* for identity, origin and jobs and *estar* for location, and how something is right now comes back later.
 practice: reading andres-busca-trabajo | writing topic=serestar | proofread ser-estar
 # Review: VanPatten (2010) reanalyses his 1985 and 1987 studies; cite those
 # directly if you'd rather point to the original data.
@@ -54,7 +57,7 @@ practice: reading andres-busca-trabajo | writing topic=serestar | proofread ser-
 ## unit a1-questions
 level: A1
 title: Asking questions
-about: Question words with their accents (qué, dónde, cuándo) and question word order.
+about: Question words with their accents (*qué*, *dónde*, *cuándo*) and question word order.
 why: Savignon describes communication as the negotiation of meaning {savignon1997}: asking, checking and clarifying, not only producing correct sentences. Questions are the main tool for that from the very start, so they come early: the question words, their written accents, and how the order of words changes.
 practice: reading un-sabado-en-el-mercado | reading andres-busca-trabajo
 # The "ask the question" exercise (The Squeeze) will be this unit's main
@@ -62,17 +65,17 @@ practice: reading un-sabado-en-el-mercado | reading andres-busca-trabajo
 
 ## unit a1-gustar
 level: A1
-title: Gustar and verbs like it
-about: Me gusta, me gustan: the verb agrees with what is liked.
-why: Me gusta works the other way round from "I like": what's liked is the subject, so the verb agrees with it (me gusta el mercado, me gustan las flores). The Plan Curricular lists "(no) me gusta + noun" for expressing likes and interests at A1 {cervantes2006}, because it's one of the first things adults want to say about themselves.
+title: *Gustar* and verbs like it
+about: *Me gusta*, *me gustan*: the verb agrees with what is liked.
+why: *Me gusta* works the other way round from "I like": what's liked is the subject, so the verb agrees with it (*me gusta el mercado*, *me gustan las flores*). The Plan Curricular lists "*(no) me gusta* + noun" for expressing likes and interests at A1 {cervantes2006}, because it's one of the first things adults want to say about themselves.
 requires: a1-present
 practice: reading un-sabado-en-el-mercado | reading andres-busca-trabajo | proofread number
 
 ## unit a2-future-ir
 level: A2
-title: Plans with ir a
-about: Voy a + infinitive: the present of ir and a verb you already know.
-why: Ir a + infinitive (voy a preparar) is the simplest way to talk about plans: the present of ir plus an infinitive. It is common for the future in everyday speech, more in some regions than others; in Spain the simple future (prepararé) keeps a stronger hold than in much of Latin America {blasarroyo2008}, which is why the simple future gets its own unit at B1.
+title: Plans with *ir a*
+about: *Voy a* + infinitive: the present of *ir* and a verb you already know.
+why: *Ir a* + infinitive (*voy a preparar*) is the simplest way to talk about plans: the present of *ir* plus an infinitive. It is common for the future in everyday speech, more in some regions than others; in Spain the simple future (*prepararé*) keeps a stronger hold than in much of Latin America {blasarroyo2008}, which is why the simple future gets its own unit at B1.
 requires: a1-present
 practice: reading un-sabado-en-el-mercado | reading andres-busca-trabajo | writing topic=future | proofread missing-word
 # Review: check that Blas Arroyo (2008) supports "keeps a stronger hold in
@@ -81,33 +84,33 @@ practice: reading un-sabado-en-el-mercado | reading andres-busca-trabajo | writi
 
 ## unit a2-preterite
 level: A2
-title: What happened: the indefinido
-about: Fui, compré, decidí: finished events in the past.
-why: The indefinido tells what happened, one finished event after another. Many of the most common verbs are irregular in it, and ser and ir even share the same forms (fui, fue), so it pays to meet them in stories before using them yourself. The Plan Curricular introduces it in the A levels, together with the imperfecto {cervantes2006}.
+title: What happened: the *indefinido*
+about: *Fui*, *compré*, *decidí*: finished events in the past.
+why: The *indefinido* tells what happened, one finished event after another. Many of the most common verbs are irregular in it, and *ser* and *ir* even share the same forms (*fui*, *fue*), so it pays to meet them in stories before using them yourself. The Plan Curricular introduces it in the A levels, together with the *imperfecto* {cervantes2006}.
 requires: a1-present
 practice: reading aquel-sabado-en-el-mercado | writing topic=past
 
 ## unit a2-imperfect
 level: A2
-title: What it was like: the imperfecto
-about: Era, había, quería: descriptions and habits, and when to choose them over the indefinido.
-why: The imperfecto describes what things were like and what used to happen. Choosing between it and the indefinido is one of the hardest parts of Spanish for English speakers, because English often uses one form for both. Learners first tend to pair each tense with certain kinds of verbs {andersen1991}, and practice that makes them attend to what the past forms mean in what they read helps {cadierno1995}. That's why the readings tell the same story twice and the questions ask you to switch tenses.
+title: What it was like: the *imperfecto*
+about: *Era*, *había*, *quería*: descriptions and habits, and when to choose them over the *indefinido*.
+why: The *imperfecto* describes what things were like and what used to happen. Choosing between it and the *indefinido* is one of the hardest parts of Spanish for English speakers, because English often uses one form for both. Learners first tend to pair each tense with certain kinds of verbs {andersen1991}, and practice that makes them attend to what the past forms mean in what they read helps {cadierno1995}. That's why the readings tell the same story twice and the questions ask you to switch tenses.
 requires: a2-preterite
 practice: reading aquel-sabado-en-el-mercado | reading andres-quiere-emprender | writing topic=past | proofread tense
 
 ## unit a2-perfect
 level: A2
-title: Today and recently: the pretérito perfecto
-about: He decidido, ha llamado: what happened today, the way Spain says it.
-why: In Spain, the pretérito perfecto (he decidido) is the usual past for things that happened today, and it is spreading to other recent past events {schwenter2008}. Since Lemonade teaches Castilian Spanish, it comes earlier here than in courses based on Latin American Spanish.
+title: Today and recently: the *pretérito perfecto*
+about: *He decidido*, *ha llamado*: what happened today, the way Spain says it.
+why: In Spain, the *pretérito perfecto* (*he decidido*) is the usual past for things that happened today, and it is spreading to other recent past events {schwenter2008}. Since Lemonade teaches Castilian Spanish, it comes earlier here than in courses based on Latin American Spanish.
 requires: a2-preterite
 practice: reading andres-quiere-emprender | reading aquel-sabado-en-el-mercado
 
 ## unit a2-prepositions
 level: A2
 title: Prepositions and the verbs they go with
-about: A, en, de, con, por, para, and verbs that come with their own: pensar en, soñar con, trabajar como.
-why: Prepositions rarely match one to one between English and Spanish: "think about" is pensar en, "dream of" is soñar con. Many are easiest to learn as part of the verb they go with, which is why the readings mark them together (trabajar como, darle vueltas a algo) instead of as single words. The Plan Curricular sets out which uses belong at each level {cervantes2006}.
+about: *A*, *en*, *de*, *con*, *por*, *para*, and verbs that come with their own: *pensar en*, *soñar con*, *trabajar como*.
+why: Prepositions rarely match one to one between English and Spanish: "think about" is *pensar en*, "dream of" is *soñar con*. Many are easiest to learn as part of the verb they go with, which is why the readings mark them together (*trabajar como*, *darle vueltas a algo*) instead of as single words. The Plan Curricular sets out which uses belong at each level {cervantes2006}.
 requires: a1-present
 practice: reading andres-quiere-emprender | reading andres-busca-trabajo | proofread missing-word
 # Review: a source on learning prepositions inside chunks would strengthen
@@ -117,7 +120,7 @@ practice: reading andres-quiere-emprender | reading andres-busca-trabajo | proof
 ## unit b1-connectors
 level: B1
 title: Joining ideas
-about: Porque, aunque, sin embargo, por eso: connecting sentences into a story or an argument.
+about: *Porque*, *aunque*, *sin embargo*, *por eso*: connecting sentences into a story or an argument.
 why: Moving from A2 to B1 is largely about joining ideas. Savignon's model of communicative competence includes discourse competence, connecting sentences into a coherent whole {savignon1997}, a component first set out by Canale and Swain {canale1980}. Connectors also come before the subjunctive for a reason: Collentine found that intermediate learners' trouble with the subjunctive was partly trouble building complex sentences at all {collentine1995}.
 requires: a2-imperfect
 practice: reading andres-quiere-emprender | reading aquel-sabado-en-el-mercado
@@ -125,24 +128,24 @@ practice: reading andres-quiere-emprender | reading aquel-sabado-en-el-mercado
 ## unit b1-future-conditional
 level: B1
 title: The future and the conditional
-about: Viviré, viviría: the simple future and the conditional, which share their stems.
-why: The simple future (viviré) and the conditional (viviría) are built on the same stems, so they are learned together. The future matters in Spain, where it is still widely used next to ir a + infinitive {blasarroyo2008}; the conditional makes requests polite (¿podrías…?) and prepares the ground for hypotheticals.
+about: *Viviré*, *viviría*: the simple future and the conditional, which share their stems.
+why: The simple future (*viviré*) and the conditional (*viviría*) are built on the same stems, so they are learned together. The future matters in Spain, where it is still widely used next to *ir a* + infinitive {blasarroyo2008}; the conditional makes requests polite (*¿podrías…?*) and prepares the ground for hypotheticals.
 requires: a2-future-ir
 practice: reading andres-quiere-emprender | writing topic=future | writing topic=hypothetical
 
 ## unit b1-subjunctive
 level: B1
 title: The present subjunctive
-about: Quiero que vengas, cuando llegues: wishes, doubts and the future after cuando.
-why: The Plan Curricular introduces the subjunctive at B1 {cervantes2006}. It lives almost entirely in subordinate clauses (quiero que vengas, cuando llegues), which is why it follows Joining ideas: Collentine found that learners who can't yet build complex sentences don't produce the subjunctive, even after being taught it {collentine1995}.
+about: *Quiero que vengas*, *cuando llegues*: wishes, doubts and the future after *cuando*.
+why: The Plan Curricular introduces the subjunctive at B1 {cervantes2006}. It lives almost entirely in subordinate clauses (*quiero que vengas*, *cuando llegues*), which is why it follows Joining ideas: Collentine found that learners who can't yet build complex sentences don't produce the subjunctive, even after being taught it {collentine1995}.
 requires: b1-connectors
 practice: reading andres-quiere-emprender
 
 ## unit b1-hypotheticals
 level: B1
 title: Hypotheticals
-about: Si pudiera, viviría…: talking about what isn't real.
-why: Si + imperfect subjunctive + conditional (si pudiera, viviría en Japón) is how Spanish talks about what isn't real. It brings together the conditional and the subjunctive, so it comes at the end of the path.
+about: *Si pudiera, viviría…*: talking about what isn't real.
+why: *Si* + imperfect subjunctive + conditional (*si pudiera, viviría en Japón*) is how Spanish talks about what isn't real. It brings together the conditional and the subjunctive, so it comes at the end of the path.
 requires: b1-future-conditional, b1-subjunctive
 practice: writing topic=hypothetical | proofread tense
 # Review: the Plan Curricular may place the imperfect subjunctive at B2.

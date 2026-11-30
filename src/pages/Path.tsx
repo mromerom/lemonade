@@ -19,6 +19,8 @@ import {
 } from '../lib/path';
 import { useLearner } from '../store/learnerStore';
 import styles from './Path.module.css';
+import Mixed from '../components/Mixed';
+import { plain } from '../lib/mixed';
 
 const LEVEL_NAME: Record<Level, string> = {
   A1: 'Getting started',
@@ -53,7 +55,7 @@ export default function Path() {
     <div className={styles.page}>
       <section className={styles.intro}>
         <BackLink />
-        <h1>Your path</h1>
+        <h1>Personalized curriculum</h1>
         <p>
           <Cited text={curriculum.intro} />
         </p>
@@ -106,7 +108,7 @@ export default function Path() {
                   {others.map((u) => (
                     <li key={u.id}>
                       <button type="button" className={styles.otherBtn} onClick={() => select(u)}>
-                        <span className={styles.otherName}>{u.title}</span>
+                        <span className={styles.otherName}><Mixed text={u.title} /></span>
                         <span className={styles.tag}>{u.level}</span>
                       </button>
                     </li>
@@ -152,7 +154,7 @@ export default function Path() {
                     onClick={() => select(u)}
                   >
                     <StatusIcon unit={u} />
-                    <span>{u.title}</span>
+                    <span><Mixed text={u.title} /></span>
                   </button>
                 </li>
               ))}
@@ -179,12 +181,12 @@ export default function Path() {
               return (
                 <li key={u.id} className={styles.basic}>
                   <button type="button" className={styles.basicTitle} onClick={() => select(u)}>
-                    {u.title} <span className={styles.tag}>{u.level}</span>
+                    <Mixed text={u.title} /> <span className={styles.tag}>{u.level}</span>
                   </button>
-                  <span className={styles.basicAbout}>{u.about}</span>
+                  <span className={styles.basicAbout}><Mixed text={u.about} /></span>
                   {lesson && (
                     <Link to={lesson.to} className={styles.basicLink}>
-                      Review: <span lang={lesson.text ? 'es' : undefined}>{lesson.label}</span>
+                      Review: {lesson.text ? <span lang="es">{lesson.label}</span> : <Mixed text={lesson.label} />}
                     </Link>
                   )}
                 </li>
@@ -259,9 +261,13 @@ function CurrentCard({ unit, onOpen }: { unit: Unit; onOpen: () => void }) {
   return (
     <article className={styles.current}>
       <span className={styles.eyebrow}>Current unit · {unit.level}</span>
-      <h3 className={styles.currentTitle}>{unit.title}</h3>
-      <p className={styles.currentAbout}>{unit.about}</p>
-      <UnitProgressBar done={done} total={total} label={`Lessons done in ${unit.title}`} />
+      <h3 className={styles.currentTitle}>
+        <Mixed text={unit.title} />
+      </h3>
+      <p className={styles.currentAbout}>
+        <Mixed text={unit.about} />
+      </p>
+      <UnitProgressBar done={done} total={total} label={`Lessons done in ${plain(unit.title)}`} />
       {lesson && (
         <div className={styles.nextLesson}>
           <span className={styles.eyebrow}>Next lesson</span>
@@ -286,7 +292,7 @@ function LessonLine({ item }: { item: PracticeItem }) {
   return (
     <span className={styles.lessonLine}>
       <span lang={item.text ? 'es' : undefined} className={styles.lessonName}>
-        {item.label}
+        {item.text ? item.label : <Mixed text={item.label} />}
       </span>
       <span className={styles.lessonKind}>
         {item.text ? `Reading at ${item.text.level}` : item.kind}
@@ -303,7 +309,7 @@ function UnitDetail({ unit }: { unit: Unit }) {
   const { done, total } = unitProgress(unit, state);
   const reached = isReached(unit, state);
   const isCurrent = currentUnit(state) === unit;
-  const requires = unit.requires.map((id) => curriculum.units.find((u) => u.id === id)?.title).filter(Boolean);
+  const requires = unit.requires.map((id) => curriculum.units.find((u) => u.id === id)?.title).filter((t): t is string => !!t);
 
   return (
     <article id="unit-detail" tabIndex={-1} className={styles.detail} aria-labelledby="detail-title">
@@ -312,11 +318,13 @@ function UnitDetail({ unit }: { unit: Unit }) {
         {reached ? ' · ✓ Checkpoint reached' : isCurrent ? ' · Current unit' : ''}
       </span>
       <h3 id="detail-title" className={styles.currentTitle}>
-        {unit.title}
+        <Mixed text={unit.title} />
       </h3>
-      <p className={styles.currentAbout}>{unit.about}</p>
-      {requires.length > 0 && <p className={styles.hint}>Comes after: {requires.join(', ')}</p>}
-      <UnitProgressBar done={done} total={total} label={`Lessons done in ${unit.title}`} />
+      <p className={styles.currentAbout}>
+        <Mixed text={unit.about} />
+      </p>
+      {requires.length > 0 && <p className={styles.hint}>Comes after: <Mixed text={requires.join(', ')} /></p>}
+      <UnitProgressBar done={done} total={total} label={`Lessons done in ${plain(unit.title)}`} />
       <details className={styles.why}>
         <summary>Why</summary>
         <p>

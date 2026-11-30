@@ -4,7 +4,8 @@
 # sentence in English for each, then translates it into Spanish.
 #
 #   ## topic <id>           a main topic
-#   title: ...              shown in the topic picker
+#   title: ...              shown in the topic picker; put Spanish between
+#                           asterisks (*Ser* vs *estar*) to show it in italics
 #   about: ...              one line on what it practises
 #   - Write about ...       one prompt per line, in English
 #
@@ -68,7 +69,7 @@ about: What you would do (condicional) and what would happen if… (si + imperfe
 - Write about who you would invite to dinner if you could invite anyone.
 
 ## topic serestar
-title: Ser vs estar
+title: *Ser* vs *estar*
 about: Ser for what something is like, estar for where it is and how it is right now.
 - Write about someone you know: what they're like, and how they are today.
 - Write about your favourite café: where it is and what it's like.

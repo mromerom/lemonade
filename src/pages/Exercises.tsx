@@ -4,6 +4,7 @@ import { poolSize } from '../lib/proofread';
 import { addonById, currentSet, topicById } from '../lib/writing';
 import { useLearner } from '../store/learnerStore';
 import styles from './Exercises.module.css';
+import Mixed from '../components/Mixed';
 
 /** The exercises: practice that isn't a reading. */
 export default function Exercises() {
@@ -30,8 +31,8 @@ export default function Exercises() {
           {current ? (
             <>
               <p className={styles.status}>
-                In progress: {topicById(current.topic)?.title}
-                {current.addon ? ` + ${addonById(current.addon)?.title}` : ''} ·{' '}
+                In progress: <Mixed text={topicById(current.topic)?.title ?? ''} />
+                {current.addon && <> + <Mixed text={addonById(current.addon)?.title ?? ''} /></>} ·{' '}
                 {current.stage === 'write'
                   ? `${current.items.filter((i) => i.english.trim()).length} of ${current.items.length} written`
                   : `translating, ${Math.min(current.pos + 1, current.queue.length)} of ${current.queue.length}`}
@@ -56,8 +57,8 @@ export default function Exercises() {
                 {done.slice(0, 5).map((s) => (
                   <li key={s.id}>
                     <Link to={`/exercises/write/${s.id}`}>
-                      {topicById(s.topic)?.title}
-                      {s.addon ? ` + ${addonById(s.addon)?.title}` : ''}
+                      <Mixed text={topicById(s.topic)?.title ?? ''} />
+                      {s.addon && <> + <Mixed text={addonById(s.addon)?.title ?? ''} /></>}
                     </Link>{' '}
                     <span className={styles.when}>{new Date(s.completedAt ?? s.createdAt).toLocaleDateString()}</span>
                   </li>

@@ -26,6 +26,8 @@ import {
 import { useLearner } from '../store/learnerStore';
 import type { TranslationCheck, WritingSet } from '../types';
 import styles from './Writing.module.css';
+import Mixed from '../components/Mixed';
+import { plain } from '../lib/mixed';
 
 /**
  * The writing exercise: pick a topic, write five sentences in English, then
@@ -57,7 +59,7 @@ export default function Writing() {
 }
 
 function setLabel(set: WritingSet) {
-  return `${topicById(set.topic)?.title ?? set.topic}${set.addon ? ` + ${addonById(set.addon)?.title}` : ''}`;
+  return plain(`${topicById(set.topic)?.title ?? set.topic}${set.addon ? ` + ${addonById(set.addon)?.title}` : ''}`);
 }
 
 // ---------- Choosing a topic ----------
@@ -84,10 +86,10 @@ function TopicPicker({
             <label key={t.id} className={`${styles.topic} ${topic === t.id ? styles.topicOn : ''}`}>
               <input type="radio" name="topic" value={t.id} checked={topic === t.id} onChange={() => onTopic(t.id)} />
               <span className={styles.topicTitle}>
-                {t.title}
+                <Mixed text={t.title} />
                 {recommended?.topic === t.id && <span className={styles.rec}>suggested</span>}
               </span>
-              <span className={styles.topicAbout}>{t.about}</span>
+              <span className={styles.topicAbout}><Mixed text={t.about} /></span>
             </label>
           ))}
         </div>
@@ -104,12 +106,12 @@ function TopicPicker({
               title={a?.about}
             >
               <input type="radio" name="addon" checked={addon === a?.id} onChange={() => onAddon(a?.id)} />
-              {a ? a.title : 'Nothing extra'}
+              {a ? <Mixed text={a.title} /> : 'Nothing extra'}
               {a && recommended?.addon === a.id && <span className={styles.rec}>suggested</span>}
             </label>
           ))}
         </div>
-        {addon && <p className={styles.addonAbout}>{addonById(addon)?.about}</p>}
+        {addon && <p className={styles.addonAbout}><Mixed text={addonById(addon)?.about ?? ''} /></p>}
       </fieldset>
     </div>
   );
@@ -491,8 +493,8 @@ function Summary({ set }: { set: WritingSet }) {
                     className={styles.suggestion}
                     onClick={() => (s.topic ? setTopic(s.topic) : setAddon(s.addon))}
                   >
-                    <strong>{s.title}</strong>
-                    <span>{s.about}</span>
+                    <strong><Mixed text={s.title} /></strong>
+                    <span><Mixed text={s.about} /></span>
                   </button>
                 </li>
               ))}

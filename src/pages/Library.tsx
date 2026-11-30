@@ -12,6 +12,8 @@ import { curriculum } from '../content/curriculum';
 import { currentUnit, isReached, nextLesson, readingsByTopic, unitProgress } from '../lib/path';
 import PathProgress, { UnitProgressBar } from '../components/PathProgress';
 import styles from './Library.module.css';
+import Mixed from '../components/Mixed';
+import { plain } from '../lib/mixed';
 
 const STAGE_LABEL: Record<LessonStage, string> = {
   pre: 'Guess',
@@ -47,11 +49,21 @@ export default function Library() {
       <div className={styles.sections}>
         <Collapsible
           id="path"
-          title="Your path"
-          summary={`${reached} of ${curriculum.units.length} checkpoints${current ? ` · Now: ${current.title}` : ''}`}
+          title="Personalized curriculum"
+          summary={
+            <>
+              {reached} of {curriculum.units.length} checkpoints
+              {current && (
+                <>
+                  {' '}
+                  · Now: <Mixed text={current.title} />
+                </>
+              )}
+            </>
+          }
           actions={
             <Link to="/path" className="btn">
-              Open path
+              Open curriculum
             </Link>
           }
         >
@@ -61,12 +73,12 @@ export default function Library() {
               <div className={styles.pathCurrent}>
                 <div className={styles.pathUnit}>
                   <span className={styles.nextLabel}>Current unit · {current.level}</span>
-                  <span className={styles.pathTitle}>{current.title}</span>
-                  <UnitProgressBar {...unitProgress(current, state)} label={`Lessons done in ${current.title}`} />
+                  <span className={styles.pathTitle}><Mixed text={current.title} /></span>
+                  <UnitProgressBar {...unitProgress(current, state)} label={`Lessons done in ${plain(current.title)}`} />
                 </div>
                 {lesson && (
                   <Link to={lesson.to} className={`btn btn-primary ${styles.pathGo}`}>
-                    Next: <span lang={lesson.text ? 'es' : undefined}>{lesson.label}</span>
+                    Next: {lesson.text ? <span lang="es">{lesson.label}</span> : <Mixed text={lesson.label} />}
                   </Link>
                 )}
               </div>

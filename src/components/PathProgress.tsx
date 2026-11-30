@@ -3,6 +3,8 @@ import { curriculum, LEVELS } from '../content/curriculum';
 import { currentUnit, isReached } from '../lib/path';
 import { useLearner } from '../store/learnerStore';
 import styles from './PathProgress.module.css';
+import Mixed from './Mixed';
+import { plain } from '../lib/mixed';
 
 /**
  * The whole path as one bar: a dot per unit (its checkpoint), filled when
@@ -25,7 +27,7 @@ export default function PathProgress({ compact = false }: { compact?: boolean })
         {current && (
           <>
             {' '}
-            · Now: {current.title} <span className={styles.lvl}>({current.level})</span>
+            · Now: <Mixed text={current.title} /> <span className={styles.lvl}>({current.level})</span>
           </>
         )}
       </p>
@@ -33,11 +35,11 @@ export default function PathProgress({ compact = false }: { compact?: boolean })
         <div className={styles.track} aria-hidden="true">
           <div className={styles.fill} style={{ width: `${fill * 100}%` }} />
         </div>
-        <ol className={styles.dots} aria-label="Checkpoints on your path">
+        <ol className={styles.dots} aria-label="Checkpoints in your curriculum">
           {units.map((u) => {
             const done = isReached(u, state);
             const isCurrent = u === current;
-            const label = `${u.level}: ${u.title}. ${done ? 'Checkpoint reached' : isCurrent ? 'Current unit' : 'Not reached yet'}`;
+            const label = `${u.level}: ${plain(u.title)}. ${done ? 'Checkpoint reached' : isCurrent ? 'Current unit' : 'Not reached yet'}`;
             return (
               <li key={u.id} className={styles.dotCell}>
                 <Link
