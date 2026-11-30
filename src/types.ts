@@ -318,6 +318,8 @@ export interface WritingState {
 export interface ProofreadState {
   /** Sentences fixed (or rightly left alone): they don't come back */
   resolved: string[];
+  /** Sentences from proofread.txt the learner got wrong: id -> when. They come back in The Squeeze. */
+  missed?: Record<string, number>;
 }
 
 export type LessonStage = 'pre' | 'read' | 'post' | 'compare' | 'done';

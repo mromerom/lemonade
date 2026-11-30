@@ -127,6 +127,7 @@ export function demoHistory(now: number): Partial<LearnerState> {
       sets: [set],
       usedPrompts: set.items.map((i) => i.prompt),
     },
-    proofread: { resolved: ['seed-2', 'seed-4'] },
+    // One Proofread sentence missed four days ago: due in The Squeeze too.
+    proofread: { resolved: ['seed-2', 'seed-4'], missed: { 'seed-3': fourDaysAgo + 2 * 60 * 60_000 } },
   };
 }

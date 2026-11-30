@@ -19,6 +19,7 @@ import {
   type Token,
 } from '../lib/proofread';
 import { unitsForArea } from '../lib/review';
+import { proofreadSeeds } from '../content/exercises';
 import { useLearner } from '../store/learnerStore';
 import styles from './Proofread.module.css';
 
@@ -40,6 +41,8 @@ export default function Proofread() {
   function record(result: ProofreadResult) {
     setResults((r) => [...r, result]);
     if (resolves(result.verdict)) dispatch({ type: 'resolveProofread', id: round[index].id });
+    // A written sentence missed here comes back in The Squeeze. (The learner's own sentences already do.)
+    else if (proofreadSeeds.some((s) => s.id === round[index].id)) dispatch({ type: 'missProofread', id: round[index].id });
     const units = unitsForArea(round[index].area);
     if (units.length) dispatch({ type: 'unitAnswers', answers: units.map((u) => ({ unit: u.id, correct: resolves(result.verdict) })) });
   }

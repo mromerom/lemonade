@@ -185,6 +185,9 @@ function found(state: LearnerState): Found[] {
       });
     });
   }
+  for (const [seedId, at] of Object.entries(state.proofread?.missed ?? {})) {
+    out.push({ id: `p:${seedId}`, at, fixed: false, from: 'Proofread' });
+  }
   for (const [id, at] of Object.entries(state.review?.extra ?? {})) {
     if (!out.some((f) => f.id === id)) out.push({ id, at, fixed: false, from: 'The Squeeze' });
   }
