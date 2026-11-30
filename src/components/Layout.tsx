@@ -71,6 +71,18 @@ export default function Layout() {
         <button type="button" className={styles.tourLink} onClick={() => setTour(true)}>
           How Lemonade works
         </button>
+        {dev && (
+          <button
+            type="button"
+            className={styles.tourLink}
+            onClick={() => {
+              dispatch({ type: 'resetPlacement' });
+              dispatch({ type: 'setOnboarded', done: false });
+            }}
+          >
+            Replay first visit
+          </button>
+        )}
         <label className={styles.devToggle}>
           <input type="checkbox" checked={dev} onChange={(e) => setDevMode(e.target.checked)} />
           Testing tools

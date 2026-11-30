@@ -4,6 +4,7 @@ import { ALWAYS_OPEN, PLACEMENTS } from '../lib/path';
 import type { Placement as PlacementId } from '../types';
 import { useLearner } from '../store/learnerStore';
 import Mixed from './Mixed';
+import TestingBar, { TestButton } from './TestingBar';
 import styles from './Welcome.module.css';
 import own from './Placement.module.css';
 
@@ -110,6 +111,16 @@ export default function Placement({ open, onClose }: { open: boolean; onClose: (
           </div>
         </fieldset>
       )}
+      <TestingBar>
+        <TestButton
+          onClick={() => {
+            setChoice('present');
+            setClaimed(['b1-subjunctive']);
+          }}
+        >
+          Fill: step 2, touched on the subjunctive
+        </TestButton>
+      </TestingBar>
       <div className={styles.actions}>
         {step === 0 ? (
           <span />

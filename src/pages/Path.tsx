@@ -57,6 +57,8 @@ export default function Path() {
   const reached = [...checkpoints(state)];
   const [placing, setPlacing] = useState(false);
   const [dismissed, setDismissed] = useState(false);
+  // Testing tools: the first unit the recommended order hides, to show the 70% rule.
+  const firstHidden = curriculum.units.find((u) => orderVisibility(u, state) === 'hidden');
   const hiddenAt = (l: Level) => curriculum.units.filter((u) => u.level === l && !isVisible(u, state)).length;
 
   return (
@@ -80,6 +82,26 @@ export default function Path() {
           Undo last checkpoint
         </TestButton>
         <TestButton onClick={() => dispatch({ type: 'setCheckpoints', ids: undefined })}>Demo checkpoints</TestButton>
+        <TestButton
+          onClick={() => {
+            dispatch({ type: 'resetPlacement' });
+            setDismissed(false);
+          }}
+        >
+          Ask the starting point again
+        </TestButton>
+        <TestButton
+          disabled={!firstHidden}
+          onClick={() =>
+            firstHidden &&
+            dispatch({
+              type: 'unitAnswers',
+              answers: Array.from({ length: 10 }, (_, i) => ({ unit: firstHidden.id, correct: i < 8 })),
+            })
+          }
+        >
+          {firstHidden ? `Score 8/10 in “${plain(firstHidden.title)}”` : 'Score 8/10 in a hidden unit'}
+        </TestButton>
       </TestingBar>
 
       <section aria-labelledby="where-title" className={styles.card}>

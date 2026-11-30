@@ -7,7 +7,18 @@ import { correctNote, gradeTarget, targetAnswer } from '../lib/gradeTarget';
 import { resolves, type ProofreadResult } from '../lib/proofread';
 import { FIRST_GAP, SECOND_GAP, squeezeRound, waitingMistakes, whenLabel, type RoundItem } from '../lib/review';
 import type { Target } from '../types';
+import TestingBar, { TestButton } from '../components/TestingBar';
 import { useLearner } from '../store/learnerStore';
+
+/** Testing tools: a plausible wrong answer (another person's form, or a misspelling). */
+function wrongAnswer(target: Target): string {
+  const right = targetAnswer(target);
+  if (target.kind === 'form') {
+    const other = Object.values(target.forms).find((f) => f && f !== right);
+    if (other) return other;
+  }
+  return right.length > 3 ? right.slice(0, -1) : `${right}s`;
+}
 import { Sentence } from './Proofread';
 import styles from './Squeeze.module.css';
 
@@ -182,6 +193,14 @@ function Recall({
           {target.post.promptEn}
         </details>
       )}
+      <TestingBar>
+        <TestButton disabled={!!checked} onClick={() => setTyped(targetAnswer(target))}>
+          Fill the right answer
+        </TestButton>
+        <TestButton disabled={!!checked} onClick={() => setTyped(wrongAnswer(target))}>
+          Fill a wrong answer
+        </TestButton>
+      </TestingBar>
       <label className={styles.label}>
         Your answer
         <input

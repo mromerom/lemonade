@@ -153,6 +153,8 @@ type Action =
   | { type: 'setOnboarded'; done: boolean }
   | { type: 'setPlacement'; placement: Placement; checkpoints: string[]; claimed: string[] }
   | { type: 'setUnlocked'; unlocked: boolean }
+  /** Testing tools: forget the starting point, touched-on units, the lock and unit scores */
+  | { type: 'resetPlacement' }
   /** Answers tied to units, counted for "keep it unlocked" */
   | { type: 'unitAnswers'; answers: { unit: string; correct: boolean }[] }
   | { type: 'setCurrentUnit'; id?: string }
@@ -373,6 +375,12 @@ function reducer(state: LearnerState, action: Action): LearnerState {
       return {
         ...state,
         path: { ...emptyPath(state), placement: action.placement, checkpoints: action.checkpoints, claimed: action.claimed, current: undefined },
+      };
+    case 'resetPlacement':
+      return {
+        ...state,
+        path: { topics: emptyPath(state).topics },
+        review: state.review ? { ...state.review, unitAnswers: {} } : state.review,
       };
     case 'setUnlocked':
       return { ...state, path: { ...emptyPath(state), unlocked: action.unlocked } };
