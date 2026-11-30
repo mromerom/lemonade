@@ -682,3 +682,30 @@
   margin-top: 0.75rem;
   border-top: 1px solid var(--border);
 }
+
+/* Review now, next to each unit in The Squeeze */
+.groupHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  margin: 0.4rem 0 0.4rem;
+}
+.groupHead .listTitle {
+  margin: 0;
+}
+.reviewWrap {
+  display: inline-flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 0.6rem;
+}
+.reviewBtn {
+  padding: 0.35rem 0.85rem;
+  font-size: 0.85rem;
+}
+.reviewWhat {
+  font-size: 0.8rem;
+  color: var(--muted);
+}

@@ -17,6 +17,7 @@ import {
   nextLesson,
   pathState,
   reachedUnits,
+  reviewLesson,
   unitPractice,
   unitProgress,
   type PracticeItem,
@@ -314,11 +315,11 @@ function ReviewSection() {
     if (params.get('section') === 'review') ref.current?.scrollIntoView({ block: 'start' });
   }, [params]);
 
-  const groups = new Map<string, { title: string; items: Mistake[] }>();
+  const groups = new Map<string, { title: string; unit?: Unit; items: Mistake[] }>();
   for (const m of all) {
     const unit = m.units[0];
     const key = unit?.id ?? 'words';
-    const g = groups.get(key) ?? { title: unit ? `${unit.title} (${unit.level})` : 'Words', items: [] };
+    const g = groups.get(key) ?? { title: unit ? `${unit.title} (${unit.level})` : 'Words', unit, items: [] };
     g.items.push(m);
     groups.set(key, g);
   }
@@ -351,9 +352,12 @@ function ReviewSection() {
         <div className={styles.reviewGroups}>
           {[...groups.values()].map((g) => (
             <div key={g.title}>
-              <h3 className={styles.listTitle}>
-                <Mixed text={g.title} />
-              </h3>
+              <div className={styles.groupHead}>
+                <h3 className={styles.listTitle}>
+                  <Mixed text={g.title} />
+                </h3>
+                <ReviewLink unit={g.unit} title={g.title} />
+              </div>
               <ul className={styles.mistakes}>
                 {g.items.map((m) => {
                   const isDue = m.dueAt <= Date.now();
@@ -453,6 +457,38 @@ function OrderLock() {
         </div>
       )}
     </div>
+  );
+}
+
+/** "Review now": a reading on the unit, one not done yet if there is one; words go to the word bank. */
+function ReviewLink({ unit, title }: { unit?: Unit; title: string }) {
+  const { state } = useLearner();
+  if (!unit) {
+    return (
+      <Link to="/words" className={`btn ${styles.reviewBtn}`}>
+        Review in your word bank
+      </Link>
+    );
+  }
+  const lesson = reviewLesson(unit, state);
+  if (!lesson) return null;
+  const what = lesson.text ? `${lesson.done ? 'read again' : 'read'} «${lesson.label}»` : plain(lesson.label);
+  return (
+    <span className={styles.reviewWrap}>
+      <Link to={lesson.to} className={`btn ${styles.reviewBtn}`} aria-label={`Review ${plain(title)}: ${what}`}>
+        Review now
+      </Link>
+      <span className={styles.reviewWhat}>
+        {lesson.text ? (
+          <>
+            {lesson.done ? 'Read again: ' : 'Reading: '}
+            <span lang="es">{lesson.label}</span>
+          </>
+        ) : (
+          <Mixed text={lesson.label} />
+        )}
+      </span>
+    </span>
   );
 }
 

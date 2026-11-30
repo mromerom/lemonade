@@ -227,6 +227,19 @@ export function nextLesson(unit: Unit, state: LearnerState): PracticeItem | unde
   return items.find((i) => !i.done) ?? items[0];
 }
 
+/**
+ * Where to go to review a unit: a reading on it you haven't done yet (your
+ * topics first), else one to read again, else one of its exercises.
+ */
+export function reviewLesson(unit: Unit, state: LearnerState): PracticeItem | undefined {
+  const items = unitPractice(unit, state);
+  const readings = items.filter((i) => i.text);
+  const fresh = readings.find((i) => !i.done);
+  if (fresh) return fresh;
+  if (readings[0]) return { ...readings[0], to: `${readings[0].to}?view=text` };
+  return items[0];
+}
+
 /** Units with their checkpoint reached, for Back to Basics. */
 export function reachedUnits(state: LearnerState): Unit[] {
   return curriculum.units.filter((u) => isReached(u, state));
