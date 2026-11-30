@@ -1,0 +1,58 @@
+.fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.fieldset legend {
+  padding: 0;
+}
+.options,
+.checks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+.checks {
+  max-height: 46vh;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+.option,
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.option:has(input:checked),
+.check:has(input:checked) {
+  border-color: var(--accent-strong);
+  background: var(--learning);
+  color: var(--learning-ink);
+}
+.option input,
+.check input {
+  margin-top: 0.25rem;
+}
+.label {
+  display: block;
+  font-weight: 600;
+}
+.about {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.option:has(input:checked) .about {
+  color: inherit;
+}
+.level {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--muted);
+}

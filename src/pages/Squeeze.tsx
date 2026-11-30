@@ -28,7 +28,10 @@ export default function Squeeze() {
   function record(correct: boolean) {
     const item = round[index];
     setResults((r) => [...r, correct]);
-    dispatch({ type: 'reviewAttempt', id: item.exercise.id, correct, isMistake: !!item.mistake });
+    // A look ahead isn't a mistake when it goes wrong: it's how far along the learner already is.
+    if (!item.probe) dispatch({ type: 'reviewAttempt', id: item.exercise.id, correct, isMistake: !!item.mistake });
+    const units = item.mistake?.units.length ? item.mistake.units : item.unit ? [item.unit] : [];
+    if (units.length) dispatch({ type: 'unitAnswers', answers: units.map((u) => ({ unit: u.id, correct })) });
   }
 
   function next() {
@@ -117,6 +120,16 @@ function Origin({ item, now }: { item: RoundItem; now: number }) {
           <span className={styles.badge}>Your mistake</span> from {m.from}, {days === 1 ? 'a day' : `${days} days`} ago
           {m.fixed && ' · you fixed it on the second try'}
           {m.attempts.some((a) => !a.correct) && ' · missed again last time'}
+        </>
+      ) : item.probe ? (
+        <>
+          <span className={`${styles.badge} ${styles.probe}`}>Looking ahead</span>
+          {item.unit && (
+            <>
+              {' '}
+              <Mixed text={item.unit.title} /> ({item.unit.level}). Not graded as a mistake: it shows how much you already know.
+            </>
+          )}
         </>
       ) : (
         <>
@@ -208,7 +221,9 @@ function Summary({ round, results, onAgain }: { round: RoundItem[]; results: boo
   const mistakes = round.filter((r) => r.mistake);
   const back = mistakes.filter((r) => results[round.indexOf(r)]).length;
   const missed = mistakes.length - back;
-  const practiceWrong = round.filter((r, i) => !r.mistake && !results[i]).length;
+  const practiceWrong = round.filter((r, i) => !r.mistake && !r.probe && !results[i]).length;
+  const probes = round.filter((r) => r.probe);
+  const probesRight = probes.filter((r) => results[round.indexOf(r)]).length;
   const days = (gap: number) => Math.round(gap / (24 * 60 * 60 * 1000));
   return (
     <section className={styles.summary}>
@@ -232,6 +247,12 @@ function Summary({ round, results, onAgain }: { round: RoundItem[]; results: boo
           <li>
             {practiceWrong === 1 ? 'One practice item' : `${practiceWrong} practice items`} went wrong, so{' '}
             {practiceWrong === 1 ? 'it counts' : 'they count'} as mistakes now and come back in {days(FIRST_GAP)} days.
+          </li>
+        )}
+        {probes.length > 0 && (
+          <li>
+            You got {probesRight} of {probes.length} looking-ahead {probes.length === 1 ? 'question' : 'questions'} right.
+            They count toward your score for {probes.length === 1 ? 'that unit' : 'those units'}, but they don’t come back as mistakes.
           </li>
         )}
       </ul>

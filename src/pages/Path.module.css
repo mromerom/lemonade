@@ -463,3 +463,94 @@
 .dueLater {
   color: var(--muted);
 }
+
+/* Starting point and the recommended order */
+.startLine {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.linkBtn {
+  font: inherit;
+  color: var(--text);
+  background: none;
+  border: 0;
+  padding: 0;
+  text-decoration: underline;
+  text-decoration-color: var(--accent-strong);
+  text-underline-offset: 3px;
+}
+.unitsHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.lock {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+.lockBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.lockCount {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+.infoBtn {
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  border: 1px solid var(--muted);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  font-style: italic;
+  font-family: var(--font-read);
+}
+.infoBtn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.lockInfo {
+  position: absolute;
+  z-index: 5;
+  right: 0;
+  top: calc(100% + 0.4rem);
+  width: min(420px, calc(100vw - 2rem));
+  padding: 0.9rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.15);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.lockInfo p {
+  margin: 0 0 0.5rem;
+}
+.unitName {
+  display: flex;
+  flex-direction: column;
+}
+.visTag {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+.hiddenNote {
+  font-size: 0.85rem;
+  color: var(--muted);
+  padding: 0.4rem 0.25rem;
+}

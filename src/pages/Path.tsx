@@ -5,8 +5,12 @@ import Cited from '../components/Cited';
 import PathProgress, { UnitProgressBar } from '../components/PathProgress';
 import TestingBar, { TestButton } from '../components/TestingBar';
 import { curriculum, LEVELS, type Level, type Unit } from '../content/curriculum';
+import Placement from '../components/Placement';
 import {
   alternatives,
+  isVisible,
+  orderVisibility,
+  PLACEMENTS,
   checkpoints,
   currentUnit,
   isReached,
@@ -51,6 +55,10 @@ export default function Path() {
     });
   };
   const reached = [...checkpoints(state)];
+  const path = pathState(state);
+  const [placing, setPlacing] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
+  const hiddenAt = (l: Level) => curriculum.units.filter((u) => u.level === l && !isVisible(u, state)).length;
 
   return (
     <div className={styles.page}>
@@ -80,6 +88,23 @@ export default function Path() {
           Where you are
         </h2>
         <PathProgress />
+        <p className={styles.startLine}>
+          {path.placement ? (
+            <>
+              Starting point: {PLACEMENTS.find((p) => p.id === path.placement)?.label}.{' '}
+            </>
+          ) : null}
+          <button type="button" className={styles.linkBtn} onClick={() => setPlacing(true)}>
+            {path.placement ? 'Change' : 'Tell us where you’re starting'}
+          </button>
+        </p>
+        <Placement
+          open={placing || (!!state.onboarded && !path.placement && !dismissed)}
+          onClose={() => {
+            setPlacing(false);
+            setDismissed(true);
+          }}
+        />
         <details className={styles.disclosure}>
           <summary>About levels and checkpoints</summary>
           <p>
@@ -124,9 +149,12 @@ export default function Path() {
       <ReviewSection />
 
       <section aria-labelledby="units-title">
-        <h2 id="units-title" className={styles.h2}>
-          All units
-        </h2>
+        <div className={styles.unitsHead}>
+          <h2 id="units-title" className={styles.h2}>
+            All units
+          </h2>
+          <OrderLock />
+        </div>
         <div className={styles.levels} role="group" aria-label="Level">
           {LEVELS.map((l) => (
             <button
@@ -136,7 +164,8 @@ export default function Path() {
               aria-pressed={shownLevel === l}
               onClick={() => {
                 setLevel(l);
-                setParams({}, { replace: true });
+                const first = curriculum.units.find((u) => u.level === l && isVisible(u, state));
+                setParams(first ? { unit: first.id } : {}, { replace: true });
               }}
             >
               <span className={styles.levelCode}>{l}</span>
@@ -147,7 +176,7 @@ export default function Path() {
         <div className={styles.browser}>
           <ol className={styles.unitList} aria-label={`${shownLevel} units`}>
             {curriculum.units
-              .filter((u) => u.level === shownLevel)
+              .filter((u) => u.level === shownLevel && (isVisible(u, state) || u === selected))
               .map((u) => (
                 <li key={u.id}>
                   <button
@@ -157,15 +186,24 @@ export default function Path() {
                     onClick={() => select(u)}
                   >
                     <StatusIcon unit={u} />
-                    <span><Mixed text={u.title} /></span>
+                    <span className={styles.unitName}>
+                      <Mixed text={u.title} />
+                      <VisibilityTag unit={u} />
+                    </span>
                   </button>
                 </li>
               ))}
+            {hiddenAt(shownLevel) > 0 && (
+              <li className={styles.hiddenNote}>
+                <span aria-hidden="true">🔒 </span>
+                {hiddenAt(shownLevel)} more {hiddenAt(shownLevel) === 1 ? 'unit' : 'units'} hidden by the recommended order
+              </li>
+            )}
           </ol>
           {selected.level === shownLevel ? (
             <UnitDetail unit={selected} />
           ) : (
-            <p className={styles.pick}>Choose a unit to see its lessons.</p>
+            <p className={styles.pick}>No units open at this level yet. Turn off the recommended order to see them.</p>
           )}
         </div>
       </section>
@@ -317,6 +355,64 @@ function ReviewSection() {
         <p className={styles.pick}>No mistakes yet. When you get something wrong in a reading or an exercise, it shows up here.</p>
       )}
     </section>
+  );
+}
+
+/** Why a unit is showing when the recommended order would otherwise hide it. */
+function VisibilityTag({ unit }: { unit: Unit }) {
+  const { state } = useLearner();
+  if (isReached(unit, state)) return null;
+  const v = orderVisibility(unit, state);
+  const label =
+    v === 'claimed'
+      ? 'you’ve touched on it'
+      : v === 'earned'
+        ? 'you scored 70%+'
+        : v === 'hidden'
+          ? 'ahead of the recommended order'
+          : null;
+  return label ? <span className={styles.visTag}>{label}</span> : null;
+}
+
+/** The recommended order: on hides units the learner isn't ready for; off shows all of them. */
+function OrderLock() {
+  const { state, dispatch } = useLearner();
+  const [info, setInfo] = useState(false);
+  const unlocked = !!pathState(state).unlocked;
+  const hidden = curriculum.units.filter((u) => orderVisibility(u, state) === 'hidden').length;
+  return (
+    <div className={styles.lock}>
+      <button
+        type="button"
+        className={`btn ${styles.lockBtn}`}
+        aria-pressed={!unlocked}
+        onClick={() => dispatch({ type: 'setUnlocked', unlocked: !unlocked })}
+      >
+        <span aria-hidden="true">{unlocked ? '🔓' : '🔒'}</span>
+        {unlocked ? 'Recommended order: off' : 'Recommended order: on'}
+        {!unlocked && hidden > 0 && <span className={styles.lockCount}>{hidden} hidden</span>}
+      </button>
+      <button
+        type="button"
+        className={styles.infoBtn}
+        aria-expanded={info}
+        aria-controls="lock-info"
+        aria-label="About the recommended order"
+        onClick={() => setInfo((i) => !i)}
+      >
+        i
+      </button>
+      {info && (
+        <div id="lock-info" role="note" className={styles.lockInfo}>
+          <p>
+            <Cited text={curriculum.lock} />
+          </p>
+          <button type="button" className="btn btn-quiet" onClick={() => setInfo(false)}>
+            Close
+          </button>
+        </div>
+      )}
+    </div>
   );
 }
 

@@ -18,6 +18,7 @@ import {
   type ProofreadResult,
   type Token,
 } from '../lib/proofread';
+import { unitsForArea } from '../lib/review';
 import { useLearner } from '../store/learnerStore';
 import styles from './Proofread.module.css';
 
@@ -39,6 +40,8 @@ export default function Proofread() {
   function record(result: ProofreadResult) {
     setResults((r) => [...r, result]);
     if (resolves(result.verdict)) dispatch({ type: 'resolveProofread', id: round[index].id });
+    const units = unitsForArea(round[index].area);
+    if (units.length) dispatch({ type: 'unitAnswers', answers: units.map((u) => ({ unit: u.id, correct: resolves(result.verdict) })) });
   }
 
   function again() {

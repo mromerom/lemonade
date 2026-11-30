@@ -27,6 +27,8 @@ export interface Topic {
 
 export interface Curriculum {
   intro: string;
+  /** What the recommended order (the lock) is based on */
+  lock: string;
   units: Unit[];
   topics: Topic[];
   /** key → APA reference */
@@ -47,8 +49,8 @@ function parsePractice(item: string): Practice | string {
 }
 
 export function parseCurriculum(source: string): Curriculum {
-  const out: Curriculum = { intro: '', units: [], topics: [], sources: {}, errors: [] };
-  type Section = { kind: 'unit'; unit: Unit } | { kind: 'topic'; topic: Topic } | { kind: 'source'; key: string } | { kind: 'intro' };
+  const out: Curriculum = { intro: '', lock: '', units: [], topics: [], sources: {}, errors: [] };
+  type Section = { kind: 'unit'; unit: Unit } | { kind: 'topic'; topic: Topic } | { kind: 'source'; key: string } | { kind: 'intro' | 'lock' };
   let section: Section | null = null;
 
   source.split('\n').forEach((raw, i) => {
@@ -68,8 +70,8 @@ export function parseCurriculum(source: string): Curriculum {
       } else section = { kind: 'source', key: head[2] };
       return;
     }
-    if (line === '## intro') {
-      section = { kind: 'intro' };
+    if (line === '## intro' || line === '## lock') {
+      section = { kind: line === '## intro' ? 'intro' : 'lock' };
       return;
     }
     const s = section as Section | null;
@@ -81,9 +83,9 @@ export function parseCurriculum(source: string): Curriculum {
     const field = /^([a-z]+):\s*(.*)$/.exec(line);
     if (!field) return out.errors.push({ line: n, message: `Can't read "${line}"` }) && undefined;
     const [, name, value] = field;
-    if (s.kind === 'intro') {
-      if (name === 'text') out.intro = value;
-      else out.errors.push({ line: n, message: `Unknown intro field "${name}"` });
+    if (s.kind !== 'unit' && s.kind !== 'topic') {
+      if (name === 'text') out[s.kind] = value;
+      else out.errors.push({ line: n, message: `Unknown ${s.kind} field "${name}"` });
       return;
     }
     if (s.kind === 'topic') {

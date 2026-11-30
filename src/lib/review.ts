@@ -3,7 +3,7 @@ import { proofreadSeeds } from '../content/exercises';
 import { texts } from '../data/texts';
 import type { LearnerState, ReviewAttempt, Target, Text } from '../types';
 import { gradeTarget, isCorrectOption, targetLabel } from './gradeTarget';
-import { isReached } from './path';
+import { alternatives, currentUnit, isReached, pathState } from './path';
 import type { ProofreadItem } from './proofread';
 import { isCorrectCheck } from './readingCheck';
 import { readingQuestions } from './textWords';
@@ -253,6 +253,35 @@ export interface RoundItem {
   /** A mistake coming back (logged), or practice from the same units */
   mistake?: Mistake;
   unit?: Unit;
+  /** A look ahead: a unit the learner said they've touched on, or one coming up. Not logged as a mistake. */
+  probe?: boolean;
+}
+
+/** Probe items per round */
+const PROBES = 2;
+
+/** Units to probe: ones the learner says they've touched on but hasn't reached, then the ones coming up next. */
+function probeUnits(state: LearnerState): Unit[] {
+  const claimed = (pathState(state).claimed ?? []).map((id) => unitById(id)).filter((u): u is Unit => !!u);
+  const current = currentUnit(state);
+  return [...claimed, ...(current ? [current] : []), ...alternatives(state)].filter(
+    (u, i, list) => !isReached(u, state) && list.indexOf(u) === i,
+  );
+}
+
+/** Exercises from a unit, from any reading (read or not) and from Proofread. */
+function probeFor(unit: Unit): Exercise[] {
+  const out: Exercise[] = [];
+  for (const text of texts) {
+    for (const target of text.targets) {
+      if (unitsForTarget(target).includes(unit)) out.push({ kind: 'recall', id: `t:${text.id}:${target.id}`, text, target });
+    }
+  }
+  for (const seed of proofreadSeeds) {
+    const id = `p:${seed.id}`;
+    if (unitsForArea(seed.area).includes(unit)) out.push({ kind: 'proofread', id, item: { ...seed, id } });
+  }
+  return out;
 }
 
 /** Exercises from a unit that aren't mistakes: words and forms from finished readings, and Proofread sentences. */
@@ -277,8 +306,22 @@ function practiceFor(unit: Unit, state: LearnerState): Exercise[] {
  * learner has finished (Back to Basics). Kinds alternate where they can.
  */
 export function squeezeRound(state: LearnerState, size = 8, now = Date.now()): RoundItem[] {
-  const round: RoundItem[] = dueMistakes(state, now)
-    .slice(0, size)
+  // Room for a look ahead, unless there are more mistakes due than that leaves.
+  const probes: RoundItem[] = [];
+  const probeUsed = new Set<string>();
+  for (const unit of probeUnits(state)) {
+    if (probes.length >= PROBES) break;
+    const next = probeFor(unit).find((e) => !probeUsed.has(e.id));
+    if (next) {
+      probeUsed.add(next.id);
+      probes.push({ exercise: next, unit, probe: true });
+    }
+  }
+  const due = dueMistakes(state, now);
+  const keep = Math.max(0, Math.min(probes.length, size - due.length));
+  const main = size - keep;
+  const round: RoundItem[] = due
+    .slice(0, main)
     .map((m) => ({ exercise: m.exercise, mistake: m, unit: m.units[0] }));
   const used = new Set(round.map((r) => r.exercise.id));
   const all = mistakes(state);
@@ -290,17 +333,22 @@ export function squeezeRound(state: LearnerState, size = 8, now = Date.now()): R
     ...curriculum.units.filter((u) => isReached(u, state)),
   ].filter((u, i, list) => list.indexOf(u) === i);
 
+  for (const id of probeUsed) used.add(id);
   const pools = units.map((unit) => ({ unit, items: practiceFor(unit, state).filter((e) => !used.has(e.id)) }));
   // Take one from each unit in turn, so practice is spread out.
-  while (round.length < size && pools.some((p) => p.items.length)) {
+  while (round.length < main && pools.some((p) => p.items.length)) {
     for (const pool of pools) {
-      if (round.length >= size) break;
+      if (round.length >= main) break;
       const next = pool.items.shift();
       if (!next || used.has(next.id)) continue;
       used.add(next.id);
       round.push({ exercise: next, unit: pool.unit });
     }
   }
+  // The look ahead goes in the middle and at the end, not first.
+  const extra = probes.slice(0, size - round.length);
+  if (extra[0]) round.splice(Math.ceil(round.length / 2), 0, extra[0]);
+  if (extra[1]) round.push(extra[1]);
   return round;
 }
 

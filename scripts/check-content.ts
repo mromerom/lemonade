@@ -158,7 +158,7 @@ for (const text of texts) {
   const cur = parseCurriculum(readFileSync(new URL('../src/content/curriculum.txt', import.meta.url), 'utf8'));
   for (const e of cur.errors) errors.push(`${file}:${e.line}  ${e.message}`);
   const unitIds = new Set<string>();
-  const cited = new Set(citations(cur.intro));
+  const cited = new Set([...citations(cur.intro), ...citations(cur.lock)]);
   const areas = new Set(proofreadSeeds.map((p) => p.area).filter(Boolean));
   cur.units.forEach((u, i) => {
     if (unitIds.has(u.id)) errors.push(`${file}  unit "${u.id}" appears twice`);

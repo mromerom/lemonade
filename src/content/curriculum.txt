@@ -27,6 +27,9 @@
 ## intro
 text: The path follows the levels of the Common European Framework as the Plan Curricular del Instituto Cervantes sets them out for Spanish {cervantes2006}, with a few changes where research on English speakers, or Castilian usage, suggests a different order. Each step says why it's there. You choose what the readings are about: having a real say in what you learn supports the kind of motivation that lasts {ryan2000}. Each topic has versions at different levels, so the subjects you care about don't have to wait for the grammar, and each version keeps the unknown words few, because a text is far easier to follow when nearly all of its words are familiar {nation2006}.
 
+## lock
+text: The recommended order shows a unit once the units it builds on are done. It follows the Plan Curricular del Instituto Cervantes {cervantes2006}, and research finding that instruction works best when it targets the next step a learner is ready for, because stages can't be skipped {pienemann1998}. It's a recommendation, not the only order that works: the Plan Curricular is built on expert judgement rather than on data from learners. Turn it off to see every unit. Turning it back on hides the units you aren't ready for yet, except *ser* and *estar*, which stay open, units you said you've touched on, and units where you've scored 70% or more over at least 10 answers. Your progress is kept either way.
+
 # ---------- The path ----------
 
 ## unit a1-present
@@ -191,6 +194,9 @@ Montrul, S., Foote, R., & Perpiñán, S. (2008). Gender agreement in adult secon
 
 ## source nation2006
 Nation, I. S. P. (2006). How large a vocabulary is needed for reading and listening? The Canadian Modern Language Review, 63(1), 59–82.
+
+## source pienemann1998
+Pienemann, M. (1998). Language processing and second language development: Processability theory. John Benjamins.
 
 ## source ryan2000
 Ryan, R. M., & Deci, E. L. (2000). Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being. American Psychologist, 55(1), 68–78.

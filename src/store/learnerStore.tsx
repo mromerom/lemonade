@@ -5,6 +5,7 @@ import type {
   LessonProgress,
   LessonStage,
   PathState,
+  Placement,
   ReadingCheck,
   ReviewItem,
   KeyWord,
@@ -150,6 +151,10 @@ type Action =
   | { type: 'toggleTopic'; id: string }
   | { type: 'reviewAttempt'; id: string; correct: boolean; isMistake: boolean }
   | { type: 'setOnboarded'; done: boolean }
+  | { type: 'setPlacement'; placement: Placement; checkpoints: string[]; claimed: string[] }
+  | { type: 'setUnlocked'; unlocked: boolean }
+  /** Answers tied to units, counted for "keep it unlocked" */
+  | { type: 'unitAnswers'; answers: { unit: string; correct: boolean }[] }
   | { type: 'setCurrentUnit'; id?: string }
   /** Placeholder for the mastery assessment: testing tools set these */
   | { type: 'setCheckpoints'; ids?: string[] }
@@ -362,7 +367,23 @@ function reducer(state: LearnerState, action: Action): LearnerState {
       const log = { ...review.log, [action.id]: [...(review.log[action.id] ?? []), { at: now, correct: action.correct }] };
       // A practice item that went wrong becomes a mistake, due in a few days.
       const extra = !action.isMistake && !action.correct ? { ...review.extra, [action.id]: now } : review.extra;
-      return { ...state, review: { log: action.isMistake ? log : review.log, extra } };
+      return { ...state, review: { ...review, log: action.isMistake ? log : review.log, extra } };
+    }
+    case 'setPlacement':
+      return {
+        ...state,
+        path: { ...emptyPath(state), placement: action.placement, checkpoints: action.checkpoints, claimed: action.claimed, current: undefined },
+      };
+    case 'setUnlocked':
+      return { ...state, path: { ...emptyPath(state), unlocked: action.unlocked } };
+    case 'unitAnswers': {
+      const review = state.review ?? { log: {}, extra: {} };
+      const counts = { ...review.unitAnswers };
+      for (const a of action.answers) {
+        const c = counts[a.unit] ?? { correct: 0, total: 0 };
+        counts[a.unit] = { correct: c.correct + (a.correct ? 1 : 0), total: c.total + 1 };
+      }
+      return { ...state, review: { ...review, unitAnswers: counts } };
     }
     case 'setOnboarded':
       return { ...state, onboarded: action.done };

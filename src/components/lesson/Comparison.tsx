@@ -32,6 +32,7 @@ import { targetTerm } from '../../lib/wordBank';
 import TargetPrompt from './TargetPrompt';
 import shared from './shared.module.css';
 import styles from './Comparison.module.css';
+import { unitsForTarget } from '../../lib/review';
 
 interface Props {
   text: Text;
@@ -182,6 +183,11 @@ export default function Comparison({ text, lesson }: Props) {
         .filter((r) => r.grade.verdict !== 'correct')
         .map((r) => targetTerm(r.t))
         .filter((k): k is string => Boolean(k)),
+    });
+    // Recall answers count toward the units they belong to.
+    dispatch({
+      type: 'unitAnswers',
+      answers: rows.flatMap((r) => unitsForTarget(r.t).map((u) => ({ unit: u.id, correct: r.grade.verdict === 'correct' }))),
     });
   }
 

@@ -387,6 +387,8 @@ export interface ReviewState {
   log: Record<string, ReviewAttempt[]>;
   /** Practice items that went wrong in The Squeeze: they become mistakes too. Id -> when */
   extra: Record<string, number>;
+  /** Unit id -> answers tied to that unit, in readings and exercises */
+  unitAnswers?: Record<string, { correct: number; total: number }>;
 }
 
 /** The learner's place on the path. */
@@ -402,4 +404,12 @@ export interface PathState {
    * Undefined means "use the demo learner's checkpoints".
    */
   checkpoints?: string[];
+  /** How the learner described their Spanish on first visit; undefined: not asked yet */
+  placement?: Placement;
+  /** Units the learner says they've touched on: shown even when locked, and probed in The Squeeze */
+  claimed?: string[];
+  /** The learner turned off the recommended order: every unit is shown */
+  unlocked?: boolean;
 }
+
+export type Placement = 'scratch' | 'some' | 'basic' | 'early' | 'advanced';

@@ -3,7 +3,7 @@ import { curriculum, LEVELS, type Level, type Practice, type Unit } from '../con
 export { LEVELS };
 import { proofreadSeeds } from '../content/exercises';
 import { texts } from '../data/texts';
-import type { LearnerState, PathState, Text } from '../types';
+import type { LearnerState, PathState, Placement, Text } from '../types';
 
 export interface PracticeItem {
   practice: Practice;
@@ -100,6 +100,74 @@ export function unitPractice(unit: Unit, state: LearnerState): PracticeItem[] {
   return items.map((item, i) => ({ item, i })).sort((a, b) => rank(a.item) - rank(b.item) || a.i - b.i).map((x) => x.item);
 }
 
+// ---------- Starting point and the recommended order ----------
+
+export const PLACEMENTS: { id: Placement; label: string; about: string; reached: (u: Unit) => boolean }[] = [
+  { id: 'scratch', label: 'Starting from scratch', about: 'You’ve never studied Spanish.', reached: () => false },
+  {
+    id: 'some',
+    label: 'Some experience, but I don’t remember much',
+    about: 'Every A1 unit opens, so you can start with what feels shakiest.',
+    reached: () => false,
+  },
+  {
+    id: 'basic',
+    label: 'Basic',
+    about: 'You can talk about yourself in the present: who you are, what you like.',
+    reached: (u) => u.level === 'A1',
+  },
+  {
+    id: 'early',
+    label: 'Early intermediate',
+    about: 'You can make plans and tell what happened, with some mistakes.',
+    reached: (u) => u.level === 'A1' || ['a2-future-ir', 'a2-preterite'].includes(u.id),
+  },
+  {
+    id: 'advanced',
+    label: 'Advanced intermediate',
+    about: 'You’re comfortable with the past tenses and want to join ideas and use the subjunctive.',
+    reached: (u) => u.level === 'A1' || u.level === 'A2',
+  },
+];
+
+/** Shown whatever the order says: a sticking point at every level. */
+export const ALWAYS_OPEN = ['a1-serestar'];
+/** Answers needed, all tied to the unit, before a score can keep it open */
+export const EARN_MIN_ANSWERS = 10;
+export const EARN_SHARE = 0.7;
+
+export function unitScore(unit: Unit, state: LearnerState): { correct: number; total: number } {
+  return state.review?.unitAnswers?.[unit.id] ?? { correct: 0, total: 0 };
+}
+
+/** Scored 70% or more over at least 10 answers tied to the unit: it stays open when the order is back on. */
+export function isEarned(unit: Unit, state: LearnerState): boolean {
+  const { correct, total } = unitScore(unit, state);
+  return total >= EARN_MIN_ANSWERS && correct / total >= EARN_SHARE;
+}
+
+export type Visibility = 'open' | 'claimed' | 'earned' | 'always' | 'hidden';
+
+/** Why a unit is shown (or not) under the recommended order. */
+export function orderVisibility(unit: Unit, state: LearnerState): Visibility {
+  const path = pathState(state);
+  if (isReached(unit, state)) return 'open';
+  if (ALWAYS_OPEN.includes(unit.id)) return 'always';
+  if (path.claimed?.includes(unit.id)) return 'claimed';
+  if (isEarned(unit, state)) return 'earned';
+  if (path.placement === 'some' && unit.level === 'A1') return 'open';
+  const done = (id: string) => {
+    const u = curriculum.units.find((x) => x.id === id);
+    return !u || isReached(u, state) || !!path.claimed?.includes(id) || isEarned(u, state);
+  };
+  return unit.requires.every(done) ? 'open' : 'hidden';
+}
+
+/** Shown on the page: everything when unlocked, otherwise what the recommended order allows. */
+export function isVisible(unit: Unit, state: LearnerState): boolean {
+  return !!pathState(state).unlocked || orderVisibility(unit, state) !== 'hidden';
+}
+
 /** Lessons done in a unit, out of all its lessons. */
 export function unitProgress(unit: Unit, state: LearnerState): { done: number; total: number } {
   const items = unitPractice(unit, state);
@@ -109,8 +177,8 @@ export function unitProgress(unit: Unit, state: LearnerState): { done: number; t
 /** The unit being worked on: the one the learner chose, or the first without its checkpoint. */
 export function currentUnit(state: LearnerState): Unit | undefined {
   const chosen = curriculum.units.find((u) => u.id === pathState(state).current);
-  if (chosen && !isReached(chosen, state)) return chosen;
-  return curriculum.units.find((u) => !isReached(u, state));
+  if (chosen && !isReached(chosen, state) && isVisible(chosen, state)) return chosen;
+  return curriculum.units.find((u) => !isReached(u, state) && isVisible(u, state));
 }
 
 function ready(unit: Unit, state: LearnerState): boolean {
@@ -121,7 +189,7 @@ function ready(unit: Unit, state: LearnerState): boolean {
 export function alternatives(state: LearnerState, limit = 2): Unit[] {
   const current = currentUnit(state);
   return curriculum.units
-    .filter((u) => u !== current && !isReached(u, state) && ready(u, state))
+    .filter((u) => u !== current && !isReached(u, state) && isVisible(u, state) && ready(u, state))
     .slice(0, limit);
 }
 
