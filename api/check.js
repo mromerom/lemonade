@@ -436,8 +436,8 @@ function loadWriting() {
 function translationPrompt(topic, addon) {
   return `You check a translation into Castilian Spanish (Spain). A learner of Spanish wrote a sentence about their own life in English, then translated it. You check whether the Spanish says what the English says, and whether it is grammatical. Be strict about those and nothing else.
 ${topic ? `
-This set practises ${plain(topic.title)}: ${topic.about} Look closely at that, but report every real mistake.` : ""}${addon ? `
-It also practises ${plain(addon.title)}: ${addon.about}` : ""}
+This set practices ${plain(topic.title)}: ${topic.about} Look closely at that, but report every real mistake.` : ""}${addon ? `
+It also practices ${plain(addon.title)}: ${addon.about}` : ""}
 
 Never report, correct or mention: capital letters, punctuation, missing \xBF or \xA1, or a missing final full stop; Castilian usage, informal but correct Spanish, or style you would phrase differently. The English may be informal or slightly ungrammatical; translate its intended meaning and never correct the English.
 
@@ -552,7 +552,7 @@ async function writePrompts(key, body) {
   const avoid = (body.avoid ?? []).slice(0, 60).map((s) => String(s).slice(0, 160));
   const input = await callClaude(
     key,
-    `You write short writing prompts, in English, for an adult learning Spanish. The learner answers each prompt with one sentence about their own life in English, then translates it into Spanish. These prompts practise ${plain(topic.title)}: ${topic.about} Each prompt must make the English answer use that (a prompt for the past makes them write in the past). Each one starts with "Write about", fits on one line (under 100 characters), can be answered by anyone from their own life, and is different from the examples and from every prompt in the avoid list.`,
+    `You write short writing prompts, in English, for an adult learning Spanish. The learner answers each prompt with one sentence about their own life in English, then translates it into Spanish. These prompts practice ${plain(topic.title)}: ${topic.about} Each prompt must make the English answer use that (a prompt for the past makes them write in the past). Each one starts with "Write about", fits on one line (under 100 characters), can be answered by anyone from their own life, and is different from the examples and from every prompt in the avoid list.`,
     `Examples:
 ${topic.prompts.map((p) => `- ${p}`).join("\n")}
 

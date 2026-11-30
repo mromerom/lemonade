@@ -99,8 +99,8 @@ export default function Exercises() {
             {due.length
               ? `${due.length} ${due.length === 1 ? 'mistake' : 'mistakes'} to try again`
               : waiting.length
-                ? `No mistakes due yet; the next is back ${whenLabel(waiting[0].dueAt)}. You can still practise.`
-                : 'No mistakes to review yet. You can still practise.'}
+                ? `No mistakes due yet; the next is back ${whenLabel(waiting[0].dueAt)}. You can still practice.`
+                : 'No mistakes to review yet. You can still practice.'}
           </p>
           <div className={styles.actions}>
             <Link to="/exercises/squeeze" className="btn btn-primary">

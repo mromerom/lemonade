@@ -165,7 +165,7 @@ export default function Path() {
 
       <ReviewSection />
 
-      <section aria-labelledby="units-title">
+      <section aria-labelledby="units-title" className={styles.divided}>
         <div className={styles.unitsHead}>
           <h2 id="units-title" className={styles.h2}>
             All units
@@ -204,7 +204,9 @@ export default function Path() {
                   >
                     <StatusIcon unit={u} />
                     <span className={styles.unitName}>
-                      <Mixed text={u.title} />
+                      <span>
+                        <Mixed text={u.title} />
+                      </span>
                       <VisibilityTag unit={u} />
                     </span>
                   </button>
@@ -225,7 +227,7 @@ export default function Path() {
         </div>
       </section>
 
-      <section aria-labelledby="basics-title">
+      <section aria-labelledby="basics-title" className={styles.divided}>
         <h2 id="basics-title" className={styles.h2}>
           Back to Basics
         </h2>
@@ -322,19 +324,29 @@ function ReviewSection() {
   }
 
   return (
-    <section id="review" ref={ref} aria-labelledby="review-title" className={styles.review}>
-      <div className={styles.reviewHead}>
-        <h2 id="review-title" className={styles.h2}>
-          To review
-        </h2>
-        <Link to="/exercises/squeeze" className={`btn ${due.length ? 'btn-primary' : ''}`}>
-          {due.length ? `Start The Squeeze (${due.length} due)` : 'Practise in The Squeeze'}
-        </Link>
-      </div>
-      <p className={styles.hint}>
-        Your mistakes come back in The Squeeze three days after you make them, even the ones you fixed on a second try,
-        so you can check they’ve stuck. Get one right twice in a row there and it’s done.
+    <section id="review" ref={ref} aria-labelledby="review-title" className={`${styles.card} ${styles.review}`}>
+      <h2 id="review-title" className={styles.h2}>
+        The Squeeze
+      </h2>
+      <p className={styles.squeezeLead}>
+        A mixed round of eight exercises. Your mistakes come back three days after you make them, even the ones you
+        fixed on a second try, so you can check they’ve stuck. Get one right twice in a row and it’s done. The rest of
+        the round is practice from the same units, plus a look ahead.
       </p>
+      <div className={styles.squeezeStart}>
+        <Link to="/exercises/squeeze" className="btn btn-primary">
+          Start a round
+        </Link>
+        <span className={styles.squeezeStatus}>
+          {due.length
+            ? `${due.length} ${due.length === 1 ? 'mistake' : 'mistakes'} due now`
+            : waiting.length
+              ? `No mistakes due; the next is back ${whenLabel(waiting[0].dueAt)}`
+              : 'No mistakes yet'}
+          {due.length > 0 && waiting.length > 0 ? ` · ${waiting.length} more coming back later` : ''}
+        </span>
+      </div>
+      {all.length > 0 && <h3 className={styles.comingBack}>Your mistakes, and when they come back</h3>}
       {all.length ? (
         <div className={styles.reviewGroups}>
           {[...groups.values()].map((g) => (

@@ -129,7 +129,7 @@ export interface Suggestion {
 
 /**
  * Three things to try next when a set had no mistakes: topics and add-ons
- * this learner hasn't practised yet (or least), main topics first.
+ * this learner hasn't practiced yet (or least), main topics first.
  */
 export function suggestNext(state: LearnerState, done: WritingSet): Suggestion[] {
   const sets = state.writing?.sets.filter((s) => s.stage === 'done') ?? [];

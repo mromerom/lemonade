@@ -94,7 +94,7 @@ export type Person = 'yo' | 'tú' | 'él/ella' | 'nosotros' | 'ellos/ellas';
 
 interface TargetBase {
   id: string;
-  /** Curriculum unit this target practises; otherwise worked out from the tense */
+  /** Curriculum unit this target practices; otherwise worked out from the tense */
   unit?: string;
   /** Before reading: multiple choice, no feedback */
   pre: {

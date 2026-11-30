@@ -6,7 +6,7 @@
 #   ## topic <id>           a main topic
 #   title: ...              shown in the topic picker; put Spanish between
 #                           asterisks (*Ser* vs *estar*) to show it in italics
-#   about: ...              one line on what it practises
+#   about: ...              one line on what it practices
 #   - Write about ...       one prompt per line, in English
 #
 #   ## addon <id>           a small extra, added to every prompt of a set

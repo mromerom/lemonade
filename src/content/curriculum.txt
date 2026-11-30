@@ -11,7 +11,7 @@
 # In titles, abouts and whys, put Spanish between asterisks: Plans with *ir a*.
 # It's shown in italics and marked as Spanish for screen readers.
 #   requires: a, b          units that should come first (optional)
-#   practice: ...           where to practise it, separated by |
+#   practice: ...           where to practice it, separated by |
 #                             reading <text id>
 #                             writing topic=<id>  /  writing addon=<id>
 #                             proofread <area>

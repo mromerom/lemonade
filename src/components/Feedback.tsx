@@ -48,7 +48,7 @@ export function IssueList({ issues }: { issues: AnswerIssue[] }) {
   );
 }
 
-/** Up to three things to work on, with examples and a link to practise each. */
+/** Up to three things to work on, with examples and a link to practice each. */
 export function FocusList({ focus }: { focus: Focus[] }) {
   return (
     <ul className={styles.focusList}>
@@ -66,7 +66,7 @@ export function FocusList({ focus }: { focus: Focus[] }) {
             )}
             {link && (
               <Link to={link} className={styles.practice}>
-                Practise this →
+                Practice this →
               </Link>
             )}
           </li>

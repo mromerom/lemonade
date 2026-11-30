@@ -6,7 +6,7 @@ import { textTerms, wordStatus } from './textWords';
 
 /**
  * What to work on next, from the mistakes in one lesson: at most three areas,
- * the most frequent first, each with a link to an exercise that practises it.
+ * the most frequent first, each with a link to an exercise that practices it.
  */
 
 export type FocusArea =
@@ -67,7 +67,7 @@ export function areaFor(category: string | undefined): FocusArea | undefined {
 }
 
 /**
- * Where to practise each area: a writing topic, a writing add-on, or
+ * Where to practice each area: a writing topic, a writing add-on, or
  * Proofread. Areas without one (meaning, new words) aren't linked.
  */
 export const PRACTICE: Partial<Record<FocusArea, { topic?: string; addon?: string; proofread?: boolean }>> = {
@@ -83,7 +83,7 @@ export const PRACTICE: Partial<Record<FocusArea, { topic?: string; addon?: strin
   sentences: { proofread: true },
 };
 
-/** A link to practise an area, or null. */
+/** A link to practice an area, or null. */
 export function practiceLink(area: FocusArea): string | null {
   const p = PRACTICE[area];
   if (!p) return null;

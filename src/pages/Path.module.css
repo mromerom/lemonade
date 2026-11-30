@@ -648,3 +648,37 @@
   color: var(--muted);
   padding: 0.4rem 0.25rem;
 }
+
+/* The Squeeze */
+.squeezeLead {
+  margin: 0 0 1rem;
+  max-width: 640px;
+  line-height: 1.5;
+}
+.squeezeStart {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 1.1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.squeezeStatus {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.comingBack {
+  font-size: 1rem;
+  margin: 0 0 0.6rem;
+}
+.review .mistake {
+  background: var(--bg);
+}
+
+/* A divider and extra room before a section */
+.divided {
+  padding-top: 2.25rem;
+  margin-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
