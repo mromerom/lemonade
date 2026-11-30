@@ -10,7 +10,7 @@ const STEPS: { title: string; body: string[] }[] = [
   {
     title: 'Welcome to Lemonade',
     body: [
-      'Lemonade helps you learn a language through short readings, practice exercises, and making the most of your mistakes. That last part is where the name comes from: your mistakes are the lemons.',
+      'Lemonade helps you learn a language through short readings, practice exercises, and making the most of your mistakes.',
     ],
   },
   {
