@@ -91,18 +91,38 @@ export default function Library() {
         <Collapsible id="library" title="Library" summary={`${texts.length} readings · ${groups.length} topics`}>
           <div className={styles.topics}>
             {groups.map(({ topic, chosen, texts: versions }) => (
-              <section key={topic.id} aria-labelledby={`topic-${topic.id}`}>
-                <h2 id={`topic-${topic.id}`} className={styles.topicTitle}>
-                  {topic.title}
-                  {chosen && <span className={styles.chosen}>Your topic</span>}
-                </h2>
-                <p className={styles.topicAbout}>{topic.about}</p>
+              <details key={topic.id} className={styles.topic}>
+                <summary className={styles.topicSummary}>
+                  <span className={styles.topicChevron} aria-hidden="true">
+                    <svg viewBox="0 0 16 16" width="12" height="12">
+                      <path
+                        d="M6 3l5 5-5 5"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </span>
+                  <span className={styles.topicText}>
+                    <span className={styles.topicTitle}>
+                      {topic.title}
+                      {chosen && <span className={styles.chosen}>Your topic</span>}
+                    </span>
+                    <span className={styles.topicAbout}>{topic.about}</span>
+                  </span>
+                  <span className={styles.topicLevels}>
+                    {versions.length} {versions.length === 1 ? 'reading' : 'readings'} ·{' '}
+                    {versions.map((v) => v.level).join(', ')}
+                  </span>
+                </summary>
                 <ul className={styles.list}>
                   {versions.map((text) => (
                     <ReadingCard key={text.id} text={text} />
                   ))}
                 </ul>
-              </section>
+              </details>
             ))}
           </div>
         </Collapsible>
