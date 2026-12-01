@@ -15,7 +15,9 @@ export default function App() {
       <Route element={<Layout />}>
         <Route index element={<Library />} />
         <Route path="read/:textId" element={<Lesson />} />
-        <Route path="path" element={<Path />} />
+        <Route path="curriculum" element={<Path />} />
+        {/* The old address, for links from before the rename */}
+        <Route path="path" element={<Navigate to="/curriculum" replace />} />
         <Route path="words" element={<WordBank />} />
         <Route path="exercises" element={<Exercises />} />
         <Route path="exercises/write" element={<Writing />} />

@@ -64,7 +64,7 @@ export default function Library() {
             </>
           }
           actions={
-            <Link to="/path" className="btn">
+            <Link to="/curriculum" className="btn">
               Open curriculum
             </Link>
           }

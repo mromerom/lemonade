@@ -27,7 +27,7 @@ export default function Layout() {
           <span aria-hidden="true">lemoNade</span>
         </Link>
         <div className={styles.right}>
-          <NavLink to="/path" className={({ isActive }) => `${styles.nav} ${isActive ? styles.navActive : ''}`}>
+          <NavLink to="/curriculum" className={({ isActive }) => `${styles.nav} ${isActive ? styles.navActive : ''}`}>
             Curriculum
           </NavLink>
           <NavLink to="/exercises" className={({ isActive }) => `${styles.nav} ${isActive ? styles.navActive : ''}`}>

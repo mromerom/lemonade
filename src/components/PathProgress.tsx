@@ -43,7 +43,7 @@ export default function PathProgress({ compact = false }: { compact?: boolean })
             return (
               <li key={u.id} className={styles.dotCell}>
                 <Link
-                  to={`/path?unit=${u.id}`}
+                  to={`/curriculum?unit=${u.id}`}
                   className={`${styles.dot} ${done ? styles.done : ''} ${isCurrent ? styles.current : ''}`}
                   aria-label={label}
                   aria-current={isCurrent ? 'step' : undefined}
