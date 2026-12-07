@@ -182,6 +182,7 @@ const TENSE_LABEL: Partial<Record<VerbForm['tense'], string>> = {
   imperfect: 'imperfect (imperfecto)',
   'present perfect': 'present perfect (pretérito perfecto)',
   'present subjunctive': 'present subjunctive (subjuntivo)',
+  'imperfect subjunctive': 'imperfect subjunctive (imperfecto de subjuntivo)',
 };
 
 /** "yo · preterite (indefinido)" */

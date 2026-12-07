@@ -1,0 +1,82 @@
+---
+id: elena-coge-el-metro
+title: Elena coge el metro
+titleEn: Elena takes the metro
+level: A2
+topic: travel
+summary: Elena takes the metro into the centre of Madrid, and the siblings plan a trip to Toledo.
+narrator: Elena
+example: Elena compra => compro
+---
+
+# Travel, part 2 of 3 (A2): the metro, the train and renting a car. Present
+# tense, tener que, preferir (e → ie), and ir a for plans. Castilian usage:
+# coger el metro, el billete, el andén.
+# Format: see un-sabado-en-el-mercado (mercado.txt).
+
+## Historia
+
+Elena está en Madrid. Hoy quiere visitar el centro, pero el piso de Diego está lejos. Por eso [va a] coger el metro.
+> Elena is in Madrid. Today she wants to visit the centre, but Diego's flat is far away. That's why she's going to take the metro.
+Q: ¿Qué va a coger Elena?
+> What is Elena going to take?
+A: El metro.
+> The metro.
+accept: metro | va a coger el metro | el metro de madrid
+
+La estación de metro está [al lado de] casa. Elena compra una [tarjeta de transporte] en la máquina. Es fácil: solo [tiene que] elegir el billete y pagar.
+> The metro station is next to the house. Elena buys a travel card at the machine. It's easy: she only has to choose the ticket and pay.
+Q: ¿Dónde compra Elena la tarjeta?
+> Where does Elena buy the card?
+A: En la máquina.
+> At the machine.
+accept: la máquina | máquina | en una máquina | en la estación
+
+En el andén hay mucha gente. Elena coge la línea uno y baja en Sol, en el centro de la ciudad. El viaje dura veinte minutos.
+> There are a lot of people on the platform. Elena takes line one and gets off at Sol, in the city centre. The journey takes twenty minutes.
+Q: ¿En qué estación baja Elena?
+> At which station does Elena get off?
+A: En Sol.
+> At Sol.
+accept: sol | baja en sol | en la estación de sol
+
+El sábado, Elena y Diego [van a] ir a Toledo. Diego quiere alquilar un coche, pero Elena prefiere el tren. Al final, [van a] ir en tren: es más rápido y más barato.
+> On Saturday, Elena and Diego are going to go to Toledo. Diego wants to rent a car, but Elena prefers the train. In the end, they're going to go by train: it's faster and cheaper.
+Q: ¿Qué quiere alquilar Diego?
+> What does Diego want to rent?
+A: Un coche.
+> A car.
+accept: coche | un coche | alquilar un coche
+## Retelling
+
+Estoy en Madrid. Hoy quiero visitar el centro, pero el piso de Diego está lejos. Por eso [voy a] coger el metro.
+> I'm in Madrid. Today I want to visit the centre, but Diego's flat is far away. That's why I'm going to take the metro.
+Q: ¿Qué quiero visitar hoy?
+> What do I want to visit today?
+A: El centro.
+> The centre.
+accept: centro | el centro de madrid | el centro de la ciudad
+
+La estación de metro está [al lado de] casa. Compro una [tarjeta de transporte] en la máquina. Es fácil: solo [tengo que] elegir el billete y pagar.
+> The metro station is next to the house. I buy a travel card at the machine. It's easy: I only have to choose the ticket and pay.
+Q: ¿Dónde está la estación de metro?
+> Where is the metro station?
+A: Cerca de casa.
+> Near the house.
+accept: al lado de casa | al lado de tu casa | cerca de tu casa | cerca
+
+En el andén hay mucha gente. Cojo la línea uno y bajo en Sol, en el centro de la ciudad. El viaje dura veinte minutos.
+> There are a lot of people on the platform. I take line one and get off at Sol, in the city centre. The journey takes twenty minutes.
+Q: ¿Qué línea cojo?
+> Which line do I take?
+A: La línea uno.
+> Line one.
+accept: la uno | línea uno | la línea 1 | uno | 1
+
+El sábado, Diego y yo [vamos a] ir a Toledo. Diego quiere alquilar un coche, pero yo prefiero el tren. Al final, [vamos a] ir en tren: es más rápido y más barato.
+> On Saturday, Diego and I are going to go to Toledo. Diego wants to rent a car, but I prefer the train. In the end, we're going to go by train: it's faster and cheaper.
+Q: ¿Qué prefiero yo?
+> What do I prefer?
+A: El tren.
+> The train.
+accept: tren | ir en tren | prefieres el tren

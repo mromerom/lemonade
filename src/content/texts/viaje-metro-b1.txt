@@ -1,0 +1,75 @@
+---
+id: perdida-en-el-metro
+title: Perdida en el metro
+titleEn: Lost on the metro
+level: B1
+topic: travel
+summary: On her first day in Madrid, Elena takes the wrong train, and a stranger draws her a map.
+narrator: Elena
+example: Elena cogió => cogí
+---
+
+# Travel, part 2 of 3 (B1): the A2 metro story told in the past, when it
+# didn't go to plan. Indefinido and imperfecto, the pluscuamperfecto
+# ("había explicado"), darse cuenta de, reported orders with the imperfect
+# subjunctive ("le dijo que cambiara"), and a hypothetical at the end.
+# Format: see un-sabado-en-el-mercado (mercado.txt).
+
+## Historia
+
+El primer día en Madrid, Elena quiso visitar el centro sola. Diego le había explicado qué línea de metro tenía que coger, pero ella no le [prestó atención].
+> On her first day in Madrid, Elena wanted to visit the centre on her own. Diego had explained which metro line she had to take, but she didn't pay attention to him.
+Q: ¿Por qué tuvo problemas Elena después?
+> Why did Elena have problems later?
+A: Porque no escuchó bien las explicaciones de Diego.
+> Because she didn't listen properly to Diego's directions.
+
+En la estación compró una [tarjeta de transporte] y bajó al andén. Cogió el primer tren que llegó, sin mirar el número de la línea. Veinte minutos después, [se dio cuenta de] que iba en la [dirección contraria].
+> At the station she bought a travel card and went down to the platform. She took the first train that came, without looking at the line number. Twenty minutes later, she realised that she was going in the opposite direction.
+Q: ¿Qué error cometió Elena?
+> What mistake did Elena make?
+A: Cogió un tren sin mirar la línea.
+> She took a train without checking the line.
+
+Bajó en la siguiente estación y le preguntó a una señora cómo llegar a Sol. La señora le dibujó un mapa en un papel y le dijo que cambiara a la línea uno.
+> She got off at the next station and asked a woman how to get to Sol. The woman drew her a map on a piece of paper and told her to change to line one.
+Q: ¿Cómo era la señora?
+> What was the woman like?
+A: Era muy amable y quería ayudar.
+> She was very kind and wanted to help.
+
+Elena llegó al centro una hora tarde, pero llegó. Esa noche, Diego le dijo que la próxima vez alquilarían un coche. Elena se rio: —Si alquiláramos un coche, nos perderíamos los dos.
+> Elena got to the centre an hour late, but she got there. That night, Diego told her that next time they'd rent a car. Elena laughed: "If we rented a car, we'd both get lost."
+Q: ¿Por qué no quiere Elena alquilar un coche?
+> Why doesn't Elena want to rent a car?
+A: Porque cree que en coche también se perderían.
+> Because she thinks they'd get lost by car too.
+## Retelling
+
+El primer día en Madrid, quise visitar el centro sola. Diego me había explicado qué línea de metro tenía que coger, pero yo no le [presté atención].
+> On my first day in Madrid, I wanted to visit the centre on my own. Diego had explained which metro line I had to take, but I didn't pay attention to him.
+Q: ¿Qué me había explicado Diego?
+> What had Diego explained to me?
+A: Qué línea de metro tenías que coger.
+> Which metro line you had to take.
+
+En la estación compré una [tarjeta de transporte] y bajé al andén. Cogí el primer tren que llegó, sin mirar el número de la línea. Veinte minutos después, [me di cuenta de] que iba en la [dirección contraria].
+> At the station I bought a travel card and went down to the platform. I took the first train that came, without looking at the line number. Twenty minutes later, I realised that I was going in the opposite direction.
+Q: ¿Cuándo me di cuenta del error?
+> When did I realise the mistake?
+A: Veinte minutos después de coger el tren.
+> Twenty minutes after taking the train.
+
+Bajé en la siguiente estación y le pregunté a una señora cómo llegar a Sol. La señora me dibujó un mapa en un papel y me dijo que cambiara a la línea uno.
+> I got off at the next station and asked a woman how to get to Sol. The woman drew me a map on a piece of paper and told me to change to line one.
+Q: ¿Qué me dijo la señora que hiciera?
+> What did the woman tell me to do?
+A: Que cambiara a la línea uno.
+> To change to line one.
+
+Llegué al centro una hora tarde, pero llegué. Esa noche, Diego me dijo que la próxima vez alquilaríamos un coche. Me reí: —Si alquiláramos un coche, nos perderíamos los dos.
+> I got to the centre an hour late, but I got there. That night, Diego told me that next time we'd rent a car. I laughed: "If we rented a car, we'd both get lost."
+Q: ¿Qué pasaría si alquiláramos un coche?
+> What would happen if we rented a car?
+A: Os perderíais los dos.
+> You'd both get lost.

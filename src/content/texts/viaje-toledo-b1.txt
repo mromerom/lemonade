@@ -1,0 +1,74 @@
+---
+id: un-dia-en-toledo
+title: Un día en Toledo
+titleEn: A day in Toledo
+level: B1
+topic: travel
+summary: The last weekend of the trip: a hotel with no lift, the light in the cathedral, and plans for next time.
+narrator: Elena
+example: Elena reservó => reservé
+---
+
+# Travel, part 3 of 3 (B1): the A2 Toledo story told afterwards. Indefinido
+# and imperfecto, the pluscuamperfecto ("había reservado", "nunca había
+# visto"), and a hypothetical with si + imperfect subjunctive + conditional.
+# Format: see un-sabado-en-el-mercado (mercado.txt).
+
+## Historia
+
+El último fin de semana del viaje, Elena y Diego fueron a Toledo. Elena había reservado una habitación en un hotel pequeño, [cerca de] la catedral. Desde la ventana se veía toda la ciudad.
+> On the last weekend of the trip, Elena and Diego went to Toledo. Elena had booked a room in a small hotel, near the cathedral. You could see the whole city from the window.
+Q: ¿Por qué eligió Elena ese hotel?
+> Why did Elena choose that hotel?
+A: Porque estaba cerca de la catedral y tenía buenas vistas.
+> Because it was near the cathedral and had good views.
+
+Cuando llegaron, el recepcionista les dio la llave y les explicó que no había ascensor. Diego, que llevaba la maleta más pesada, tuvo que subir tres pisos por las escaleras.
+> When they arrived, the receptionist gave them the key and explained that there was no lift. Diego, who was carrying the heaviest suitcase, had to go up three floors by the stairs.
+Q: ¿Cómo llegó Diego a la habitación?
+> How did Diego get to the room?
+A: Llegó cansado, después de subir la maleta por las escaleras.
+> He got there tired, after carrying the suitcase up the stairs.
+
+[Al día siguiente] visitaron la catedral. Mientras Diego leía la guía, Elena miraba las ventanas de colores. Nunca había visto una luz tan bonita.
+> The next day they visited the cathedral. While Diego was reading the guidebook, Elena was looking at the coloured windows. She had never seen such beautiful light.
+Q: ¿Qué le impresionó más a Elena de la catedral?
+> What impressed Elena most about the cathedral?
+A: La luz de las ventanas de colores.
+> The light from the coloured windows.
+
+Antes de volver a Madrid, pasaron por un museo de pintura. Diego dijo que, si viviera en Toledo, iría a ese museo todas las semanas. Elena no dijo nada, pero ya estaba pensando en el próximo viaje.
+> Before going back to Madrid, they stopped by an art museum. Diego said that if he lived in Toledo, he'd go to that museum every week. Elena didn't say anything, but she was already thinking about the next trip.
+Q: ¿Qué hará Elena pronto?
+> What will Elena do soon?
+A: Planeará otro viaje.
+> She'll plan another trip.
+## Retelling
+
+El último fin de semana del viaje, Diego y yo fuimos a Toledo. Yo había reservado una habitación en un hotel pequeño, [cerca de] la catedral. Desde la ventana se veía toda la ciudad.
+> On the last weekend of the trip, Diego and I went to Toledo. I had booked a room in a small hotel, near the cathedral. You could see the whole city from the window.
+Q: ¿Qué se veía desde la ventana?
+> What could be seen from the window?
+A: Se veía toda la ciudad.
+> The whole city could be seen.
+
+Cuando llegamos, el recepcionista nos dio la llave y nos explicó que no había ascensor. Diego, que llevaba la maleta más pesada, tuvo que subir tres pisos por las escaleras.
+> When we arrived, the receptionist gave us the key and explained that there was no lift. Diego, who was carrying the heaviest suitcase, had to go up three floors by the stairs.
+Q: ¿Por qué tuvo que subir Diego por las escaleras?
+> Why did Diego have to go up by the stairs?
+A: Porque en el hotel no había ascensor.
+> Because there was no lift in the hotel.
+
+[Al día siguiente] visitamos la catedral. Mientras Diego leía la guía, yo miraba las ventanas de colores. Nunca había visto una luz tan bonita.
+> The next day we visited the cathedral. While Diego was reading the guidebook, I was looking at the coloured windows. I had never seen such beautiful light.
+Q: ¿Qué hacía Diego mientras yo miraba las ventanas?
+> What was Diego doing while I was looking at the windows?
+A: Leía la guía de la catedral.
+> He was reading the guidebook to the cathedral.
+
+Antes de volver a Madrid, pasamos por un museo de pintura. Diego dijo que, si viviera en Toledo, iría a ese museo todas las semanas. Yo no dije nada, pero ya estaba pensando en el próximo viaje.
+> Before going back to Madrid, we stopped by an art museum. Diego said that if he lived in Toledo, he'd go to that museum every week. I didn't say anything, but I was already thinking about the next trip.
+Q: ¿Qué haría Diego si viviera en Toledo?
+> What would Diego do if he lived in Toledo?
+A: Iría al museo todas las semanas.
+> He'd go to the museum every week.

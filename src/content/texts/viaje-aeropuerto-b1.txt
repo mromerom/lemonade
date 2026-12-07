@@ -1,0 +1,75 @@
+---
+id: el-primer-vuelo-de-elena
+title: El primer vuelo de Elena
+titleEn: Elena's first flight
+level: B1
+topic: travel
+summary: Elena remembers her first flight: the early start, the fear, and the snow on the mountains.
+narrator: Elena
+example: Elena viajó => viajé
+---
+
+# Travel, part 1 of 3 (B1): the same trip as viaje-aeropuerto-a2.txt, told
+# a year later. Indefinido for what happened, imperfecto for the background
+# ("vivía", "tenía miedo", "mientras esperaba"), acabar de, and a
+# hypothetical with si + imperfect subjunctive + conditional at the end.
+# Format: see un-sabado-en-el-mercado (mercado.txt).
+
+## Historia
+
+El año pasado, Elena viajó en avión por primera vez. Vivía en Bilbao y su hermano Diego [acababa de] mudarse a Madrid. Aunque el tren era más barato, decidió coger un vuelo para llegar antes.
+> Last year, Elena travelled by plane for the first time. She lived in Bilbao and her brother Diego had just moved to Madrid. Although the train was cheaper, she decided to take a flight to get there sooner.
+Q: ¿Por qué no fue Elena en tren?
+> Why didn't Elena go by train?
+A: Porque quería llegar antes a Madrid.
+> Because she wanted to get to Madrid sooner.
+
+Aquel viernes llegó al aeropuerto dos horas antes, porque [tenía miedo de] perder el vuelo. Facturó la maleta, pasó el [control de seguridad] y se sentó cerca de la [puerta de embarque]. Mientras esperaba, miraba los aviones por la ventana.
+> That Friday she got to the airport two hours early, because she was afraid of missing the flight. She checked her suitcase, went through security and sat down near the boarding gate. While she was waiting, she watched the planes through the window.
+Q: ¿Cómo se sentía Elena en el aeropuerto?
+> How did Elena feel at the airport?
+A: Estaba nerviosa, tenía miedo de perder el vuelo.
+> She was nervous; she was afraid of missing the flight.
+
+Cuando el avión despegó, Elena cerró los ojos. Pero [al cabo de] unos minutos los abrió y vio las montañas cubiertas de nieve. [Se le olvidó] el miedo enseguida.
+> When the plane took off, Elena closed her eyes. But after a few minutes she opened them and saw the mountains covered in snow. She forgot her fear straight away.
+Q: ¿Qué le ayudó a Elena a olvidar el miedo?
+> What helped Elena forget her fear?
+A: Las montañas con nieve que vio por la ventana.
+> The snowy mountains she saw through the window.
+
+Diego la esperaba en la salida con un cartel que decía «Bienvenida, piloto». Elena se rio mucho. Ahora, si tuviera que elegir otra vez, volvería a viajar en avión.
+> Diego was waiting for her at the exit with a sign that said "Welcome, pilot". Elena laughed a lot. Now, if she had to choose again, she would travel by plane again.
+Q: ¿Qué haría Elena si tuviera que elegir otra vez?
+> What would Elena do if she had to choose again?
+A: Volvería a viajar en avión.
+> She would travel by plane again.
+## Retelling
+
+El año pasado, viajé en avión por primera vez. Vivía en Bilbao y mi hermano Diego [acababa de] mudarse a Madrid. Aunque el tren era más barato, decidí coger un vuelo para llegar antes.
+> Last year, I travelled by plane for the first time. I lived in Bilbao and my brother Diego had just moved to Madrid. Although the train was cheaper, I decided to take a flight to get there sooner.
+Q: ¿Qué era más barato que el avión?
+> What was cheaper than the plane?
+A: El tren era más barato.
+> The train was cheaper.
+
+Aquel viernes llegué al aeropuerto dos horas antes, porque [tenía miedo de] perder el vuelo. Facturé la maleta, pasé el [control de seguridad] y me senté cerca de la [puerta de embarque]. Mientras esperaba, miraba los aviones por la ventana.
+> That Friday I got to the airport two hours early, because I was afraid of missing the flight. I checked my suitcase, went through security and sat down near the boarding gate. While I was waiting, I watched the planes through the window.
+Q: ¿Por qué llegué tan pronto al aeropuerto?
+> Why did I get to the airport so early?
+A: Porque tenías miedo de perder el vuelo.
+> Because you were afraid of missing the flight.
+
+Cuando el avión despegó, cerré los ojos. Pero [al cabo de] unos minutos los abrí y vi las montañas cubiertas de nieve. [Se me olvidó] el miedo enseguida.
+> When the plane took off, I closed my eyes. But after a few minutes I opened them and saw the mountains covered in snow. I forgot my fear straight away.
+Q: ¿Qué hice cuando el avión despegó?
+> What did I do when the plane took off?
+A: Cerraste los ojos porque tenías miedo.
+> You closed your eyes because you were afraid.
+
+Diego me esperaba en la salida con un cartel que decía «Bienvenida, piloto». Me reí mucho. Ahora, si tuviera que elegir otra vez, volvería a viajar en avión.
+> Diego was waiting for me at the exit with a sign that said "Welcome, pilot". I laughed a lot. Now, if I had to choose again, I would travel by plane again.
+Q: ¿Por qué me reí al llegar?
+> Why did I laugh when I arrived?
+A: Por el cartel de Diego, que te llamaba piloto.
+> Because of Diego's sign, which called you a pilot.

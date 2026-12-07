@@ -1,0 +1,81 @@
+---
+id: elena-va-a-madrid
+title: Elena va a Madrid
+titleEn: Elena goes to Madrid
+level: A2
+topic: travel
+summary: Elena flies from Bilbao to Madrid to see her brother. It's her first time on a plane.
+narrator: Elena
+example: Elena tiene => tengo
+---
+
+# Travel, part 1 of 3 (A2): the airport and the plane. Present tense, with
+# ir a + infinitive for plans. The B1 version is viaje-aeropuerto-b1.txt.
+# Format: see un-sabado-en-el-mercado (mercado.txt).
+
+## Historia
+
+Elena tiene veintiocho años y vive en Bilbao. Este viernes [va a] viajar a Madrid para ver a su hermano. Está muy contenta, pero también un poco nerviosa: es su primer viaje en avión.
+> Elena is twenty-eight and lives in Bilbao. This Friday she's going to travel to Madrid to see her brother. She's very happy, but also a bit nervous: it's her first trip by plane.
+Q: ¿Adónde va a viajar Elena?
+> Where is Elena going to travel to?
+A: A Madrid.
+> To Madrid.
+accept: madrid | va a madrid | a madrid para ver a su hermano
+
+El viernes por la mañana, Elena llega pronto al aeropuerto. Primero factura la maleta y luego pasa el [control de seguridad]. Después busca la [puerta de embarque] en las pantallas.
+> On Friday morning, Elena gets to the airport early. First she checks her suitcase and then she goes through security. After that she looks for the boarding gate on the screens.
+Q: ¿Qué hace Elena primero?
+> What does Elena do first?
+A: Factura la maleta.
+> She checks her suitcase.
+accept: facturar la maleta | factura su maleta | la maleta
+
+El avión sale a las diez. Elena tiene un asiento [al lado de] la ventana. Desde el avión, ve las montañas y los ríos. El vuelo es corto: dura solo una hora.
+> The plane leaves at ten. Elena has a seat next to the window. From the plane, she sees the mountains and the rivers. The flight is short: it only lasts an hour.
+Q: ¿Cuánto dura el vuelo?
+> How long does the flight last?
+A: Una hora.
+> An hour.
+accept: solo una hora | 1 hora | dura una hora | una hora más o menos
+
+En Madrid, su hermano Diego la espera en la salida. —¿Qué tal el vuelo? —le pregunta. —¡Muy bien! —dice Elena—. Me gusta volar.
+> In Madrid, her brother Diego is waiting for her at the exit. "How was the flight?" he asks her. "Really good!" says Elena. "I like flying."
+Q: ¿Quién espera a Elena en Madrid?
+> Who is waiting for Elena in Madrid?
+A: Su hermano.
+> Her brother.
+accept: diego | su hermano diego | el hermano | su hermano diego la espera
+## Retelling
+
+Tengo veintiocho años y vivo en Bilbao. Este viernes [voy a] viajar a Madrid para ver a mi hermano. Estoy muy contenta, pero también un poco nerviosa: es mi primer viaje en avión.
+> I'm twenty-eight and I live in Bilbao. This Friday I'm going to travel to Madrid to see my brother. I'm very happy, but also a bit nervous: it's my first trip by plane.
+Q: ¿Cómo estoy antes del viaje?
+> How am I before the trip?
+A: Contenta y nerviosa.
+> Happy and nervous.
+accept: contenta | nerviosa | un poco nerviosa | muy contenta | estás contenta y nerviosa
+
+El viernes por la mañana, llego pronto al aeropuerto. Primero facturo la maleta y luego paso el [control de seguridad]. Después busco la [puerta de embarque] en las pantallas.
+> On Friday morning, I get to the airport early. First I check my suitcase and then I go through security. After that I look for the boarding gate on the screens.
+Q: ¿Dónde busco la puerta de embarque?
+> Where do I look for the boarding gate?
+A: En las pantallas.
+> On the screens.
+accept: las pantallas | pantallas | en la pantalla
+
+El avión sale a las diez. Tengo un asiento [al lado de] la ventana. Desde el avión, veo las montañas y los ríos. El vuelo es corto: dura solo una hora.
+> The plane leaves at ten. I have a seat next to the window. From the plane, I see the mountains and the rivers. The flight is short: it only lasts an hour.
+Q: ¿A qué hora sale el avión?
+> What time does the plane leave?
+A: A las diez.
+> At ten.
+accept: las diez | a las 10 | 10 | diez
+
+En Madrid, mi hermano Diego me espera en la salida. —¿Qué tal el vuelo? —me pregunta. —¡Muy bien! —le digo—. Me gusta volar.
+> In Madrid, my brother Diego is waiting for me at the exit. "How was the flight?" he asks me. "Really good!" I tell him. "I like flying."
+Q: ¿Qué me gusta?
+> What do I like?
+A: Volar.
+> Flying.
+accept: me gusta volar | te gusta volar | ir en avión | viajar en avión

@@ -388,6 +388,113 @@ oler a
   form: infinitive
   words: oler, a
 
+# ---------- Phrases: Travel ----------
+
+van a
+  gloss: they’re going to
+  pos: phrase
+  form: ellos/ellas, present
+  lemma: ir a
+  words: van, a
+vamos a
+  gloss: we’re going to
+  pos: phrase
+  form: nosotros, present
+  lemma: ir a
+  words: vamos, a
+control de seguridad
+  gloss: security check
+  pos: phrase
+  words: control, de, seguridad
+puerta de embarque
+  gloss: boarding gate
+  pos: phrase
+  words: puerta, de, embarque
+al lado de
+  gloss: next to
+  pos: phrase
+  words: al, lado, de
+cerca de
+  gloss: near
+  pos: phrase
+  words: cerca, de
+acababa de
+  gloss: had just
+  pos: phrase
+  form: él/ella, imperfect
+  lemma: acabar de
+  words: acababa, de
+tenía miedo de
+  gloss: was afraid of
+  pos: phrase
+  form: él/ella, imperfect
+  lemma: tener miedo de
+  words: tenía, miedo, de
+al cabo de
+  gloss: after (a time)
+  pos: phrase
+  words: al, cabo, de
+se le olvidó
+  gloss: she forgot
+  pos: phrase
+  form: él/ella, preterite
+  lemma: olvidarse
+  words: se, le, olvidó
+se me olvidó
+  gloss: I forgot
+  pos: phrase
+  form: yo, preterite
+  lemma: olvidarse
+  words: se, me, olvidó
+tarjeta de transporte
+  gloss: travel card
+  pos: phrase
+  words: tarjeta, de, transporte
+tiene que
+  gloss: has to
+  pos: phrase
+  form: él/ella, present
+  lemma: tener que
+  words: tiene, que
+tengo que
+  gloss: I have to
+  pos: phrase
+  form: yo, present
+  lemma: tener que
+  words: tengo, que
+prestó atención
+  gloss: paid attention
+  pos: phrase
+  form: él/ella, preterite
+  lemma: prestar atención
+  words: prestó, atención
+presté atención
+  gloss: I paid attention
+  pos: phrase
+  form: yo, preterite
+  lemma: prestar atención
+  words: presté, atención
+se dio cuenta de
+  gloss: realised
+  pos: phrase
+  form: él/ella, preterite
+  lemma: darse cuenta de
+  words: se, dio, cuenta, de
+me di cuenta de
+  gloss: I realised
+  pos: phrase
+  form: yo, preterite
+  lemma: darse cuenta de
+  words: me, di, cuenta, de
+dirección contraria
+  gloss: opposite direction
+  pos: phrase
+  words: dirección, contraria
+al día siguiente
+  gloss: the next day
+  pos: phrase
+  words: al, día, siguiente
+
 # ---------- Words ----------
 
 a
@@ -1715,6 +1822,1025 @@ hacía
   form: él/ella, imperfect
   lemma: hacer
 
+# ---------- Words: Travel ----------
+
+aeropuerto
+  gloss: airport
+  pos: noun
+  note: masculine
+avión
+  gloss: plane
+  pos: noun
+  note: masculine; plural aviones
+aviones
+  gloss: planes
+  pos: noun
+  lemma: avión
+vuelo
+  gloss: flight
+  pos: noun
+  note: From volar, to fly.
+maleta
+  gloss: suitcase
+  pos: noun
+  note: hacer la maleta = to pack
+asiento
+  gloss: seat
+  pos: noun
+ventana
+  gloss: window
+  pos: noun
+ventanas
+  gloss: windows
+  pos: noun
+  lemma: ventana
+montañas
+  gloss: mountains
+  pos: noun
+  lemma: montaña
+montaña
+  gloss: mountain
+  pos: noun
+ríos
+  gloss: rivers
+  pos: noun
+  lemma: río
+salida
+  gloss: exit; departure
+  pos: noun
+pantalla
+  gloss: screen
+  pos: noun
+hora
+  gloss: hour; time
+  pos: noun
+horas
+  gloss: hours
+  pos: noun
+  lemma: hora
+año
+  gloss: year
+  pos: noun
+viaje
+  gloss: trip; journey
+  pos: noun
+tren
+  gloss: train
+  pos: noun
+metro
+  gloss: metro; underground
+  pos: noun
+estación
+  gloss: station
+  pos: noun
+  note: feminine, like most words in -ción
+máquina
+  gloss: machine
+  pos: noun
+billete
+  gloss: ticket; banknote
+  pos: noun
+  note: In Spain, a ticket for transport. Boleto in much of Latin America.
+andén
+  gloss: platform (in a station)
+  pos: noun
+gente
+  gloss: people
+  pos: noun
+  note: Singular in Spanish: la gente es simpática.
+línea
+  gloss: line
+  pos: noun
+centro
+  gloss: centre
+  pos: noun
+coche
+  gloss: car
+  pos: noun
+  note: In Spain. Carro or auto in much of Latin America.
+piso
+  gloss: flat; floor
+  pos: noun
+  note: In Spain, un piso is a flat, and also a floor of a building.
+pisos
+  gloss: floors; flats
+  pos: noun
+  lemma: piso
+cartel
+  gloss: sign; poster
+  pos: noun
+piloto
+  gloss: pilot
+  pos: noun
+nieve
+  gloss: snow
+  pos: noun
+ojos
+  gloss: eyes
+  pos: noun
+  lemma: ojo
+ojo
+  gloss: eye
+  pos: noun
+minutos
+  gloss: minutes
+  pos: noun
+  lemma: minuto
+minuto
+  gloss: minute
+  pos: noun
+número
+  gloss: number
+  pos: noun
+señora
+  gloss: woman; lady; Mrs
+  pos: noun
+mapa
+  gloss: map
+  pos: noun
+  note: Masculine, even though it ends in -a: el mapa.
+papel
+  gloss: paper; a piece of paper
+  pos: noun
+noche
+  gloss: night
+  pos: noun
+hotel
+  gloss: hotel
+  pos: noun
+habitación
+  gloss: room
+  pos: noun
+  note: feminine: una habitación
+vistas
+  gloss: views
+  pos: noun
+  lemma: vista
+  note: tener vistas a = to look out over
+vista
+  gloss: view
+  pos: noun
+recepción
+  gloss: reception (desk)
+  pos: noun
+recepcionista
+  gloss: receptionist
+  pos: noun
+llave
+  gloss: key
+  pos: noun
+desayuno
+  gloss: breakfast
+  pos: noun
+ascensor
+  gloss: lift; elevator
+  pos: noun
+catedral
+  gloss: cathedral
+  pos: noun
+  note: feminine: la catedral
+fotos
+  gloss: photos
+  pos: noun
+  lemma: foto
+  note: Feminine, even though it ends in -o: la foto (short for la fotografía).
+foto
+  gloss: photo
+  pos: noun
+colores
+  gloss: colours
+  pos: noun
+  lemma: color
+color
+  gloss: colour
+  pos: noun
+museo
+  gloss: museum
+  pos: noun
+pintura
+  gloss: painting; paint
+  pos: noun
+cuadros
+  gloss: paintings; pictures
+  pos: noun
+  lemma: cuadro
+cuadro
+  gloss: painting; picture
+  pos: noun
+escaleras
+  gloss: stairs
+  pos: noun
+  lemma: escalera
+escalera
+  gloss: staircase; ladder
+  pos: noun
+guía
+  gloss: guidebook; guide
+  pos: noun
+  note: La guía is the guidebook; el guía or la guía can be a tour guide.
+luz
+  gloss: light
+  pos: noun
+  note: feminine; plural luces
+semana
+  gloss: week
+  pos: noun
+lado
+  gloss: side
+  pos: noun
+viernes
+  gloss: Friday
+  pos: noun
+  note: Same form in the plural: los viernes.
+hermano
+  gloss: brother
+  pos: noun
+control
+  gloss: control; check
+  pos: noun
+seguridad
+  gloss: security; safety
+  pos: noun
+puerta
+  gloss: door; gate
+  pos: noun
+embarque
+  gloss: boarding
+  pos: noun
+día
+  gloss: day
+  pos: noun
+  note: Masculine, even though it ends in -a: el día.
+cuenta
+  gloss: bill; account
+  pos: noun
+dirección
+  gloss: direction; address
+  pos: noun
+tarjeta
+  gloss: card
+  pos: noun
+transporte
+  gloss: transport
+  pos: noun
+cabo
+  gloss: end; corporal
+  pos: noun
+  note: al cabo de = after (a time)
+bienvenida
+  gloss: welcome
+  pos: noun
+  note: Here an adjective: «Bienvenida» to a woman, «Bienvenido» to a man.
+nerviosa
+  gloss: nervous
+  pos: adjective
+  lemma: nervioso
+  note: feminine
+primera
+  gloss: first
+  pos: adjective
+  lemma: primero
+  note: feminine. por primera vez = for the first time
+corto
+  gloss: short
+  pos: adjective
+pequeño
+  gloss: small
+  pos: adjective
+doble
+  gloss: double
+  pos: adjective
+enorme
+  gloss: huge
+  pos: adjective
+antigua
+  gloss: old; ancient
+  pos: adjective
+  lemma: antiguo
+  note: feminine
+antiguo
+  gloss: old; ancient
+  pos: adjective
+cansado
+  gloss: tired
+  pos: adjective
+  note: With estar: está cansado.
+fácil
+  gloss: easy
+  pos: adjective
+rápido
+  gloss: fast
+  pos: adjective
+barato
+  gloss: cheap
+  pos: adjective
+próxima
+  gloss: next
+  pos: adjective
+  lemma: próximo
+  note: feminine
+próximo
+  gloss: next
+  pos: adjective
+último
+  gloss: last
+  pos: adjective
+siguiente
+  gloss: next; following
+  pos: adjective
+pesada
+  gloss: heavy
+  pos: adjective
+  lemma: pesado
+  note: feminine
+pesado
+  gloss: heavy; (of a person) annoying
+  pos: adjective
+cubiertas
+  gloss: covered
+  pos: adjective
+  lemma: cubierto
+  note: feminine plural; participle of cubrir
+cubierto
+  gloss: covered
+  pos: adjective
+bonita
+  gloss: pretty; beautiful
+  pos: adjective
+  lemma: bonito
+  note: feminine
+bonito
+  gloss: pretty; beautiful
+  pos: adjective
+tercer
+  gloss: third
+  pos: adjective
+  lemma: tercero
+  note: Before a masculine noun, tercero drops the -o: el tercer piso.
+tercero
+  gloss: third
+  pos: adjective
+contraria
+  gloss: opposite
+  pos: adjective
+  lemma: contrario
+  note: feminine
+contrario
+  gloss: opposite; contrary
+  pos: adjective
+sola
+  gloss: alone; on her own
+  pos: adjective
+  lemma: solo
+  note: feminine
+toda
+  gloss: all; the whole
+  pos: adjective
+  lemma: todo
+  note: feminine: toda la ciudad = the whole city
+veintiocho
+  gloss: twenty-eight
+  pos: number
+diez
+  gloss: ten
+  pos: number
+ocho
+  gloss: eight
+  pos: number
+veinte
+  gloss: twenty
+  pos: number
+pronto
+  gloss: early; soon
+  pos: adverb
+luego
+  gloss: then; later
+  pos: adverb
+antes
+  gloss: before; earlier
+  pos: adverb
+lejos
+  gloss: far (away)
+  pos: adverb
+enseguida
+  gloss: straight away
+  pos: adverb
+ya
+  gloss: already; now
+  pos: adverb
+tan
+  gloss: so; such
+  pos: adverb
+  note: tan bonita = so pretty; una luz tan bonita = such a pretty light
+poco
+  gloss: a little; not much
+  pos: adverb
+  note: un poco nerviosa = a bit nervous
+tal
+  gloss: such
+  pos: determiner
+  note: ¿Qué tal…? = How was…? / How is…?
+aquel
+  gloss: that (over there, or back then)
+  pos: determiner
+  note: For things far away in space or time: aquel viernes = that Friday.
+este
+  gloss: this
+  pos: determiner
+  note: este viernes = this Friday (coming)
+esa
+  gloss: that
+  pos: determiner
+  lemma: ese
+  note: feminine: esa noche = that night
+ese
+  gloss: that
+  pos: determiner
+mucha
+  gloss: a lot of
+  pos: determiner
+  lemma: mucho
+  note: feminine: mucha gente
+muchas
+  gloss: a lot of; many
+  pos: determiner
+  lemma: mucho
+  note: feminine plural
+otra
+  gloss: another; other
+  pos: determiner
+  lemma: otro
+  note: feminine. otra vez = again
+unos
+  gloss: a few; some
+  pos: determiner
+  lemma: uno
+les
+  gloss: to them; them
+  pos: pronoun
+  note: Indirect object: les da la llave = gives them the key.
+nos
+  gloss: us; to us
+  pos: pronoun
+ella
+  gloss: she; her
+  pos: pronoun
+mí
+  gloss: me
+  pos: pronoun
+  note: After a preposition, with an accent: a mí, para mí. Mi without one means “my”.
+viajar
+  gloss: to travel
+  pos: verb
+  form: infinitive
+viajó
+  gloss: travelled
+  pos: verb
+  form: él/ella, preterite
+  lemma: viajar
+viajé
+  gloss: I travelled
+  pos: verb
+  form: yo, preterite
+  lemma: viajar
+llega
+  gloss: arrives; gets (to)
+  pos: verb
+  form: él/ella, present
+  lemma: llegar
+llego
+  gloss: I arrive
+  pos: verb
+  form: yo, present
+  lemma: llegar
+llegó
+  gloss: arrived
+  pos: verb
+  form: él/ella, preterite
+  lemma: llegar
+llegué
+  gloss: I arrived
+  pos: verb
+  form: yo, preterite
+  lemma: llegar
+  note: The u keeps the g hard before e.
+llegamos
+  gloss: we arrived; we arrive
+  pos: verb
+  form: nosotros, preterite
+  lemma: llegar
+  note: Same form in the present and the indefinido.
+llegaron
+  gloss: they arrived
+  pos: verb
+  form: ellos/ellas, preterite
+  lemma: llegar
+factura
+  gloss: checks in (luggage)
+  pos: verb
+  form: él/ella, present
+  lemma: facturar
+facturo
+  gloss: I check in (luggage)
+  pos: verb
+  form: yo, present
+  lemma: facturar
+facturó
+  gloss: checked in (luggage)
+  pos: verb
+  form: él/ella, preterite
+  lemma: facturar
+facturé
+  gloss: I checked in (luggage)
+  pos: verb
+  form: yo, preterite
+  lemma: facturar
+pasa
+  gloss: goes through; passes
+  pos: verb
+  form: él/ella, present
+  lemma: pasar
+pasé
+  gloss: I went through
+  pos: verb
+  form: yo, preterite
+  lemma: pasar
+pasamos
+  gloss: we stopped by; we passed
+  pos: verb
+  form: nosotros, preterite
+  lemma: pasar
+pasaron
+  gloss: they stopped by; they passed
+  pos: verb
+  form: ellos/ellas, preterite
+  lemma: pasar
+pasado
+  gloss: last; past
+  pos: verb
+  form: participle
+  lemma: pasar
+  note: el año pasado = last year
+busca
+  gloss: looks for
+  pos: verb
+  form: él/ella, present
+  lemma: buscar
+busco
+  gloss: I look for
+  pos: verb
+  form: yo, present
+  lemma: buscar
+sale
+  gloss: leaves; goes out
+  pos: verb
+  form: él/ella, present
+  lemma: salir
+  note: Only the yo form is irregular: salgo.
+ve
+  gloss: sees
+  pos: verb
+  form: él/ella, present
+  lemma: ver
+veo
+  gloss: I see
+  pos: verb
+  form: yo, present
+  lemma: ver
+vi
+  gloss: I saw
+  pos: verb
+  form: yo, preterite
+  lemma: ver
+veía
+  gloss: could be seen; saw
+  pos: verb
+  form: él/ella, imperfect
+  lemma: ver
+  note: se veía = you could see, it could be seen
+visto
+  gloss: seen
+  pos: verb
+  form: participle
+  lemma: ver
+  note: Irregular participle: visto, not *veído.
+dura
+  gloss: lasts
+  pos: verb
+  form: él/ella, present
+  lemma: durar
+espera
+  gloss: waits (for)
+  pos: verb
+  form: él/ella, present
+  lemma: esperar
+  note: esperar a alguien = to wait for someone; no word for “for”.
+esperaba
+  gloss: was waiting (for)
+  pos: verb
+  form: él/ella, imperfect
+  lemma: esperar
+  note: Same form for yo.
+dice
+  gloss: says
+  pos: verb
+  form: él/ella, present
+  lemma: decir
+digo
+  gloss: I say; I tell
+  pos: verb
+  form: yo, present
+  lemma: decir
+dijo
+  gloss: said; told
+  pos: verb
+  form: él/ella, preterite
+  lemma: decir
+dije
+  gloss: I said
+  pos: verb
+  form: yo, preterite
+  lemma: decir
+volar
+  gloss: to fly
+  pos: verb
+  form: infinitive
+  note: o → ue: vuelo, vuelas.
+decidió
+  gloss: decided
+  pos: verb
+  form: él/ella, preterite
+  lemma: decidir
+decidí
+  gloss: I decided
+  pos: verb
+  form: yo, preterite
+  lemma: decidir
+mudarse
+  gloss: to move (house)
+  pos: verb
+  form: infinitive
+vivía
+  gloss: lived; used to live
+  pos: verb
+  form: yo, imperfect
+  lemma: vivir
+  note: Same form for yo and él/ella.
+sentó
+  gloss: sat down
+  pos: verb
+  form: él/ella, preterite
+  lemma: sentarse
+  note: se sentó = she sat down
+senté
+  gloss: I sat down
+  pos: verb
+  form: yo, preterite
+  lemma: sentarse
+despegó
+  gloss: took off
+  pos: verb
+  form: él/ella, preterite
+  lemma: despegar
+cerró
+  gloss: closed
+  pos: verb
+  form: él/ella, preterite
+  lemma: cerrar
+cerré
+  gloss: I closed
+  pos: verb
+  form: yo, preterite
+  lemma: cerrar
+abrió
+  gloss: opened
+  pos: verb
+  form: él/ella, preterite
+  lemma: abrir
+abrí
+  gloss: I opened
+  pos: verb
+  form: yo, preterite
+  lemma: abrir
+rio
+  gloss: laughed
+  pos: verb
+  form: él/ella, preterite
+  lemma: reírse
+  note: se rio = she laughed. No accent: it’s one syllable.
+reí
+  gloss: I laughed
+  pos: verb
+  form: yo, preterite
+  lemma: reírse
+  note: me reí = I laughed
+tuviera
+  gloss: had (to)
+  pos: verb
+  form: yo, imperfect subjunctive
+  lemma: tener
+  note: si tuviera que elegir = if I had to choose. Same form for él/ella.
+volvería
+  gloss: would (do) again; would go back
+  pos: verb
+  form: yo, conditional
+  lemma: volver
+  note: volver a + infinitive = to do something again
+compra
+  gloss: buys
+  pos: verb
+  form: él/ella, present
+  lemma: comprar
+compro
+  gloss: I buy
+  pos: verb
+  form: yo, present
+  lemma: comprar
+compró
+  gloss: bought
+  pos: verb
+  form: él/ella, preterite
+  lemma: comprar
+compré
+  gloss: I bought
+  pos: verb
+  form: yo, preterite
+  lemma: comprar
+pagar
+  gloss: to pay
+  pos: verb
+  form: infinitive
+coger
+  gloss: to take (transport); to catch
+  pos: verb
+  form: infinitive
+  note: In Spain: coger el metro, coger un taxi. Tomar in much of Latin America.
+coge
+  gloss: takes
+  pos: verb
+  form: él/ella, present
+  lemma: coger
+cojo
+  gloss: I take
+  pos: verb
+  form: yo, present
+  lemma: coger
+  note: g → j before o: cojo.
+cogió
+  gloss: took
+  pos: verb
+  form: él/ella, preterite
+  lemma: coger
+cogí
+  gloss: I took
+  pos: verb
+  form: yo, preterite
+  lemma: coger
+baja
+  gloss: gets off; goes down
+  pos: verb
+  form: él/ella, present
+  lemma: bajar
+bajo
+  gloss: I get off; I go down
+  pos: verb
+  form: yo, present
+  lemma: bajar
+bajó
+  gloss: got off; went down
+  pos: verb
+  form: él/ella, preterite
+  lemma: bajar
+bajé
+  gloss: I got off; I went down
+  pos: verb
+  form: yo, preterite
+  lemma: bajar
+alquilar
+  gloss: to rent
+  pos: verb
+  form: infinitive
+alquilarían
+  gloss: would rent
+  pos: verb
+  form: ellos/ellas, conditional
+  lemma: alquilar
+alquilaríamos
+  gloss: we would rent
+  pos: verb
+  form: nosotros, conditional
+  lemma: alquilar
+alquiláramos
+  gloss: we rented (if…)
+  pos: verb
+  form: nosotros, imperfect subjunctive
+  lemma: alquilar
+  note: si alquiláramos = if we rented
+prefiere
+  gloss: prefers
+  pos: verb
+  form: él/ella, present
+  lemma: preferir
+  note: e → ie
+prefiero
+  gloss: I prefer
+  pos: verb
+  form: yo, present
+  lemma: preferir
+  note: e → ie
+visitar
+  gloss: to visit
+  pos: verb
+  form: infinitive
+visitan
+  gloss: they visit
+  pos: verb
+  form: ellos/ellas, present
+  lemma: visitar
+visitamos
+  gloss: we visit; we visited
+  pos: verb
+  form: nosotros, preterite
+  lemma: visitar
+  note: Same form in the present and the indefinido.
+visitaron
+  gloss: they visited
+  pos: verb
+  form: ellos/ellas, preterite
+  lemma: visitar
+quiso
+  gloss: wanted (and tried)
+  pos: verb
+  form: él/ella, preterite
+  lemma: querer
+  note: In the indefinido, querer often means wanting and acting on it.
+quise
+  gloss: I wanted (and tried)
+  pos: verb
+  form: yo, preterite
+  lemma: querer
+había
+  gloss: had; there was
+  pos: verb
+  form: él/ella, imperfect
+  lemma: haber
+  note: había + participle = had done. Alone, había = there was / there were.
+explicado
+  gloss: explained
+  pos: verb
+  form: participle
+  lemma: explicar
+explicó
+  gloss: explained
+  pos: verb
+  form: él/ella, preterite
+  lemma: explicar
+pregunté
+  gloss: I asked
+  pos: verb
+  form: yo, preterite
+  lemma: preguntar
+dibujó
+  gloss: drew
+  pos: verb
+  form: él/ella, preterite
+  lemma: dibujar
+cambiara
+  gloss: changed (that she change)
+  pos: verb
+  form: él/ella, imperfect subjunctive
+  lemma: cambiar
+  note: le dijo que cambiara = told her to change. Same form for yo.
+perder
+  gloss: to miss; to lose
+  pos: verb
+  form: infinitive
+  note: perder el vuelo = to miss the flight
+perderíamos
+  gloss: we would get lost
+  pos: verb
+  form: nosotros, conditional
+  lemma: perderse
+  note: nos perderíamos = we would get lost
+reserva
+  gloss: books
+  pos: verb
+  form: él/ella, present
+  lemma: reservar
+reservo
+  gloss: I book
+  pos: verb
+  form: yo, present
+  lemma: reservar
+reservado
+  gloss: booked
+  pos: verb
+  form: participle
+  lemma: reservar
+  note: había reservado = had booked
+da
+  gloss: gives
+  pos: verb
+  form: él/ella, present
+  lemma: dar
+hago
+  gloss: I do; I make
+  pos: verb
+  form: yo, present
+  lemma: hacer
+  note: hacer fotos = to take photos (in Spain)
+encantan
+  gloss: delight; (I) love
+  pos: verb
+  form: ellos/ellas, present
+  lemma: encantar
+  note: Works like gustar: me encantan los cuadros = I love the paintings.
+fueron
+  gloss: went; were
+  pos: verb
+  form: ellos/ellas, preterite
+  lemma: ir
+  note: Same form for ser: fueron = they were.
+fuimos
+  gloss: we went; we were
+  pos: verb
+  form: nosotros, preterite
+  lemma: ir
+  note: Same form for ser.
+llevaba
+  gloss: was carrying
+  pos: verb
+  form: él/ella, imperfect
+  lemma: llevar
+tuvo
+  gloss: had (to)
+  pos: verb
+  form: él/ella, preterite
+  lemma: tener
+  note: tuvo que = had to
+subir
+  gloss: to go up; to climb
+  pos: verb
+  form: infinitive
+leía
+  gloss: was reading
+  pos: verb
+  form: él/ella, imperfect
+  lemma: leer
+viviera
+  gloss: lived (if…)
+  pos: verb
+  form: él/ella, imperfect subjunctive
+  lemma: vivir
+  note: si viviera = if he lived
+iría
+  gloss: would go
+  pos: verb
+  form: él/ella, conditional
+  lemma: ir
+pensando
+  gloss: thinking
+  pos: verb
+  form: gerund
+  lemma: pensar
+  note: estaba pensando en = was thinking about
+presté
+  gloss: I lent; I paid (attention)
+  pos: verb
+  form: yo, preterite
+  lemma: prestar
+prestó
+  gloss: lent; paid (attention)
+  pos: verb
+  form: él/ella, preterite
+  lemma: prestar
+olvidó
+  gloss: forgot
+  pos: verb
+  form: él/ella, preterite
+  lemma: olvidar
+acababa
+  gloss: had just (acabar de)
+  pos: verb
+  form: él/ella, imperfect
+  lemma: acabar
+elena
+  gloss: Elena
+  pos: name
+  name: yes
+diego
+  gloss: Diego
+  pos: name
+  name: yes
+bilbao
+  gloss: Bilbao
+  pos: name
+  name: yes
+toledo
+  gloss: Toledo
+  pos: name
+  name: yes
+
 # ---------- Dictionary forms ----------
 # Entries other entries point to with "lemma:". The word bank groups every
 # form under its dictionary form and shows this meaning for the group.
@@ -1958,3 +3084,107 @@ oler
   pos: verb
   form: infinitive
   note: Irregular: huelo, hueles, huele.
+llegar
+  gloss: to arrive
+  pos: verb
+  form: infinitive
+esperar
+  gloss: to wait (for); to hope
+  pos: verb
+  form: infinitive
+buscar
+  gloss: to look for
+  pos: verb
+  form: infinitive
+durar
+  gloss: to last
+  pos: verb
+  form: infinitive
+facturar
+  gloss: to check in (luggage)
+  pos: verb
+  form: infinitive
+despegar
+  gloss: to take off
+  pos: verb
+  form: infinitive
+cerrar
+  gloss: to close
+  pos: verb
+  form: infinitive
+abrir
+  gloss: to open
+  pos: verb
+  form: infinitive
+reírse
+  gloss: to laugh
+  pos: verb
+  form: infinitive
+sentarse
+  gloss: to sit down
+  pos: verb
+  form: infinitive
+bajar
+  gloss: to go down; to get off
+  pos: verb
+  form: infinitive
+preferir
+  gloss: to prefer
+  pos: verb
+  form: infinitive
+reservar
+  gloss: to book
+  pos: verb
+  form: infinitive
+cambiar
+  gloss: to change
+  pos: verb
+  form: infinitive
+dibujar
+  gloss: to draw
+  pos: verb
+  form: infinitive
+explicar
+  gloss: to explain
+  pos: verb
+  form: infinitive
+perderse
+  gloss: to get lost
+  pos: verb
+  form: infinitive
+acabar
+  gloss: to finish
+  pos: verb
+  form: infinitive
+prestar
+  gloss: to lend
+  pos: verb
+  form: infinitive
+encantar
+  gloss: to delight; to love (like gustar)
+  pos: verb
+  form: infinitive
+tener que
+  gloss: to have to
+  pos: phrase
+  form: infinitive
+tener miedo de
+  gloss: to be afraid of
+  pos: phrase
+  form: infinitive
+acabar de
+  gloss: to have just (done something)
+  pos: phrase
+  form: infinitive
+olvidarse
+  gloss: to forget
+  pos: verb
+  form: infinitive
+darse cuenta de
+  gloss: to realise
+  pos: phrase
+  form: infinitive
+prestar atención
+  gloss: to pay attention
+  pos: phrase
+  form: infinitive

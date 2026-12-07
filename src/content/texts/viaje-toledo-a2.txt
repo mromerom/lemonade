@@ -1,0 +1,82 @@
+---
+id: un-hotel-en-toledo
+title: Un hotel en Toledo
+titleEn: A hotel in Toledo
+level: A2
+topic: travel
+summary: Elena and Diego spend a night in Toledo: a small hotel, the cathedral and a museum.
+narrator: Elena
+example: Elena reserva => reservo
+---
+
+# Travel, part 3 of 3 (A2): the hotel, the cathedral and a museum. Present
+# tense, hacer fotos (Spain; "tomar fotos" in much of Latin America),
+# encantar with a plural, and ir a for plans.
+# Format: see un-sabado-en-el-mercado (mercado.txt).
+
+## Historia
+
+Elena y Diego [van a] pasar una noche en Toledo. Elena reserva una habitación en un hotel pequeño, [cerca de] la catedral. La habitación es doble y tiene vistas a la ciudad.
+> Elena and Diego are going to spend a night in Toledo. Elena books a room in a small hotel, near the cathedral. The room is a double and it has views of the city.
+Q: ¿En qué ciudad está el hotel?
+> Which city is the hotel in?
+A: En Toledo.
+> In Toledo.
+accept: toledo | en toledo, cerca de la catedral
+
+En la recepción, el recepcionista les da la llave. —El desayuno es de ocho a diez —les dice. La habitación está en el tercer piso, y no hay ascensor.
+> At reception, the receptionist gives them the key. "Breakfast is from eight to ten," he tells them. The room is on the third floor, and there's no lift.
+Q: ¿Qué les da el recepcionista?
+> What does the receptionist give them?
+A: La llave.
+> The key.
+accept: llave | una llave | la llave de la habitación
+
+Por la mañana, visitan la catedral. Es enorme y muy antigua. Elena hace muchas fotos de las ventanas de colores.
+> In the morning, they visit the cathedral. It's huge and very old. Elena takes lots of photos of the coloured windows.
+Q: ¿Cómo es la catedral?
+> What is the cathedral like?
+A: Enorme y antigua.
+> Huge and old.
+accept: enorme | antigua | muy antigua | grande | enorme y muy antigua
+
+Por la tarde, van a un museo de pintura. Diego está cansado, pero a Elena le encantan los cuadros. Mañana [van a] volver a Madrid en tren.
+> In the afternoon, they go to an art museum. Diego is tired, but Elena loves the paintings. Tomorrow they're going to go back to Madrid by train.
+Q: ¿Cómo está Diego en el museo?
+> How is Diego at the museum?
+A: Cansado.
+> Tired.
+accept: está cansado | muy cansado
+## Retelling
+
+Diego y yo [vamos a] pasar una noche en Toledo. Reservo una habitación en un hotel pequeño, [cerca de] la catedral. La habitación es doble y tiene vistas a la ciudad.
+> Diego and I are going to spend a night in Toledo. I book a room in a small hotel, near the cathedral. The room is a double and it has views of the city.
+Q: ¿Qué reservo?
+> What do I book?
+A: Una habitación.
+> A room.
+accept: habitación | una habitación doble | una habitación en un hotel
+
+En la recepción, el recepcionista nos da la llave. —El desayuno es de ocho a diez —nos dice. La habitación está en el tercer piso, y no hay ascensor.
+> At reception, the receptionist gives us the key. "Breakfast is from eight to ten," he tells us. The room is on the third floor, and there's no lift.
+Q: ¿Qué no hay en el hotel?
+> What isn't there in the hotel?
+A: Ascensor.
+> A lift.
+accept: un ascensor | no hay ascensor | el ascensor
+
+Por la mañana, visitamos la catedral. Es enorme y muy antigua. Hago muchas fotos de las ventanas de colores.
+> In the morning, we visit the cathedral. It's huge and very old. I take lots of photos of the coloured windows.
+Q: ¿De qué hago fotos?
+> What do I take photos of?
+A: De las ventanas.
+> Of the windows.
+accept: las ventanas | las ventanas de colores | de las ventanas de colores | ventanas
+
+Por la tarde, vamos a un museo de pintura. Diego está cansado, pero a mí me encantan los cuadros. Mañana [vamos a] volver a Madrid en tren.
+> In the afternoon, we go to an art museum. Diego is tired, but I love the paintings. Tomorrow we're going to go back to Madrid by train.
+Q: ¿Qué me encanta?
+> What do I love?
+A: Los cuadros.
+> The paintings.
+accept: cuadros | la pintura | los cuadros del museo | te encantan los cuadros

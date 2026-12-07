@@ -114,7 +114,7 @@ export default function Library() {
                   </span>
                   <span className={styles.topicLevels}>
                     {versions.length} {versions.length === 1 ? 'reading' : 'readings'} ·{' '}
-                    {versions.map((v) => v.level).join(', ')}
+                    {[...new Set(versions.map((v) => v.level))].join(', ')}
                   </span>
                 </summary>
                 <ul className={styles.list}>

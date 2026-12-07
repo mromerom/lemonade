@@ -37,7 +37,7 @@ level: A1
 title: The present tense
 about: What you do, have and are: regular -ar, -er, -ir verbs and the common irregular ones.
 why: Most of what adults first want to say is in the present: who they are, what they do, what they have. The most frequent Spanish verbs are irregular ones such as *ser*, *estar*, *tener*, *ir* and *hacer* {davies2006}, so they come first, next to the regular patterns. The present is also where the Plan Curricular del Instituto Cervantes starts {cervantes2006}.
-practice: reading un-sabado-en-el-mercado | reading andres-busca-trabajo | writing topic=present | writing addon=irregular
+practice: reading un-sabado-en-el-mercado | reading andres-busca-trabajo | reading elena-va-a-madrid | reading elena-coge-el-metro | reading un-hotel-en-toledo | writing topic=present | writing addon=irregular
 # Review: Davies ranks ser, estar, tener, hacer, ir among the most frequent
 # verbs; worth checking exact ranks if you quote them.
 
@@ -72,7 +72,7 @@ title: *Gustar* and verbs like it
 about: *Me gusta*, *me gustan*: the verb agrees with what is liked.
 why: *Me gusta* works the other way round from "I like": what's liked is the subject, so the verb agrees with it (*me gusta el mercado*, *me gustan las flores*). The Plan Curricular lists "*(no) me gusta* + noun" for expressing likes and interests at A1 {cervantes2006}, because it's one of the first things adults want to say about themselves.
 requires: a1-present
-practice: reading un-sabado-en-el-mercado | reading andres-busca-trabajo | proofread number
+practice: reading un-sabado-en-el-mercado | reading andres-busca-trabajo | reading elena-va-a-madrid | reading un-hotel-en-toledo | proofread number
 
 ## unit a2-future-ir
 level: A2
@@ -80,7 +80,7 @@ title: Plans with *ir a*
 about: *Voy a* + infinitive: the present of *ir* and a verb you already know.
 why: *Ir a* + infinitive (*voy a preparar*) is the simplest way to talk about plans: the present of *ir* plus an infinitive. It is common for the future in everyday speech, more in some regions than others; in Spain the simple future (*prepararé*) keeps a stronger hold than in much of Latin America {blasarroyo2008}, which is why the simple future gets its own unit at B1.
 requires: a1-present
-practice: reading un-sabado-en-el-mercado | reading andres-busca-trabajo | writing topic=future | proofread missing-word
+practice: reading un-sabado-en-el-mercado | reading andres-busca-trabajo | reading elena-va-a-madrid | reading elena-coge-el-metro | reading un-hotel-en-toledo | writing topic=future | proofread missing-word
 # Review: check that Blas Arroyo (2008) supports "keeps a stronger hold in
 # Spain"; his corpus is from a bilingual region (Castellón). If not, soften
 # to "varies by region" and drop the comparison.
@@ -91,7 +91,7 @@ title: What happened: the *indefinido*
 about: *Fui*, *compré*, *decidí*: finished events in the past.
 why: The *indefinido* tells what happened, one finished event after another. Many of the most common verbs are irregular in it, and *ser* and *ir* even share the same forms (*fui*, *fue*), so it pays to meet them in stories before using them yourself. The Plan Curricular introduces it in the A levels, together with the *imperfecto* {cervantes2006}.
 requires: a1-present
-practice: reading aquel-sabado-en-el-mercado | writing topic=past
+practice: reading aquel-sabado-en-el-mercado | reading el-primer-vuelo-de-elena | reading perdida-en-el-metro | reading un-dia-en-toledo | writing topic=past
 
 ## unit a2-imperfect
 level: A2
@@ -99,7 +99,7 @@ title: What it was like: the *imperfecto*
 about: *Era*, *había*, *quería*: descriptions and habits, and when to choose them over the *indefinido*.
 why: The *imperfecto* describes what things were like and what used to happen. Choosing between it and the *indefinido* is one of the hardest parts of Spanish for English speakers, because English often uses one form for both. Learners first tend to pair each tense with certain kinds of verbs {andersen1991}, and practice that makes them attend to what the past forms mean in what they read helps {cadierno1995}. That's why the readings tell the same story twice and the questions ask you to switch tenses.
 requires: a2-preterite
-practice: reading aquel-sabado-en-el-mercado | reading andres-quiere-emprender | writing topic=past | proofread tense
+practice: reading aquel-sabado-en-el-mercado | reading andres-quiere-emprender | reading el-primer-vuelo-de-elena | reading perdida-en-el-metro | reading un-dia-en-toledo | writing topic=past | proofread tense
 
 ## unit a2-perfect
 level: A2
@@ -107,7 +107,7 @@ title: Today and recently: the *pretérito perfecto*
 about: *He decidido*, *ha llamado*: what happened today, the way Spain says it.
 why: In Spain, the *pretérito perfecto* (*he decidido*) is the usual past for things that happened today, and it is spreading to other recent past events {schwenter2008}. Since Lemonade teaches Castilian Spanish, it comes earlier here than in courses based on Latin American Spanish.
 requires: a2-preterite
-practice: reading andres-quiere-emprender | reading aquel-sabado-en-el-mercado
+practice: reading andres-quiere-emprender | reading aquel-sabado-en-el-mercado | reading un-dia-en-toledo
 
 ## unit a2-prepositions
 level: A2
@@ -115,7 +115,7 @@ title: Prepositions and the verbs they go with
 about: *A*, *en*, *de*, *con*, *por*, *para*, and verbs that come with their own: *pensar en*, *soñar con*, *trabajar como*.
 why: Prepositions rarely match one to one between English and Spanish: "think about" is *pensar en*, "dream of" is *soñar con*. Many are easiest to learn as part of the verb they go with, which is why the readings mark them together (*trabajar como*, *darle vueltas a algo*) instead of as single words. The Plan Curricular sets out which uses belong at each level {cervantes2006}.
 requires: a1-present
-practice: reading andres-quiere-emprender | reading andres-busca-trabajo | proofread missing-word
+practice: reading andres-quiere-emprender | reading andres-busca-trabajo | reading elena-coge-el-metro | reading un-hotel-en-toledo | proofread missing-word
 # Review: a source on learning prepositions inside chunks would strengthen
 # this one, e.g. work on formulaic language (Wray, 2002). Not added yet
 # because I haven't checked it.
@@ -126,7 +126,7 @@ title: Joining ideas
 about: *Porque*, *aunque*, *sin embargo*, *por eso*: connecting sentences into a story or an argument.
 why: Moving from A2 to B1 is largely about joining ideas. Savignon's model of communicative competence includes discourse competence, connecting sentences into a coherent whole {savignon1997}, a component first set out by Canale and Swain {canale1980}. Connectors also come before the subjunctive for a reason: Collentine found that intermediate learners' trouble with the subjunctive was partly trouble building complex sentences at all {collentine1995}.
 requires: a2-imperfect
-practice: reading andres-quiere-emprender | reading aquel-sabado-en-el-mercado
+practice: reading andres-quiere-emprender | reading aquel-sabado-en-el-mercado | reading el-primer-vuelo-de-elena
 
 ## unit b1-future-conditional
 level: B1
@@ -134,7 +134,7 @@ title: The future and the conditional
 about: *Viviré*, *viviría*: the simple future and the conditional, which share their stems.
 why: The simple future (*viviré*) and the conditional (*viviría*) are built on the same stems, so they are learned together. The future matters in Spain, where it is still widely used next to *ir a* + infinitive {blasarroyo2008}; the conditional makes requests polite (*¿podrías…?*) and prepares the ground for hypotheticals.
 requires: a2-future-ir
-practice: reading andres-quiere-emprender | writing topic=future | writing topic=hypothetical
+practice: reading andres-quiere-emprender | reading el-primer-vuelo-de-elena | reading perdida-en-el-metro | reading un-dia-en-toledo | writing topic=future | writing topic=hypothetical
 
 ## unit b1-subjunctive
 level: B1
@@ -142,7 +142,7 @@ title: The present subjunctive
 about: *Quiero que vengas*, *cuando llegues*: wishes, doubts and the future after *cuando*.
 why: The Plan Curricular introduces the subjunctive at B1 {cervantes2006}. It lives almost entirely in subordinate clauses (*quiero que vengas*, *cuando llegues*), which is why it follows Joining ideas: Collentine found that learners who can't yet build complex sentences don't produce the subjunctive, even after being taught it {collentine1995}.
 requires: b1-connectors
-practice: reading andres-quiere-emprender
+practice: reading andres-quiere-emprender | reading perdida-en-el-metro
 
 ## unit b1-hypotheticals
 level: B1
@@ -150,7 +150,7 @@ title: Hypotheticals
 about: *Si pudiera, viviría…*: talking about what isn't real.
 why: *Si* + imperfect subjunctive + conditional (*si pudiera, viviría en Japón*) is how Spanish talks about what isn't real. It brings together the conditional and the subjunctive, so it comes at the end of the path.
 requires: b1-future-conditional, b1-subjunctive
-practice: writing topic=hypothetical | proofread tense
+practice: reading el-primer-vuelo-de-elena | reading perdida-en-el-metro | reading un-dia-en-toledo | writing topic=hypothetical | proofread tense
 # Review: the Plan Curricular may place the imperfect subjunctive at B2.
 # It's here because hypotheticals are one of the writing topics; say so in
 # the why if you'd rather be explicit.
@@ -164,6 +164,10 @@ about: Markets, prices, cooking for someone.
 ## topic work
 title: Work and changing careers
 about: Jobs, colleagues, starting your own business.
+
+## topic travel
+title: Travel
+about: Airports, trains, the metro, hotels, museums and cathedrals.
 
 # ---------- Sources ----------
 

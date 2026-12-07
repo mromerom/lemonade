@@ -52,6 +52,8 @@ const TENSE_UNIT: Record<string, string> = {
   'pretérito imperfecto': 'a2-imperfect',
   'pretérito perfecto': 'a2-perfect',
   'present subjunctive': 'b1-subjunctive',
+  'imperfect subjunctive': 'b1-hypotheticals',
+  pluperfect: 'a2-perfect',
   future: 'b1-future-conditional',
   conditional: 'b1-future-conditional',
 };

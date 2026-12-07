@@ -21,7 +21,8 @@ export type FormPerson = (typeof FORM_PERSONS)[number];
 
 /** Tenses and moods, plus the forms that have no person. */
 export const TENSES = [
-  'present', 'present subjunctive', 'imperfect', 'preterite', 'present perfect', 'future', 'conditional',
+  'present', 'present subjunctive', 'imperfect subjunctive', 'imperfect', 'preterite', 'present perfect', 'future',
+  'conditional',
   'infinitive', 'gerund', 'participle',
 ] as const;
 export type Tense = (typeof TENSES)[number];
