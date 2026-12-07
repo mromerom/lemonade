@@ -127,7 +127,8 @@ export default function WordBank() {
         <BackLink />
         <h1 className={styles.title}>Word bank</h1>
         <p className={styles.subtitle}>
-          {all.length} words and phrases · {all.filter((e) => e.status !== 'known').length} still learning
+          {all.length} words and phrases · {all.filter((e) => e.status !== 'known').length} still learning ·{' '}
+          <Link to="/vocabulary">Browse all vocabulary</Link>
         </p>
       </header>
 
@@ -191,6 +192,7 @@ export default function WordBank() {
                 ['all', 'All'],
                 ['reading', 'Readings'],
                 ['exercise', 'Exercises'],
+                ['vocabulary', 'Vocabulary'],
               ] as const
             ).map(([value, label]) => (
               <button

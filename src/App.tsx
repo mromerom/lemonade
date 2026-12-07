@@ -8,6 +8,8 @@ import Writing from './pages/Writing';
 import Proofread from './pages/Proofread';
 import Path from './pages/Path';
 import Squeeze from './pages/Squeeze';
+import Vocabulary from './pages/Vocabulary';
+import VocabPractice from './pages/VocabPractice';
 
 export default function App() {
   return (
@@ -18,6 +20,8 @@ export default function App() {
         <Route path="curriculum" element={<Path />} />
         {/* The old address, for links from before the rename */}
         <Route path="path" element={<Navigate to="/curriculum" replace />} />
+        <Route path="vocabulary" element={<Vocabulary />} />
+        <Route path="vocabulary/practice" element={<VocabPractice />} />
         <Route path="words" element={<WordBank />} />
         <Route path="exercises" element={<Exercises />} />
         <Route path="exercises/write" element={<Writing />} />

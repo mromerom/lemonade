@@ -1,0 +1,53 @@
+# The Vocabulary section: word lists to browse, by function and by topic.
+#
+#   ## intro
+#   text: ...                 shown at the top of the page; cite with {key}
+#                             (sources live in curriculum.txt)
+#
+#   ## function <id>          words grouped by what they do in a sentence
+#   title: ...
+#   about: ...
+#   words: a, b, c            dictionary entries (lexicon.txt), in order
+#
+#   ## topic <id>             extra words for a curriculum topic, beyond the
+#   words: a, b, c            ones its readings use (those are added
+#                             automatically)
+#
+# Every word must be a lexicon.txt entry. In titles and abouts, put Spanish
+# between asterisks.
+
+## intro
+text: The more words you know, the more you can say, even before your grammar is perfect. As Wilkins put it, without grammar very little can be conveyed; without vocabulary, nothing can {wilkins1972}. And a text is far easier to follow when nearly all of its words are familiar {nation2006}. Browse the words here with the English hidden, test yourself in your head, and practice them when you're ready.
+
+## function connectors
+title: Joining ideas
+about: Words that link clauses and sentences: *porque*, *aunque*, *sin embargo*.
+words: y, o, pero, porque, aunque, sin embargo, por eso, mientras, cuando, si, entonces, también, tampoco
+
+## function starters
+title: Starting and ordering
+about: Words that open a sentence or put events in order.
+words: al principio, primero, luego, después, más tarde, al final, por fin, por ahora, de momento, es que, por ejemplo, en realidad, la verdad, pues, claro
+
+## function time
+title: When
+about: Words for time and how often.
+words: ayer, hoy, mañana, ahora, antes, pronto, tarde, enseguida, todavía, ya, siempre, nunca, a veces, desde entonces, al día siguiente, al cabo de
+
+## function place
+title: Where
+about: Words for place and position.
+words: aquí, cerca de, lejos, al lado de, delante de, detrás de, dentro de, fuera de
+
+## function questions
+title: Questions
+about: Question words. They carry an accent when they ask: *¿dónde?*, but *donde* when they don't.
+words: qué, dónde, adónde, cuándo, cómo, por qué, quién, cuánto, cuál
+
+## function amounts
+title: How much
+about: Words for amounts and degree.
+words: muy, mucho, poco, bastante, más, menos, todo, cada, nada
+
+## topic travel
+words: pasaporte, equipaje, retraso, aterrizar, terminal, mostrador, billete de ida y vuelta, horario, parada, autobús, taxi, plano, entrada, carné de conducir, alojarse, conducir, oficina de turismo, visita guiada, mochila, frontera

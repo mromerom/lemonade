@@ -1,0 +1,64 @@
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 480px;
+}
+.option {
+  font: inherit;
+  font-family: var(--font-read);
+  font-size: 1.1rem;
+  color: var(--text);
+  text-align: left;
+  padding: 0.6rem 0.85rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.option:not(:disabled):hover {
+  border-color: var(--accent-strong);
+}
+.option:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.option:disabled {
+  cursor: default;
+  color: var(--muted);
+}
+.optRight,
+.optRight:disabled {
+  border: 2px solid var(--good);
+  color: var(--text);
+  font-weight: 600;
+}
+.optWrong,
+.optWrong:disabled {
+  border: 2px dashed var(--bad, #b3261e);
+  color: var(--text);
+}
+.later {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.missedLead {
+  margin: 0;
+}
+.missed {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.missedEs {
+  font-family: var(--font-read);
+  font-weight: 600;
+}
+@media (max-width: 420px) {
+  .options {
+    grid-template-columns: 1fr;
+  }
+}

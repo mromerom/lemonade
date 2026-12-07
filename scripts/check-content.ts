@@ -12,6 +12,7 @@ import { findEvidence, sentences, spanishStrings } from '../src/lib/textWords';
 import { tokenize } from '../src/lib/tokenize';
 import { addons, exerciseErrors, proofreadSeeds, topics } from '../src/content/exercises';
 import { citations, parseCurriculum } from '../src/content/curriculumParse';
+import { parseVocabulary } from '../src/content/vocabularyParse';
 
 const errors: string[] = [];
 const warnings: string[] = [];
@@ -158,7 +159,7 @@ for (const text of texts) {
   const cur = parseCurriculum(readFileSync(new URL('../src/content/curriculum.txt', import.meta.url), 'utf8'));
   for (const e of cur.errors) errors.push(`${file}:${e.line}  ${e.message}`);
   const unitIds = new Set<string>();
-  const cited = new Set([...citations(cur.intro), ...citations(cur.lock)]);
+  const cited = new Set([...citations(cur.intro), ...citations(cur.lock), ...citations(parseVocabulary(readFileSync(new URL('../src/content/vocabulary.txt', import.meta.url), 'utf8')).intro)]);
   const areas = new Set(proofreadSeeds.map((p) => p.area).filter(Boolean));
   cur.units.forEach((u, i) => {
     if (unitIds.has(u.id)) errors.push(`${file}  unit "${u.id}" appears twice`);
@@ -190,8 +191,35 @@ for (const text of texts) {
   }
 }
 
+// ---------- Vocabulary lists ----------
+const vocabListed = new Set<string>();
+{
+  const file = 'vocabulary.txt';
+  const voc = parseVocabulary(readFileSync(new URL('../src/content/vocabulary.txt', import.meta.url), 'utf8'));
+  const cur = parseCurriculum(readFileSync(new URL('../src/content/curriculum.txt', import.meta.url), 'utf8'));
+  for (const e of voc.errors) errors.push(`${file}:${e.line}  ${e.message}`);
+  for (const c of citations(voc.intro)) if (!cur.sources[c]) errors.push(`${file}  {${c}} is cited but has no source in curriculum.txt`);
+  const ids = new Set<string>();
+  for (const fn of voc.functions) {
+    if (ids.has(fn.id)) errors.push(`${file}  function "${fn.id}" appears twice`);
+    ids.add(fn.id);
+    if (!fn.title || !fn.words.length) errors.push(`${file}  function "${fn.id}" needs a title and words`);
+    for (const w of fn.words) {
+      if (!lexicon[w]) errors.push(`${file}  "${w}" (function ${fn.id}) isn't in lexicon.txt`);
+      vocabListed.add(w);
+    }
+  }
+  for (const [topic, words] of Object.entries(voc.topicExtras)) {
+    if (!cur.topics.some((t) => t.id === topic)) errors.push(`${file}  topic "${topic}" isn't in curriculum.txt`);
+    for (const w of words) {
+      if (!lexicon[w]) errors.push(`${file}  "${w}" (topic ${topic}) isn't in lexicon.txt`);
+      vocabListed.add(w);
+    }
+  }
+}
+
 for (const term of Object.keys(lexicon)) {
-  if (!used.has(term) && !lemmas.has(term)) warnings.push(`lexicon.txt  "${term}" isn't used by any reading`);
+  if (!used.has(term) && !lemmas.has(term) && !vocabListed.has(term)) warnings.push(`lexicon.txt  "${term}" isn't used by any reading or vocabulary list`);
 }
 
 console.log('');

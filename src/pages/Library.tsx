@@ -11,6 +11,7 @@ import type { LessonStage, Text } from '../types';
 import { curriculum } from '../content/curriculum';
 import { currentUnit, isReached, nextLesson, readingsByTopic, unitProgress } from '../lib/path';
 import { dueMistakes } from '../lib/review';
+import { vocabGroups } from '../lib/vocabulary';
 import PathProgress, { UnitProgressBar } from '../components/PathProgress';
 import styles from './Library.module.css';
 import Mixed from '../components/Mixed';
@@ -35,6 +36,7 @@ export default function Library() {
   const reached = curriculum.units.filter((u) => isReached(u, state)).length;
   const groups = readingsByTopic(state);
   const due = dueMistakes(state).length;
+  const vocabCount = new Set(vocabGroups.flatMap((g) => g.words.map((w) => w.key))).size;
 
   return (
     <>
@@ -125,6 +127,34 @@ export default function Library() {
               </details>
             ))}
           </div>
+        </Collapsible>
+
+        <Collapsible
+          id="vocabulary"
+          title="Vocabulary"
+          summary={`${vocabCount} words · by topic and by function`}
+          actions={
+            <Link to="/vocabulary" className="btn">
+              Open vocabulary
+            </Link>
+          }
+        >
+          <ul className={styles.exerciseLinks}>
+            {vocabGroups
+              .filter((g) => g.words.length)
+              .map((g) => (
+                <li key={g.id}>
+                  <Link
+                    to={`/vocabulary?${g.kind === 'function' ? 'by=function&' : ''}group=${g.id}`}
+                    className={styles.exerciseCard}
+                  >
+                    <span className={styles.nextLabel}>{g.kind === 'topic' ? 'Topic' : 'Function'}</span>
+                    <span className={styles.vocabTitle}>{g.title}</span>
+                    <span className={styles.exerciseAbout}>{g.words.length} words</span>
+                  </Link>
+                </li>
+              ))}
+          </ul>
         </Collapsible>
 
         <Collapsible

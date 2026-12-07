@@ -8,6 +8,7 @@ import type { ProofreadItem } from './proofread';
 import { isCorrectCheck } from './readingCheck';
 import { readingQuestions } from './textWords';
 import { isRightTranslation } from './writing';
+import { vocabTarget, vocabWord } from './vocabulary';
 
 /**
  * Spaced review: the learner's mistakes come back in The Squeeze a few days
@@ -25,7 +26,7 @@ const RETIRE_AFTER = 2;
 
 /** One thing to do in The Squeeze. */
 export type Exercise =
-  | { kind: 'recall'; id: string; text: Text; target: Target }
+  | { kind: 'recall'; id: string; text?: Text; target: Target }
   | { kind: 'proofread'; id: string; item: ProofreadItem };
 
 export interface Mistake {
@@ -95,6 +96,7 @@ function unitsFor(exercise: Exercise): Unit[] {
  *   p:<seed>              a sentence from proofread.txt
  *   w:<set>:<item>        the learner's first try at a translation, to fix
  *   r:<text>:<question>   the learner's reading answer, to fix
+ *   v:<word>              a word from the Vocabulary section, typed from memory
  */
 export function exerciseById(id: string, state: LearnerState): Exercise | undefined {
   const [kind, a, b] = id.split(':');
@@ -102,6 +104,10 @@ export function exerciseById(id: string, state: LearnerState): Exercise | undefi
     const text = texts.find((t) => t.id === a);
     const target = text?.targets.find((t) => t.id === b);
     return text && target ? { kind: 'recall', id, text, target } : undefined;
+  }
+  if (kind === 'v') {
+    const w = vocabWord(a);
+    return w ? { kind: 'recall', id, target: vocabTarget(w) } : undefined;
   }
   if (kind === 'p') {
     const seed = proofreadSeeds.find((s) => s.id === a);
@@ -191,7 +197,7 @@ function found(state: LearnerState): Found[] {
     out.push({ id: `p:${seedId}`, at, fixed: false, from: 'Proofread' });
   }
   for (const [id, at] of Object.entries(state.review?.extra ?? {})) {
-    if (!out.some((f) => f.id === id)) out.push({ id, at, fixed: false, from: 'The Squeeze' });
+    if (!out.some((f) => f.id === id)) out.push({ id, at, fixed: false, from: id.startsWith('v:') ? 'Vocabulary' : 'The Squeeze' });
   }
   return out;
 }

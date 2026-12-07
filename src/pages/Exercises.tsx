@@ -90,6 +90,22 @@ export default function Exercises() {
         </li>
 
         <li className={styles.card}>
+          <h2 className={styles.title}>Vocabulary practice</h2>
+          <p className={styles.about}>
+            Words only. Words you’re learning, and words from readings you’ve finished, are typed from memory. New words
+            start as a multiple choice and come back later in the round to be typed.
+          </p>
+          <div className={styles.actions}>
+            <Link to="/vocabulary/practice" className="btn btn-primary">
+              Start a round
+            </Link>
+            <Link to="/vocabulary" className="btn btn-quiet">
+              Browse the word lists
+            </Link>
+          </div>
+        </li>
+
+        <li className={styles.card}>
           <h2 className={styles.title}>The Squeeze</h2>
           <p className={styles.about}>
             A mixed round. Your mistakes come back three days after you make them, even the ones you fixed on a second

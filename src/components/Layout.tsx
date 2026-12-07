@@ -33,6 +33,9 @@ export default function Layout() {
           <NavLink to="/exercises" className={({ isActive }) => `${styles.nav} ${isActive ? styles.navActive : ''}`}>
             Exercises
           </NavLink>
+          <NavLink to="/vocabulary" className={({ isActive }) => `${styles.nav} ${styles.wide} ${isActive ? styles.navActive : ''}`}>
+            Vocabulary
+          </NavLink>
           <NavLink to="/words" className={({ isActive }) => `${styles.nav} ${isActive ? styles.navActive : ''}`}>
             <span className={styles.long}>Word bank</span>
             <span className={styles.short}>Words</span>

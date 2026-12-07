@@ -288,3 +288,8 @@
     padding-left: 2.15rem;
   }
 }
+
+.vocabTitle {
+  font-weight: 700;
+  font-size: 1.05rem;
+}

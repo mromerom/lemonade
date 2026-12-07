@@ -3188,3 +3188,169 @@ prestar atención
   gloss: to pay attention
   pos: phrase
   form: infinitive
+
+# ---------- Vocabulary lists: words not in a reading yet ----------
+tampoco
+  gloss: not… either; neither
+  pos: adverb
+  note: yo tampoco = me neither
+o
+  gloss: or
+  pos: conjunction
+de momento
+  gloss: for now; at the moment
+  pos: phrase
+ayer
+  gloss: yesterday
+  pos: adverb
+siempre
+  gloss: always
+  pos: adverb
+aquí
+  gloss: here
+  pos: adverb
+delante de
+  gloss: in front of
+  pos: phrase
+detrás de
+  gloss: behind
+  pos: phrase
+dentro de
+  gloss: inside; in (a time)
+  pos: phrase
+  note: dentro de una hora = in an hour
+fuera de
+  gloss: outside
+  pos: phrase
+dónde
+  gloss: where?
+  pos: adverb
+  note: With an accent when it asks; donde without one in “la ciudad donde vivo”.
+adónde
+  gloss: where (to)?
+  pos: adverb
+  note: ¿Adónde vas? = Where are you going?
+cuándo
+  gloss: when?
+  pos: adverb
+  note: With an accent when it asks; cuando without one otherwise.
+quién
+  gloss: who?
+  pos: pronoun
+  note: Plural: quiénes.
+cuánto
+  gloss: how much?
+  pos: determiner
+  note: Agrees with its noun: ¿cuántas horas?
+cuál
+  gloss: which?; what?
+  pos: pronoun
+  note: ¿Cuál es tu nombre? Use cuál, not qué, before es when choosing among options.
+todo
+  gloss: all; everything
+  pos: determiner
+menos
+  gloss: less; fewer
+  pos: adverb
+bastante
+  gloss: quite; enough
+  pos: adverb
+en realidad
+  gloss: actually; in fact
+  pos: phrase
+  note: Not “in reality” as often as it looks: it’s the everyday “actually”.
+la verdad
+  gloss: to be honest; the truth is
+  pos: phrase
+  note: La verdad, no lo sé = To be honest, I don’t know.
+por ejemplo
+  gloss: for example
+  pos: phrase
+es que
+  gloss: the thing is; it’s just that
+  pos: phrase
+  note: Opens an explanation or an excuse: Es que no tengo tiempo.
+pues
+  gloss: well; so
+  pos: conjunction
+  note: Pues no sé = Well, I don’t know.
+claro
+  gloss: of course; sure
+  pos: adverb
+  note: Also an adjective: clear, light (colour).
+pasaporte
+  gloss: passport
+  pos: noun
+equipaje
+  gloss: luggage
+  pos: noun
+  note: Uncountable in Spanish, like in English: el equipaje.
+retraso
+  gloss: delay
+  pos: noun
+  note: El vuelo lleva retraso = The flight is delayed.
+aterrizar
+  gloss: to land
+  pos: verb
+  form: infinitive
+  note: The opposite of despegar.
+terminal
+  gloss: terminal
+  pos: noun
+  note: feminine: la terminal
+mostrador
+  gloss: counter; desk
+  pos: noun
+  note: el mostrador de facturación = the check-in desk
+billete de ida y vuelta
+  gloss: return ticket
+  pos: phrase
+  note: un billete de ida = a one-way ticket
+horario
+  gloss: timetable; schedule
+  pos: noun
+parada
+  gloss: stop (bus, tram)
+  pos: noun
+  note: la parada de autobús
+autobús
+  gloss: bus
+  pos: noun
+  note: Plural autobuses. Also bus, and camión in Mexico.
+taxi
+  gloss: taxi
+  pos: noun
+plano
+  gloss: street map
+  pos: noun
+  note: A map of a city is un plano; of a country, un mapa.
+entrada
+  gloss: ticket (for a museum, a show); entrance
+  pos: noun
+  note: For transport, Spain says billete; for a museum or a concert, entrada.
+carné de conducir
+  gloss: driving licence
+  pos: phrase
+  note: Licencia de manejo in much of Latin America.
+alojarse
+  gloss: to stay (in a hotel)
+  pos: verb
+  form: infinitive
+  note: Nos alojamos en un hotel pequeño.
+conducir
+  gloss: to drive
+  pos: verb
+  form: infinitive
+  note: In Spain. Manejar in much of Latin America. Irregular: conduzco.
+oficina de turismo
+  gloss: tourist office
+  pos: phrase
+visita guiada
+  gloss: guided tour
+  pos: phrase
+mochila
+  gloss: backpack
+  pos: noun
+frontera
+  gloss: border
+  pos: noun

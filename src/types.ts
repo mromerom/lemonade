@@ -261,7 +261,7 @@ export interface TranslationAttempt {
   at: number;
 }
 
-export type WordSource = 'reading' | 'exercise';
+export type WordSource = 'reading' | 'exercise' | 'vocabulary';
 
 /** A key word in a learner's English sentence, with its Spanish dictionary form. */
 export interface KeyWord {
