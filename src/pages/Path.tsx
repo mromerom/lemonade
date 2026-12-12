@@ -127,7 +127,7 @@ export default function Path() {
         <details className={styles.disclosure}>
           <summary>About levels and checkpoints</summary>
           <p>
-            The levels (A1, A2, B1) are only a reference for how the path is organised, following the Plan Curricular
+            The levels (A1, A2, B1) are only a reference for how the path is organized, following the Plan Curricular
             del Instituto Cervantes. Finishing a level here doesn’t mean you have that level officially: only an
             exam such as the DELE can say that.
           </p>

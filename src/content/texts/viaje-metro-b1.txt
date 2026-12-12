@@ -25,7 +25,7 @@ A: Porque no escuchó bien las explicaciones de Diego.
 > Because she didn't listen properly to Diego's directions.
 
 En la estación compró una [tarjeta de transporte] y bajó al andén. Cogió el primer tren que llegó, sin mirar el número de la línea. Veinte minutos después, [se dio cuenta de] que iba en la [dirección contraria].
-> At the station she bought a travel card and went down to the platform. She took the first train that came, without looking at the line number. Twenty minutes later, she realised that she was going in the opposite direction.
+> At the station she bought a travel card and went down to the platform. She took the first train that came, without looking at the line number. Twenty minutes later, she realized that she was going in the opposite direction.
 Q: ¿Qué error cometió Elena?
 > What mistake did Elena make?
 A: Cogió un tren sin mirar la línea.
@@ -54,9 +54,9 @@ A: Qué línea de metro tenías que coger.
 > Which metro line you had to take.
 
 En la estación compré una [tarjeta de transporte] y bajé al andén. Cogí el primer tren que llegó, sin mirar el número de la línea. Veinte minutos después, [me di cuenta de] que iba en la [dirección contraria].
-> At the station I bought a travel card and went down to the platform. I took the first train that came, without looking at the line number. Twenty minutes later, I realised that I was going in the opposite direction.
+> At the station I bought a travel card and went down to the platform. I took the first train that came, without looking at the line number. Twenty minutes later, I realized that I was going in the opposite direction.
 Q: ¿Cuándo me di cuenta del error?
-> When did I realise the mistake?
+> When did I realize the mistake?
 A: Veinte minutos después de coger el tren.
 > Twenty minutes after taking the train.
 

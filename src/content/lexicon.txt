@@ -475,13 +475,13 @@ presté atención
   lemma: prestar atención
   words: presté, atención
 se dio cuenta de
-  gloss: realised
+  gloss: realized
   pos: phrase
   form: él/ella, preterite
   lemma: darse cuenta de
   words: se, dio, cuenta, de
 me di cuenta de
-  gloss: I realised
+  gloss: I realized
   pos: phrase
   form: yo, preterite
   lemma: darse cuenta de
@@ -3181,7 +3181,7 @@ olvidarse
   pos: verb
   form: infinitive
 darse cuenta de
-  gloss: to realise
+  gloss: to realize
   pos: phrase
   form: infinitive
 prestar atención
