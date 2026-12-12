@@ -80,7 +80,7 @@ title: Plans with *ir a*
 about: *Voy a* + infinitive: the present of *ir* and a verb you already know.
 why: *Ir a* + infinitive (*voy a preparar*) is the simplest way to talk about plans: the present of *ir* plus an infinitive. It is common for the future in everyday speech, more in some regions than others; in Spain the simple future (*prepararé*) keeps a stronger hold than in much of Latin America {blasarroyo2008}, which is why the simple future gets its own unit at B1.
 requires: a1-present
-practice: reading un-sabado-en-el-mercado | reading andres-busca-trabajo | reading elena-va-a-madrid | reading elena-coge-el-metro | reading un-hotel-en-toledo | writing topic=future | proofread missing-word
+practice: reading un-sabado-en-el-mercado | reading andres-busca-trabajo | reading elena-va-a-madrid | reading elena-coge-el-metro | reading un-hotel-en-toledo | writing topic=future | proofread preposition
 # Review: check that Blas Arroyo (2008) supports "keeps a stronger hold in
 # Spain"; his corpus is from a bilingual region (Castellón). If not, soften
 # to "varies by region" and drop the comparison.
@@ -115,7 +115,7 @@ title: Prepositions and the verbs they go with
 about: *A*, *en*, *de*, *con*, *por*, *para*, and verbs that come with their own: *pensar en*, *soñar con*, *trabajar como*.
 why: Prepositions rarely match one to one between English and Spanish: "think about" is *pensar en*, "dream of" is *soñar con*. Many are easiest to learn as part of the verb they go with, which is why the readings mark them together (*trabajar como*, *darle vueltas a algo*) instead of as single words. The Plan Curricular sets out which uses belong at each level {cervantes2006}.
 requires: a1-present
-practice: reading andres-quiere-emprender | reading andres-busca-trabajo | reading elena-coge-el-metro | reading un-hotel-en-toledo | proofread missing-word
+practice: reading andres-quiere-emprender | reading andres-busca-trabajo | reading elena-coge-el-metro | reading un-hotel-en-toledo | proofread preposition
 # Review: a source on learning prepositions inside chunks would strengthen
 # this one, e.g. work on formulaic language (Wray, 2002). Not added yet
 # because I haven't checked it.

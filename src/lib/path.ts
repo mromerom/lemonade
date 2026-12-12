@@ -44,6 +44,7 @@ const AREA_LABEL: Record<string, string> = {
   accent: 'accents',
   spelling: 'spelling',
   'missing-word': 'missing words',
+  preposition: 'prepositions',
 };
 
 function practiceItem(p: Practice, state: LearnerState): PracticeItem | null {

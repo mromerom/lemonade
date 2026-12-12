@@ -12,6 +12,7 @@ const GENERAL_HINTS: Record<string, string> = {
   'ser/estar': 'Is this what something is like, or where or how it is right now?',
   spelling: 'One word is spelled wrong: read it letter by letter.',
   accent: 'A word is missing an accent, or has one it shouldn’t.',
+  preposition: 'Check the small linking word here: some verbs take their own preposition, different from English.',
   'word choice': 'One word doesn’t mean what you want here.',
   'word order': 'Look at the order of the words.',
   'missing word': 'A small word is missing.',

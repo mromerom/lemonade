@@ -21,6 +21,7 @@ export type FocusArea =
   | 'vocabulary'
   | 'sentences'
   | 'serestar'
+  | 'prepositions'
   | 'meaning';
 
 export const FOCUS_TEXT: Record<FocusArea, { title: string; body: string }> = {
@@ -37,6 +38,10 @@ export const FOCUS_TEXT: Record<FocusArea, { title: string; body: string }> = {
   accent: { title: 'Accent marks', body: 'Accents can change the meaning (*tomo*, *tomó*), so they’re worth getting right.' },
   vocabulary: { title: 'New words', body: 'Words from this reading that didn’t stick yet.' },
   sentences: { title: 'Building sentences', body: 'Word order and the small words that hold a sentence together.' },
+  prepositions: {
+    title: 'Prepositions',
+    body: 'Small words like *a*, *en*, *de* and *con* rarely match English, and many verbs take their own: *pensar en*, *soñar con*.',
+  },
   serestar: { title: '*Ser* and *estar*', body: '*Ser* for what something is like, *estar* for where it is and how it is right now.' },
   meaning: {
     title: 'Reading for meaning',
@@ -55,6 +60,7 @@ const FROM_CATEGORY: Partial<Record<string, FocusArea>> = {
   agreement: 'agreement',
   spelling: 'spelling',
   accent: 'accent',
+  preposition: 'prepositions',
   'word choice': 'vocabulary',
   'word order': 'sentences',
   'missing word': 'sentences',
@@ -75,6 +81,7 @@ export const PRACTICE: Partial<Record<FocusArea, { topic?: string; addon?: strin
   tense: { topic: 'past' },
   verbs: { addon: 'irregular' },
   serestar: { topic: 'serestar' },
+  prepositions: { proofread: true },
   gender: { addon: 'gender' },
   number: { addon: 'adjectives' },
   agreement: { addon: 'adjectives' },

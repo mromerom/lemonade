@@ -202,8 +202,8 @@ export interface WordRecord {
 
 /** What a mistake in a written answer is about; the results step suggests focus areas from these. */
 export const ISSUE_CATEGORIES = [
-  'person', 'tense', 'ser/estar', 'gender', 'number', 'agreement', 'spelling', 'accent', 'word choice', 'word order',
-  'missing word', 'meaning', 'other',
+  'person', 'tense', 'ser/estar', 'gender', 'number', 'agreement', 'spelling', 'accent', 'preposition', 'word choice',
+  'word order', 'missing word', 'meaning', 'other',
 ] as const;
 export type IssueCategory = (typeof ISSUE_CATEGORIES)[number];
 

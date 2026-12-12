@@ -90,6 +90,7 @@ issues: only real mistakes in the learner's Spanish. Never add an issue for mean
 - "gender": an article or adjective has the wrong gender for its noun ("el piscina", "a el piscina", "un casa", "contento" for a woman). For gender, end the tip with a rule of thumb when it helps: most nouns ending in -a are feminine and most ending in -o are masculine; if the noun is an exception (el día, el problema, el mapa, la mano, la foto), say so instead.
 - "number": singular/plural mismatch. "agreement": other mismatches between words that go together.
 - "person": the verb's person is wrong. "tense": the tense or mood is wrong. "ser/estar": ser where estar is needed, or the other way round.
+- "preposition": a wrong, missing or extra preposition (a, en, de, con, por, para…), including the one a verb takes: "pienso de ti" for "pienso en ti", "voy aprender" for "voy a aprender", "sueño de" for "sueño con". Use it rather than "word choice" or "missing word" when the word involved is a preposition. Not for "a el" → "al" (that's gender or spelling).
 - "word choice": a real word used with the wrong meaning. "word order", "missing word": as named.
 For each issue, "wrong" and "right" are just the few words involved, as written and fixed. "tip" is the rule behind the fix, in plain English, at most 20 words, for a learner at ${story.level}.
 Spanish inside your English: in "tip", "hint" and "comment", put every Spanish word or phrase between single asterisks, like *estar*, *el problema* or *-a*, so it can be shown in italics. Don't use «» or quotation marks for Spanish.
@@ -328,6 +329,7 @@ issues: only real mistakes in the Spanish. Categories:
 - "accent": only a written accent is missing or wrong.
 - "gender": an article or adjective has the wrong gender for its noun. End the tip with the -a/-o rule of thumb when it helps, or name the exception (el día, el problema, la mano).
 - "number", "agreement", "person", "tense" (tense or mood, including si + imperfect subjunctive), "ser/estar", "word choice" (a real word with the wrong meaning, or an English word or false friend), "word order", "missing word".
+- "preposition": a wrong, missing or extra preposition, including the one a verb takes ("pienso de ti" for "pienso en ti", "voy aprender" for "voy a aprender", "sueño de" for "sueño con"). Use it rather than "word choice" or "missing word" when the word involved is a preposition.
 - "meaning": a part of the English that the Spanish leaves out or changes. Use it only when the grammar is fine but the meaning isn't.
 For each issue, "wrong" and "right" are just the few words involved; "tip" is the rule behind the fix, in plain English, at most 20 words.
 Spanish inside your English: in "tip", "hint" and "comment", put every Spanish word or phrase between single asterisks, like *estar*, *el problema* or *-a*, so it can be shown in italics. Don't use «» or quotation marks for Spanish.

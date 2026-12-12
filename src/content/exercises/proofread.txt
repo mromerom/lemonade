@@ -17,7 +17,7 @@
 # A sentence with no mistake has "correct" instead of fix: lines, and its
 # note says why it's right. Mistakes should be ones learners really make, and
 # a sentence can have more than one. Castilian Spanish. Areas: gender,
-# agreement, number, person, tense, ser-estar, accent, spelling, missing-word.
+# agreement, number, person, tense, ser-estar, accent, spelling, preposition, missing-word.
 # In notes, put Spanish between asterisks (*estar*): it's shown in italics.
 # Say "use" rather than "takes" ("for jobs, use *ser*").
 # Lines starting with # are comments.
@@ -64,7 +64,7 @@ area: number
 El año que viene voy aprender a cocinar.
 fix: El año que viene voy a aprender a cocinar.
 note: For plans, use *ir a* + infinitive: *voy a aprender*. The *a* is easy to lose in speech, but it's always written.
-area: missing-word
+area: preposition
 
 Cuando era pequeña, iba a la playa todos los veranos.
 correct
@@ -98,3 +98,28 @@ fix: Ayer tuve una idea muy buena y la escribí en un cuaderno.
 fix: Ayer yo tuve una idea muy buena y la escribí en un cuaderno.
 note: The writing happened yesterday too, so it's the *indefinido*: *escribí*. (*Yo* isn't wrong, just not needed: *tuve* already says who.)
 area: tense
+
+Siempre pienso de mi familia cuando viajo.
+fix: Siempre pienso en mi familia cuando viajo.
+note: Thinking about someone or something is *pensar en*, not *pensar de*: *pienso en mi familia*.
+area: preposition
+
+Anoche soñé de un viaje a Japón.
+fix: Anoche soñé con un viaje a Japón.
+note: In Spanish you dream with things: *soñar con*. *Soñé con un viaje*.
+area: preposition
+
+Mi hermano trabaja de ingeniero en Bilbao.
+correct
+note: Both *trabajar de* and *trabajar como* are right for a job: *trabaja de ingeniero*.
+
+Esperamos a el autobús en la parada.
+fix: Esperamos el autobús en la parada.
+note: *Esperar* already means “to wait for”: no preposition for a thing (*esperamos el autobús*). Use *a* only for a person (*esperamos a Diego*), and then *a* + *el* becomes *al*.
+area: preposition
+
+Este regalo es por ti, de parte de todos.
+fix: Este regalo es para ti, de parte de todos.
+note: Who something is meant for takes *para*: *es para ti*. *Por* is for causes, exchanges and the way through.
+area: preposition
+

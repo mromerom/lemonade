@@ -75,7 +75,7 @@ export function unitsForTarget(target: Target): Unit[] {
 
 /** Units that list this Proofread area as practice, e.g. gender → Gender and agreement. */
 /** Areas no unit lists as Proofread practice, but that belong to one. */
-const AREA_UNIT: Record<string, string> = { person: 'a1-present' };
+const AREA_UNIT: Record<string, string> = { person: 'a1-present', preposition: 'a2-prepositions' };
 
 export function unitsForArea(area?: string): Unit[] {
   if (!area) return [];
