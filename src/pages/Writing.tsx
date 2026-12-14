@@ -337,6 +337,16 @@ function TranslateStage({ set }: { set: WritingSet }) {
         <TestButton disabled={!sample || Boolean(turn)} onClick={() => setDraft(sample!.wrong)}>
           Fill one with a mistake
         </TestButton>
+        <TestButton
+          disabled={retry || retries === 0 || checking}
+          onClick={() => {
+            dispatch({ type: 'skipToRetries', setId: set.id });
+            setDraft('');
+            window.scrollTo({ top: 0 });
+          }}
+        >
+          Skip to the second tries
+        </TestButton>
       </TestingBar>
 
       <div className={styles.translateCard}>
@@ -459,6 +469,12 @@ function Summary({ set }: { set: WritingSet }) {
             <p className={styles.english} lang="en">
               {item.english}
             </p>
+            {!item.attempts.length && (
+              <p className={styles.attemptLine}>
+                <span className={styles.mark} aria-hidden="true">·</span>
+                <span className={styles.noteLabel}>Skipped</span>
+              </p>
+            )}
             {item.attempts.map((a, k) => {
               const right = isRightTranslation(a.check);
               return (

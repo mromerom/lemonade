@@ -145,6 +145,7 @@ type Action =
   | { type: 'addTranslationAttempt'; setId: string; index: number; spanish: string }
   | { type: 'setTranslationCheck'; setId: string; index: number; check?: TranslationCheck; failed?: boolean }
   | { type: 'nextTranslation'; setId: string }
+  | { type: 'skipToRetries'; setId: string }
   | { type: 'resolveProofread'; id: string }
   | { type: 'setKeywords'; setId: string; keywords: KeyWord[][] }
   | { type: 'addExerciseWord'; word: KeyWord; sentence: string }
@@ -363,6 +364,11 @@ function reducer(state: LearnerState, action: Action): LearnerState {
     case 'nextTranslation':
       return updateSet(state, action.setId, (s) =>
         s.pos + 1 >= s.queue.length ? { ...s, pos: s.queue.length, stage: 'done', completedAt: now } : { ...s, pos: s.pos + 1 },
+      );
+    // Testing tools: jump past the remaining first tries to the second tries.
+    case 'skipToRetries':
+      return updateSet(state, action.setId, (s) =>
+        s.queue.length > s.items.length && s.pos < s.items.length ? { ...s, pos: s.items.length } : s,
       );
     case 'toggleTopic': {
       const path = emptyPath(state);
