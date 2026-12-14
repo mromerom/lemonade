@@ -84,26 +84,6 @@ export default function Path() {
         </TestButton>
         <TestButton onClick={() => dispatch({ type: 'setCheckpoints', ids: undefined })}>Demo checkpoints</TestButton>
         <TestButton onClick={() => dispatch({ type: 'addWeekLaterExamples' })}>Add two “back in 7 days” mistakes</TestButton>
-        <TestButton
-          onClick={() => {
-            dispatch({ type: 'resetPlacement' });
-            setDismissed(false);
-          }}
-        >
-          Ask the starting point again
-        </TestButton>
-        <TestButton
-          disabled={!firstHidden}
-          onClick={() =>
-            firstHidden &&
-            dispatch({
-              type: 'unitAnswers',
-              answers: Array.from({ length: 10 }, (_, i) => ({ unit: firstHidden.id, correct: i < 8 })),
-            })
-          }
-        >
-          {firstHidden ? `Score 8/10 in “${plain(firstHidden.title)}”` : 'Score 8/10 in a hidden unit'}
-        </TestButton>
       </TestingBar>
 
       <section aria-labelledby="where-title" className={styles.card}>
@@ -168,6 +148,30 @@ export default function Path() {
       <ReviewSection />
 
       <section aria-labelledby="units-title" className={styles.divided}>
+        <div className={styles.unitsTesting}>
+          <TestingBar>
+            <TestButton
+              onClick={() => {
+                dispatch({ type: 'resetPlacement' });
+                setDismissed(false);
+              }}
+            >
+              Ask the starting point again
+            </TestButton>
+            <TestButton
+              disabled={!firstHidden}
+              onClick={() =>
+                firstHidden &&
+                dispatch({
+                  type: 'unitAnswers',
+                  answers: Array.from({ length: 10 }, (_, i) => ({ unit: firstHidden.id, correct: i < 8 })),
+                })
+              }
+            >
+              {firstHidden ? `Score 8/10 in “${plain(firstHidden.title)}”` : 'Score 8/10 in a hidden unit'}
+            </TestButton>
+          </TestingBar>
+        </div>
         <div className={styles.unitsHead}>
           <h2 id="units-title" className={styles.h2}>
             All units
