@@ -48,6 +48,21 @@ export default function Proofread() {
     if (units.length) dispatch({ type: 'unitAnswers', answers: units.map((u) => ({ unit: u.id, correct: resolves(result.verdict) })) });
   }
 
+  /** Testing tools: put a sentence with no mistake here, from later in the round or the written set. */
+  function swapInCorrect() {
+    const later = round.findIndex((r, i) => i > index && !r.fixes.length);
+    const next = [...round];
+    if (later >= 0) [next[index], next[later]] = [next[later], next[index]];
+    else {
+      const resolved = new Set(state.proofread?.resolved ?? []);
+      const pool = proofreadSeeds.filter((s) => !s.fixes.length && !round.some((r) => r.id === s.id));
+      const seed = pool.find((s) => !resolved.has(s.id)) ?? pool[0];
+      if (!seed) return;
+      next[index] = seed;
+    }
+    setRound(next);
+  }
+
   function again() {
     const r = buildRound(state);
     setRound(r.length ? r : buildRound(state, 6, true));
@@ -80,6 +95,7 @@ export default function Proofread() {
               window.scrollTo({ top: 0 });
             }}
             last={index + 1 === round.length}
+            onSwapCorrect={swapInCorrect}
           />
         </>
       ) : (
@@ -99,6 +115,7 @@ export function Sentence({
   onNext,
   last,
   nextLabel,
+  onSwapCorrect,
 }: {
   item: ProofreadItem;
   result?: ProofreadResult;
@@ -107,6 +124,8 @@ export function Sentence({
   last: boolean;
   /** Text for the button after the feedback */
   nextLabel?: string;
+  /** Testing tools: swap in a sentence with no mistake */
+  onSwapCorrect?: () => void;
 }) {
   const tokens = tokenize(item.sentence);
   const [edits, setEdits] = useState<Edit[]>([]);
@@ -280,6 +299,11 @@ export function Sentence({
               Fill the right fix
             </TestButton>
             <TestButton onClick={() => setEdits(wrongEdits(item, tokens))}>Fill a wrong fix</TestButton>
+            {onSwapCorrect && (
+              <TestButton disabled={!item.fixes.length} onClick={onSwapCorrect}>
+                Swap in one with no mistake
+              </TestButton>
+            )}
           </TestingBar>
           <div className={styles.actions}>
             <button type="button" className="btn btn-quiet" onClick={() => onResult(gradeProofread(item, tokens, 'no-mistake'))}>
