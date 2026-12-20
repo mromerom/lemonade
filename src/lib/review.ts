@@ -271,6 +271,35 @@ export interface RoundItem {
 /** Probe items per round */
 const PROBES = 2;
 
+/** Typos aren't something to practice: they don't steer what The Squeeze asks. */
+const UNWEIGHTED = new Set(['spelling', 'accent']);
+
+/** Every error category in the learner's own answers (a translation or a reading answer), not just the first. */
+function issueCategories(id: string, state: LearnerState): string[] | undefined {
+  const [kind, a, b] = id.split(':');
+  if (kind === 'w') return state.writing?.sets.find((s) => s.id === a)?.items[Number(b)]?.attempts[0]?.check?.issues.map((i) => i.category);
+  if (kind === 'r') return state.lessons[a]?.readingChecks?.[b]?.issues.map((i) => i.category);
+  return undefined;
+}
+
+/**
+ * How many errors the learner has made in each unit, over all their history
+ * (mistakes since put right included), leaving out spelling and accents. An
+ * answer with errors in two areas counts for both units.
+ */
+export function errorWeights(state: LearnerState): Map<Unit, number> {
+  const weights = new Map<Unit, number>();
+  const add = (units: Unit[]) => units.forEach((u) => weights.set(u, (weights.get(u) ?? 0) + 1));
+  for (const m of mistakes(state)) {
+    const categories = issueCategories(m.exercise.id, state);
+    if (categories) {
+      const units = categories.filter((c) => !UNWEIGHTED.has(c)).flatMap((c) => unitsForArea(c));
+      add(units.filter((u, i) => units.indexOf(u) === i));
+    } else if (!(m.exercise.kind === 'proofread' && UNWEIGHTED.has(m.exercise.item.area ?? ''))) add(m.units);
+  }
+  return weights;
+}
+
 /** Units to probe: ones the learner says they've touched on but hasn't reached, then the ones coming up next. */
 function probeUnits(state: LearnerState): Unit[] {
   const claimed = (pathState(state).claimed ?? []).map((id) => unitById(id)).filter((u): u is Unit => !!u);
@@ -313,8 +342,8 @@ function practiceFor(unit: Unit, state: LearnerState): Exercise[] {
 
 /**
  * Up to `size` exercises: every due mistake first (most in need first), then
- * practice from the units those mistakes belong to, then from units the
- * learner has finished (Back to Basics). Kinds alternate where they can.
+ * practice from the units the learner has made errors in and units they've
+ * reached (Back to Basics), with more turns for the units with more errors.
  */
 export function squeezeRound(state: LearnerState, size = 8, now = Date.now()): RoundItem[] {
   // Room for a look ahead, unless there are more mistakes due than that leaves.
@@ -339,22 +368,31 @@ export function squeezeRound(state: LearnerState, size = 8, now = Date.now()): R
   // Waiting mistakes aren't due yet: keep them out of practice too.
   for (const m of all) if (!m.retired) used.add(m.exercise.id);
 
+  // Practice leans toward the units with the most errors so far: a learner
+  // whose errors are half gender gets about half gender practice.
+  const weights = errorWeights(state);
   const units = [
     ...round.flatMap((r) => r.mistake?.units ?? []),
+    ...[...weights.keys()].sort((a, b) => weights.get(b)! - weights.get(a)!),
     ...curriculum.units.filter((u) => isReached(u, state)),
   ].filter((u, i, list) => list.indexOf(u) === i);
 
   for (const id of probeUsed) used.add(id);
-  const pools = units.map((unit) => ({ unit, items: practiceFor(unit, state).filter((e) => !used.has(e.id)) }));
-  // Take one from each unit in turn, so practice is spread out.
+  const pools = units
+    .map((unit) => ({ unit, weight: 1 + (weights.get(unit) ?? 0), credit: 0, items: practiceFor(unit, state).filter((e) => !used.has(e.id)) }))
+    .filter((p) => p.items.length);
+  // Smooth weighted turns: each unit gets turns in proportion to its weight,
+  // spread through the round rather than bunched together.
   while (round.length < main && pools.some((p) => p.items.length)) {
-    for (const pool of pools) {
-      if (round.length >= main) break;
-      const next = pool.items.shift();
-      if (!next || used.has(next.id)) continue;
-      used.add(next.id);
-      round.push({ exercise: next, unit: pool.unit });
-    }
+    const open = pools.filter((p) => p.items.length);
+    const total = open.reduce((sum, p) => sum + p.weight, 0);
+    for (const p of open) p.credit += p.weight;
+    const pick = open.reduce((best, p) => (p.credit > best.credit ? p : best));
+    pick.credit -= total;
+    const next = pick.items.shift()!;
+    if (used.has(next.id)) continue;
+    used.add(next.id);
+    round.push({ exercise: next, unit: pick.unit });
   }
   // The look ahead goes in the middle and at the end, not first.
   const extra = probes.slice(0, size - round.length);
