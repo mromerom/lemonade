@@ -1,0 +1,1246 @@
+# Unit checks: the questions for each grammar unit's check and unlock assessment.
+# Drafted with AI; every question needs a human read before it's trusted.
+#
+# The check has three parts, scored separately:
+#   A1–A2 units: 6 fill-in-the-blank, 3 Proofread, 3 sentence-writing
+#   B1 units:    4 fill-in-the-blank, 4 Proofread, 4 sentence-writing
+# The unlock assessment takes 4 fill-in-the-blank and 3 Proofread, mixed.
+# Write more of each than the check asks for: missed questions come back as
+# a different question on the same point, so spares are needed. Proofread
+# also uses the learner's own mistakes in the unit, so fewer are needed here.
+#
+#   ## unit <id>                 a unit from curriculum.txt
+#
+#   fill: <Spanish sentence, with ___ for the blank>
+#     answer: <what goes in the blank>        several: separate with |
+#     en: <the English, with any hint>        e.g. "(irse)" for the verb to use
+#     point: <short id>                       questions on the same point stand in for each other
+#     note: <why, shown with the results>     put Spanish between *asterisks*
+#
+#   proofread: <a sentence with a mistake>    B1: longer, or two sentences that belong together
+#     fix: <the corrected version>            several: separate with |
+#     area: <the Proofread area>              tense, person, gender, agreement, number,
+#                                             ser-estar, preposition, missing-word, accent
+#     point: / note:                          as above
+#     step: 1, 2 or 3                         B1 only: 1 one long sentence with 2 mistakes;
+#                                             2 one long sentence with 3; 3 two sentences, 3 or more
+#
+#   write: <the prompt, in Spanish>           name the form in brackets: (pretérito indefinido)
+#     form: <what the sentence must use>      in English, for the AI check: "the pretérito indefinido"
+#     point: <short id>
+#
+# Blanks are most useful where Spanish doesn't work like English: *irse de
+# vacaciones* for "go on vacation", *hacer la compra* for "do the grocery
+# shopping", *pensar en* for "think about". The blank tests the unit's point;
+# a fixed phrase around it is context (in the preterite unit, blank the verb
+# in *se fue de vacaciones*, not the *de*).
+# Lines starting with # are comments.
+
+## unit a1-present
+
+fill: Todos los días, mi hermana ___ el autobús a las ocho.
+  answer: coge
+  en: Every day, my sister takes the bus at eight. (coger)
+  point: regular-er
+
+fill: Nosotros ___ en un piso pequeño en el centro.
+  answer: vivimos
+  en: We live in a small flat in the centre. (vivir)
+  point: regular-ir
+
+fill: ¿Tú ___ café por la mañana?
+  answer: tomas
+  en: Do you have coffee in the morning? (tomar)
+  point: regular-ar
+
+fill: Yo no ___ dónde está la estación.
+  answer: sé
+  en: I don't know where the station is. (saber)
+  point: irregular-yo
+  note: *Saber* is irregular in the *yo* form only: *sé*, *sabes*, *sabe*…
+
+fill: Mis padres ___ la compra los sábados.
+  answer: hacen
+  en: My parents do the grocery shopping on Saturdays. (hacer)
+  point: hacer-la-compra
+  note: "Do the shopping" is *hacer la compra*: *hacer*, not *comprar*.
+
+fill: Yo ___ al gimnasio dos veces por semana.
+  answer: voy
+  en: I go to the gym twice a week. (ir)
+  point: irregular-yo
+
+fill: ¿Vosotros ___ a qué hora abre el museo?
+  answer: sabéis
+  en: Do you (all) know what time the museum opens? (saber)
+  point: vosotros
+  note: The *vosotros* form, used in Spain for "you" to more than one person.
+
+fill: Elena ___ mucho, pero duerme poco.
+  answer: trabaja
+  en: Elena works a lot, but sleeps little. (trabajar)
+  point: regular-ar
+
+proofread: Mi hermano trabajo en un hospital.
+  fix: Mi hermano trabaja en un hospital.
+  area: person
+  point: regular-ar
+  note: The person is *mi hermano* (he), so *trabaja*; *trabajo* is "I work".
+
+proofread: Nosotros vivemos cerca del río.
+  fix: Nosotros vivimos cerca del río.
+  area: person
+  point: regular-ir
+  note: *Vivir* is an *-ir* verb: *vivimos*, not *-emos*.
+
+proofread: Yo hace la cena todas las noches.
+  fix: Yo hago la cena todas las noches.
+  area: person
+  point: irregular-yo
+  note: *Hacer* is irregular in the *yo* form: *hago*.
+
+proofread: Los domingos, mis amigos y yo juegan al fútbol.
+  fix: Los domingos, mis amigos y yo jugamos al fútbol.
+  area: person
+  point: regular-ar
+  note: "My friends and I" is *nosotros*, so *jugamos*.
+
+write: Escribe sobre lo que haces normalmente un sábado por la mañana. (presente)
+  form: the present tense, for a habit or routine
+  point: routine
+
+write: Escribe sobre dónde vives y con quién. (presente)
+  form: the present tense
+  point: description
+
+write: Escribe sobre lo que hace alguien de tu familia en su trabajo. (presente, él o ella)
+  form: the present tense, third person singular
+  point: third-person
+
+write: Escribe sobre algo que haces con tus amigos. (presente, nosotros)
+  form: the present tense, nosotros form
+  point: nosotros
+
+write: Escribe sobre a qué hora te levantas y qué desayunas. (presente)
+  form: the present tense, including a reflexive verb
+  point: routine
+
+## unit a1-gender
+
+fill: Me gusta mucho ___ casa de mi abuela.
+  answer: la
+  en: I really like my grandmother's house.
+  point: article-f
+
+fill: Hoy hace ___ día muy bonito.
+  answer: un
+  en: It's a very nice day today.
+  point: exception
+  note: *Día* ends in *-a* but is masculine: *un día*, *el día*.
+
+fill: Las naranjas están muy ___.
+  answer: buenas | ricas | dulces
+  en: The oranges are very good. (bueno)
+  point: agreement-plural
+  note: The adjective agrees with *las naranjas*: feminine plural.
+
+fill: Tengo ___ problema con el ordenador.
+  answer: un
+  en: I have a problem with the computer.
+  point: exception
+  note: *Problema* is masculine, like *el tema* and *el sistema*.
+
+fill: Las calles de Toledo son muy ___.
+  answer: estrechas | bonitas | antiguas
+  en: The streets of Toledo are very narrow. (estrecho)
+  point: agreement-plural
+
+fill: Mi madre lleva ___ mano vendada.
+  answer: la
+  en: My mother has her hand bandaged.
+  point: exception
+  note: *Mano* ends in *-o* but is feminine: *la mano*.
+
+fill: Compramos unos tomates ___ en el mercado.
+  answer: rojos | frescos | maduros
+  en: We bought some red tomatoes at the market. (rojo)
+  point: agreement-plural
+
+fill: Es ___ ciudad muy tranquila.
+  answer: una
+  en: It's a very quiet city.
+  point: article-f
+  note: Words in *-dad* are feminine: *la ciudad*, *la verdad*.
+
+proofread: Compro el leche en el supermercado.
+  fix: Compro la leche en el supermercado.
+  area: gender
+  point: article-f
+  note: *Leche* is feminine: *la leche*.
+
+proofread: Las manzanas están muy caros hoy.
+  fix: Las manzanas están muy caras hoy.
+  area: agreement
+  point: agreement-plural
+  note: *Caro* agrees with *las manzanas*: *caras*.
+
+proofread: El mapa de la ciudad está en la mesa pequeño.
+  fix: El mapa de la ciudad está en la mesa pequeña.
+  area: agreement
+  point: agreement-plural
+  note: *Mesa* is feminine, so *pequeña*.
+
+proofread: Tengo una idea muy bueno para el viaje.
+  fix: Tengo una idea muy buena para el viaje.
+  area: agreement
+  point: agreement-plural
+  note: *Idea* is feminine: *buena*.
+
+write: Describe tu casa o tu piso con dos o tres adjetivos. (concordancia)
+  form: nouns with the right article and adjectives that agree in gender and number
+  point: description
+
+write: Escribe sobre la comida que compras en el mercado. (artículos y adjetivos)
+  form: articles and adjectives that agree with plural and feminine nouns
+  point: agreement-plural
+
+write: Describe a una persona de tu familia: cómo es. (adjetivos)
+  form: adjectives that agree with the person's gender
+  point: description
+
+write: Escribe sobre las cosas que llevas en la mochila. (artículos)
+  form: the right article (el, la, un, una) for each noun
+  point: article-f
+
+## unit a1-serestar
+
+fill: Mi hermano ___ muy alto.
+  answer: es
+  en: My brother is very tall.
+  point: characteristic
+  note: What someone is like, a characteristic: *ser*.
+
+fill: El museo ___ al lado de la catedral.
+  answer: está
+  en: The museum is next to the cathedral.
+  point: location
+  note: Where something is: *estar*.
+
+fill: Hoy ___ muy cansada después del viaje.
+  answer: estoy
+  en: Today I'm very tired after the trip.
+  point: state
+  note: How someone is right now, a state: *estar*.
+
+fill: Nosotros ___ de Bilbao.
+  answer: somos
+  en: We're from Bilbao.
+  point: origin
+  note: Where someone is from: *ser de*.
+
+fill: La reunión ___ a las diez.
+  answer: es
+  en: The meeting is at ten.
+  point: event
+  note: When or where an event takes place: *ser*, even for a place (*la fiesta es en mi casa*).
+
+fill: ¿Dónde ___ las llaves?
+  answer: están
+  en: Where are the keys?
+  point: location
+
+fill: Mi madre ___ enfermera.
+  answer: es
+  en: My mother is a nurse.
+  point: characteristic
+  note: For jobs, use *ser*, with no article: *es enfermera*.
+
+fill: El café ___ frío.
+  answer: está
+  en: The coffee is cold (it's gone cold).
+  point: state
+
+proofread: Soy en Madrid esta semana.
+  fix: Estoy en Madrid esta semana.
+  area: ser-estar
+  point: location
+  note: Where someone is: *estar*.
+
+proofread: Mi amiga está profesora de inglés.
+  fix: Mi amiga es profesora de inglés.
+  area: ser-estar
+  point: characteristic
+  note: For jobs, use *ser*.
+
+proofread: Hoy soy muy contento porque es viernes.
+  fix: Hoy estoy muy contento porque es viernes.
+  area: ser-estar
+  point: state
+  note: A feeling right now: *estar contento*.
+
+proofread: La estación es cerca del hotel.
+  fix: La estación está cerca del hotel.
+  area: ser-estar
+  point: location
+  note: Where a place is: *estar*, even for buildings that don't move.
+
+write: Escribe de dónde eres y dónde estás ahora. (ser y estar)
+  form: ser for origin and estar for location, in the same sentence
+  point: origin
+
+write: Describe cómo es tu ciudad y cómo estás hoy. (ser y estar)
+  form: ser for a characteristic and estar for a state
+  point: characteristic
+
+write: Escribe dónde está tu lugar favorito de tu ciudad y cómo es. (ser y estar)
+  form: estar for location and ser for a description
+  point: location
+
+write: Escribe sobre el trabajo de alguien que conoces y cómo está últimamente. (ser y estar)
+  form: ser for a job and estar for a state
+  point: state
+
+## unit a1-questions
+
+fill: ¿___ vives? En Bilbao.
+  answer: Dónde | dónde
+  en: Where do you live? In Bilbao.
+  point: donde
+
+fill: ¿___ cuesta el billete?
+  answer: Cuánto | cuánto
+  en: How much is the ticket?
+  point: cuanto
+  note: Question words have an accent: *cuánto*, *dónde*, *qué*.
+
+fill: ¿___ hora sale el tren?
+  answer: A qué | a qué
+  en: What time does the train leave?
+  point: a-que-hora
+  note: "At what time": *¿a qué hora…?*, with *a*.
+
+fill: ¿___ es tu hermano? ¿El alto?
+  answer: Cuál | cuál
+  en: Which one is your brother? The tall one?
+  point: cual
+  note: Choosing between people or things: *cuál*.
+
+fill: ¿___ no vienes a la fiesta?
+  answer: Por qué | por qué
+  en: Why aren't you coming to the party?
+  point: por-que
+  note: The question "why" is *por qué*, two words with an accent; the answer "because" is *porque*.
+
+fill: ¿Con ___ vas al cine?
+  answer: quién
+  en: Who are you going to the cinema with?
+  point: con-quien
+  note: Spanish puts the preposition first: *¿con quién…?*, never at the end.
+
+fill: ¿___ te llamas?
+  answer: Cómo | cómo
+  en: What's your name?
+  point: como
+
+proofread: ¿Donde está la parada del autobús?
+  fix: ¿Dónde está la parada del autobús?
+  area: accent
+  point: donde
+  note: Question words carry an accent: *dónde*.
+
+proofread: ¿Quién vas con al museo?
+  fix: ¿Con quién vas al museo?
+  area: word-order
+  point: con-quien
+  note: The preposition goes first: *¿con quién…?*
+
+proofread: ¿Porque estudias español?
+  fix: ¿Por qué estudias español?
+  area: spelling
+  point: por-que
+  note: The question is *por qué*; *porque* is the answer, "because".
+
+proofread: ¿Qué hora abre la farmacia?
+  fix: ¿A qué hora abre la farmacia?
+  area: missing-word
+  point: a-que-hora
+  note: "At what time" needs *a*: *¿a qué hora…?*
+
+write: Escribe una pregunta para saber a qué hora sale un tren. (pregunta)
+  form: a question with a question word and its accent, such as a qué hora
+  point: a-que-hora
+
+write: Escribe una pregunta para saber con quién vive alguien. (pregunta)
+  form: a question that starts with a preposition and a question word (con quién)
+  point: con-quien
+
+write: Escribe una pregunta para saber por qué alguien aprende un idioma. (pregunta)
+  form: a question with por qué
+  point: por-que
+
+write: Escribe una pregunta para saber cuánto cuesta algo en una tienda. (pregunta)
+  form: a question with cuánto and the verb costar
+  point: cuanto
+
+## unit a1-gustar
+
+fill: A mí me ___ las películas de miedo.
+  answer: gustan
+  en: I like horror films.
+  point: plural
+  note: What is liked is the subject: *las películas*, plural, so *gustan*.
+
+fill: A mi hermano le ___ cocinar.
+  answer: gusta
+  en: My brother likes cooking.
+  point: infinitive
+  note: With an infinitive, *gusta* stays singular.
+
+fill: ¿A vosotros ___ gusta el café?
+  answer: os
+  en: Do you (all) like coffee?
+  point: pronoun
+  note: For *vosotros*, the pronoun is *os*.
+
+fill: A nosotros nos ___ los museos.
+  answer: encantan
+  en: We love museums. (encantar)
+  point: plural
+
+fill: A mis padres ___ gusta viajar en tren.
+  answer: les
+  en: My parents like travelling by train.
+  point: pronoun
+  note: For more than one person, *les*.
+
+fill: Me ___ la cabeza.
+  answer: duele
+  en: My head hurts. (doler)
+  point: like-gustar
+  note: *Doler* works like *gustar*: what hurts is the subject.
+
+fill: A Elena le ___ mucho los idiomas.
+  answer: interesan
+  en: Elena is very interested in languages. (interesar)
+  point: plural
+
+proofread: Yo gusto mucho el chocolate.
+  fix: Me gusta mucho el chocolate.
+  area: person
+  point: pronoun
+  note: *Gustar* works backwards: "chocolate pleases me", *me gusta*.
+
+proofread: A mi madre le gustan bailar.
+  fix: A mi madre le gusta bailar.
+  area: number
+  point: infinitive
+  note: With an infinitive, *gusta*, singular.
+
+proofread: Nos gusta mucho las montañas.
+  fix: Nos gustan mucho las montañas.
+  area: number
+  point: plural
+  note: *Las montañas* is plural, so *gustan*.
+
+proofread: A ellos les encanta los gatos.
+  fix: A ellos les encantan los gatos.
+  area: number
+  point: plural
+  note: *Los gatos* is plural, so *encantan*.
+
+write: Escribe sobre dos cosas que te gustan y una que no. (gustar)
+  form: gustar with me, in singular and plural (me gusta, me gustan)
+  point: plural
+
+write: Escribe sobre algo que le encanta hacer a alguien de tu familia. (encantar)
+  form: encantar with le and an infinitive
+  point: infinitive
+
+write: Escribe sobre algo que os interesa a ti y a tus amigos. (interesar)
+  form: a verb like gustar with nos (nos interesa, nos interesan)
+  point: pronoun
+
+write: Escribe sobre algo que te duele después de hacer deporte. (doler)
+  form: doler, which works like gustar (me duele, me duelen)
+  point: like-gustar
+
+## unit a2-future-ir
+
+fill: Mañana ___ a visitar a mis abuelos.
+  answer: voy
+  en: Tomorrow I'm going to visit my grandparents.
+  point: ir-person
+
+fill: Este verano mis amigos van ___ viajar a Portugal.
+  answer: a
+  en: This summer my friends are going to travel to Portugal.
+  point: ir-a
+  note: *Ir a* + infinitive: the *a* can't be left out.
+
+fill: ¿Qué ___ a hacer el fin de semana?
+  answer: vas
+  en: What are you going to do at the weekend?
+  point: ir-person
+
+fill: Nosotros vamos a ___ de vacaciones en agosto.
+  answer: irnos
+  en: We're going to go away on holiday in August. (irse)
+  point: irse
+  note: "Go on holiday" is *irse de vacaciones*: the pronoun joins the infinitive, *irnos*.
+
+fill: Creo que ___ a llover esta tarde.
+  answer: va
+  en: I think it's going to rain this afternoon.
+  point: ir-person
+
+fill: Elena y Diego ___ a coger el tren de las nueve.
+  answer: van
+  en: Elena and Diego are going to take the nine o'clock train.
+  point: ir-person
+
+fill: Esta noche voy a ___ la cena yo.
+  answer: hacer | preparar
+  en: Tonight I'm going to make dinner myself. (hacer)
+  point: infinitive
+  note: After *ir a*, the verb stays in the infinitive.
+
+proofread: Mañana voy comprar un regalo para mi madre.
+  fix: Mañana voy a comprar un regalo para mi madre.
+  area: preposition
+  point: ir-a
+  note: *Ir a* + infinitive: *voy a comprar*.
+
+proofread: Este año vamos a viajamos a Sevilla.
+  fix: Este año vamos a viajar a Sevilla.
+  area: tense
+  point: infinitive
+  note: After *vamos a*, the infinitive: *viajar*.
+
+proofread: Mis padres va a vender su coche.
+  fix: Mis padres van a vender su coche.
+  area: person
+  point: ir-person
+  note: *Mis padres* is *ellos*: *van*.
+
+proofread: El lunes voy a irse de vacaciones con mis amigos.
+  fix: El lunes voy a irme de vacaciones con mis amigos. | El lunes me voy a ir de vacaciones con mis amigos.
+  area: person
+  point: irse
+  note: The pronoun matches the person: *voy a irme* (or *me voy a ir*), not *irse*.
+
+write: Escribe sobre algo que vas a hacer este fin de semana. (ir a + infinitivo)
+  form: ir a + infinitive for a plan
+  point: ir-a
+
+write: Escribe sobre lo que van a hacer tus amigos o tu familia en verano. (ir a, ellos)
+  form: ir a + infinitive, third person plural (van a)
+  point: ir-person
+
+write: Escribe sobre un viaje que vas a hacer pronto. (ir a + infinitivo)
+  form: ir a + infinitive, possibly with irse de viaje or irse de vacaciones
+  point: irse
+
+write: Escribe sobre algo que crees que va a pasar mañana. (ir a + infinitivo)
+  form: ir a + infinitive for a prediction
+  point: infinitive
+
+## unit a2-preterite
+
+fill: Ayer Elena ___ de vacaciones a Toledo.
+  answer: se fue
+  en: Yesterday Elena went away on holiday to Toledo. (irse)
+  point: irregular
+  note: *Ir* is irregular in the *indefinido*: *fui*, *fuiste*, *fue*…
+
+fill: El verano pasado nosotros ___ un coche para recorrer Galicia.
+  answer: alquilamos
+  en: Last summer we rented a car to travel around Galicia. (alquilar)
+  point: regular-ar
+  note: For *-ar* verbs, the *nosotros* form is the same in the present and the *indefinido*; *el verano pasado* shows it's past.
+
+fill: El sábado ___ la compra con mi madre.
+  answer: hice
+  en: On Saturday I did the grocery shopping with my mother. (hacer)
+  point: irregular
+  note: *Hacer* in the *indefinido*: *hice*, *hiciste*, *hizo*.
+
+fill: ¿A qué hora ___ el avión?
+  answer: aterrizó
+  en: What time did the plane land? (aterrizar)
+  point: regular-ar
+  note: The accent matters: *aterrizó* (it landed), *aterrizo* (I land).
+
+fill: Anoche no ___ bien: había mucho ruido.
+  answer: dormí
+  en: Last night I didn't sleep well: there was a lot of noise. (dormir)
+  point: regular-ir
+
+fill: Mis padres ___ en Madrid en 1990.
+  answer: se conocieron
+  en: My parents met in Madrid in 1990. (conocerse)
+  point: regular-er
+
+fill: ¿Qué ___ tú en la reunión?
+  answer: dijiste
+  en: What did you say in the meeting? (decir)
+  point: irregular
+
+fill: Diego ___ las llaves en el tren.
+  answer: perdió | se dejó
+  en: Diego lost the keys on the train. (perder)
+  point: regular-er
+
+proofread: Ayer voy al cine con Diego.
+  fix: Ayer fui al cine con Diego.
+  area: tense
+  point: irregular
+  note: *Ayer* points to a finished moment: *fui*.
+
+proofread: La semana pasada hablo con mi jefe.
+  fix: La semana pasada hablé con mi jefe.
+  area: tense
+  point: regular-ar
+  note: *Hablé*, with the accent: *hablo* is the present.
+
+proofread: El año pasado mis amigos viajó a México.
+  fix: El año pasado mis amigos viajaron a México.
+  area: person
+  point: regular-ar
+  note: *Mis amigos* is *ellos*: *viajaron*.
+
+proofread: Anoche hací la cena para todos.
+  fix: Anoche hice la cena para todos.
+  area: tense
+  point: irregular
+  note: *Hacer* is irregular in the *indefinido*: *hice*.
+
+write: Escribe sobre algo que hiciste el fin de semana pasado. (pretérito indefinido)
+  form: the pretérito indefinido for a finished action
+  point: regular-ar
+
+write: Escribe sobre un viaje que hiciste y una cosa que pasó. (pretérito indefinido)
+  form: the pretérito indefinido, including an irregular verb (ir, hacer, ser…)
+  point: irregular
+
+write: Escribe sobre algo que hicieron tus padres o tus amigos el año pasado. (pretérito indefinido, ellos)
+  form: the pretérito indefinido, third person plural
+  point: regular-er
+
+write: Escribe sobre lo que comiste o bebiste ayer. (pretérito indefinido)
+  form: the pretérito indefinido of an -er or -ir verb
+  point: regular-ir
+
+## unit a2-imperfect
+
+fill: Cuando era pequeño, ___ en un pueblo cerca del mar.
+  answer: vivía
+  en: When I was little, I lived in a village near the sea. (vivir)
+  point: habit
+  note: What life used to be like: the *imperfecto*.
+
+fill: Todos los veranos ___ a la playa con mis primos.
+  answer: íbamos
+  en: Every summer we used to go to the beach with my cousins. (ir)
+  point: irregular
+  note: *Ir* is one of only three irregular verbs in the *imperfecto*: *iba*, *íbamos*.
+
+fill: La casa de mis abuelos ___ muy grande.
+  answer: era
+  en: My grandparents' house was very big. (ser)
+  point: description
+  note: Describing how something was: the *imperfecto*.
+
+fill: Mientras yo ___, sonó el teléfono.
+  answer: cocinaba
+  en: While I was cooking, the phone rang. (cocinar)
+  point: background
+  note: The background action in progress is *imperfecto*; what interrupts it is *indefinido*.
+
+fill: De niña, mi madre ___ el autobús para ir al colegio.
+  answer: cogía
+  en: As a girl, my mother used to take the bus to school. (coger)
+  point: habit
+
+fill: ___ mucho frío y no había nadie en la calle.
+  answer: Hacía | hacía
+  en: It was very cold and there was nobody in the street. (hacer)
+  point: description
+
+fill: Antes nosotros ___ en una empresa pequeña.
+  answer: trabajábamos
+  en: We used to work in a small company. (trabajar)
+  point: habit
+
+proofread: Cuando era niño, juegué al fútbol todos los días.
+  fix: Cuando era niño, jugaba al fútbol todos los días.
+  area: tense
+  point: habit
+  note: A repeated past habit (*todos los días*): *jugaba*.
+
+proofread: La ciudad fue muy tranquila cuando vivía allí.
+  fix: La ciudad era muy tranquila cuando vivía allí.
+  area: tense
+  point: description
+  note: Describing what it was like: *era*.
+
+proofread: Mientras leí el periódico, llegó mi hermano.
+  fix: Mientras leía el periódico, llegó mi hermano.
+  area: tense
+  point: background
+  note: The action going on in the background: *leía*.
+
+proofread: De pequeños, mis hermanos y yo iban al pueblo cada verano.
+  fix: De pequeños, mis hermanos y yo íbamos al pueblo cada verano.
+  area: person
+  point: irregular
+  note: "My brothers and I" is *nosotros*: *íbamos*.
+
+write: Escribe cómo era tu habitación cuando eras pequeño o pequeña. (pretérito imperfecto)
+  form: the pretérito imperfecto for a description in the past
+  point: description
+
+write: Escribe sobre algo que hacías todos los veranos de niño. (pretérito imperfecto)
+  form: the pretérito imperfecto for a past habit
+  point: habit
+
+write: Escribe qué estabas haciendo cuando pasó algo inesperado. (imperfecto e indefinido)
+  form: the imperfecto for the background and the indefinido for what happened
+  point: background
+
+write: Escribe sobre cómo era tu primer trabajo o tu colegio. (pretérito imperfecto)
+  form: the pretérito imperfecto, including ser or ir
+  point: irregular
+
+## unit a2-perfect
+
+fill: Hoy ___ dos cafés.
+  answer: he tomado | me he tomado
+  en: Today I've had two coffees. (tomar)
+  point: today
+  note: In Spain, things that happened today usually go in the *pretérito perfecto*.
+
+fill: Esta semana mis compañeros ___ mucho.
+  answer: han trabajado
+  en: This week my colleagues have worked a lot. (trabajar)
+  point: today
+
+fill: ¿Alguna vez ___ en Sevilla?
+  answer: has estado
+  en: Have you ever been to Seville? (estar)
+  point: ever
+
+fill: Todavía no ___ el libro que me dejaste.
+  answer: he leído
+  en: I haven't read the book you lent me yet. (leer)
+  point: yet
+
+fill: Esta mañana ___ las ventanas porque hacía calor.
+  answer: he abierto
+  en: This morning I opened the windows because it was hot. (abrir)
+  point: irregular-participle
+  note: *Abrir* has an irregular participle: *abierto*.
+
+fill: ¿Qué os ___ dicho en la oficina de turismo?
+  answer: han
+  en: What did they tell you at the tourist office? (decir)
+  point: haber
+  note: *Haber* changes with the person: *he*, *has*, *ha*, *hemos*, *habéis*, *han*.
+
+fill: Nunca ___ visto la nieve.
+  answer: he
+  en: I've never seen snow. (ver)
+  point: haber
+
+proofread: Hoy he hacido la compra por la mañana.
+  fix: Hoy he hecho la compra por la mañana.
+  area: tense
+  point: irregular-participle
+  note: *Hacer* has an irregular participle: *hecho*.
+
+proofread: Esta semana hemos ido al cine dos veces y has gustado mucho.
+  fix: Esta semana hemos ido al cine dos veces y nos ha gustado mucho.
+  area: person
+  point: haber
+  note: With *gustar*, what pleases is the subject: *nos ha gustado*.
+
+proofread: ¿Alguna vez has comido paella? Sí, he la comido en Valencia.
+  fix: ¿Alguna vez has comido paella? Sí, la he comido en Valencia.
+  area: word-order
+  point: haber
+  note: The pronoun goes before *haber*, never between *he* and the participle.
+
+proofread: Mis padres no ha llegado todavía.
+  fix: Mis padres no han llegado todavía.
+  area: person
+  point: yet
+  note: *Mis padres* is *ellos*: *han*.
+
+write: Escribe sobre algo que has hecho hoy. (pretérito perfecto)
+  form: the pretérito perfecto (he + participle) for something today
+  point: today
+
+write: Escribe sobre un sitio donde nunca has estado y te gustaría ir. (pretérito perfecto)
+  form: the pretérito perfecto with nunca
+  point: ever
+
+write: Escribe sobre algo que todavía no has hecho esta semana. (pretérito perfecto)
+  form: the pretérito perfecto with todavía no
+  point: yet
+
+write: Escribe sobre algo que has visto, escrito o abierto recientemente. (pretérito perfecto)
+  form: the pretérito perfecto with an irregular participle (visto, escrito, abierto, hecho, dicho)
+  point: irregular-participle
+
+## unit a2-prepositions
+
+fill: Siempre pienso ___ mi familia cuando viajo.
+  answer: en
+  en: I always think about my family when I travel.
+  point: verb-prep
+  note: "Think about" is *pensar en*.
+
+fill: Anoche soñé ___ un viaje a Japón.
+  answer: con
+  en: Last night I dreamt about a trip to Japan.
+  point: verb-prep
+  note: "Dream about" is *soñar con*.
+
+fill: Mañana nos vamos ___ vacaciones.
+  answer: de
+  en: Tomorrow we're going away on holiday.
+  point: fixed
+  note: "On holiday" is *de vacaciones*.
+
+fill: El regalo es ___ mi hermana.
+  answer: para
+  en: The present is for my sister.
+  point: por-para
+  note: Who something is meant for: *para*.
+
+fill: Gracias ___ tu ayuda.
+  answer: por
+  en: Thanks for your help.
+  point: por-para
+  note: The reason you're thankful: *gracias por*.
+
+fill: Vamos ___ coche porque el tren es caro.
+  answer: en
+  en: We're going by car because the train is expensive.
+  point: transport
+  note: Means of transport: *en coche*, *en tren*; but *a pie* (on foot).
+
+fill: Esperamos ___ Diego en la estación.
+  answer: a
+  en: We waited for Diego at the station.
+  point: personal-a
+  note: A person as the object takes *a*; "wait for" is just *esperar*, no *por*.
+
+fill: Mi casa está cerca ___ la playa.
+  answer: de
+  en: My house is near the beach.
+  point: fixed
+
+proofread: Pienso de ti todos los días.
+  fix: Pienso en ti todos los días.
+  area: preposition
+  point: verb-prep
+  note: *Pensar en*, not *de*, for "think about".
+
+proofread: Estudio español por trabajar en Madrid.
+  fix: Estudio español para trabajar en Madrid.
+  area: preposition
+  point: por-para
+  note: A goal, "in order to": *para*.
+
+proofread: Esperamos por el autobús media hora.
+  fix: Esperamos el autobús media hora.
+  area: preposition
+  point: personal-a
+  note: *Esperar* already means "wait for".
+
+proofread: Fuimos a Toledo con tren.
+  fix: Fuimos a Toledo en tren.
+  area: preposition
+  point: transport
+  note: Transport: *en tren*.
+
+write: Escribe sobre en qué o en quién piensas mucho últimamente. (pensar en)
+  form: pensar en, with the right preposition
+  point: verb-prep
+
+write: Escribe sobre un regalo que compraste y para quién era. (por y para)
+  form: para for who something is for, and possibly por for a reason
+  point: por-para
+
+write: Escribe cómo vas al trabajo o a clase. (preposiciones de transporte)
+  form: en + transport (en metro, en bici) or a pie
+  point: transport
+
+write: Escribe sobre algo con lo que sueñas hacer algún día. (soñar con)
+  form: soñar con, with the right preposition
+  point: verb-prep
+
+## unit b1-connectors
+
+fill: Quería ir a la playa; ___, empezó a llover.
+  answer: sin embargo | no obstante
+  en: I wanted to go to the beach; however, it started to rain.
+  point: contrast
+
+fill: Llegamos tarde ___ había mucho tráfico.
+  answer: porque | ya que | puesto que
+  en: We arrived late because there was a lot of traffic.
+  point: cause
+
+fill: No tenía billete, ___ no pudo coger el tren.
+  answer: así que | por eso | por lo tanto
+  en: She didn't have a ticket, so she couldn't take the train.
+  point: result
+
+fill: ___ estaba cansada, terminé el informe.
+  answer: Aunque | aunque
+  en: Although I was tired, I finished the report.
+  point: contrast
+  note: *Aunque* + indicative for a fact.
+
+fill: Primero facturamos la maleta y ___ fuimos a la puerta de embarque.
+  answer: luego | después | después de eso
+  en: First we checked in the suitcase and then we went to the gate.
+  point: sequence
+
+proofread: Me gusta mi trabajo, sin embargo es muy interesante, pero el sueldo es bajo.
+  fix: Me gusta mi trabajo porque es muy interesante, pero el sueldo es bajo. | Me gusta mi trabajo, ya que es muy interesante, pero el sueldo es bajo.
+  area: other
+  point: cause
+  step: 1
+  note: The interesting job is a reason, not a contrast: *porque* or *ya que*.
+
+proofread: Aunque llovía mucho, por eso salimos a pasear, y además hacía frío.
+  fix: Aunque llovía mucho, salimos a pasear, y además hacía frío.
+  area: other
+  point: contrast
+  step: 1
+  note: *Aunque* already gives the contrast; *por eso* (so) says the opposite.
+
+proofread: El vuelo salió con retraso, así que perdimos el tren, sin embargo tuvimos que dormir en Madrid, aunque fue una aventura.
+  fix: El vuelo salió con retraso, así que perdimos el tren y tuvimos que dormir en Madrid, aunque fue una aventura.
+  area: other
+  point: result
+  step: 2
+  note: Sleeping in Madrid follows from missing the train, so it's *y*, not a contrast.
+
+proofread: Primero, llegamos al hotel; por lo tanto, dejamos las maletas, porque fuimos a ver la catedral.
+  fix: Primero, llegamos al hotel; luego, dejamos las maletas y fuimos a ver la catedral.
+  area: other
+  point: sequence
+  step: 2
+  note: A sequence of steps: *primero*, *luego*, *y*.
+
+proofread: Mi hermana quería estudiar medicina. Porque las notas eran bajas, sin embargo eligió enfermería, y por eso está muy contenta.
+  fix: Mi hermana quería estudiar medicina. Como las notas eran bajas, eligió enfermería, y está muy contenta. | Mi hermana quería estudiar medicina. Como las notas eran bajas, eligió enfermería, y ahora está muy contenta.
+  area: other
+  point: cause
+  step: 3
+  note: A cause at the start of a sentence is *como*, not *porque*; and the contrast and *por eso* don't fit.
+
+proofread: El hotel era caro, por eso no tenía ascensor. Aunque las vistas eran preciosas, así que volveríamos.
+  fix: El hotel era caro y no tenía ascensor. Sin embargo, las vistas eran preciosas, así que volveríamos.
+  area: other
+  point: contrast
+  step: 3
+  note: Being expensive isn't why there was no lift; *aunque* can't start a sentence on its own without a main clause; *sin embargo* gives the contrast.
+
+write: Escribe sobre algo que querías hacer pero no pudiste, y por qué. (conectores: pero, sin embargo, porque)
+  form: a contrast connector (pero, sin embargo, aunque) and a cause connector (porque, ya que, como)
+  point: contrast
+
+write: Escribe sobre un problema que tuviste en un viaje y qué pasó después. (conectores: así que, por eso, luego)
+  form: a result or sequence connector (así que, por eso, luego, después)
+  point: result
+
+write: Escribe por qué estudias español, con dos razones. (conectores: porque, además)
+  form: cause and addition connectors (porque, ya que, además)
+  point: cause
+
+write: Escribe los pasos de algo que haces a menudo, como preparar una comida. (conectores: primero, luego, al final)
+  form: sequence connectors (primero, luego, después, al final)
+  point: sequence
+
+write: Escribe sobre algo bueno y algo malo de tu ciudad. (conectores: aunque, sin embargo)
+  form: a contrast with aunque or sin embargo
+  point: contrast
+
+## unit b1-future-conditional
+
+fill: El año que viene ___ a vivir a Valencia.
+  answer: me mudaré | nos mudaremos
+  en: Next year I'll move to Valencia. (mudarse)
+  point: future
+  note: The future: infinitive + ending (*mudaré*).
+
+fill: Si tengo tiempo, te ___ mañana.
+  answer: llamaré
+  en: If I have time, I'll call you tomorrow. (llamar)
+  point: future
+
+fill: Con más dinero, ___ una casa en el campo.
+  answer: compraría
+  en: With more money, I'd buy a house in the country. (comprar)
+  point: conditional
+
+fill: ¿___ cerrar la ventana, por favor?
+  answer: Podrías | podrías | Podría | podría
+  en: Could you close the window, please? (poder)
+  point: polite
+  note: The conditional makes a request polite: *¿podrías…?*
+
+fill: No sé dónde está Diego; ___ en el trabajo.
+  answer: estará
+  en: I don't know where Diego is; he's probably at work. (estar)
+  point: guess
+  note: The future can mean a guess about now: *estará* (he must be).
+
+proofread: El mes que viene saldré de viaje y visitaría a mis primos en Lima, donde vivirá mi tía.
+  fix: El mes que viene saldré de viaje y visitaré a mis primos en Lima, donde vive mi tía.
+  area: tense
+  point: future
+  step: 1
+  note: A plan for next month: *visitaré* (future), and the aunt lives there now: *vive*.
+
+proofread: Si tuviera más tiempo, aprenderé a tocar la guitarra y podré tocar con mis amigos.
+  fix: Si tuviera más tiempo, aprendería a tocar la guitarra y podría tocar con mis amigos.
+  area: tense
+  point: conditional
+  step: 1
+  note: After *si tuviera*, the conditional: *aprendería*, *podría*.
+
+proofread: Mañana haceré la maleta, saliré temprano y llegaré a Toledo antes de comer.
+  fix: Mañana haré la maleta, saldré temprano y llegaré a Toledo antes de comer.
+  area: tense
+  point: future
+  step: 2
+  note: *Hacer* and *salir* have irregular futures: *haré*, *saldré*.
+
+proofread: ¿Puedes ayudarme con las maletas? Me gustará mucho, porque pesarían demasiado para mí sola.
+  fix: ¿Podrías ayudarme con las maletas? Me ayudaría mucho, porque pesan demasiado para mí sola.
+  area: tense
+  point: polite
+  step: 2
+  note: A polite request is *podrías*; the suitcases are heavy now: *pesan*.
+
+proofread: No sé qué hora es. Serían las cinco, porque el sol se pondrá ahora. Diego llegaría pronto.
+  fix: No sé qué hora es. Serán las cinco, porque el sol se está poniendo. Diego llegará pronto.
+  area: tense
+  point: guess
+  step: 3
+  note: A guess about now uses the future: *serán*; what's happening now, the present; a coming arrival, the future.
+
+proofread: Con un sueldo más alto, viajaré más. Compraré un coche nuevo y tendré un piso más grande.
+  fix: Con un sueldo más alto, viajaría más. Compraría un coche nuevo y tendría un piso más grande.
+  area: tense
+  point: conditional
+  step: 3
+  note: An imagined situation (*con un sueldo más alto*): the conditional throughout.
+
+write: Escribe sobre algo que harás el año que viene. (futuro)
+  form: the simple future (haré, viajaré)
+  point: future
+
+write: Escribe qué harías con un mes de vacaciones. (condicional)
+  form: the conditional (haría, viajaría)
+  point: conditional
+
+write: Escribe una petición educada a un compañero o una compañera. (condicional)
+  form: the conditional for a polite request (podrías, te importaría)
+  point: polite
+
+write: Escribe dónde crees que estará ahora un amigo o una amiga. (futuro de probabilidad)
+  form: the future for a guess about the present (estará, tendrá)
+  point: guess
+
+write: Escribe cómo será tu vida dentro de diez años. (futuro)
+  form: the simple future, including an irregular verb (tendré, podré, haré)
+  point: future
+
+## unit b1-subjunctive
+
+fill: Quiero que ___ a mi fiesta.
+  answer: vengas
+  en: I want you to come to my party. (venir)
+  point: wish
+  note: Wanting someone else to do something: *querer que* + subjunctive.
+
+fill: Es importante que ___ el pasaporte.
+  answer: lleves | llevéis
+  en: It's important that you bring your passport. (llevar)
+  point: impersonal
+
+fill: Cuando ___ a Madrid, te llamo.
+  answer: llegue
+  en: When I get to Madrid, I'll call you. (llegar)
+  point: cuando
+  note: *Cuando* about the future takes the subjunctive.
+
+fill: Ojalá ___ sol el fin de semana.
+  answer: haga
+  en: I hope it's sunny at the weekend. (hacer)
+  point: wish
+
+fill: No creo que el museo ___ abierto los lunes.
+  answer: esté
+  en: I don't think the museum is open on Mondays. (estar)
+  point: doubt
+  note: *No creo que* + subjunctive; *creo que* + indicative.
+
+proofread: Mi madre quiere que vuelvo pronto a casa porque tiene una sorpresa para mí.
+  fix: Mi madre quiere que vuelva pronto a casa porque tiene una sorpresa para mí.
+  area: tense
+  point: wish
+  step: 1
+  note: *Querer que* + subjunctive: *vuelva*.
+
+proofread: Cuando terminaré el trabajo, iré contigo al cine si todavía tienes ganas.
+  fix: Cuando termine el trabajo, iré contigo al cine si todavía tienes ganas.
+  area: tense
+  point: cuando
+  step: 1
+  note: *Cuando* about the future: *termine*, never the future after *cuando*.
+
+proofread: Es necesario que llegamos temprano, porque no creo que hay sitio para todos en el tren.
+  fix: Es necesario que lleguemos temprano, porque no creo que haya sitio para todos en el tren.
+  area: tense
+  point: impersonal
+  step: 2
+  note: *Es necesario que* and *no creo que* both take the subjunctive: *lleguemos*, *haya*.
+
+proofread: Ojalá que mañana no llueve, porque quiero que los niños juegan en el parque.
+  fix: Ojalá que mañana no llueva, porque quiero que los niños jueguen en el parque.
+  area: tense
+  point: wish
+  step: 2
+  note: *Ojalá* and *quiero que* take the subjunctive: *llueva*, *jueguen*.
+
+proofread: Te escribo cuando llego al hotel. Espero que la habitación tiene vistas, y no creo que es muy cara.
+  fix: Te escribo cuando llegue al hotel. Espero que la habitación tenga vistas, y no creo que sea muy cara.
+  area: tense
+  point: doubt
+  step: 3
+  note: *Cuando* (future), *espero que* and *no creo que* all take the subjunctive.
+
+proofread: Mi jefa quiere que preparo el informe. Es importante que lo termino hoy, cuando tengo tiempo.
+  fix: Mi jefa quiere que prepare el informe. Es importante que lo termine hoy, cuando tenga tiempo.
+  area: tense
+  point: impersonal
+  step: 3
+  note: *Quiere que*, *es importante que* and *cuando* (future) take the subjunctive.
+
+write: Escribe algo que quieres que haga otra persona. (querer que + subjuntivo)
+  form: querer que + present subjunctive
+  point: wish
+
+write: Escribe un consejo para alguien que viaja a España. (es importante que + subjuntivo)
+  form: an impersonal expression (es importante que, es mejor que) + present subjunctive
+  point: impersonal
+
+write: Escribe lo que harás cuando termines tus estudios o tu proyecto actual. (cuando + subjuntivo)
+  form: cuando + present subjunctive, with the future in the main clause
+  point: cuando
+
+write: Escribe algo que no crees que pase este año. (no creo que + subjuntivo)
+  form: no creo que + present subjunctive
+  point: doubt
+
+write: Escribe un deseo para el fin de semana. (ojalá + subjuntivo)
+  form: ojalá + present subjunctive
+  point: wish
+
+## unit b1-hypotheticals
+
+fill: Si ___ más tiempo, aprendería a tocar el piano.
+  answer: tuviera | tuviese
+  en: If I had more time, I'd learn to play the piano. (tener)
+  point: si-clause
+  note: An imagined condition: *si* + imperfect subjunctive.
+
+fill: Si fuera rico, ___ por todo el mundo.
+  answer: viajaría
+  en: If I were rich, I'd travel all over the world. (viajar)
+  point: result
+
+fill: Si ___ en Madrid, iríamos al Prado.
+  answer: estuviéramos | estuviésemos
+  en: If we were in Madrid, we'd go to the Prado. (estar)
+  point: si-clause
+
+fill: ¿Qué harías si ___ la lotería?
+  answer: ganaras | ganases
+  en: What would you do if you won the lottery? (ganar)
+  point: si-clause
+
+fill: Si llueve mañana, ___ en casa.
+  answer: nos quedaremos | me quedaré | nos quedamos | me quedo
+  en: If it rains tomorrow, we'll stay at home. (quedarse)
+  point: real-condition
+  note: A real possibility: *si* + present, then the future or present, never the subjunctive.
+
+proofread: Si tendría más dinero, compraría una casa cerca del mar y viviría allí todo el año.
+  fix: Si tuviera más dinero, compraría una casa cerca del mar y viviría allí todo el año.
+  area: tense
+  point: si-clause
+  step: 1
+  note: Never the conditional after *si*: *si tuviera*.
+
+proofread: Si fuera tú, hablaré con tu jefe antes de aceptar el nuevo trabajo en Barcelona.
+  fix: Si fuera tú, hablaría con tu jefe antes de aceptar el nuevo trabajo en Barcelona. | Yo que tú, hablaría con tu jefe antes de aceptar el nuevo trabajo en Barcelona.
+  area: tense
+  point: result
+  step: 1
+  note: The result of an imagined condition is the conditional: *hablaría*.
+
+proofread: Si estaríamos de vacaciones, iremos a la playa y nadaremos todos los días.
+  fix: Si estuviéramos de vacaciones, iríamos a la playa y nadaríamos todos los días.
+  area: tense
+  point: si-clause
+  step: 2
+  note: *Si* + imperfect subjunctive (*estuviéramos*), then the conditional (*iríamos*, *nadaríamos*).
+
+proofread: Si mañana hiciera buen tiempo, saldríamos, pero el pronóstico dice que llueva seguro.
+  fix: Si mañana hace buen tiempo, saldremos, pero el pronóstico dice que lloverá seguro.
+  area: tense
+  point: real-condition
+  step: 2
+  note: A real possibility for tomorrow: *si hace*, *saldremos*; a forecast is a fact: *lloverá*.
+
+proofread: Si sabría conducir, alquilaré un coche. Así podemos ver más pueblos y no dependeríamos del autobús.
+  fix: Si supiera conducir, alquilaría un coche. Así podríamos ver más pueblos y no dependeríamos del autobús.
+  area: tense
+  point: si-clause
+  step: 3
+  note: Imagined: *si supiera*, then the conditional throughout: *alquilaría*, *podríamos*.
+
+proofread: ¿Qué harás si te tocara la lotería? Yo dejo el trabajo y viajaré por Sudamérica.
+  fix: ¿Qué harías si te tocara la lotería? Yo dejaría el trabajo y viajaría por Sudamérica.
+  area: tense
+  point: result
+  step: 3
+  note: With *si te tocara*, the results are conditional: *harías*, *dejaría*, *viajaría*.
+
+write: Escribe qué harías si tuvieras un año libre. (si + imperfecto de subjuntivo)
+  form: si + imperfect subjunctive, then the conditional
+  point: si-clause
+
+write: Escribe un consejo empezando por «Si yo fuera tú…». (si fuera, condicional)
+  form: si yo fuera tú + conditional
+  point: result
+
+write: Escribe qué harás mañana si hace buen tiempo. (si + presente)
+  form: a real condition: si + present, then the future
+  point: real-condition
+
+write: Escribe dónde vivirías si pudieras elegir cualquier ciudad. (si + imperfecto de subjuntivo)
+  form: si + imperfect subjunctive (pudieras), then the conditional
+  point: si-clause
+
+write: Escribe qué pasaría si no existiera internet. (si + imperfecto de subjuntivo)
+  form: si + imperfect subjunctive, then the conditional
+  point: result

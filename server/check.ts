@@ -17,7 +17,7 @@
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { parsePrompts, type WritingAddon, type WritingTopic } from '../src/content/exercisesParse';
+import { parsePrompts, parseUnitChecks, type UnitCheckItem, type WritingAddon, type WritingTopic } from '../src/content/exercisesParse';
 import { parseStory, type ParsedStory } from '../src/content/parse';
 import { plainText } from '../src/lib/markup';
 import { nounHint } from '../src/lib/nounGender';
@@ -258,7 +258,9 @@ async function callClaude(key: string, system: string, user: string, tool: typeo
 }
 
 type Body = {
-  mode?: 'reading' | 'translation' | 'prompts' | 'keywords';
+  mode?: 'reading' | 'translation' | 'prompts' | 'keywords' | 'sentences';
+  /** sentences: the learner's sentences for a unit check's writing prompts, by question id */
+  items?: { id: string; sentence: string }[];
   sentences?: string[];
   textId?: string;
   answers?: Record<string, string>;
@@ -279,6 +281,7 @@ export async function POST(request: Request): Promise<Response> {
     if (body.mode === 'translation') return await checkTranslation(key, body);
     if (body.mode === 'prompts') return await writePrompts(key, body);
     if (body.mode === 'keywords') return await findKeywords(key, body);
+    if (body.mode === 'sentences') return await checkSentences(key, body);
     return await checkReading(key, body);
   } catch (e) {
     if (e instanceof Response) return e;
@@ -541,4 +544,115 @@ Return one list per sentence, in order.`,
       })),
   );
   return json({ keywords });
+}
+
+// ---------- Unit checks: sentences written to a prompt ----------
+
+let unitChecks: UnitCheckItem[] | null = null;
+
+function loadUnitChecks(): UnitCheckItem[] {
+  unitChecks ??= parseUnitChecks(readFileSync(join(process.cwd(), 'src/content/exercises/unit-checks.txt'), 'utf8')).items;
+  return unitChecks;
+}
+
+const SENTENCES_TOOL = {
+  name: 'report_sentences',
+  description: 'Report the check of each sentence.',
+  input_schema: {
+    type: 'object',
+    properties: {
+      sentences: {
+        type: 'array',
+        items: {
+          type: 'object',
+          properties: {
+            onPrompt: { type: 'boolean' },
+            usesForm: { type: 'boolean' },
+            issues: {
+              type: 'array',
+              items: {
+                type: 'object',
+                properties: {
+                  category: { type: 'string', enum: [...ISSUE_CATEGORIES] },
+                  wrong: { type: 'string' },
+                  right: { type: 'string' },
+                  tip: { type: 'string' },
+                  onFocus: { type: 'boolean' },
+                },
+                required: ['category', 'wrong', 'right', 'tip', 'onFocus'],
+              },
+            },
+            corrected: { type: 'string' },
+            comment: { type: 'string' },
+          },
+          required: ['onPrompt', 'usesForm', 'issues', 'corrected', 'comment'],
+        },
+      },
+    },
+    required: ['sentences'],
+  },
+} as unknown as typeof TOOL;
+
+/**
+ * A unit check's writing part: each sentence the learner wrote to a prompt,
+ * checked for what the unit tests (does it use the form, correctly?) and for
+ * any other mistakes, each marked as touching what's tested or not. The app
+ * decides from that whether a sentence passes; the AI doesn't score.
+ */
+async function checkSentences(key: string, body: Body): Promise<Response> {
+  const all = loadUnitChecks();
+  const items = (body.items ?? [])
+    .slice(0, 8)
+    .map((i) => ({ item: all.find((x) => x.id === i.id && x.part === 'write'), sentence: String(i.sentence ?? '').trim().slice(0, 300) }))
+    .filter((i): i is { item: UnitCheckItem; sentence: string } => !!i.item && !!i.sentence);
+  if (!items.length) return json({ checks: [] });
+  const input = (await callClaude(
+    key,
+    `You check sentences a learner of Castilian Spanish (Spain) wrote in a grammar check. Each one answers a prompt and must use a given form. Be strict about that form and about real mistakes, and nothing else.
+
+Never report, correct or mention: capital letters, punctuation, missing ¿ or ¡, or a missing final full stop; Castilian usage, informal but correct Spanish, or style you would phrase differently. A short or simple sentence is fine.
+
+For each sentence:
+- onPrompt: true if it answers the prompt in some way, even loosely.
+- usesForm: true only if it uses the required form at least once, correctly formed and correctly used. A different tense or structure, or the form spelled wrong, is false.
+- issues: every real mistake in the Spanish, with categories:
+  "spelling" (letters inside a word), "accent" (only a written accent), "gender", "number", "agreement", "person", "tense", "ser/estar", "preposition", "word choice", "word order", "missing word", "meaning", "other".
+  "wrong" and "right" are just the few words involved; "tip" is the rule behind the fix, at most 20 words of English, with Spanish words between single asterisks like *estar*.
+  onFocus: true if the mistake is in what the required form is about (the verb in a tense unit, the article in a gender unit, the preposition in a prepositions unit); false for a slip in some other word.
+- corrected: the sentence with the smallest fixes; empty if there are no issues.
+- comment: at most 20 words of English to the learner as "you", about how they used the form. Spanish between single asterisks.
+Return one result per sentence, in order.`,
+    items
+      .map(
+        (i, n) =>
+          `<item n="${n + 1}"><prompt>${i.item.text}</prompt><form>${i.item.form}</form><sentence>${i.sentence.replace(/</g, '‹')}</sentence></item>`,
+      )
+      .join('\n'),
+    SENTENCES_TOOL,
+    300 + 300 * items.length,
+  )) as { sentences?: unknown[] } | undefined;
+  const results = Array.isArray(input?.sentences) ? input.sentences : [];
+  const checks = items.map((i, n) => {
+    const r = (results[n] ?? {}) as Record<string, unknown>;
+    const issues = (Array.isArray(r.issues) ? r.issues : [])
+      .filter((x): x is Record<string, unknown> => !!x && typeof x === 'object')
+      .filter((x) => (ISSUE_CATEGORIES as readonly string[]).includes(String(x.category)))
+      .slice(0, 6)
+      .map((x) => ({
+        category: String(x.category),
+        wrong: String(x.wrong ?? '').slice(0, 80),
+        right: String(x.right ?? '').slice(0, 80),
+        tip: String(x.tip ?? '').slice(0, 200),
+        onFocus: x.onFocus === true,
+      }));
+    return {
+      id: body.items!.find((b) => b.id === i.item.id)!.id,
+      onPrompt: r.onPrompt !== false,
+      usesForm: r.usesForm === true,
+      issues,
+      corrected: String(r.corrected ?? '').slice(0, 300),
+      comment: String(r.comment ?? '').slice(0, 200),
+    };
+  });
+  return json({ checks });
 }

@@ -10,7 +10,7 @@ import { texts } from '../src/data/texts';
 import { parseMarkup, plainText } from '../src/lib/markup';
 import { findEvidence, sentences, spanishStrings } from '../src/lib/textWords';
 import { tokenize } from '../src/lib/tokenize';
-import { addons, exerciseErrors, proofreadSeeds, topics } from '../src/content/exercises';
+import { addons, exerciseErrors, proofreadSeeds, topics, unitCheckItems } from '../src/content/exercises';
 import { citations, parseCurriculum } from '../src/content/curriculumParse';
 import { parseVocabulary } from '../src/content/vocabularyParse';
 import { vocabWords } from '../src/lib/vocabulary';
@@ -50,6 +50,28 @@ for (const entry of Object.values(lexicon)) {
     // The word bank groups forms under their lemma, so it needs an entry.
     if (s.lemma && (s.pos === 'verb' || s.pos === 'phrase') && !lexicon[s.lemma]) {
       errors.push(`lexicon.txt  ${where} has lemma "${s.lemma}", which isn't in the lexicon`);
+    }
+  }
+}
+
+// Each grammar unit's check needs enough questions, with spares for the ones that come back.
+{
+  const units = parseCurriculum(readFileSync(new URL('../src/content/curriculum.txt', import.meta.url), 'utf8')).units;
+  const need = (level: string) =>
+    level === 'B1' ? { fill: 5, proofread: 4, write: 5 } : { fill: 7, proofread: 3, write: 4 };
+  for (const unit of units) {
+    const items = unitCheckItems.filter((i) => i.unit === unit.id);
+    for (const [part, n] of Object.entries(need(unit.level))) {
+      const have = items.filter((i) => i.part === part).length;
+      if (have < n) warnings.push(`exercises/unit-checks.txt  unit "${unit.id}": ${have} ${part} questions; the check needs ${n} (with spares)`);
+    }
+    if (unit.level === 'B1' && items.some((i) => i.part === 'proofread' && !i.step)) {
+      errors.push(`exercises/unit-checks.txt  unit "${unit.id}": B1 proofread questions need a step: line`);
+    }
+  }
+  for (const i of unitCheckItems) {
+    if (!units.some((u) => u.id === i.unit)) {
+      errors.push(`exercises/unit-checks.txt  "${i.unit}" isn't a unit in curriculum.txt`);
     }
   }
 }

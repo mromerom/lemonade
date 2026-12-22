@@ -176,7 +176,10 @@ export function isEarned(unit: Unit, state: LearnerState): boolean {
   return total >= EARN_MIN_ANSWERS && correct / total >= EARN_SHARE;
 }
 
-export type Visibility = 'open' | 'claimed' | 'earned' | 'always' | 'hidden';
+export type Visibility = 'open' | 'claimed' | 'earned' | 'unlocked' | 'always' | 'hidden';
+
+/** Passed the unit's unlock assessment: open for good, like a 70% score. */
+const passedUnlock = (unit: Unit, state: LearnerState) => !!state.unitChecks?.[unit.id]?.openedAt;
 
 /** Why a unit is shown (or not) under the recommended order. */
 export function orderVisibility(unit: Unit, state: LearnerState): Visibility {
@@ -185,11 +188,19 @@ export function orderVisibility(unit: Unit, state: LearnerState): Visibility {
   if (ALWAYS_OPEN.includes(unit.id)) return 'always';
   if (path.claimed?.includes(unit.id)) return 'claimed';
   if (isEarned(unit, state)) return 'earned';
+  if (passedUnlock(unit, state)) return 'unlocked';
   if (placementOf(state)?.opens(unit)) return 'open';
+  // A unit opens once the units it builds on are done: completed (or claimed), or,
+  // if the learner chose it in Settings, opened by a 70% score or the unlock assessment.
   const { earnedOpensNext } = settingsOf(state);
   const done = (id: string) => {
     const u = curriculum.units.find((x) => x.id === id);
-    return !u || isReached(u, state) || !!path.claimed?.includes(id) || (earnedOpensNext && isEarned(u, state));
+    return (
+      !u ||
+      isReached(u, state) ||
+      !!path.claimed?.includes(id) ||
+      (earnedOpensNext && (isEarned(u, state) || passedUnlock(u, state)))
+    );
   };
   return unit.requires.every(done) ? 'open' : 'hidden';
 }

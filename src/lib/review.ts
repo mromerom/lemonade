@@ -102,6 +102,7 @@ export function unitsForArea(area?: string): Unit[] {
 }
 
 function unitsFor(exercise: Exercise): Unit[] {
+  if (exercise.id.startsWith('c:')) return [unitById(exercise.id.split(':')[1])].filter((u): u is Unit => !!u);
   if (exercise.kind === 'recall') return unitsForTarget(exercise.target);
   if (exercise.kind === 'proofread') return unitsForArea(exercise.item.area);
   // Vocabulary belongs to a topic, not a grammar unit.
@@ -117,6 +118,7 @@ function unitsFor(exercise: Exercise): Unit[] {
  *   w:<set>:<item>        the learner's first try at a translation, to fix
  *   r:<text>:<question>   the learner's reading answer, to fix
  *   v:<word>              a word from the Vocabulary section, typed from memory
+ *   c:<unit>:<n>:<m>      a question missed in a unit check (attempt n, miss m), to fix
  */
 export function exerciseById(id: string, state: LearnerState): Exercise | undefined {
   const [kind, a, b] = id.split(':');
@@ -150,6 +152,16 @@ export function exerciseById(id: string, state: LearnerState): Exercise | undefi
         area: c.issues[0]?.category,
         mine: { from: `your translation of “${item.english}”` },
       },
+    };
+  }
+  if (kind === 'c') {
+    const [, unit, n, m] = id.split(':');
+    const miss = state.unitChecks?.[unit]?.attempts[Number(n)]?.misses[Number(m)];
+    if (!miss) return undefined;
+    return {
+      kind: 'proofread',
+      id,
+      item: { id, sentence: miss.sentence, fixes: miss.fixes, note: miss.note, area: miss.area, mine: { from: 'your unit check' } },
     };
   }
   if (kind === 'r') {
@@ -215,6 +227,11 @@ function found(state: LearnerState): Found[] {
   }
   for (const [seedId, at] of Object.entries(state.proofread?.missed ?? {})) {
     out.push({ id: `p:${seedId}`, at, fixed: false, from: 'Proofread' });
+  }
+  for (const [unit, checks] of Object.entries(state.unitChecks ?? {})) {
+    checks.attempts.forEach((a, n) =>
+      a.misses.forEach((_, m) => out.push({ id: `c:${unit}:${n}:${m}`, at: a.at, fixed: false, from: 'a unit check' })),
+    );
   }
   for (const [id, at] of Object.entries(state.review?.extra ?? {})) {
     if (!out.some((f) => f.id === id)) out.push({ id, at, fixed: false, from: id.startsWith('v:') ? 'Vocabulary' : 'The Squeeze' });
@@ -293,6 +310,11 @@ export function mistakes(state: LearnerState, now = Date.now()): Mistake[] {
     if (word) words.add(word);
     const attempts = state.review?.log[f.id] ?? [];
     const units = unitsFor(exercise);
+    const timing = schedule(f.at, attempts);
+    // Completing a unit settles its mistakes: cleared, or sent to Limoncello
+    // Shots (until a wrong answer there makes one fresh again).
+    const settled = state.review?.settled?.[f.id];
+    const wrongSince = settled && attempts.some((a) => a.at > settled.at && !a.correct);
     out.push({
       exercise,
       at: f.at,
@@ -301,8 +323,8 @@ export function mistakes(state: LearnerState, now = Date.now()): Mistake[] {
       label: labelFor(exercise),
       units,
       attempts,
-      ...schedule(f.at, attempts),
-      place: placeOf(f.at, attempts, units, state, now),
+      ...(settled?.how === 'clear' ? { dueAt: Infinity, retired: true } : timing),
+      place: settled?.how === 'limoncello' && !wrongSince ? 'limoncello' : placeOf(f.at, attempts, units, state, now),
     });
   }
   return out;

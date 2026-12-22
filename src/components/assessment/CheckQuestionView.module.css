@@ -1,0 +1,69 @@
+.instructions {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.sentence,
+.prompt {
+  margin: 0;
+  font-family: var(--font-read);
+  font-size: 1.3rem;
+  line-height: 1.8;
+}
+.blank {
+  font: inherit;
+  font-size: 1.1rem;
+  margin: 0 0.25rem;
+  padding: 0.1rem 0.4rem;
+  border: 0;
+  border-bottom: 2px solid var(--accent-strong);
+  background: var(--surface-2);
+  color: var(--text);
+}
+.blank:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.english {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.english summary {
+  cursor: pointer;
+  width: fit-content;
+}
+.mine {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.noMistake {
+  align-self: flex-start;
+}
+.noMistake[aria-pressed='true'] {
+  border-color: var(--text);
+  font-weight: 700;
+}
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.textarea {
+  font: inherit;
+  font-weight: 400;
+  font-size: 1.05rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  resize: vertical;
+}
+.textarea:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}

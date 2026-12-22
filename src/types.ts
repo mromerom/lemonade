@@ -1,3 +1,4 @@
+import type { CheckPart } from './content/exercisesParse';
 import type { Conjugation, HintTense } from './lib/tenses';
 // ---------- Content ----------
 
@@ -385,6 +386,45 @@ export interface LearnerState {
   settings?: Partial<Settings>;
   /** Vocabulary assessments: word (dictionary form) -> when it was last answered right each way */
   vocabulary?: Record<string, VocabProgress>;
+  /** Grammar unit checks and unlock assessments, by unit id */
+  unitChecks?: Record<string, UnitCheckState>;
+}
+
+/** A grammar unit's check (completes the unit) or unlock assessment (opens it) */
+export type CheckKind = 'check' | 'unlock';
+
+export interface CheckPartScore {
+  right: number;
+  total: number;
+  passed: boolean;
+}
+
+/** A question missed in a unit check, as a sentence to proofread in The Squeeze. */
+export interface CheckMiss {
+  itemId: string;
+  /** The learner's version, with the mistake */
+  sentence: string;
+  fixes: string[];
+  note: string;
+  area?: string;
+}
+
+export interface CheckAttempt {
+  kind: CheckKind;
+  at: number;
+  passed: boolean;
+  parts: Partial<Record<CheckPart, CheckPartScore>>;
+  /** Check only: the misses that come back in The Squeeze (an unlock assessment's don't) */
+  misses: CheckMiss[];
+}
+
+/** One unit's checks and unlock assessments. */
+export interface UnitCheckState {
+  attempts: CheckAttempt[];
+  /** Passed the check: the unit is complete */
+  completedAt?: number;
+  /** Passed the unlock assessment: the unit is open */
+  openedAt?: number;
 }
 
 /** English → Spanish, or Spanish → English */
@@ -407,6 +447,11 @@ export interface ReviewState {
   extra: Record<string, number>;
   /** Unit id -> answers tied to that unit, in readings and exercises */
   unitAnswers?: Record<string, UnitAnswers>;
+  /**
+   * Mistakes settled when the learner completed a unit: cleared for good, or
+   * sent to Limoncello Shots. Mistake id -> how, and when.
+   */
+  settled?: Record<string, { how: 'clear' | 'limoncello'; at: number }>;
 }
 
 /** Answers tied to one unit, and when the learner last worked on it. */

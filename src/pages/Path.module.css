@@ -170,6 +170,12 @@
 .basicTitle:hover {
   border-color: var(--accent-strong);
 }
+/* A locked unit, shown to explore: greyed, with a dashed border and its lock tag in words. */
+.unitLocked {
+  color: var(--muted);
+  background: var(--surface-2);
+  border-style: dashed;
+}
 .otherBtn:focus-visible,
 .unitBtn:focus-visible,
 .basicTitle:focus-visible,
@@ -657,4 +663,32 @@
 
 .unitsTesting:not(:empty) {
   margin-bottom: 1.25rem;
+}
+
+.checkBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.85rem 1rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.checkBlock p {
+  margin: 0;
+}
+
+.topicCell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.topicWords {
+  color: inherit;
+  text-decoration: none;
+  padding: 0 0.25rem;
+}
+.topicWords:hover {
+  text-decoration: underline;
 }

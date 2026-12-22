@@ -6,6 +6,7 @@ import type {
   LessonStage,
   PathState,
   Placement,
+  CheckAttempt,
   Settings,
   VocabDirection,
   ReadingCheck,
@@ -18,6 +19,7 @@ import type {
 } from '../types';
 import { isRightTranslation } from '../lib/writing';
 import { settingsOf } from '../lib/settings';
+import { DEMO_CHECKPOINTS } from '../lib/path';
 import { demoHistory, weekLaterExamples } from '../dev/demoHistory';
 import { ageHistory } from '../dev/ageHistory';
 
@@ -163,6 +165,10 @@ type Action =
   | { type: 'missProofread'; id: string }
   /** Vocabulary section: save a dictionary form to the word bank */
   | { type: 'addVocabWord'; key: string }
+  /** A finished unit check or unlock assessment */
+  | { type: 'recordUnitCheck'; unit: string; attempt: CheckAttempt }
+  /** After completing a unit: its mistakes cleared for good, or sent to Limoncello Shots */
+  | { type: 'settleMistakes'; ids: string[]; how: 'clear' | 'limoncello' }
   /** A finished vocabulary assessment: every answer, graded */
   | { type: 'recordVocabAssessment'; results: { key: string; direction: VocabDirection; correct: boolean }[] }
   /** Testing tools: add the demo's week-later examples to the current learner */
@@ -417,6 +423,32 @@ function reducer(state: LearnerState, action: Action): LearnerState {
           [action.key]: { ...withStatus(prev, 'default', status, now), source: prev?.source ?? ('vocabulary' as const) },
         },
       };
+    }
+    case 'recordUnitCheck': {
+      const prev = state.unitChecks?.[action.unit] ?? { attempts: [] };
+      const { kind, passed } = action.attempt;
+      const record = {
+        ...prev,
+        attempts: [...prev.attempts, action.attempt],
+        completedAt: kind === 'check' && passed ? (prev.completedAt ?? now) : prev.completedAt,
+        openedAt: kind === 'unlock' && passed ? (prev.openedAt ?? now) : prev.openedAt,
+      };
+      const path = emptyPath(state);
+      // A completed unit is a checkpoint on the path (the demo's placeholder ones start the list).
+      const completed = kind === 'check' && passed;
+      const reached = new Set(path.checkpoints ?? DEMO_CHECKPOINTS);
+      if (completed) reached.add(action.unit);
+      return {
+        ...state,
+        unitChecks: { ...state.unitChecks, [action.unit]: record },
+        path: completed ? { ...path, checkpoints: [...reached] } : path,
+      };
+    }
+    case 'settleMistakes': {
+      const review = state.review ?? { log: {}, extra: {} };
+      const settled = { ...review.settled };
+      for (const id of action.ids) settled[id] = { how: action.how, at: now };
+      return { ...state, review: { ...review, settled } };
     }
     case 'recordVocabAssessment': {
       const vocabulary = { ...state.vocabulary };

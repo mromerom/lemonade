@@ -5,6 +5,7 @@ import Cited from '../components/Cited';
 import PathProgress, { UnitProgressBar } from '../components/PathProgress';
 import TestingBar, { TestButton } from '../components/TestingBar';
 import Switch from '../components/Switch';
+import LevelBars from '../components/LevelBars';
 import RoundLength from '../components/RoundLength';
 import { curriculum, LEVELS, type Level, type Unit } from '../content/curriculum';
 import Placement from '../components/Placement';
@@ -26,6 +27,9 @@ import {
 } from '../lib/path';
 import { dueMistakes, limoncelloMistakes, waitingMistakes, whenLabel, type Mistake } from '../lib/review';
 import { settingsOf } from '../lib/settings';
+import { unitCheckState } from '../lib/unitCheck';
+import { topicProgress } from '../lib/vocabAssessment';
+import ProgressBar from '../components/ProgressBar';
 import { useLearner } from '../store/learnerStore';
 import styles from './Path.module.css';
 import Mixed from '../components/Mixed';
@@ -60,6 +64,8 @@ export default function Path() {
   };
   const reached = [...checkpoints(state)];
   const [placing, setPlacing] = useState(false);
+  // Locked units can be shown, greyed out, to explore them.
+  const [showLocked, setShowLocked] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   // Testing tools: the first unit the recommended order hides, to show the 70% rule.
   const firstHidden = curriculum.units.find((u) => orderVisibility(u, state) === 'hidden');
@@ -75,7 +81,7 @@ export default function Path() {
         </p>
       </section>
 
-      <TestingBar note="Checkpoints stand in for the mastery assessment, which isn't built yet.">
+      <TestingBar note="Checkpoints come from passing a unit's check; these set them directly.">
         <TestButton
           disabled={!current}
           onClick={() => current && dispatch({ type: 'setCheckpoints', ids: [...reached, current.id] })}
@@ -93,7 +99,7 @@ export default function Path() {
         <h2 id="where-title" className={styles.h2}>
           Where you are
         </h2>
-        <PathProgress />
+        {settingsOf(state).recommendedOrder ? <PathProgress /> : <LevelBars />}
         <p className={styles.startLine}>
           {placementOf(state) ? <>You said: “{placementOf(state)?.label}.” </> : null}
           <button type="button" className={styles.linkBtn} onClick={() => setPlacing(true)}>
@@ -115,9 +121,9 @@ export default function Path() {
             exam such as the DELE can say that.
           </p>
           <p>
-            Each dot is a checkpoint. You reach it when you’ve done the unit’s lessons and scored 90% across a set of
-            exercises on it. That check isn’t built yet, so for now the demo learner starts with the A1 checkpoints
-            reached.
+            Each dot is a checkpoint. You reach it by completing the unit: passing its check, which has three parts (fill
+            in the blank, Proofread, and writing sentences). The demo learner starts with the A1 checkpoints reached.
+            With the recommended order off, each level shows a plain bar of the units you’ve completed instead.
           </p>
         </details>
       </section>
@@ -202,12 +208,12 @@ export default function Path() {
         <div className={styles.browser}>
           <ol className={styles.unitList} aria-label={`${shownLevel} units`}>
             {curriculum.units
-              .filter((u) => u.level === shownLevel && (isVisible(u, state) || u === selected))
+              .filter((u) => u.level === shownLevel && (isVisible(u, state) || u === selected || showLocked))
               .map((u) => (
                 <li key={u.id}>
                   <button
                     type="button"
-                    className={styles.unitBtn}
+                    className={`${styles.unitBtn} ${isVisible(u, state) ? '' : styles.unitLocked}`}
                     aria-pressed={u === selected}
                     onClick={() => select(u)}
                   >
@@ -224,7 +230,12 @@ export default function Path() {
             {hiddenAt(shownLevel) > 0 && (
               <li className={styles.hiddenNote}>
                 <span aria-hidden="true">🔒 </span>
-                {hiddenAt(shownLevel)} more {hiddenAt(shownLevel) === 1 ? 'unit' : 'units'} hidden by the recommended order
+                {showLocked
+                  ? `${hiddenAt(shownLevel)} locked by the recommended order. `
+                  : `${hiddenAt(shownLevel)} more ${hiddenAt(shownLevel) === 1 ? 'unit' : 'units'} hidden by the recommended order. `}
+                <button type="button" className={styles.linkBtn} aria-expanded={showLocked} onClick={() => setShowLocked((v) => !v)}>
+                  {showLocked ? 'Hide them' : 'Show them'}
+                </button>
               </li>
             )}
           </ol>
@@ -271,22 +282,38 @@ export default function Path() {
         <h2 id="topics-title" className={styles.h2}>
           Reading topics
         </h2>
-        <p className={styles.hint}>Every topic has readings at different levels. The ones you choose are suggested first.</p>
+        <p className={styles.hint}>
+          Every topic has readings at different levels. The ones you choose are suggested first. Each topic’s bar shows
+          how much of its vocabulary you’ve answered right both ways in vocabulary assessments; there’s no requirement to
+          finish one before another.
+        </p>
         <div className={styles.topics}>
           {curriculum.topics.map((t) => {
             const on = pathState(state).topics.includes(t.id);
+            const words = topicProgress(state, t.id);
             return (
-              <button
-                key={t.id}
-                type="button"
-                className={styles.topic}
-                aria-pressed={on}
-                onClick={() => dispatch({ type: 'toggleTopic', id: t.id })}
-              >
-                <span aria-hidden="true">{on ? '✓' : '+'}</span>
-                <span className={styles.topicTitle}>{t.title}</span>
-                <span className={styles.topicAbout}>{t.about}</span>
-              </button>
+              <div key={t.id} className={styles.topicCell}>
+                <button
+                  type="button"
+                  className={styles.topic}
+                  aria-pressed={on}
+                  onClick={() => dispatch({ type: 'toggleTopic', id: t.id })}
+                >
+                  <span aria-hidden="true">{on ? '✓' : '+'}</span>
+                  <span className={styles.topicTitle}>{t.title}</span>
+                  <span className={styles.topicAbout}>{t.about}</span>
+                </button>
+                {words.total > 0 && (
+                  <Link to={`/vocabulary?group=${t.id}`} className={styles.topicWords}>
+                    <ProgressBar
+                      done={words.filled}
+                      total={words.total}
+                      label={`${t.title}: vocabulary answered right both ways`}
+                      text={`Vocabulary: ${words.filled} of ${words.total}`}
+                    />
+                  </Link>
+                )}
+              </div>
             );
           })}
         </div>
@@ -423,8 +450,10 @@ function VisibilityTag({ unit }: { unit: Unit }) {
       ? 'you’ve touched on it'
       : v === 'earned'
         ? 'you scored 70%+'
+        : v === 'unlocked'
+          ? 'you passed its unlock assessment'
         : v === 'hidden'
-          ? 'ahead of the recommended order'
+          ? '🔒 locked'
           : null;
   return label ? <span className={styles.visTag}>{label}</span> : null;
 }
@@ -593,14 +622,60 @@ function UnitDetail({ unit }: { unit: Unit }) {
           <Cited text={unit.why} />
         </p>
       </details>
+      <CheckBlock unit={unit} />
       {readings.length > 0 && <LessonList title="Readings" items={readings} />}
       {exercises.length > 0 && <LessonList title="Exercises" items={exercises} />}
-      {!reached && !isCurrent && (
+      {!reached && !isCurrent && isVisible(unit, state) && (
         <button type="button" className="btn" onClick={() => dispatch({ type: 'setCurrentUnit', id: unit.id })}>
           Make this my current unit
         </button>
       )}
     </article>
+  );
+}
+
+/** Completing the unit (its check), or, for a locked unit, exploring it first. */
+function CheckBlock({ unit }: { unit: Unit }) {
+  const { state } = useLearner();
+  const record = unitCheckState(state, unit);
+  if (!isVisible(unit, state)) {
+    return (
+      <div className={styles.checkBlock}>
+        <p>
+          <strong>Locked by the recommended order.</strong> Explore it first: passages from the readings that use it. If
+          you already know it, a short assessment there opens it.
+        </p>
+        <Link to={`/curriculum/unit/${unit.id}/preview`} className="btn">
+          Explore this unit
+        </Link>
+      </div>
+    );
+  }
+  if (record.completedAt) {
+    return (
+      <div className={styles.checkBlock}>
+        <p>
+          <span aria-hidden="true">✓ </span>
+          <strong>Complete.</strong> You passed its check on{' '}
+          {new Date(record.completedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}.
+        </p>
+        <Link to={`/curriculum/unit/${unit.id}/check`} className={styles.basicLink}>
+          Take the check again
+        </Link>
+      </div>
+    );
+  }
+  const tries = record.attempts.filter((a) => a.kind === 'check').length;
+  return (
+    <div className={styles.checkBlock}>
+      <p>
+        <strong>Complete this unit</strong> by passing its check: fill in the blank, Proofread, and writing sentences,
+        scored separately. Take it whenever you feel ready{tries ? '; you can take it as many times as you like' : ''}.
+      </p>
+      <Link to={`/curriculum/unit/${unit.id}/check`} className="btn">
+        {tries ? 'Take the check again' : 'Take the check'}
+      </Link>
+    </div>
   );
 }
 

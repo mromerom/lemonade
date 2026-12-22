@@ -13,6 +13,8 @@ import VocabAssessment from './pages/VocabAssessment';
 import Settings from './pages/Settings';
 import Limoncello from './pages/Limoncello';
 import SourSip from './pages/SourSip';
+import UnitCheck from './pages/UnitCheck';
+import UnitPreview from './pages/UnitPreview';
 
 export default function App() {
   return (
@@ -21,6 +23,8 @@ export default function App() {
         <Route index element={<Library />} />
         <Route path="read/:textId" element={<Lesson />} />
         <Route path="curriculum" element={<Path />} />
+        <Route path="curriculum/unit/:unitId/preview" element={<UnitPreview />} />
+        <Route path="curriculum/unit/:unitId/:kind" element={<UnitCheck />} />
         {/* The old address, for links from before the rename */}
         <Route path="path" element={<Navigate to="/curriculum" replace />} />
         <Route path="vocabulary" element={<Vocabulary />} />

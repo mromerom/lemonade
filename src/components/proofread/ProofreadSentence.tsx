@@ -21,27 +21,23 @@ import styles from './ProofreadSentence.module.css';
  * turn into fields to fix them in place, or says there's no mistake.
  * Feedback comes right after. Used by Proofread and the review runs.
  */
-export default function ProofreadSentence({
+/**
+ * The sentence, ready to edit: tap or drag over words to turn them into a
+ * field and type the fix. Controlled: the parent keeps the edits.
+ */
+export function ProofreadEditor({
   item,
-  result,
-  onResult,
-  onNext,
-  last,
-  nextLabel,
-  onSwapCorrect,
+  edits,
+  setEdits,
+  submitted = false,
 }: {
   item: ProofreadItem;
-  result?: ProofreadResult;
-  onResult: (r: ProofreadResult) => void;
-  onNext: () => void;
-  last: boolean;
-  /** Text for the button after the feedback */
-  nextLabel?: string;
-  /** Testing tools: swap in a sentence with no mistake */
-  onSwapCorrect?: () => void;
+  edits: Edit[];
+  setEdits: (update: (edits: Edit[]) => Edit[]) => void;
+  /** After grading: plain text, no fields */
+  submitted?: boolean;
 }) {
   const tokens = tokenize(item.sentence);
-  const [edits, setEdits] = useState<Edit[]>([]);
   const [drag, setDrag] = useState<{ anchor: number; current: number } | null>(null);
   const inputs = useRef(new Map<number, HTMLInputElement>());
   const [focusStart, setFocusStart] = useState<number | null>(null);
@@ -63,7 +59,7 @@ export default function ProofreadSentence({
         text = text || e.text;
       } else kept.push(e);
     }
-    setEdits([...kept, { start, end, text }].sort((x, y) => x.start - y.start));
+    setEdits(() => [...kept, { start, end, text }].sort((x, y) => x.start - y.start));
     setFocusStart(start);
   }
 
@@ -98,8 +94,6 @@ export default function ProofreadSentence({
   }, [dragging]);
 
   const dragged = (i: number) => drag && i >= Math.min(drag.anchor, drag.current) && i <= Math.max(drag.anchor, drag.current);
-  const submitted = Boolean(result);
-  const hasFix = edits.some((e) => e.text.trim());
 
   function onWordDown(e: PointerEvent, i: number) {
     if (submitted) return;
@@ -200,13 +194,42 @@ export default function ProofreadSentence({
   });
 
   return (
+    <p className={styles.sentence} lang="es">
+      {parts}
+    </p>
+  );
+}
+
+export default function ProofreadSentence({
+  item,
+  result,
+  onResult,
+  onNext,
+  last,
+  nextLabel,
+  onSwapCorrect,
+}: {
+  item: ProofreadItem;
+  result?: ProofreadResult;
+  onResult: (r: ProofreadResult) => void;
+  onNext: () => void;
+  last: boolean;
+  /** Text for the button after the feedback */
+  nextLabel?: string;
+  /** Testing tools: swap in a sentence with no mistake */
+  onSwapCorrect?: () => void;
+}) {
+  const tokens = tokenize(item.sentence);
+  const [edits, setEdits] = useState<Edit[]>([]);
+  const submitted = Boolean(result);
+  const hasFix = edits.some((e) => e.text.trim());
+
+  return (
     <div className={styles.card}>
       {item.mine && <p className={styles.mine}>You wrote this: {item.mine.from}</p>}
       {!submitted ? (
         <>
-          <p className={styles.sentence} lang="es">
-            {parts}
-          </p>
+          <ProofreadEditor item={item} edits={edits} setEdits={setEdits} />
           <TestingBar note={item.fixes.length ? undefined : 'No mistake in this one.'}>
             <TestButton disabled={!item.fixes.length} onClick={() => setEdits(fixEdits(item, tokens))}>
               Fill the right fix

@@ -52,6 +52,60 @@ function parsePrompts(source, file = "exercises/prompts.txt") {
   }
   return { topics, addons, errors };
 }
+function parseUnitChecks(source, file = "exercises/unit-checks.txt") {
+  const items = [];
+  const errors = [];
+  let unit = "";
+  let item = null;
+  const count = /* @__PURE__ */ new Map();
+  const finish = (n) => {
+    if (!item) return;
+    const where = { file, line: n };
+    if (!item.point) errors.push({ ...where, message: `${item.part}: add a point: line` });
+    if (item.part === "fill" && item.text.split("___").length !== 2) errors.push({ ...where, message: "A fill sentence needs exactly one ___" });
+    if (item.part !== "write" && !item.answers.length) errors.push({ ...where, message: `${item.part}: add an answer: / fix: line` });
+    if (item.part === "write" && !item.form) errors.push({ ...where, message: "write: add a form: line (what the sentence has to use)" });
+    if (item.part === "proofread" && !item.area) errors.push({ ...where, message: "proofread: add an area: line" });
+    items.push(item);
+    item = null;
+  };
+  let last = 0;
+  for (const { text, n } of lines(source)) {
+    last = n;
+    if (!text) {
+      finish(n);
+      continue;
+    }
+    const head = /^## unit ([a-z0-9-]+)$/.exec(text);
+    if (head) {
+      finish(n);
+      unit = head[1];
+      continue;
+    }
+    const start = /^(fill|proofread|write):\s*(.+)$/.exec(text);
+    if (start && !item) {
+      if (!unit) errors.push({ file, line: n, message: 'Questions go under a "## unit <id>" heading' });
+      const part = start[1];
+      const k = `${unit}:${part}`;
+      count.set(k, (count.get(k) ?? 0) + 1);
+      item = { id: `${k}:${count.get(k)}`, unit, part, text: start[2], answers: [], point: "" };
+      continue;
+    }
+    const field = /^(answer|fix|en|form|point|note|area|step):\s*(.*)$/.exec(text);
+    if (!item || !field) {
+      errors.push({ file, line: n, message: `Can't read "${text}"` });
+      continue;
+    }
+    const [, key, value] = field;
+    if (key === "answer" || key === "fix") item.answers.push(...value.split("|").map((v) => v.trim()).filter(Boolean));
+    else if (key === "step") {
+      if (value !== "1" && value !== "2" && value !== "3") errors.push({ file, line: n, message: "step: is 1, 2 or 3" });
+      else item.step = Number(value);
+    } else item[key] = value;
+  }
+  finish(last);
+  return { items, errors };
+}
 
 // src/types.ts
 var ISSUE_CATEGORIES = [
@@ -417,6 +471,7 @@ async function POST(request) {
     if (body.mode === "translation") return await checkTranslation(key, body);
     if (body.mode === "prompts") return await writePrompts(key, body);
     if (body.mode === "keywords") return await findKeywords(key, body);
+    if (body.mode === "sentences") return await checkSentences(key, body);
     return await checkReading(key, body);
   } catch (e) {
     if (e instanceof Response) return e;
@@ -622,6 +677,95 @@ Return one list per sentence, in order.`,
     }))
   );
   return json({ keywords });
+}
+var unitChecks = null;
+function loadUnitChecks() {
+  unitChecks ??= parseUnitChecks(readFileSync(join(process.cwd(), "src/content/exercises/unit-checks.txt"), "utf8")).items;
+  return unitChecks;
+}
+var SENTENCES_TOOL = {
+  name: "report_sentences",
+  description: "Report the check of each sentence.",
+  input_schema: {
+    type: "object",
+    properties: {
+      sentences: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            onPrompt: { type: "boolean" },
+            usesForm: { type: "boolean" },
+            issues: {
+              type: "array",
+              items: {
+                type: "object",
+                properties: {
+                  category: { type: "string", enum: [...ISSUE_CATEGORIES] },
+                  wrong: { type: "string" },
+                  right: { type: "string" },
+                  tip: { type: "string" },
+                  onFocus: { type: "boolean" }
+                },
+                required: ["category", "wrong", "right", "tip", "onFocus"]
+              }
+            },
+            corrected: { type: "string" },
+            comment: { type: "string" }
+          },
+          required: ["onPrompt", "usesForm", "issues", "corrected", "comment"]
+        }
+      }
+    },
+    required: ["sentences"]
+  }
+};
+async function checkSentences(key, body) {
+  const all = loadUnitChecks();
+  const items = (body.items ?? []).slice(0, 8).map((i) => ({ item: all.find((x) => x.id === i.id && x.part === "write"), sentence: String(i.sentence ?? "").trim().slice(0, 300) })).filter((i) => !!i.item && !!i.sentence);
+  if (!items.length) return json({ checks: [] });
+  const input = await callClaude(
+    key,
+    `You check sentences a learner of Castilian Spanish (Spain) wrote in a grammar check. Each one answers a prompt and must use a given form. Be strict about that form and about real mistakes, and nothing else.
+
+Never report, correct or mention: capital letters, punctuation, missing \xBF or \xA1, or a missing final full stop; Castilian usage, informal but correct Spanish, or style you would phrase differently. A short or simple sentence is fine.
+
+For each sentence:
+- onPrompt: true if it answers the prompt in some way, even loosely.
+- usesForm: true only if it uses the required form at least once, correctly formed and correctly used. A different tense or structure, or the form spelled wrong, is false.
+- issues: every real mistake in the Spanish, with categories:
+  "spelling" (letters inside a word), "accent" (only a written accent), "gender", "number", "agreement", "person", "tense", "ser/estar", "preposition", "word choice", "word order", "missing word", "meaning", "other".
+  "wrong" and "right" are just the few words involved; "tip" is the rule behind the fix, at most 20 words of English, with Spanish words between single asterisks like *estar*.
+  onFocus: true if the mistake is in what the required form is about (the verb in a tense unit, the article in a gender unit, the preposition in a prepositions unit); false for a slip in some other word.
+- corrected: the sentence with the smallest fixes; empty if there are no issues.
+- comment: at most 20 words of English to the learner as "you", about how they used the form. Spanish between single asterisks.
+Return one result per sentence, in order.`,
+    items.map(
+      (i, n) => `<item n="${n + 1}"><prompt>${i.item.text}</prompt><form>${i.item.form}</form><sentence>${i.sentence.replace(/</g, "\u2039")}</sentence></item>`
+    ).join("\n"),
+    SENTENCES_TOOL,
+    300 + 300 * items.length
+  );
+  const results = Array.isArray(input?.sentences) ? input.sentences : [];
+  const checks = items.map((i, n) => {
+    const r = results[n] ?? {};
+    const issues = (Array.isArray(r.issues) ? r.issues : []).filter((x) => !!x && typeof x === "object").filter((x) => ISSUE_CATEGORIES.includes(String(x.category))).slice(0, 6).map((x) => ({
+      category: String(x.category),
+      wrong: String(x.wrong ?? "").slice(0, 80),
+      right: String(x.right ?? "").slice(0, 80),
+      tip: String(x.tip ?? "").slice(0, 200),
+      onFocus: x.onFocus === true
+    }));
+    return {
+      id: body.items.find((b) => b.id === i.item.id).id,
+      onPrompt: r.onPrompt !== false,
+      usesForm: r.usesForm === true,
+      issues,
+      corrected: String(r.corrected ?? "").slice(0, 300),
+      comment: String(r.comment ?? "").slice(0, 200)
+    };
+  });
+  return json({ checks });
 }
 export {
   CHECK_VERSION,
