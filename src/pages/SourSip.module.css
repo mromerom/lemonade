@@ -1,0 +1,52 @@
+.page {
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.h1 {
+  font-family: var(--font-read);
+  font-size: 2rem;
+  margin: 0 0 0.5rem;
+}
+.lead {
+  margin: 0;
+  color: var(--muted);
+}
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.h2 {
+  font-size: 1.05rem;
+  margin: 0;
+}
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.choice {
+  font: inherit;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+}
+.choice:hover {
+  border-color: var(--accent-strong);
+}
+.choice:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.count {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.more {
+  margin: 0;
+  font-size: 0.9rem;
+}

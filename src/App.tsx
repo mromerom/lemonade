@@ -11,6 +11,8 @@ import Squeeze from './pages/Squeeze';
 import Vocabulary from './pages/Vocabulary';
 import VocabAssessment from './pages/VocabAssessment';
 import Settings from './pages/Settings';
+import Limoncello from './pages/Limoncello';
+import SourSip from './pages/SourSip';
 
 export default function App() {
   return (
@@ -31,6 +33,8 @@ export default function App() {
         <Route path="exercises/write/:setId" element={<Writing />} />
         <Route path="exercises/proofread" element={<Proofread />} />
         <Route path="exercises/squeeze" element={<Squeeze />} />
+        <Route path="exercises/limoncello" element={<Limoncello />} />
+        <Route path="exercises/sour-sip" element={<SourSip />} />
         <Route path="settings" element={<Settings />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>

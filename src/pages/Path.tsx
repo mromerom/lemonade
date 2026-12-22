@@ -24,7 +24,7 @@ import {
   unitProgress,
   type PracticeItem,
 } from '../lib/path';
-import { dueMistakes, waitingMistakes, whenLabel, type Mistake } from '../lib/review';
+import { dueMistakes, limoncelloMistakes, waitingMistakes, whenLabel, type Mistake } from '../lib/review';
 import { settingsOf } from '../lib/settings';
 import { useLearner } from '../store/learnerStore';
 import styles from './Path.module.css';
@@ -318,6 +318,7 @@ function ReviewSection() {
   const due = dueMistakes(state);
   const waiting = waitingMistakes(state);
   const all = [...due, ...waiting];
+  const fermented = limoncelloMistakes(state).length;
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     if (params.get('section') === 'review') ref.current?.scrollIntoView({ block: 'start' });
@@ -356,6 +357,16 @@ function ReviewSection() {
               : 'No mistakes yet'}
           {due.length > 0 && waiting.length > 0 ? ` · ${waiting.length} more coming back later` : ''}
         </span>
+        <p className={styles.squeezeMore}>
+          Don’t want to wait? <Link to="/exercises/sour-sip">Try a mistake now in The Sour Sip</Link>.
+          {fermented > 0 && (
+            <>
+              {' '}
+              {fermented} older {fermented === 1 ? 'mistake has' : 'mistakes have'} fermented into{' '}
+              <Link to="/exercises/limoncello">Limoncello Shots</Link>.
+            </>
+          )}
+        </p>
       </div>
       {all.length > 0 && <h3 className={styles.comingBack}>Your mistakes, and when they come back</h3>}
       {all.length ? (

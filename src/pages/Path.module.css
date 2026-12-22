@@ -594,6 +594,12 @@
   max-width: 640px;
   line-height: 1.5;
 }
+.squeezeMore {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
 .squeezeStart {
   display: flex;
   flex-wrap: wrap;

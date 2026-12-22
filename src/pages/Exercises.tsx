@@ -6,7 +6,7 @@ import { addonById, currentSet, topicById } from '../lib/writing';
 import { useLearner } from '../store/learnerStore';
 import styles from './Exercises.module.css';
 import Mixed from '../components/Mixed';
-import { dueMistakes, waitingMistakes, whenLabel } from '../lib/review';
+import { dueMistakes, limoncelloMistakes, mistakes, SHOTS, waitingMistakes, whenLabel } from '../lib/review';
 
 /** The exercises: practice that isn't a reading. */
 export default function Exercises() {
@@ -14,6 +14,8 @@ export default function Exercises() {
   const pool = poolSize(state);
   const due = dueMistakes(state);
   const waiting = waitingMistakes(state);
+  const fermented = limoncelloMistakes(state);
+  const open = mistakes(state).filter((m) => !m.retired);
   const current = currentSet(state);
   const done = (state.writing?.sets ?? []).filter((s) => s.stage === 'done').reverse();
 
@@ -111,8 +113,9 @@ export default function Exercises() {
         <li className={styles.card}>
           <h2 className={styles.title}>The Squeeze</h2>
           <p className={styles.about}>
-            A mixed round. Your mistakes come back three days after you make them, even the ones you fixed on a second
-            try, so you can check they’ve stuck. The rest is practice from the same units.
+            A mixed round. Your mistakes come back three days after you make them, the most recent first, even the ones
+            you fixed on a second try, so you can check they’ve stuck. The rest is practice, more of it where you make the
+            most mistakes.
           </p>
           <p className={styles.status}>
             {due.length
@@ -124,6 +127,38 @@ export default function Exercises() {
           <div className={styles.actions}>
             <Link to="/exercises/squeeze" className="btn btn-primary">
               Start a round
+            </Link>
+          </div>
+        </li>
+
+        <li className={styles.card}>
+          <h2 className={styles.title}>The Sour Sip</h2>
+          <p className={styles.about}>
+            Try your mistakes again now, without waiting for The Squeeze: pick them by error type, by exercise, or from
+            your last exercise. Entirely optional, and it doesn’t change when they come back.
+          </p>
+          <p className={styles.status}>
+            {open.length ? `${open.length} ${open.length === 1 ? 'mistake' : 'mistakes'} you can try again` : 'No mistakes yet.'}
+          </p>
+          <div className={styles.actions}>
+            <Link to="/exercises/sour-sip" className="btn">
+              Pick mistakes
+            </Link>
+          </div>
+        </li>
+
+        <li className={styles.card}>
+          <h2 className={styles.title}>Limoncello Shots</h2>
+          <p className={styles.about}>
+            Mistakes that have fermented: from units you haven’t worked on for a month. The oldest come first, {SHOTS} at a
+            time. Right, and one is done for good; wrong, and it goes back to The Squeeze.
+          </p>
+          <p className={styles.status}>
+            {fermented.length ? `${fermented.length} waiting` : 'Nothing has fermented yet.'}
+          </p>
+          <div className={styles.actions}>
+            <Link to="/exercises/limoncello" className="btn">
+              {fermented.length ? 'Start a round' : 'Have a look'}
             </Link>
           </div>
         </li>

@@ -344,6 +344,16 @@ export interface RoundItem {
   probe?: boolean;
 }
 
+/** Mistakes per run of Limoncello Shots */
+export const SHOTS = 3;
+
+/** A run of Limoncello Shots: the oldest mistakes, a few at a time. */
+export function limoncelloRound(state: LearnerState, now = Date.now()): RoundItem[] {
+  return limoncelloMistakes(state, now)
+    .slice(0, SHOTS)
+    .map((m) => ({ exercise: m.exercise, mistake: m, unit: m.units[0] }));
+}
+
 /** Probe items per round */
 const PROBES = 2;
 
@@ -351,7 +361,7 @@ const PROBES = 2;
 const UNWEIGHTED = new Set(['spelling', 'accent']);
 
 /** Every error category in the learner's own answers (a translation or a reading answer), not just the first. */
-function issueCategories(id: string, state: LearnerState): string[] | undefined {
+export function issueCategories(id: string, state: LearnerState): string[] | undefined {
   const [kind, a, b] = id.split(':');
   if (kind === 'w') return state.writing?.sets.find((s) => s.id === a)?.items[Number(b)]?.attempts[0]?.check?.issues.map((i) => i.category);
   if (kind === 'r') return state.lessons[a]?.readingChecks?.[b]?.issues.map((i) => i.category);

@@ -19,6 +19,7 @@ import type {
 import { isRightTranslation } from '../lib/writing';
 import { settingsOf } from '../lib/settings';
 import { demoHistory, weekLaterExamples } from '../dev/demoHistory';
+import { ageHistory } from '../dev/ageHistory';
 
 const STORAGE_KEY = 'lemonade:learner:v2';
 const DAY = 24 * 60 * 60 * 1000;
@@ -166,6 +167,8 @@ type Action =
   | { type: 'recordVocabAssessment'; results: { key: string; direction: VocabDirection; correct: boolean }[] }
   /** Testing tools: add the demo's week-later examples to the current learner */
   | { type: 'addWeekLaterExamples' }
+  /** Testing tools: move all history back, as if it happened that many days earlier */
+  | { type: 'ageHistory'; days: number }
   /** Answers tied to units, counted for "keep it unlocked" */
   | { type: 'unitAnswers'; answers: { unit: string; correct: boolean }[] }
   | { type: 'setCurrentUnit'; id?: string }
@@ -392,6 +395,8 @@ function reducer(state: LearnerState, action: Action): LearnerState {
         ...state,
         path: { ...emptyPath(state), placement: action.placement, checkpoints: action.checkpoints, claimed: action.claimed, current: undefined },
       };
+    case 'ageHistory':
+      return ageHistory(state, action.days);
     case 'addWeekLaterExamples': {
       const week = weekLaterExamples(Date.now());
       const proofread = state.proofread ?? { resolved: [] };
