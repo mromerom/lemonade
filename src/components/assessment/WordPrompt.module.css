@@ -1,0 +1,36 @@
+.prompt {
+  font-family: var(--font-read);
+  font-size: 1.3rem;
+  margin: 0;
+}
+.spanish {
+  font-style: italic;
+}
+.hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  width: 100%;
+  max-width: 360px;
+}
+.input {
+  font: inherit;
+  font-weight: 400;
+  font-size: 1.1rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg, var(--surface));
+  color: var(--text);
+}
+.input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}

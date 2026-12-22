@@ -78,6 +78,9 @@ for (const fn of vocabulary.functions) for (const key of fn.words) add(key);
 
 const byKey = (a: VocabWord, b: VocabWord) => a.key.localeCompare(b.key, 'es');
 
+/** Every word in the section, in any group. */
+export const vocabWords: VocabWord[] = [...words.values()];
+
 export function vocabWord(key: string): VocabWord | undefined {
   return words.get(key) ?? add(key);
 }
@@ -123,13 +126,13 @@ export function mainGloss(w: VocabWord): string {
 }
 
 /**
- * A word as a recall question, so it can be graded like the readings' and
- * come back in The Squeeze: "How do you say «airport» in Spanish?"
+ * A word as a recall question, graded like the readings' targets: "How do
+ * you say «to land» in Spanish?" Nouns are graded with their article
+ * instead (vocabAssessment.ts); this covers the other word types.
  */
 export function vocabTarget(w: VocabWord): Target {
   const gloss = mainGloss(w);
   const accept = [w.key];
-  if (w.pos === 'noun') for (const a of ['el', 'la', 'los', 'las', 'un', 'una']) accept.push(`${a} ${w.key}`);
   return {
     id: `vocab-${w.key}`,
     kind: 'meaning',
@@ -146,76 +149,3 @@ export function vocabTarget(w: VocabWord): Target {
 }
 
 export const vocabIntro = vocabulary.intro;
-
-// ---------- The vocabulary exercise ----------
-
-export interface VocabItem {
-  word: VocabWord;
-  /** New words are first met as a choice, then come back later to be typed */
-  mode: 'choice' | 'typed';
-  /** Typed again after an earlier choice in this round */
-  followUp?: boolean;
-  /** Spanish options, for a choice */
-  options?: string[];
-}
-
-function shuffle<T>(list: T[], random: () => number): T[] {
-  const out = [...list];
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1));
-    [out[i], out[j]] = [out[j], out[i]];
-  }
-  return out;
-}
-
-/** How alike two words look: shared start, then similar length. Lower is closer. */
-function distance(a: string, b: string): number {
-  let shared = 0;
-  while (shared < Math.min(a.length, b.length) && a[shared] === b[shared]) shared++;
-  return -shared * 2 + Math.abs(a.length - b.length) * 0.5;
-}
-
-/** Three wrong options: the same word type, the most look-alike first, from any list. */
-function choiceOptions(word: VocabWord, random: () => number): string[] {
-  const pool = [...words.values()].filter(
-    (w) => w.key !== word.key && wordType(w) === wordType(word) && mainGloss(w) !== mainGloss(word),
-  );
-  const alike = [...pool].sort((x, y) => distance(word.key, x.key) - distance(word.key, y.key)).slice(0, 2);
-  const others = shuffle(pool.filter((w) => !alike.includes(w)), random).slice(0, 3 - alike.length);
-  return shuffle([word.key, ...[...alike, ...others].map((w) => w.key)], random);
-}
-
-/**
- * A round, leaning on typing: words the learner is learning, and words from
- * readings they've finished, are typed from memory. New words are first a
- * multiple choice, then come back later in the round to be typed and spelled,
- * scattered among the other typed words rather than saved for the end.
- */
-export function vocabRound(state: LearnerState, groupId?: string, size = 10, random = Math.random): VocabItem[] {
-  const pool = vocabGroup(groupId)?.words ?? [...words.values()];
-  const done = (w: VocabWord) => w.texts.some((t) => state.lessons[t.id]?.stage === 'done');
-  const status = (w: VocabWord) => vocabStatus(state, w.key);
-  const learning = shuffle(pool.filter((w) => status(w) === 'learning' || status(w) === 'mixed'), random);
-  const fromReadings = shuffle(pool.filter((w) => status(w) === 'new' && done(w)), random);
-  const fresh = shuffle(pool.filter((w) => status(w) === 'new' && !done(w)), random);
-
-  // Each new word takes two turns (a choice, then typing it).
-  const newCount = Math.min(fresh.length, Math.max(2, Math.round(size / 4)));
-  const typed = [...learning, ...fromReadings].slice(0, size - newCount * 2);
-  const news = fresh.slice(0, Math.min(fresh.length, Math.floor((size - typed.length) / 2)));
-
-  const round: VocabItem[] = typed.map((word) => ({ word, mode: 'typed' }));
-  // Choices go in the first part of the round, so their typed turn can come later.
-  for (const word of news) {
-    const at = Math.floor(random() * Math.max(1, Math.ceil(round.length / 2) + 1));
-    round.splice(at, 0, { word, mode: 'choice', options: choiceOptions(word, random) });
-  }
-  // Each typed follow-up lands at least two turns after its choice, anywhere later on.
-  for (const word of news) {
-    const choiceAt = round.findIndex((i) => i.word === word && i.mode === 'choice');
-    const earliest = Math.min(round.length, choiceAt + 3);
-    const at = earliest + Math.floor(random() * (round.length - earliest + 1));
-    round.splice(at, 0, { word, mode: 'typed', followUp: true });
-  }
-  return round;
-}

@@ -7,6 +7,7 @@ import type {
   PathState,
   Placement,
   Settings,
+  VocabDirection,
   ReadingCheck,
   ReviewItem,
   KeyWord,
@@ -161,6 +162,8 @@ type Action =
   | { type: 'missProofread'; id: string }
   /** Vocabulary section: save a dictionary form to the word bank */
   | { type: 'addVocabWord'; key: string }
+  /** A finished vocabulary assessment: every answer, graded */
+  | { type: 'recordVocabAssessment'; results: { key: string; direction: VocabDirection; correct: boolean }[] }
   /** Testing tools: add the demo's week-later examples to the current learner */
   | { type: 'addWeekLaterExamples' }
   /** Answers tied to units, counted for "keep it unlocked" */
@@ -409,6 +412,28 @@ function reducer(state: LearnerState, action: Action): LearnerState {
           [action.key]: { ...withStatus(prev, 'default', status, now), source: prev?.source ?? ('vocabulary' as const) },
         },
       };
+    }
+    case 'recordVocabAssessment': {
+      const vocabulary = { ...state.vocabulary };
+      const words = { ...state.words };
+      const extra = { ...state.review?.extra };
+      for (const r of action.results) {
+        const progress = { ...vocabulary[r.key] };
+        // A wrong answer has to be shown right again, that way, to count.
+        if (r.correct) progress[r.direction] = now;
+        else delete progress[r.direction];
+        vocabulary[r.key] = progress;
+        // Wrong answers come back in The Squeeze, as practice for the next assessment.
+        if (!r.correct) extra[`v:${r.key}`] = now;
+      }
+      // The word bank follows: right both ways is known; anything else is being learned.
+      for (const key of new Set(action.results.map((r) => r.key))) {
+        const p = vocabulary[key];
+        const status: WordStatus = p.toSpanish && p.toEnglish ? 'known' : 'learning';
+        const prev = words[key];
+        words[key] = { ...withStatus(prev, 'default', status, now), source: prev?.source ?? ('vocabulary' as const) };
+      }
+      return { ...state, vocabulary, words, review: { log: {}, ...state.review, extra } };
     }
     case 'missProofread': {
       const proofread = state.proofread ?? { resolved: [] };

@@ -9,6 +9,11 @@ import { FIRST_GAP, SECOND_GAP, squeezeRound, waitingMistakes, whenLabel, type R
 import type { Target } from '../types';
 import TestingBar, { TestButton } from '../components/TestingBar';
 import { useLearner } from '../store/learnerStore';
+import WordPrompt from '../components/assessment/WordPrompt';
+import { gradeWordQuestion, spanishOf, type WordGrade } from '../lib/vocabAssessment';
+import type { VocabWord } from '../lib/vocabulary';
+import { Sentence } from './Proofread';
+import styles from './Squeeze.module.css';
 
 /** Testing tools: a plausible wrong answer (another person's form, or a misspelling). */
 function wrongAnswer(target: Target): string {
@@ -19,8 +24,6 @@ function wrongAnswer(target: Target): string {
   }
   return right.length > 3 ? right.slice(0, -1) : `${right}s`;
 }
-import { Sentence } from './Proofread';
-import styles from './Squeeze.module.css';
 
 /**
  * The Squeeze: a mixed round of exercises. Mistakes that are due come first,
@@ -85,6 +88,8 @@ export default function Squeeze() {
               onNext={next}
               last={index + 1 === round.length}
             />
+          ) : exercise.kind === 'word' ? (
+            <WordRecall key={exercise.id} word={exercise.word} onResult={record} onNext={next} last={index + 1 === round.length} />
           ) : (
             <>
               <p className={styles.lead}>
@@ -228,6 +233,65 @@ function Recall({
           {why && (
             <p className={styles.note}>
               <Mixed text={why} />
+            </p>
+          )}
+          <button type="button" className="btn btn-primary" onClick={onNext}>
+            {last ? 'See how it went →' : 'Next →'}
+          </button>
+        </div>
+      )}
+    </form>
+  );
+}
+
+/** A word from a vocabulary assessment, practiced English → Spanish, with its article for nouns. */
+function WordRecall({
+  word,
+  onResult,
+  onNext,
+  last,
+}: {
+  word: VocabWord;
+  onResult: (correct: boolean) => void;
+  onNext: () => void;
+  last: boolean;
+}) {
+  const question = { id: word.key, word, direction: 'toSpanish' as const };
+  const [typed, setTyped] = useState('');
+  const [grade, setGrade] = useState<WordGrade | null>(null);
+
+  function check(e: React.FormEvent) {
+    e.preventDefault();
+    if (!typed.trim() || grade) return;
+    const g = gradeWordQuestion(question, typed);
+    setGrade(g);
+    onResult(g.correct);
+  }
+
+  return (
+    <form className={styles.card} onSubmit={check}>
+      <TestingBar>
+        <TestButton disabled={!!grade} onClick={() => setTyped(spanishOf(word))}>
+          Fill the right answer
+        </TestButton>
+        <TestButton disabled={!!grade} onClick={() => setTyped(word.key)}>
+          Fill a wrong answer
+        </TestButton>
+      </TestingBar>
+      <WordPrompt question={question} answer={typed} onChange={setTyped} readOnly={!!grade} />
+      {!grade ? (
+        <button type="submit" className="btn btn-primary" disabled={!typed.trim()}>
+          Check
+        </button>
+      ) : (
+        <div className={styles.feedback} aria-live="polite">
+          <p className={`${styles.verdict} ${grade.correct ? styles.good : styles.bad}`}>
+            <strong>{grade.correct ? (grade.verdict === 'accent' ? 'Right, but check the accent.' : 'Right.') : 'Not quite.'}</strong>
+          </p>
+          {(!grade.correct || grade.verdict === 'accent') && <WrongRight wrong={typed} right={grade.expected} />}
+          {(grade.note ?? word.note) && (
+            <p className={styles.note}>
+              <Mixed text={grade.note ?? word.note!} />
             </p>
           )}
           <button type="button" className="btn btn-primary" onClick={onNext}>

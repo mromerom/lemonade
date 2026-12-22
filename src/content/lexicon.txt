@@ -15,6 +15,8 @@
 #                             preterite, present perfect, future, conditional,
 #                             infinitive, gerund, participle
 #     note: ...               short grammar or usage note
+#     gender: m, f or m/f     nouns in their dictionary form: the article they take
+#                             (m/f: either, e.g. "el/la recepcionista")
 #     name: yes               proper noun: never highlighted or tracked
 #     words: a, b, c:sense    phrases only: which sense each word has inside the phrase
 #     sense ID: gloss         another meaning; use it in a text as [term:ID]
@@ -504,6 +506,7 @@ a
 abuelo
   gloss: grandfather
   pos: noun
+  gender: m
 además
   gloss: also; on top of that
   pos: adverb
@@ -528,6 +531,7 @@ brilla
 bufanda
   gloss: scarf
   pos: noun
+  gender: f
 caras
   gloss: expensive
   pos: adjective
@@ -540,6 +544,7 @@ caras
 casa
   gloss: house; home
   pos: noun
+  gender: f
   note: "volver a casa" = to go back home
 cerca
   gloss: near
@@ -614,18 +619,22 @@ está
 euros
   gloss: euros
   pos: noun
+  gender: m
   lemma: euro
 flores
   gloss: flowers
   pos: noun
+  gender: f
   lemma: flor
 frutas
   gloss: fruits
   pos: noun
+  gender: f
   lemma: fruta
 frío
   gloss: cold
   pos: noun
+  gender: m
 gusta
   gloss: pleases
   pos: verb
@@ -651,6 +660,7 @@ hoy
 kilo
   gloss: kilo
   pos: noun
+  gender: m
 kilos
   gloss: kilos
   pos: noun
@@ -670,6 +680,7 @@ le
 limón
   gloss: lemon
   pos: noun
+  gender: m
 lleva
   gloss: is wearing; carries
   pos: verb
@@ -703,6 +714,7 @@ me
 mercado
   gloss: market
   pos: noun
+  gender: m
 mi
   gloss: my
   pos: determiner
@@ -720,6 +732,7 @@ más
 naranja
   gloss: orange
   pos: noun
+  gender: f
 naranjas
   gloss: oranges
   pos: noun
@@ -731,12 +744,14 @@ no
 pan
   gloss: bread
   pos: noun
+  gender: m
 para
   gloss: for
   pos: preposition
 pastel
   gloss: cake
   pos: noun
+  gender: m
 pequeña
   gloss: small
   pos: adjective
@@ -748,6 +763,7 @@ pero
 plaza
   gloss: town square
   pos: noun
+  gender: f
 por
   gloss: for; by; through
   pos: preposition
@@ -770,6 +786,7 @@ primero
 puesto
   gloss: stall; stand (at a market)
   pos: noun
+  gender: m
   sense job: job; position
     note: "un puesto de trabajo" = a job
 puestos
@@ -798,12 +815,14 @@ roja
 río
   gloss: river
   pos: noun
+  gender: m
 segundo
   gloss: second
   pos: adjective
 sol
   gloss: sun
   pos: noun
+  gender: m
 son
   gloss: are
   pos: verb
@@ -863,6 +882,7 @@ van
 vecina
   gloss: neighbor
   pos: noun
+  gender: f
   lemma: vecino
   note: feminine
 vendedora
@@ -873,6 +893,7 @@ vendedora
 verduras
   gloss: vegetables
   pos: noun
+  gender: f
   lemma: verdura
 volvemos
   gloss: we go back
@@ -907,6 +928,7 @@ algo
 amiga
   gloss: friend
   pos: noun
+  gender: f
   lemma: amigo
   note: feminine
 andrés
@@ -928,6 +950,7 @@ bien
 café
   gloss: coffee
   pos: noun
+  gender: m
 cenar
   gloss: to have dinner
   pos: verb
@@ -936,16 +959,19 @@ cenar
 cientos
   gloss: hundreds
   pos: noun
+  gender: m
 como
   gloss: as; like
   pos: conjunction
 compañeros
   gloss: colleagues; coworkers
   pos: noun
+  gender: m
   lemma: compañero
 curro
   gloss: job; work
   pos: noun
+  gender: m
   note: Spain, informal. From currar = to work.
 cómo
   gloss: how
@@ -978,9 +1004,11 @@ desde
 diseño
   gloss: design
   pos: noun
+  gender: m
 domingo
   gloss: Sunday
   pos: noun
+  gender: m
 durante
   gloss: during; for
   pos: preposition
@@ -999,6 +1027,7 @@ echo
 embargo
   gloss: embargo
   pos: noun
+  gender: m
   note: Only "sin embargo" (however) is common.
 emociona
   gloss: excites; moves (emotionally)
@@ -1019,9 +1048,11 @@ emocione
 empleo
   gloss: employment; job
   pos: noun
+  gender: m
 emprendedora
   gloss: entrepreneur
   pos: noun
+  gender: f
   lemma: emprendedor
   note: feminine. Someone starting something new. Compare "empresario/a": a business owner in general.
 emprendes
@@ -1033,6 +1064,7 @@ emprendes
 empresa
   gloss: company; business
   pos: noun
+  gender: f
   note: Compare "negocio": any business, even a shop or a bar. "Empresa" is a company or firm.
 es
   gloss: is
@@ -1047,9 +1079,11 @@ esta
 fin
   gloss: end
   pos: noun
+  gender: m
 final
   gloss: end
   pos: noun
+  gender: m
 grande
   gloss: big; large
   pos: adjective
@@ -1071,6 +1105,7 @@ he
 idea
   gloss: idea
   pos: noun
+  gender: f
 iguales
   gloss: the same; alike
   pos: adjective
@@ -1078,9 +1113,11 @@ iguales
 ingeniero
   gloss: engineer
   pos: noun
+  gender: m
 internet
   gloss: internet
   pos: noun
+  gender: m/f
   note: "por internet" / "en internet" = online
 intentas
   gloss: you try
@@ -1119,6 +1156,7 @@ meses
 miedo
   gloss: fear
   pos: noun
+  gender: m
 mientras
   gloss: while
   pos: conjunction
@@ -1173,15 +1211,19 @@ parecen
 piscina
   gloss: swimming pool
   pos: noun
+  gender: f
 principio
   gloss: beginning
   pos: noun
+  gender: m
 proyecto
   gloss: project
   pos: noun
+  gender: m
 pyme
   gloss: small or medium-sized business
   pos: noun
+  gender: f
   note: Written in lowercase. An acronym for pequeña y mediana empresa.
 pymes
   gloss: small and medium-sized businesses
@@ -1203,6 +1245,7 @@ qué
 reuniones
   gloss: meetings
   pos: noun
+  gender: f
   lemma: reunión
 sabe
   gloss: knows
@@ -1252,14 +1295,17 @@ sin
 socias
   gloss: partners (business)
   pos: noun
+  gender: f
   lemma: socio
   note: feminine plural
 software
   gloss: software
   pos: noun
+  gender: m
 sueldo
   gloss: salary; pay
   pos: noun
+  gender: m
 sus
   gloss: his; her; their
   pos: determiner
@@ -1305,6 +1351,7 @@ trabajando
 trabajo
   gloss: job; work
   pos: noun
+  gender: m
   sense iwork: I work
     pos: verb
     lemma: trabajar
@@ -1319,6 +1366,7 @@ tú
 valor
   gloss: courage; value
   pos: noun
+  gender: m
 vender
   gloss: to sell
   pos: verb
@@ -1326,9 +1374,11 @@ vender
 verdad
   gloss: truth
   pos: noun
+  gender: f
 vistazo
   gloss: glance; look
   pos: noun
+  gender: m
 vive
   gloss: lives
   pos: verb
@@ -1375,6 +1425,7 @@ armó
 ciudad
   gloss: city
   pos: noun
+  gender: f
 contó
   gloss: told
   pos: verb
@@ -1412,16 +1463,20 @@ dio
 mes
   gloss: month
   pos: noun
+  gender: m
 negocio
   gloss: business
   pos: noun
+  gender: m
   note: Near-synonym of "empresa". "Negocio" is any business, even a shop or a bar; "empresa" is a company or firm. "Su propio negocio" = his own business.
 paso
   gloss: step
   pos: noun
+  gender: m
 plataforma
   gloss: platform
   pos: noun
+  gender: f
 preguntó
   gloss: asked
   pos: verb
@@ -1431,6 +1486,7 @@ preguntó
 productos
   gloss: products
   pos: noun
+  gender: m
   lemma: producto
 propio
   gloss: own
@@ -1439,6 +1495,7 @@ propio
 riesgo
   gloss: risk
   pos: noun
+  gender: m
 salía
   gloss: went out; turned out
   pos: verb
@@ -1454,6 +1511,7 @@ sentía
 servicios
   gloss: services
   pos: noun
+  gender: m
   lemma: servicio
 tomaba
   gloss: was taking
@@ -1481,6 +1539,7 @@ llama
 atención
   gloss: attention
   pos: noun
+  gender: f
 
 # ---------- Words: the A2 and B1 versions ----------
 
@@ -1605,6 +1664,7 @@ crecí
 pueblo
   gloss: town; village
   pos: noun
+  gender: m
   note: masculine. Also "a people", as in "el pueblo español".
 cuando
   gloss: when
@@ -1650,9 +1710,11 @@ vendedores
 vendedor
   gloss: seller; vendor
   pos: noun
+  gender: m
 nombre
   gloss: name
   pos: noun
+  gender: m
   note: masculine
 compraba
   gloss: used to buy; bought
@@ -1671,6 +1733,7 @@ precios
 precio
   gloss: price
   pos: noun
+  gender: m
 comparaba
   gloss: used to compare; compared
   pos: verb
@@ -1695,6 +1758,7 @@ prisas
 prisa
   gloss: hurry; haste
   pos: noun
+  gender: f
   note: tener prisa = to be in a hurry
 consejeras
   gloss: advisers
@@ -1704,6 +1768,7 @@ consejeras
 consejero
   gloss: adviser
   pos: noun
+  gender: m
 decía
   gloss: used to say
   pos: verb
@@ -1712,9 +1777,11 @@ decía
 sábado
   gloss: Saturday
   pos: noun
+  gender: m
 invierno
   gloss: winter
   pos: noun
+  gender: m
 tenía
   gloss: had; was (age)
   pos: verb
@@ -1769,6 +1836,7 @@ cada
 vez
   gloss: time (occasion)
   pos: noun
+  gender: f
   note: feminine; plural veces
 vuelve
   gloss: goes back; comes back
@@ -1827,10 +1895,12 @@ hacía
 aeropuerto
   gloss: airport
   pos: noun
+  gender: m
   note: masculine
 avión
   gloss: plane
   pos: noun
+  gender: m
   note: masculine; plural aviones
 aviones
   gloss: planes
@@ -1839,17 +1909,21 @@ aviones
 vuelo
   gloss: flight
   pos: noun
+  gender: m
   note: From volar, to fly.
 maleta
   gloss: suitcase
   pos: noun
+  gender: f
   note: hacer la maleta = to pack
 asiento
   gloss: seat
   pos: noun
+  gender: m
 ventana
   gloss: window
   pos: noun
+  gender: f
 ventanas
   gloss: windows
   pos: noun
@@ -1861,6 +1935,7 @@ montañas
 montaña
   gloss: mountain
   pos: noun
+  gender: f
 ríos
   gloss: rivers
   pos: noun
@@ -1868,12 +1943,15 @@ ríos
 salida
   gloss: exit; departure
   pos: noun
+  gender: f
 pantalla
   gloss: screen
   pos: noun
+  gender: f
 hora
   gloss: hour; time
   pos: noun
+  gender: f
 horas
   gloss: hours
   pos: noun
@@ -1881,46 +1959,59 @@ horas
 año
   gloss: year
   pos: noun
+  gender: m
 viaje
   gloss: trip; journey
   pos: noun
+  gender: m
 tren
   gloss: train
   pos: noun
+  gender: m
 metro
   gloss: metro; underground
   pos: noun
+  gender: m
 estación
   gloss: station
   pos: noun
+  gender: f
   note: feminine, like most words in -ción
 máquina
   gloss: machine
   pos: noun
+  gender: f
 billete
   gloss: ticket; banknote
   pos: noun
+  gender: m
   note: In Spain, a ticket for transport. Boleto in much of Latin America.
 andén
   gloss: platform (in a station)
   pos: noun
+  gender: m
 gente
   gloss: people
   pos: noun
+  gender: f
   note: Singular in Spanish: la gente es simpática.
 línea
   gloss: line
   pos: noun
+  gender: f
 centro
   gloss: centre
   pos: noun
+  gender: m
 coche
   gloss: car
   pos: noun
+  gender: m
   note: In Spain. Carro or auto in much of Latin America.
 piso
   gloss: flat; floor
   pos: noun
+  gender: m
   note: In Spain, un piso is a flat, and also a floor of a building.
 pisos
   gloss: floors; flats
@@ -1929,12 +2020,15 @@ pisos
 cartel
   gloss: sign; poster
   pos: noun
+  gender: m
 piloto
   gloss: pilot
   pos: noun
+  gender: m/f
 nieve
   gloss: snow
   pos: noun
+  gender: f
 ojos
   gloss: eyes
   pos: noun
@@ -1942,6 +2036,7 @@ ojos
 ojo
   gloss: eye
   pos: noun
+  gender: m
 minutos
   gloss: minutes
   pos: noun
@@ -1949,28 +2044,36 @@ minutos
 minuto
   gloss: minute
   pos: noun
+  gender: m
 número
   gloss: number
   pos: noun
+  gender: m
 señora
   gloss: woman; lady; Mrs
   pos: noun
+  gender: f
 mapa
   gloss: map
   pos: noun
+  gender: m
   note: Masculine, even though it ends in -a: el mapa.
 papel
   gloss: paper; a piece of paper
   pos: noun
+  gender: m
 noche
   gloss: night
   pos: noun
+  gender: f
 hotel
   gloss: hotel
   pos: noun
+  gender: m
 habitación
   gloss: room
   pos: noun
+  gender: f
   note: feminine: una habitación
 vistas
   gloss: views
@@ -1980,24 +2083,31 @@ vistas
 vista
   gloss: view
   pos: noun
+  gender: f
 recepción
   gloss: reception (desk)
   pos: noun
+  gender: f
 recepcionista
   gloss: receptionist
   pos: noun
+  gender: m/f
 llave
   gloss: key
   pos: noun
+  gender: f
 desayuno
   gloss: breakfast
   pos: noun
+  gender: m
 ascensor
   gloss: lift; elevator
   pos: noun
+  gender: m
 catedral
   gloss: cathedral
   pos: noun
+  gender: f
   note: feminine: la catedral
 fotos
   gloss: photos
@@ -2007,6 +2117,7 @@ fotos
 foto
   gloss: photo
   pos: noun
+  gender: f
 colores
   gloss: colours
   pos: noun
@@ -2014,12 +2125,15 @@ colores
 color
   gloss: colour
   pos: noun
+  gender: m
 museo
   gloss: museum
   pos: noun
+  gender: m
 pintura
   gloss: painting; paint
   pos: noun
+  gender: f
 cuadros
   gloss: paintings; pictures
   pos: noun
@@ -2027,6 +2141,7 @@ cuadros
 cuadro
   gloss: painting; picture
   pos: noun
+  gender: m
 escaleras
   gloss: stairs
   pos: noun
@@ -2034,62 +2149,80 @@ escaleras
 escalera
   gloss: staircase; ladder
   pos: noun
+  gender: f
 guía
   gloss: guidebook; guide
   pos: noun
+  gender: m/f
   note: La guía is the guidebook; el guía or la guía can be a tour guide.
 luz
   gloss: light
   pos: noun
+  gender: f
   note: feminine; plural luces
 semana
   gloss: week
   pos: noun
+  gender: f
 lado
   gloss: side
   pos: noun
+  gender: m
 viernes
   gloss: Friday
   pos: noun
+  gender: m
   note: Same form in the plural: los viernes.
 hermano
   gloss: brother
   pos: noun
+  gender: m
 control
   gloss: control; check
   pos: noun
+  gender: m
 seguridad
   gloss: security; safety
   pos: noun
+  gender: f
 puerta
   gloss: door; gate
   pos: noun
+  gender: f
 embarque
   gloss: boarding
   pos: noun
+  gender: m
 día
   gloss: day
   pos: noun
+  gender: m
   note: Masculine, even though it ends in -a: el día.
 cuenta
   gloss: bill; account
   pos: noun
+  gender: f
 dirección
   gloss: direction; address
   pos: noun
+  gender: f
 tarjeta
   gloss: card
   pos: noun
+  gender: f
 transporte
   gloss: transport
   pos: noun
+  gender: m
 cabo
   gloss: end; corporal
   pos: noun
+  gender: m
   note: al cabo de = after (a time)
 bienvenida
   gloss: welcome
   pos: noun
+  gender: f
   note: Here an adjective: «Bienvenida» to a woman, «Bienvenido» to a man.
 nerviosa
   gloss: nervous
@@ -3281,13 +3414,16 @@ claro
 pasaporte
   gloss: passport
   pos: noun
+  gender: m
 equipaje
   gloss: luggage
   pos: noun
+  gender: m
   note: Uncountable in Spanish, like in English: el equipaje.
 retraso
   gloss: delay
   pos: noun
+  gender: m
   note: El vuelo lleva retraso = The flight is delayed.
 aterrizar
   gloss: to land
@@ -3297,10 +3433,12 @@ aterrizar
 terminal
   gloss: terminal
   pos: noun
+  gender: f
   note: feminine: la terminal
 mostrador
   gloss: counter; desk
   pos: noun
+  gender: m
   note: el mostrador de facturación = the check-in desk
 billete de ida y vuelta
   gloss: return ticket
@@ -3309,24 +3447,30 @@ billete de ida y vuelta
 horario
   gloss: timetable; schedule
   pos: noun
+  gender: m
 parada
   gloss: stop (bus, tram)
   pos: noun
+  gender: f
   note: la parada de autobús
 autobús
   gloss: bus
   pos: noun
+  gender: m
   note: Plural autobuses. Also bus, and camión in Mexico.
 taxi
   gloss: taxi
   pos: noun
+  gender: m
 plano
   gloss: street map
   pos: noun
+  gender: m
   note: A map of a city is un plano; of a country, un mapa.
 entrada
   gloss: ticket (for a museum, a show); entrance
   pos: noun
+  gender: f
   note: For transport, Spain says billete; for a museum or a concert, entrada.
 carné de conducir
   gloss: driving licence
@@ -3351,6 +3495,8 @@ visita guiada
 mochila
   gloss: backpack
   pos: noun
+  gender: f
 frontera
   gloss: border
   pos: noun
+  gender: f

@@ -9,7 +9,7 @@ import Proofread from './pages/Proofread';
 import Path from './pages/Path';
 import Squeeze from './pages/Squeeze';
 import Vocabulary from './pages/Vocabulary';
-import VocabPractice from './pages/VocabPractice';
+import VocabAssessment from './pages/VocabAssessment';
 import Settings from './pages/Settings';
 
 export default function App() {
@@ -22,7 +22,9 @@ export default function App() {
         {/* The old address, for links from before the rename */}
         <Route path="path" element={<Navigate to="/curriculum" replace />} />
         <Route path="vocabulary" element={<Vocabulary />} />
-        <Route path="vocabulary/practice" element={<VocabPractice />} />
+        <Route path="vocabulary/assessment" element={<VocabAssessment />} />
+        {/* The old address of the vocabulary exercise */}
+        <Route path="vocabulary/practice" element={<Navigate to="/vocabulary/assessment" replace />} />
         <Route path="words" element={<WordBank />} />
         <Route path="exercises" element={<Exercises />} />
         <Route path="exercises/write" element={<Writing />} />

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import ProgressBar from './ProgressBar';
 import { curriculum, LEVELS } from '../content/curriculum';
 import { currentUnit, isReached } from '../lib/path';
 import { useLearner } from '../store/learnerStore';
@@ -76,22 +77,7 @@ export default function PathProgress({ compact = false }: { compact?: boolean })
 }
 
 /** A small bar for progress inside one unit. */
+/** Lessons done in a unit. */
 export function UnitProgressBar({ done, total, label }: { done: number; total: number; label: string }) {
-  return (
-    <div className={styles.unitBar}>
-      <div
-        className={styles.unitTrack}
-        role="progressbar"
-        aria-valuemin={0}
-        aria-valuemax={total}
-        aria-valuenow={done}
-        aria-label={label}
-      >
-        <div className={styles.unitFill} style={{ width: total ? `${(done / total) * 100}%` : 0 }} />
-      </div>
-      <span className={styles.unitText}>
-        {done} of {total} lessons done
-      </span>
-    </div>
-  );
+  return <ProgressBar done={done} total={total} label={label} text={`${done} of ${total} lessons done`} />;
 }

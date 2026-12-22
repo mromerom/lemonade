@@ -15,32 +15,52 @@ import {
   type VocabWord,
   type WordType,
 } from '../lib/vocabulary';
+import ProgressBar from '../components/ProgressBar';
+import { isFilled, spanishOf, statusFilterOf, topicProgress, type StatusFilter } from '../lib/vocabAssessment';
 import { useLearner } from '../store/learnerStore';
 import styles from './Vocabulary.module.css';
 
 const STATUS_LABEL = { new: 'Not in your word bank', learning: 'Learning', known: 'Known', mixed: 'Partly known' } as const;
 
+const STATUS_FILTERS: { id: StatusFilter; label: string }[] = [
+  { id: 'new', label: 'New' },
+  { id: 'learning', label: 'Learning' },
+  { id: 'known', label: 'Known' },
+];
+
 /**
  * Browse the words Lemonade teaches, by topic or by function, filtered by
- * word type, with the English hidden or shown. No test: just look.
+ * word type and status, with the English hidden or shown. The assessment
+ * takes the same filters.
  */
 export default function Vocabulary() {
+  const { state } = useLearner();
   const [params, setParams] = useSearchParams();
   const kind = params.get('by') === 'function' ? 'function' : 'topic';
   const groups = vocabGroups.filter((g) => g.kind === kind && g.words.length);
   const group = vocabGroup(params.get('group')) ?? groups[0];
   const [type, setType] = useState<WordType | 'all'>('all');
+  const [status, setStatus] = useState<StatusFilter | 'all'>('all');
   const [showEnglish, setShowEnglish] = useState(false);
   const [revealed, setRevealed] = useState<Set<string>>(new Set());
 
   const counts = new Map<WordType, number>();
   for (const w of group?.words ?? []) counts.set(wordType(w), (counts.get(wordType(w)) ?? 0) + 1);
-  const shown = (group?.words ?? []).filter((w) => type === 'all' || wordType(w) === type);
+  const shown = (group?.words ?? []).filter(
+    (w) => (type === 'all' || wordType(w) === type) && (status === 'all' || statusFilterOf(state, w) === status),
+  );
   const go = (next: Record<string, string>) => {
     setParams(next, { replace: true });
     setType('all');
+    setStatus('all');
     setRevealed(new Set());
   };
+  const bar = group?.kind === 'topic' ? topicProgress(state, group.id) : undefined;
+  const assessment = new URLSearchParams({
+    ...(group ? { group: group.id } : {}),
+    ...(type !== 'all' ? { types: type } : {}),
+    ...(status !== 'all' ? { status } : {}),
+  });
 
   return (
     <div className={styles.page}>
@@ -92,10 +112,18 @@ export default function Vocabulary() {
                 <Mixed text={group.about} />
               </p>
             </div>
-            <Link to={`/vocabulary/practice?group=${group.id}`} className="btn btn-primary">
-              Practice these words
+            <Link to={`/vocabulary/assessment?${assessment}`} className="btn btn-primary">
+              Assess these words
             </Link>
           </div>
+          {bar && (
+            <ProgressBar
+              done={bar.filled}
+              total={bar.total}
+              label={`${group.title}: words answered right both ways`}
+              text={`${bar.filled} of ${bar.total} words right both ways`}
+            />
+          )}
 
           <div className={styles.toolbar}>
             <div className={styles.types} role="group" aria-label="Word type">
@@ -111,6 +139,22 @@ export default function Vocabulary() {
                   onClick={() => setType(t.id)}
                 >
                   {t.label} <span className={styles.count}>{counts.get(t.id)}</span>
+                </button>
+              ))}
+            </div>
+            <div className={styles.types} role="group" aria-label="Status">
+              <button type="button" className={styles.type} aria-pressed={status === 'all'} onClick={() => setStatus('all')}>
+                Any status
+              </button>
+              {STATUS_FILTERS.map((f) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  className={styles.type}
+                  aria-pressed={status === f.id}
+                  onClick={() => setStatus(f.id)}
+                >
+                  {f.label}
                 </button>
               ))}
             </div>
@@ -172,7 +216,7 @@ function WordRow({
         disabled={!canHide}
       >
         <span className={styles.es} lang="es">
-          {word.key}
+          {spanishOf(word)}
         </span>
         <span className={styles.pos}>{word.pos}</span>
         <span className={styles.en}>
@@ -186,6 +230,11 @@ function WordRow({
           </button>
         ) : (
           <span className={`${styles.status} ${styles[status]}`}>{STATUS_LABEL[status]}</span>
+        )}
+        {isFilled(state, word.key) && (
+          <span className={styles.both}>
+            <span aria-hidden="true">✓ </span>Both ways
+          </span>
         )}
       </span>
     </li>

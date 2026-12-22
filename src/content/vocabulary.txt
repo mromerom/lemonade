@@ -17,7 +17,7 @@
 # between asterisks.
 
 ## intro
-text: The more words you know, the more you can say, even before your grammar is perfect. As Wilkins put it, without grammar very little can be conveyed; without vocabulary, nothing can {wilkins1972}. And a text is far easier to follow when nearly all of its words are familiar {nation2006}. Browse the words here with the English hidden, test yourself in your head, and practice them when you're ready.
+text: The more words you know, the more you can say, even before your grammar is perfect. As Wilkins put it, without grammar very little can be conveyed; without vocabulary, nothing can {wilkins1972}. And a text is far easier to follow when nearly all of its words are familiar {nation2006}. Browse the words here with the English hidden, test yourself in your head, and take an assessment when you're ready.
 
 ## function connectors
 title: Joining ideas

@@ -114,6 +114,17 @@ export function parseLexicon(raw: string, file = 'lexicon.txt'): { lexicon: Lexi
         else s.form = parsed;
         break;
       }
+      case 'gender': {
+        const s = target ?? entry.senses.find((x) => x.id === 'default');
+        if (value !== 'm' && value !== 'f' && value !== 'm/f') {
+          errors.push({ file, line, message: `Unknown gender "${value}". Use m, f or m/f` });
+        } else if (!s) {
+          errors.push({ file, line, message: `"gender" before "gloss" for "${entry.term}"` });
+        } else {
+          s.gender = value;
+        }
+        break;
+      }
       case 'name':
         entry.name = value === 'yes' || value === 'true';
         break;

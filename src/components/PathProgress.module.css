@@ -111,31 +111,6 @@
   }
 }
 
-.unitBar {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-}
-.unitTrack {
-  flex: 1;
-  min-width: 120px;
-  max-width: 220px;
-  height: 8px;
-  border-radius: 4px;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  overflow: hidden;
-}
-.unitFill {
-  height: 100%;
-  background: var(--accent-strong);
-}
-.unitText {
-  font-size: 0.85rem;
-  color: var(--muted);
-  white-space: nowrap;
-}
-
 @media (max-width: 400px) {
   .dot,
   .compact .dot {

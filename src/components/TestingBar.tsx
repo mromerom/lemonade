@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { useDevMode } from '../lib/devMode';
 import styles from './lesson/DevBar.module.css';
 
-/** A row of testing buttons, shown only when Testing tools are on (footer switch). */
+/** A row of testing buttons, shown only when Testing tools are on (in Settings). */
 export default function TestingBar({ children, note }: { children: ReactNode; note?: string }) {
   const dev = useDevMode();
   if (!dev) return null;

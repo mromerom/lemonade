@@ -13,7 +13,12 @@ export interface Sense {
   pos?: PartOfSpeech;
   /** Verbs and verb phrases: which conjugation this is */
   form?: VerbForm;
+  /** Nouns in their dictionary form: the article they take */
+  gender?: NounGender;
 }
+
+/** Masculine, feminine, or either ("el/la recepcionista") */
+export type NounGender = 'm' | 'f' | 'm/f';
 
 /** Persons a lexicon form can be tagged with. */
 export const FORM_PERSONS = ['yo', 'tú', 'él/ella', 'nosotros', 'vosotros', 'ellos/ellas'] as const;
@@ -378,7 +383,15 @@ export interface LearnerState {
   onboarded?: boolean;
   /** Missing until the learner changes one: defaults come from lib/settings */
   settings?: Partial<Settings>;
+  /** Vocabulary assessments: word (dictionary form) -> when it was last answered right each way */
+  vocabulary?: Record<string, VocabProgress>;
 }
+
+/** English → Spanish, or Spanish → English */
+export type VocabDirection = 'toSpanish' | 'toEnglish';
+
+/** When a word was last answered right in a vocabulary assessment, in each direction. */
+export type VocabProgress = Partial<Record<VocabDirection, number>>;
 
 /** One attempt at a mistake when it came back in The Squeeze. */
 export interface ReviewAttempt {

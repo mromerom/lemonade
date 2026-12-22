@@ -13,6 +13,7 @@ import { tokenize } from '../src/lib/tokenize';
 import { addons, exerciseErrors, proofreadSeeds, topics } from '../src/content/exercises';
 import { citations, parseCurriculum } from '../src/content/curriculumParse';
 import { parseVocabulary } from '../src/content/vocabularyParse';
+import { vocabWords } from '../src/lib/vocabulary';
 
 const errors: string[] = [];
 const warnings: string[] = [];
@@ -50,6 +51,13 @@ for (const entry of Object.values(lexicon)) {
     if (s.lemma && (s.pos === 'verb' || s.pos === 'phrase') && !lexicon[s.lemma]) {
       errors.push(`lexicon.txt  ${where} has lemma "${s.lemma}", which isn't in the lexicon`);
     }
+  }
+}
+
+// The vocabulary assessment asks for nouns with their article, so it needs their gender.
+for (const w of vocabWords) {
+  if (w.pos === 'noun' && !lexicon[w.key]?.senses[0]?.gender) {
+    errors.push(`lexicon.txt  "${w.key}" is a noun in the Vocabulary section but has no gender: line (m, f or m/f)`);
   }
 }
 

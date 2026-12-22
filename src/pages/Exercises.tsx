@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { RUN_SIZE } from '../lib/vocabAssessment';
 import BackLink from '../components/BackLink';
 import { poolSize } from '../lib/proofread';
 import { addonById, currentSet, topicById } from '../lib/writing';
@@ -90,14 +91,16 @@ export default function Exercises() {
         </li>
 
         <li className={styles.card}>
-          <h2 className={styles.title}>Vocabulary practice</h2>
+          <h2 className={styles.title}>Vocabulary assessment</h2>
           <p className={styles.about}>
-            Words only. Words you’re learning, and words from readings you’ve finished, are typed from memory. New words
-            start as a multiple choice and come back later in the round to be typed.
+            {RUN_SIZE} words, each asked once in each direction, English to Spanish and Spanish to English, with nouns
+            needing their article. Lemonade picks the words: ones you’re learning first, a few you know from a topic you
+            haven’t read in a while, and new ones from your recent readings. To choose the words yourself, use the
+            filters in the word lists.
           </p>
           <div className={styles.actions}>
-            <Link to="/vocabulary/practice" className="btn btn-primary">
-              Start a round
+            <Link to="/vocabulary/assessment" className="btn btn-primary">
+              Start an assessment
             </Link>
             <Link to="/vocabulary" className="btn btn-quiet">
               Browse the word lists

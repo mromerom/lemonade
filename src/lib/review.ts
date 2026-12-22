@@ -8,7 +8,8 @@ import type { ProofreadItem } from './proofread';
 import { isCorrectCheck } from './readingCheck';
 import { readingQuestions } from './textWords';
 import { isRightTranslation } from './writing';
-import { vocabTarget, vocabWord } from './vocabulary';
+import { vocabWord, type VocabWord } from './vocabulary';
+import { spanishOf } from './vocabAssessment';
 
 /**
  * Spaced review: the learner's mistakes come back in The Squeeze a few days
@@ -27,7 +28,9 @@ const RETIRE_AFTER = 2;
 /** One thing to do in The Squeeze. */
 export type Exercise =
   | { kind: 'recall'; id: string; text?: Text; target: Target }
-  | { kind: 'proofread'; id: string; item: ProofreadItem };
+  | { kind: 'proofread'; id: string; item: ProofreadItem }
+  /** A word from a vocabulary assessment, asked English → Spanish */
+  | { kind: 'word'; id: string; word: VocabWord };
 
 export interface Mistake {
   exercise: Exercise;
@@ -85,7 +88,10 @@ export function unitsForArea(area?: string): Unit[] {
 }
 
 function unitsFor(exercise: Exercise): Unit[] {
-  return exercise.kind === 'recall' ? unitsForTarget(exercise.target) : unitsForArea(exercise.item.area);
+  if (exercise.kind === 'recall') return unitsForTarget(exercise.target);
+  if (exercise.kind === 'proofread') return unitsForArea(exercise.item.area);
+  // Vocabulary belongs to a topic, not a grammar unit.
+  return [];
 }
 
 // ---------- Finding exercises by id ----------
@@ -106,8 +112,8 @@ export function exerciseById(id: string, state: LearnerState): Exercise | undefi
     return text && target ? { kind: 'recall', id, text, target } : undefined;
   }
   if (kind === 'v') {
-    const w = vocabWord(a);
-    return w ? { kind: 'recall', id, target: vocabTarget(w) } : undefined;
+    const word = vocabWord(a);
+    return word ? { kind: 'word', id, word } : undefined;
   }
   if (kind === 'p') {
     const seed = proofreadSeeds.find((s) => s.id === a);
@@ -216,6 +222,7 @@ function labelFor(exercise: Exercise): string {
     const t = exercise.target;
     return t.kind === 'meaning' ? `The word *${t.word}*` : `The form of *${t.verb}* for *${t.person}*`;
   }
+  if (exercise.kind === 'word') return `The word *${spanishOf(exercise.word)}*`;
   return exercise.item.mine ? `A sentence of yours: *${exercise.item.sentence}*` : `*${exercise.item.sentence}*`;
 }
 
