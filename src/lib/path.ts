@@ -4,6 +4,7 @@ export { LEVELS };
 import { proofreadSeeds } from '../content/exercises';
 import { texts } from '../data/texts';
 import type { LearnerState, PathState, Placement, Text } from '../types';
+import { settingsOf } from './settings';
 
 export interface PracticeItem {
   practice: Practice;
@@ -185,16 +186,17 @@ export function orderVisibility(unit: Unit, state: LearnerState): Visibility {
   if (path.claimed?.includes(unit.id)) return 'claimed';
   if (isEarned(unit, state)) return 'earned';
   if (placementOf(state)?.opens(unit)) return 'open';
+  const { earnedOpensNext } = settingsOf(state);
   const done = (id: string) => {
     const u = curriculum.units.find((x) => x.id === id);
-    return !u || isReached(u, state) || !!path.claimed?.includes(id) || isEarned(u, state);
+    return !u || isReached(u, state) || !!path.claimed?.includes(id) || (earnedOpensNext && isEarned(u, state));
   };
   return unit.requires.every(done) ? 'open' : 'hidden';
 }
 
 /** Shown on the page: everything when unlocked, otherwise what the recommended order allows. */
 export function isVisible(unit: Unit, state: LearnerState): boolean {
-  return !!pathState(state).unlocked || orderVisibility(unit, state) !== 'hidden';
+  return !settingsOf(state).recommendedOrder || orderVisibility(unit, state) !== 'hidden';
 }
 
 /** Lessons done in a unit, out of all its lessons. */

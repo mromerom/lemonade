@@ -70,7 +70,6 @@
 .tab:focus-visible,
 .groupBtn:focus-visible,
 .type:focus-visible,
-.switchRow:focus-visible,
 .wordMain:focus-visible,
 .add:focus-visible {
   outline: 2px solid var(--focus);
@@ -117,52 +116,6 @@
   margin: -0.4rem 0 0;
   font-size: 0.85rem;
   color: var(--muted);
-}
-.switchRow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font: inherit;
-  color: var(--text);
-  background: none;
-  border: 0;
-  padding: 0.3rem 0.25rem;
-  border-radius: var(--radius);
-}
-.switchLabel {
-  font-weight: 600;
-}
-.switchTrack {
-  position: relative;
-  width: 2.6rem;
-  height: 1.5rem;
-  border-radius: 999px;
-  background: var(--surface-2);
-  border: 2px solid var(--muted);
-  flex: none;
-}
-.switchThumb {
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: calc(1.5rem - 8px);
-  height: calc(1.5rem - 8px);
-  border-radius: 50%;
-  background: var(--muted);
-  transition: transform 0.15s ease;
-}
-.switchRow[aria-checked='true'] .switchTrack {
-  background: var(--accent-strong);
-  border-color: var(--accent-strong);
-}
-.switchRow[aria-checked='true'] .switchThumb {
-  transform: translateX(1.1rem);
-  background: var(--surface);
-}
-@media (prefers-reduced-motion: reduce) {
-  .switchThumb {
-    transition: none;
-  }
 }
 .words {
   list-style: none;

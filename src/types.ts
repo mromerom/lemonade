@@ -376,6 +376,8 @@ export interface LearnerState {
   review?: ReviewState;
   /** The learner has seen (or skipped) the welcome tour */
   onboarded?: boolean;
+  /** Missing until the learner changes one: defaults come from lib/settings */
+  settings?: Partial<Settings>;
 }
 
 /** One attempt at a mistake when it came back in The Squeeze. */
@@ -411,9 +413,22 @@ export interface PathState {
   placement?: Placement;
   /** Units the learner says they've touched on: shown even when locked, and probed in The Squeeze */
   claimed?: string[];
-  /** The learner turned off the recommended order: every unit is shown */
+  /** Before settings existed: the learner turned off the recommended order. Read once, on load */
   unlocked?: boolean;
 }
+
+/** Choices the learner makes about how Lemonade behaves (the Settings page). */
+export interface Settings {
+  /** Units open in the recommended order; off shows every unit */
+  recommendedOrder: boolean;
+  /** With the recommended order on: scoring 70% in a unit also opens the units after it */
+  earnedOpensNext: boolean;
+  /** How many items a round of The Squeeze has */
+  squeezeRound: SqueezeRoundSize;
+}
+
+/** A number of items, or every item that's due */
+export type SqueezeRoundSize = 5 | 8 | 12 | 20 | 'all';
 
 /** The rung of the tense ladder the learner picked on first visit */
 export type Placement = 'none' | 'present' | 'past' | 'story';

@@ -4,6 +4,7 @@ import BackLink from '../components/BackLink';
 import Cited from '../components/Cited';
 import PathProgress, { UnitProgressBar } from '../components/PathProgress';
 import TestingBar, { TestButton } from '../components/TestingBar';
+import Switch from '../components/Switch';
 import { curriculum, LEVELS, type Level, type Unit } from '../content/curriculum';
 import Placement from '../components/Placement';
 import {
@@ -23,6 +24,7 @@ import {
   type PracticeItem,
 } from '../lib/path';
 import { dueMistakes, waitingMistakes, whenLabel, type Mistake } from '../lib/review';
+import { settingsOf } from '../lib/settings';
 import { useLearner } from '../store/learnerStore';
 import styles from './Path.module.css';
 import Mixed from '../components/Mixed';
@@ -417,27 +419,17 @@ function VisibilityTag({ unit }: { unit: Unit }) {
 function OrderLock() {
   const { state, dispatch } = useLearner();
   const [info, setInfo] = useState(false);
-  const unlocked = !!pathState(state).unlocked;
+  const { recommendedOrder } = settingsOf(state);
   const hidden = curriculum.units.filter((u) => orderVisibility(u, state) === 'hidden').length;
   return (
     <div className={styles.lock}>
-      <button
-        type="button"
-        role="switch"
-        aria-checked={!unlocked}
-        className={styles.switchRow}
-        onClick={() => dispatch({ type: 'setUnlocked', unlocked: !unlocked })}
-      >
-        <span aria-hidden="true">{unlocked ? '🔓' : '🔒'}</span>
-        <span className={styles.switchLabel}>Recommended order</span>
-        <span className={styles.switchTrack} aria-hidden="true">
-          <span className={styles.switchThumb} />
-        </span>
-        <span className={styles.switchState}>
-          {unlocked ? 'Off' : 'On'}
-          {!unlocked && hidden > 0 ? ` · ${hidden} hidden` : ''}
-        </span>
-      </button>
+      <Switch
+        checked={recommendedOrder}
+        onChange={(on) => dispatch({ type: 'changeSettings', settings: { recommendedOrder: on } })}
+        icon={recommendedOrder ? '🔒' : '🔓'}
+        label="Recommended order"
+        state={`${recommendedOrder ? 'On' : 'Off'}${recommendedOrder && hidden > 0 ? ` · ${hidden} hidden` : ''}`}
+      />
       <button
         type="button"
         className={styles.infoBtn}

@@ -10,6 +10,7 @@ import Path from './pages/Path';
 import Squeeze from './pages/Squeeze';
 import Vocabulary from './pages/Vocabulary';
 import VocabPractice from './pages/VocabPractice';
+import Settings from './pages/Settings';
 
 export default function App() {
   return (
@@ -28,6 +29,7 @@ export default function App() {
         <Route path="exercises/write/:setId" element={<Writing />} />
         <Route path="exercises/proofread" element={<Proofread />} />
         <Route path="exercises/squeeze" element={<Squeeze />} />
+        <Route path="settings" element={<Settings />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

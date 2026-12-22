@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import Switch from '../components/Switch';
 import { Link, useSearchParams } from 'react-router-dom';
 import BackLink from '../components/BackLink';
 import Cited from '../components/Cited';
@@ -113,21 +114,14 @@ export default function Vocabulary() {
                 </button>
               ))}
             </div>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={showEnglish}
-              className={styles.switchRow}
-              onClick={() => {
-                setShowEnglish((s) => !s);
+            <Switch
+              checked={showEnglish}
+              label="Show English"
+              onChange={(on) => {
+                setShowEnglish(on);
                 setRevealed(new Set());
               }}
-            >
-              <span className={styles.switchLabel}>Show English</span>
-              <span className={styles.switchTrack} aria-hidden="true">
-                <span className={styles.switchThumb} />
-              </span>
-            </button>
+            />
           </div>
           {!showEnglish && <p className={styles.hint}>Try to recall each meaning, then tap a word to check it.</p>}
 

@@ -1,23 +1,15 @@
 import { useState } from 'react';
-import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { setDevMode, useDevMode } from '../lib/devMode';
+import { Link, NavLink, Outlet } from 'react-router-dom';
+import { useDevMode } from '../lib/devMode';
 import { useLearner } from '../store/learnerStore';
 import styles from './Layout.module.css';
 import Welcome from './Welcome';
 
 export default function Layout() {
   const { state, dispatch } = useLearner();
-  const navigate = useNavigate();
-  const [confirming, setConfirming] = useState(false);
   const dev = useDevMode();
   const [tour, setTour] = useState(false);
   const showWelcome = tour || !state.onboarded;
-
-  function reset() {
-    dispatch({ type: 'resetAll' });
-    setConfirming(false);
-    navigate('/');
-  }
 
   return (
     <div className={styles.shell}>
@@ -40,24 +32,18 @@ export default function Layout() {
             <span className={styles.long}>Word bank</span>
             <span className={styles.short}>Words</span>
           </NavLink>
-          {confirming ? (
-            <div className={styles.confirm} role="group" aria-label="Confirm reset">
-              <span className={styles.confirmText}>Clear all progress?</span>
-              <button type="button" className={`btn ${styles.danger}`} onClick={reset}>
-                Reset
-              </button>
-              <button type="button" className="btn btn-quiet" onClick={() => setConfirming(false)}>
-                Cancel
-              </button>
-            </div>
-          ) : (
-            <>
-              <span className={styles.profile}>{state.profile.name}</span>
-              <button type="button" className="btn btn-quiet" onClick={() => setConfirming(true)}>
-                Reset<span className={styles.long}> demo</span>
-              </button>
-            </>
-          )}
+          <span className={styles.profile}>{state.profile.name}</span>
+          <NavLink
+            to="/settings"
+            aria-label="Settings"
+            className={({ isActive }) => `${styles.gear} ${isActive ? styles.navActive : ''}`}
+          >
+            <GearIcon />
+            {/* Screen readers get the link's label; this is the hover hint for everyone else. */}
+            <span className={styles.tooltip} aria-hidden="true">
+              Settings
+            </span>
+          </NavLink>
         </div>
       </header>
       <main className={styles.main}>
@@ -86,11 +72,28 @@ export default function Layout() {
             Replay first visit
           </button>
         )}
-        <label className={styles.devToggle}>
-          <input type="checkbox" checked={dev} onChange={(e) => setDevMode(e.target.checked)} />
-          Testing tools
-        </label>
       </footer>
     </div>
+  );
+}
+
+/** A gear (Feather icons' "settings", MIT licence). */
+function GearIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="20"
+      height="20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <circle cx="12" cy="12" r="3" />
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+    </svg>
   );
 }

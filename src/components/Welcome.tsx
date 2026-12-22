@@ -4,7 +4,7 @@ import styles from './Welcome.module.css';
 
 /** Shown on the first slide only while Testing tools are on (demos and evaluation sessions). */
 const DEMO_NOTE =
-  'You’re using a demo learner who already has a few days of history, so you can see how things build up. “Reset demo” in the header starts it over.';
+  'You’re using a demo learner who already has a few days of history, so you can see how things build up. “Reset demo” in Settings (the gear, top right) starts it over.';
 
 const STEPS: { title: string; body: string[] }[] = [
   {

@@ -6,6 +6,7 @@ import type {
   LessonStage,
   PathState,
   Placement,
+  Settings,
   ReadingCheck,
   ReviewItem,
   KeyWord,
@@ -15,6 +16,7 @@ import type {
   WritingSet,
 } from '../types';
 import { isRightTranslation } from '../lib/writing';
+import { settingsOf } from '../lib/settings';
 import { demoHistory, weekLaterExamples } from '../dev/demoHistory';
 
 const STORAGE_KEY = 'lemonade:learner:v2';
@@ -153,7 +155,7 @@ type Action =
   | { type: 'reviewAttempt'; id: string; correct: boolean; isMistake: boolean }
   | { type: 'setOnboarded'; done: boolean }
   | { type: 'setPlacement'; placement: Placement; checkpoints: string[]; claimed: string[] }
-  | { type: 'setUnlocked'; unlocked: boolean }
+  | { type: 'changeSettings'; settings: Partial<Settings> }
   /** Testing tools: forget the starting point, touched-on units, the lock and unit scores */
   | { type: 'resetPlacement' }
   | { type: 'missProofread'; id: string }
@@ -414,14 +416,24 @@ function reducer(state: LearnerState, action: Action): LearnerState {
       if (proofread.missed?.[action.id]) return state;
       return { ...state, proofread: { ...proofread, missed: { ...proofread.missed, [action.id]: Date.now() } } };
     }
-    case 'resetPlacement':
+    case 'resetPlacement': {
+      // The recommended order goes back to its default along with the starting point.
+      const settings = { ...state.settings };
+      delete settings.recommendedOrder;
       return {
         ...state,
         path: { topics: emptyPath(state).topics },
         review: state.review ? { ...state.review, unitAnswers: {} } : state.review,
+        settings,
       };
-    case 'setUnlocked':
-      return { ...state, path: { ...emptyPath(state), unlocked: action.unlocked } };
+    }
+    case 'changeSettings':
+      return {
+        ...state,
+        // The old place the recommended order was saved; settings replace it.
+        path: { ...emptyPath(state), unlocked: undefined },
+        settings: { ...settingsOf(state), ...action.settings },
+      };
     case 'unitAnswers': {
       const review = state.review ?? { log: {}, extra: {} };
       const counts = { ...review.unitAnswers };
@@ -463,7 +475,7 @@ function reducer(state: LearnerState, action: Action): LearnerState {
       };
     }
     case 'resetAll':
-      return createDemoState();
+      return { ...createDemoState(), settings: state.settings };
   }
 }
 
