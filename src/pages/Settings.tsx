@@ -2,9 +2,9 @@ import { useId, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Switch from '../components/Switch';
 import { setDevMode, useDevMode } from '../lib/devMode';
-import { roundSizeLabel, settingsOf, SQUEEZE_ROUND_SIZES } from '../lib/settings';
+import { settingsOf } from '../lib/settings';
+import RoundLength from '../components/RoundLength';
 import { useLearner } from '../store/learnerStore';
-import type { SqueezeRoundSize } from '../types';
 import styles from './Settings.module.css';
 
 /** One setting: the control, then a sentence or two on what it does. */
@@ -75,24 +75,7 @@ export default function Settings() {
         <h2 id="settings-squeeze">The Squeeze</h2>
         <ul className={styles.list}>
           <Setting about="How many items a round of The Squeeze has. Mistakes that are due always come first.">
-            {(id) => (
-              <label className={styles.selectRow}>
-                <span className={styles.label}>Round length</span>
-                <select
-                  value={String(settings.squeezeRound)}
-                  aria-describedby={id}
-                  onChange={(e) =>
-                    change({ squeezeRound: (e.target.value === 'all' ? 'all' : Number(e.target.value)) as SqueezeRoundSize })
-                  }
-                >
-                  {SQUEEZE_ROUND_SIZES.map((size) => (
-                    <option key={size} value={String(size)}>
-                      {roundSizeLabel(size)}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            )}
+            {(id) => <RoundLength describedBy={id} />}
           </Setting>
         </ul>
       </section>

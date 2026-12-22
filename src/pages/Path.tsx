@@ -5,6 +5,7 @@ import Cited from '../components/Cited';
 import PathProgress, { UnitProgressBar } from '../components/PathProgress';
 import TestingBar, { TestButton } from '../components/TestingBar';
 import Switch from '../components/Switch';
+import RoundLength from '../components/RoundLength';
 import { curriculum, LEVELS, type Level, type Unit } from '../content/curriculum';
 import Placement from '../components/Placement';
 import {
@@ -337,14 +338,16 @@ function ReviewSection() {
         The Squeeze
       </h2>
       <p className={styles.squeezeLead}>
-        A mixed round of eight exercises. Your mistakes come back three days after you make them, even the ones you
-        fixed on a second try, so you can check they’ve stuck. Get one right twice in a row and it’s done. The rest of
-        the round is practice from the same units, plus a look ahead.
+        A mixed round of exercises. Your mistakes come back three days after you make them, even the ones you fixed on
+        a second try, so you can check they’ve stuck, the most recent first. Get one right twice in a row and it’s done.
+        The rest of the round is practice, more of it from the units where you make the most mistakes, plus a look
+        ahead.
       </p>
       <div className={styles.squeezeStart}>
         <Link to="/exercises/squeeze" className="btn btn-primary">
           Start a round
         </Link>
+        <RoundLength />
         <span className={styles.squeezeStatus}>
           {due.length
             ? `${due.length} ${due.length === 1 ? 'mistake' : 'mistakes'} due now`

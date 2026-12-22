@@ -10,11 +10,15 @@ import { readingQuestions } from './textWords';
 import { isRightTranslation } from './writing';
 import { vocabWord, type VocabWord } from './vocabulary';
 import { spanishOf } from './vocabAssessment';
+import { groupKeyOf } from './wordBank';
+import { DEFAULT_SETTINGS, settingsOf } from './settings';
 
 /**
  * Spaced review: the learner's mistakes come back in The Squeeze a few days
  * after they were made, even the ones fixed on a second try, until they've
- * been right twice in a row there.
+ * been right twice in a row there. The Squeeze is a stack: the newest
+ * mistakes come first. Mistakes from units the learner hasn't worked on for
+ * a month move to Limoncello Shots, a queue: the oldest come first.
  */
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -24,6 +28,15 @@ export const FIRST_GAP = 3 * DAY;
 export const SECOND_GAP = 7 * DAY;
 /** Right this many times in a row: it has stuck, and stops coming back */
 const RETIRE_AFTER = 2;
+/** Right after waiting this long past its date: it has stuck already */
+const RETIRE_OVERDUE = 14 * DAY;
+/** A unit not worked on for this long: its mistakes move to Limoncello Shots */
+const FERMENTED = 30 * DAY;
+/** The Squeeze leans toward mistakes and readings from this recently */
+const RECENT = 14 * DAY;
+
+/** Where a mistake comes back: The Squeeze (newest first) or Limoncello Shots (oldest first). */
+export type MistakePlace = 'squeeze' | 'limoncello';
 
 /** One thing to do in The Squeeze. */
 export type Exercise =
@@ -46,6 +59,7 @@ export interface Mistake {
   attempts: ReviewAttempt[];
   dueAt: number;
   retired: boolean;
+  place: MistakePlace;
 }
 
 // ---------- Which unit a mistake belongs to ----------
@@ -208,13 +222,53 @@ function found(state: LearnerState): Found[] {
   return out;
 }
 
+/**
+ * When a mistake comes back next, from its attempts in review: 3 days after
+ * the mistake or a wrong answer, 7 after a right one. Two right in a row
+ * retire it, and so does one right answer given 2 weeks or more after it
+ * was due: remembered after that long, it has stuck.
+ */
 function schedule(at: number, attempts: ReviewAttempt[]): { dueAt: number; retired: boolean } {
+  let dueAt = at + FIRST_GAP;
   let streak = 0;
-  for (let i = attempts.length - 1; i >= 0 && attempts[i].correct; i--) streak++;
-  const last = attempts[attempts.length - 1];
-  if (!last) return { dueAt: at + FIRST_GAP, retired: false };
-  if (streak >= RETIRE_AFTER) return { dueAt: Infinity, retired: true };
-  return { dueAt: last.at + (last.correct ? SECOND_GAP : FIRST_GAP), retired: false };
+  for (const a of attempts) {
+    if (!a.correct) {
+      streak = 0;
+      dueAt = a.at + FIRST_GAP;
+      continue;
+    }
+    streak++;
+    if (streak >= RETIRE_AFTER || a.at - dueAt >= RETIRE_OVERDUE) return { dueAt: Infinity, retired: true };
+    dueAt = a.at + SECOND_GAP;
+  }
+  return { dueAt, retired: false };
+}
+
+/** When the learner last worked on a unit: an answer tied to it, or a reading with its words or forms. */
+function unitLastSeen(unit: Unit, state: LearnerState): number {
+  const readings = texts
+    .filter((t) => t.targets.some((target) => unitsForTarget(target).includes(unit)))
+    .map((t) => state.lessons[t.id]?.completedAt ?? 0);
+  return Math.max(state.review?.unitAnswers?.[unit.id]?.lastAt ?? 0, ...readings);
+}
+
+/**
+ * A mistake ferments once nothing has touched it for a month: none of its
+ * units worked on, and (for a mistake without a unit) no review of it.
+ */
+function placeOf(at: number, attempts: ReviewAttempt[], units: Unit[], state: LearnerState, now: number): MistakePlace {
+  const lastTouched = Math.max(at, ...attempts.map((a) => a.at), ...units.map((u) => unitLastSeen(u, state)));
+  return now - lastTouched >= FERMENTED ? 'limoncello' : 'squeeze';
+}
+
+/**
+ * The word a mistake is about, if it's about one ("aeropuerto"): a word
+ * missed in a reading and again in a vocabulary assessment is one mistake.
+ */
+function wordOf(exercise: Exercise): string | undefined {
+  if (exercise.kind === 'word') return exercise.word.key;
+  if (exercise.kind === 'recall' && exercise.target.kind === 'meaning') return groupKeyOf(exercise.target.word);
+  return undefined;
 }
 
 function labelFor(exercise: Exercise): string {
@@ -226,42 +280,57 @@ function labelFor(exercise: Exercise): string {
   return exercise.item.mine ? `A sentence of yours: *${exercise.item.sentence}*` : `*${exercise.item.sentence}*`;
 }
 
-/** All the learner's mistakes, with when each comes back. */
-export function mistakes(state: LearnerState): Mistake[] {
+/** All the learner's mistakes, with when and where each comes back. */
+export function mistakes(state: LearnerState, now = Date.now()): Mistake[] {
   const out: Mistake[] = [];
-  for (const f of found(state)) {
+  const words = new Set<string>();
+  // Oldest first, so of two mistakes on the same word the first one made is kept.
+  for (const f of found(state).sort((a, b) => a.at - b.at)) {
     const exercise = exerciseById(f.id, state);
     if (!exercise) continue;
+    const word = wordOf(exercise);
+    if (word && words.has(word)) continue;
+    if (word) words.add(word);
     const attempts = state.review?.log[f.id] ?? [];
+    const units = unitsFor(exercise);
     out.push({
       exercise,
       at: f.at,
       fixed: f.fixed,
       from: f.from,
       label: labelFor(exercise),
-      units: unitsFor(exercise),
+      units,
       attempts,
       ...schedule(f.at, attempts),
+      place: placeOf(f.at, attempts, units, state, now),
     });
   }
   return out;
 }
 
-/** Mistakes due now, most in need first: the ones missed again in review, then the oldest. */
+/** Mistakes due in The Squeeze, as a stack: the most recent first. */
 export function dueMistakes(state: LearnerState, now = Date.now()): Mistake[] {
-  return mistakes(state)
-    .filter((m) => !m.retired && m.dueAt <= now)
-    .sort(
-      (a, b) =>
-        b.attempts.filter((x) => !x.correct).length - a.attempts.filter((x) => !x.correct).length || a.at - b.at,
-    );
+  return mistakes(state, now)
+    .filter((m) => !m.retired && m.place === 'squeeze' && m.dueAt <= now)
+    .sort((a, b) => b.at - a.at);
 }
 
-/** Mistakes waiting for their next turn, soonest first. */
+/** Mistakes in The Squeeze waiting for their next turn, soonest first. */
 export function waitingMistakes(state: LearnerState, now = Date.now()): Mistake[] {
-  return mistakes(state)
-    .filter((m) => !m.retired && m.dueAt > now)
+  return mistakes(state, now)
+    .filter((m) => !m.retired && m.place === 'squeeze' && m.dueAt > now)
     .sort((a, b) => a.dueAt - b.dueAt);
+}
+
+/**
+ * Limoncello Shots, as a queue: the oldest mistakes first. Right there, a
+ * mistake retires (remembered long after it was due); wrong, it's fresh
+ * again and goes back to The Squeeze.
+ */
+export function limoncelloMistakes(state: LearnerState, now = Date.now()): Mistake[] {
+  return mistakes(state, now)
+    .filter((m) => !m.retired && m.place === 'limoncello')
+    .sort((a, b) => a.at - b.at);
 }
 
 // ---------- A round of The Squeeze ----------
@@ -331,11 +400,17 @@ function probeFor(unit: Unit): Exercise[] {
   return out;
 }
 
-/** Exercises from a unit that aren't mistakes: words and forms from finished readings, and Proofread sentences. */
-function practiceFor(unit: Unit, state: LearnerState): Exercise[] {
+/**
+ * Exercises from a unit that aren't mistakes: words and forms from finished
+ * readings, the most recently read first (the last two weeks lead), then
+ * Proofread sentences.
+ */
+function practiceFor(unit: Unit, state: LearnerState, now: number): Exercise[] {
   const out: Exercise[] = [];
-  for (const text of texts) {
-    if (state.lessons[text.id]?.stage !== 'done') continue;
+  const readAt = (t: Text) => state.lessons[t.id]?.completedAt ?? 0;
+  const read = texts.filter((t) => state.lessons[t.id]?.stage === 'done').sort((a, b) => readAt(b) - readAt(a));
+  const recentFirst = [...read.filter((t) => now - readAt(t) < RECENT), ...read.filter((t) => now - readAt(t) >= RECENT)];
+  for (const text of recentFirst) {
     for (const target of text.targets) {
       if (unitsForTarget(target).includes(unit)) out.push({ kind: 'recall', id: `t:${text.id}:${target.id}`, text, target });
     }
@@ -348,11 +423,15 @@ function practiceFor(unit: Unit, state: LearnerState): Exercise[] {
 }
 
 /**
- * Up to `size` exercises: every due mistake first (most in need first), then
- * practice from the units the learner has made errors in and units they've
- * reached (Back to Basics), with more turns for the units with more errors.
+ * A round of the learner's chosen length (Settings): due mistakes first, the
+ * most recent first, then practice from the units the learner has made
+ * errors in and units they've reached (Back to Basics), with more turns for
+ * the units with more errors. "Everything due" is every due mistake, plus
+ * the look ahead, with a normal round's practice if few are due.
  */
-export function squeezeRound(state: LearnerState, size = 8, now = Date.now()): RoundItem[] {
+export function squeezeRound(state: LearnerState, now = Date.now()): RoundItem[] {
+  const chosen = settingsOf(state).squeezeRound;
+  const size = chosen === 'all' ? Math.max(DEFAULT_SETTINGS.squeezeRound as number, dueMistakes(state, now).length + PROBES) : chosen;
   // Room for a look ahead, unless there are more mistakes due than that leaves.
   const probes: RoundItem[] = [];
   const probeUsed = new Set<string>();
@@ -386,7 +465,7 @@ export function squeezeRound(state: LearnerState, size = 8, now = Date.now()): R
 
   for (const id of probeUsed) used.add(id);
   const pools = units
-    .map((unit) => ({ unit, weight: 1 + (weights.get(unit) ?? 0), credit: 0, items: practiceFor(unit, state).filter((e) => !used.has(e.id)) }))
+    .map((unit) => ({ unit, weight: 1 + (weights.get(unit) ?? 0), credit: 0, items: practiceFor(unit, state, now).filter((e) => !used.has(e.id)) }))
     .filter((p) => p.items.length);
   // Smooth weighted turns: each unit gets turns in proportion to its weight,
   // spread through the round rather than bunched together.

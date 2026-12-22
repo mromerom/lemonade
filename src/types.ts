@@ -406,7 +406,15 @@ export interface ReviewState {
   /** Practice items that went wrong in The Squeeze: they become mistakes too. Id -> when */
   extra: Record<string, number>;
   /** Unit id -> answers tied to that unit, in readings and exercises */
-  unitAnswers?: Record<string, { correct: number; total: number }>;
+  unitAnswers?: Record<string, UnitAnswers>;
+}
+
+/** Answers tied to one unit, and when the learner last worked on it. */
+export interface UnitAnswers {
+  correct: number;
+  total: number;
+  /** The last answer's time (missing in data from before it was kept) */
+  lastAt?: number;
 }
 
 /** The learner's place on the path. */

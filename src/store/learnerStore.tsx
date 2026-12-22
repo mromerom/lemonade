@@ -464,7 +464,7 @@ function reducer(state: LearnerState, action: Action): LearnerState {
       const counts = { ...review.unitAnswers };
       for (const a of action.answers) {
         const c = counts[a.unit] ?? { correct: 0, total: 0 };
-        counts[a.unit] = { correct: c.correct + (a.correct ? 1 : 0), total: c.total + 1 };
+        counts[a.unit] = { correct: c.correct + (a.correct ? 1 : 0), total: c.total + 1, lastAt: now };
       }
       return { ...state, review: { ...review, unitAnswers: counts } };
     }
