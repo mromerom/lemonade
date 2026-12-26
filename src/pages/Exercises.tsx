@@ -7,6 +7,7 @@ import { useLearner } from '../store/learnerStore';
 import styles from './Exercises.module.css';
 import Mixed from '../components/Mixed';
 import { dueMistakes, limoncelloMistakes, mistakes, SHOTS, waitingMistakes, whenLabel } from '../lib/review';
+import { language } from '../languages';
 
 /** The exercises: practice that isn't a reading. */
 export default function Exercises() {
@@ -31,7 +32,7 @@ export default function Exercises() {
         <li className={styles.card}>
           <h2 className={styles.title}>Write and translate</h2>
           <p className={styles.about}>
-            Write five sentences in English about your own life, one for each prompt. Then translate them into Spanish.
+            Write five sentences in English about your own life, one for each prompt. Then translate them into {language.name}.
             Each translation gets feedback right away, and the ones that need work come back for a second try.
           </p>
           {current ? (
@@ -95,8 +96,8 @@ export default function Exercises() {
         <li className={styles.card}>
           <h2 className={styles.title}>Vocabulary assessment</h2>
           <p className={styles.about}>
-            {RUN_SIZE} words, each asked once in each direction, English to Spanish and Spanish to English, with nouns
-            needing their article. Lemonade picks the words: ones you’re learning first, a few you know from a topic you
+            {RUN_SIZE} words, each asked once in each direction, English to {language.name} and {language.name} to English, with nouns
+            needing their {language.nouns.markerName}. Lemonade picks the words: ones you’re learning first, a few you know from a topic you
             haven’t read in a while, and new ones from your recent readings. To choose the words yourself, use the
             filters in the word lists.
           </p>

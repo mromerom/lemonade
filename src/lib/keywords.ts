@@ -1,10 +1,11 @@
 import { lexicon } from '../content';
 import type { KeyWord, LearnerState, PartOfSpeech, WritingSet } from '../types';
 import { isSaved } from './textWords';
+import { askAi } from './askAi';
 
 /**
  * Key words in the learner's English sentences (writing exercise), with
- * their Spanish dictionary form, so they can look up a word they don't know
+ * their dictionary form in the language, so they can look up a word they don't know
  * yet. The AI picks the words and the meaning in context, once per set; our
  * lexicon is checked first, and without the AI it's the only source.
  */
@@ -23,7 +24,7 @@ interface IndexHit {
 }
 
 /**
- * English → Spanish, worked out from the lexicon's glosses ("stall; stand (at
+ * English → the language, worked out from the lexicon's glosses ("stall; stand (at
  * a market)" gives "stall" and "stand"), for dictionary forms only: an entry
  * that points to another with lemma: is a conjugated or inflected form.
  */
@@ -80,7 +81,7 @@ export function lexiconKeywords(sentence: string): KeyWord[] {
     previous = m[0].toLocaleLowerCase('en');
     const hit = hits.find((h) => (h.pos === 'verb') === verbish) ?? hits[0];
     if (hit && !found.some((k) => k.lexiconKey === hit.key)) {
-      found.push({ text: m[0], es: hit.key, pos: hit.pos, gloss: hit.gloss, lexiconKey: hit.key });
+      found.push({ text: m[0], lemma: hit.key, pos: hit.pos, gloss: hit.gloss, lexiconKey: hit.key });
     }
   }
   return found;
@@ -88,14 +89,8 @@ export function lexiconKeywords(sentence: string): KeyWord[] {
 
 /** The AI's key words, matched to our lexicon when the dictionary form is in it. Throws if the AI can't be reached. */
 export async function fetchKeywords(sentences: string[]): Promise<KeyWord[][]> {
-  const res = await fetch('/api/check', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ mode: 'keywords', sentences }),
-  });
-  if (!res.ok) throw new Error(`Keywords failed: ${res.status}`);
-  const { keywords } = (await res.json()) as { keywords: KeyWord[][] };
-  return keywords.map((list) => list.map((k) => (lexicon[k.es] ? { ...k, lexiconKey: k.es } : k)));
+  const { keywords } = await askAi<{ keywords: KeyWord[][] }>('Keywords', { mode: 'keywords', sentences });
+  return keywords.map((list) => list.map((k) => (lexicon[k.lemma] ? { ...k, lexiconKey: k.lemma } : k)));
 }
 
 /** Key words for a set: the AI's if it answered, otherwise what the lexicon finds. */
@@ -109,11 +104,11 @@ export async function keywordsForSet(set: WritingSet): Promise<KeyWord[][]> {
 }
 
 /**
- * Is this word's Spanish already in the learner's word bank? For a lexicon
+ * Is this word already in the learner's word bank? For a lexicon
  * word, any saved form of it counts (fui, iba for ir).
  */
 export function hasSaved(state: LearnerState, k: KeyWord): boolean {
-  if (!k.lexiconKey) return Boolean(state.userWords?.[k.es]);
+  if (!k.lexiconKey) return Boolean(state.userWords?.[k.lemma]);
   if (isSaved(state, k.lexiconKey)) return true;
   return Object.values(lexicon).some(
     (e) => e.senses[0]?.lemma === k.lexiconKey && isSaved(state, e.term),

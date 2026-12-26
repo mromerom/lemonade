@@ -2,9 +2,10 @@ import { addonById, topicById } from './writing';
 import { curriculum, LEVELS, type Level, type Practice, type Unit } from '../content/curriculum';
 export { LEVELS };
 import { proofreadSeeds } from '../content/exercises';
-import { texts } from '../data/texts';
-import type { LearnerState, PathState, Placement, Text } from '../types';
+import { texts } from '../content/texts';
+import type { LearnerState, PathState, Text } from '../types';
 import { settingsOf } from './settings';
+import { language } from '../languages';
 
 export interface PracticeItem {
   practice: Practice;
@@ -21,7 +22,7 @@ export interface PracticeItem {
  * The demo learner's checkpoints: the A1 units, so the path shows progress in
  * the demo. Placeholder until the mastery assessment exists.
  */
-export const DEMO_CHECKPOINTS = curriculum.units.filter((u) => u.level === 'A1').map((u) => u.id);
+export const DEMO_CHECKPOINTS = language.curriculum.demoCheckpoints(curriculum.units);
 
 export function pathState(state: LearnerState): PathState {
   return state.path ?? { topics: [] };
@@ -35,18 +36,7 @@ export function isReached(unit: Unit, state: LearnerState): boolean {
   return checkpoints(state).has(unit.id);
 }
 
-const AREA_LABEL: Record<string, string> = {
-  gender: 'gender',
-  agreement: 'agreement',
-  number: 'singular and plural',
-  person: 'the right person',
-  tense: 'tenses',
-  'ser-estar': '*ser* and *estar*',
-  accent: 'accents',
-  spelling: 'spelling',
-  'missing-word': 'missing words',
-  preposition: 'prepositions',
-};
+const AREA_LABEL = language.curriculum.areaLabel;
 
 function practiceItem(p: Practice, state: LearnerState): PracticeItem | null {
   if (p.kind === 'reading') {
@@ -105,63 +95,19 @@ export function unitPractice(unit: Unit, state: LearnerState): PracticeItem[] {
 // ---------- Starting point and the recommended order ----------
 
 /**
- * The tense ladder: where the learner says they are, in terms of what they can
- * talk about. Tenses are the hardest part of Spanish for English speakers, so
- * they make a recognisable yardstick. Each rung opens a range of units under
- * the recommended order, and counts the units below it as reached (a
- * placeholder until the mastery assessment exists).
+ * The starting-point ladder: where the learner says they are, in terms of
+ * what they can talk about. Each rung opens a range of units under the
+ * recommended order, and counts the units below it as reached. The rungs are
+ * the language's own (curriculum.placements in its pack).
  */
-export const PLACEMENTS: {
-  id: Placement;
-  label: string;
-  /** The tenses behind the rung, with *Spanish* marked */
-  tenses: string;
-  reached: (u: Unit) => boolean;
-  opens: (u: Unit) => boolean;
-}[] = [
-  {
-    id: 'none',
-    label: 'I can’t say much',
-    tenses: 'Start from the beginning.',
-    reached: () => false,
-    opens: (u) => u.level === 'A1',
-  },
-  {
-    id: 'present',
-    label: 'I can talk about what I do in the moment',
-    tenses: 'The present tense.',
-    reached: (u) => u.level === 'A1',
-    opens: (u) => u.level === 'A1' || u.level === 'A2',
-  },
-  {
-    id: 'past',
-    label: 'I can talk about what I did and what I’m going to do',
-    tenses: 'The *indefinido* and *ir a* + infinitive.',
-    reached: (u) => u.level === 'A1' || ['a2-future-ir', 'a2-preterite'].includes(u.id),
-    opens: (u) => u.level !== 'B1' || EARLY_B1.includes(u.id),
-  },
-  {
-    id: 'story',
-    label: 'I can talk about what I used to do, what I did, and what I’ve done',
-    tenses: 'The *imperfecto*, the *indefinido* and the *pretérito perfecto*, and when to use each.',
-    reached: (u) => u.level === 'A1' || u.level === 'A2',
-    opens: () => true,
-  },
-];
-
-/**
- * The first part of B1. The Plan Curricular doesn't order units within a
- * level, so this split is ours: connectors and the future come before the
- * subjunctive, which needs complex sentences (Collentine, 1995).
- */
-const EARLY_B1 = ['b1-connectors', 'b1-future-conditional'];
+export const PLACEMENTS = language.curriculum.placements;
 
 export function placementOf(state: LearnerState) {
   return PLACEMENTS.find((p) => p.id === pathState(state).placement);
 }
 
-/** Shown whatever the order says: a sticking point at every level. */
-export const ALWAYS_OPEN = ['a1-serestar'];
+/** Shown whatever the order says, such as a sticking point at every level. */
+export const ALWAYS_OPEN = language.curriculum.alwaysOpen;
 /** Answers needed, all tied to the unit, before a score can keep it open */
 export const EARN_MIN_ANSWERS = 10;
 export const EARN_SHARE = 0.7;

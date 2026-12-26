@@ -1,4 +1,6 @@
+import { language } from '../languages';
 import { findConfusions, type SpellingConfusion } from './spellingConfusions';
+import { lower } from './locale';
 
 /**
  * Grading for typed comprehension answers.
@@ -7,7 +9,7 @@ import { findConfusions, type SpellingConfusion } from './spellingConfusions';
  * tell a learner who misremembered from one who misspelled:
  *   correct   – every keyword present, spelled correctly
  *   accent    – right word, missing or wrong accent marks
- *   spelling  – right word, with a common Spanish spelling confusion (b/v, ll/y, …)
+ *   spelling  – right word, with one of the language's spelling confusions (Spanish b/v, ll/y, …)
  *   typo      – right word, off by one letter
  *   form      – a real form of the verb, but for the wrong subject (set by gradeTarget)
  *   incorrect – the keyword isn't there
@@ -27,15 +29,24 @@ export function isSlip(v: Verdict): boolean {
 }
 
 export function normalize(s: string): string {
-  return s
-    .toLocaleLowerCase('es')
+  return lower(s)
     .replace(/[^\p{L}\p{N}\s]/gu, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }
 
+const { accentMarks, keepMarks, confusions } = language.spelling;
+const KEEP = [...keepMarks];
+
+/** The word without its accents, by the language's idea of an accent (in Spanish, any mark: á, ñ, ü…). */
 export function stripAccents(s: string): string {
-  return s.normalize('NFD').replace(/\p{Diacritic}/gu, '');
+  return s.normalize('NFD').replace(accentMarks, '').normalize('NFC');
+}
+
+/** Without accents, but keeping marks that are spelling (Spanish ü), so those mix-ups stay detectable. */
+function stripAccentsOnly(s: string): string {
+  const hidden = KEEP.reduce((t, ch, i) => t.replaceAll(ch, String.fromCharCode(0xe000 + i)), s);
+  return stripAccents(hidden).replace(/[\ue000-\ue0ff]/g, (c) => KEEP[c.charCodeAt(0) - 0xe000]);
 }
 
 /** Edit distance counting insertions, deletions, substitutions and adjacent swaps. */
@@ -58,10 +69,6 @@ export function editDistance(a: string, b: string): number {
   return dp[a.length][b.length];
 }
 
-/** Strip accents but keep ü, so diéresis mistakes stay detectable. */
-function stripKeepDieresis(s: string): string {
-  return stripAccents(s.replace(/ü/g, '\uE000')).replace(/\uE000/g, 'ü');
-}
 
 function gradeWord(keyword: string, tokens: string[]): Grade {
   const kw = normalize(keyword);
@@ -69,7 +76,7 @@ function gradeWord(keyword: string, tokens: string[]): Grade {
 
   // Spelling confusions are checked before accents so a missing ü is named as such.
   for (const t of tokens) {
-    const found = findConfusions(t, kw);
+    const found = findConfusions(t, kw, confusions);
     if (found) return { verdict: 'spelling', confusions: found };
   }
 
@@ -78,9 +85,9 @@ function gradeWord(keyword: string, tokens: string[]): Grade {
   if (bareTokens.includes(bare)) return { verdict: 'accent', confusions: [] };
 
   // A confusion with accents also missing, e.g. "limon" written as "llimon".
-  const looseKw = stripKeepDieresis(kw);
+  const looseKw = stripAccentsOnly(kw);
   for (const t of tokens) {
-    const found = findConfusions(stripKeepDieresis(t), looseKw);
+    const found = findConfusions(stripAccentsOnly(t), looseKw, confusions);
     if (found) return { verdict: 'spelling', confusions: found };
   }
 

@@ -1,5 +1,6 @@
 import type { Target } from '../../types';
 import shared from './shared.module.css';
+import { language } from '../../languages';
 
 const KIND_LABEL = { meaning: 'New word', form: 'Verb form' } as const;
 
@@ -17,7 +18,7 @@ export default function TargetPrompt({
   return (
     <>
       <span className={shared.kind}>{KIND_LABEL[target.kind]}</span>
-      <span className={shared.prompt} lang="es">
+      <span className={shared.prompt} lang={language.code}>
         <span className={shared.number}>{index + 1}.</span>
         {parts.map((part, i) => (
           <span key={i}>

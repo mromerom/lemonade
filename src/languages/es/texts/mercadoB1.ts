@@ -1,6 +1,6 @@
-import type { Text } from '../../types';
-import { loadStory } from '../../content';
-import raw from '../../content/texts/mercado-b1.txt?raw';
+import type { Text } from '../../../types';
+import { loadStory } from '../../../content/story';
+import raw from '../content/texts/mercado-b1.txt?raw';
 
 /**
  * "Aquel sábado en el mercado" (B1), the B1 version of "Un sábado en el mercado".

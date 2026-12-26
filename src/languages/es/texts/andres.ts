@@ -1,6 +1,6 @@
-import type { Text } from '../../types';
-import { loadStory } from '../../content';
-import raw from '../../content/texts/andres.txt?raw';
+import type { Text } from '../../../types';
+import { loadStory } from '../../../content/story';
+import raw from '../content/texts/andres.txt?raw';
 
 /**
  * "Andrés quiere emprender" (B1, Castilian Spanish).
@@ -19,7 +19,7 @@ export const andres: Text = {
       pre: {
         prompt: '¿Cómo se dice «exciting» en español?',
         promptEn: 'How do you say “exciting” in Spanish?',
-        optionsLang: 'es',
+        optionsLang: 'language',
         options: [
           {
             id: 'a',
@@ -281,7 +281,7 @@ export const andres: Text = {
       pre: {
         prompt: '¿Cómo se dice «entrepreneur» en español?',
         promptEn: 'How do you say “entrepreneur” in Spanish?',
-        optionsLang: 'es',
+        optionsLang: 'language',
         options: [
           { id: 'a', text: 'empleado', note: '*Empleado* means “employee”: the opposite of what Andrés wants to be.' },
           { id: 'b', text: 'emprendido', note: '*Emprendido* is a participle: “undertaken”. The person is an *emprendedor*.' },

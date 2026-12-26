@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import Collapsible from '../components/Collapsible';
 import RecentWords from '../components/RecentWords';
-import { texts } from '../data/texts';
+import { texts } from '../content/texts';
 import { poolSize } from '../lib/proofread';
 import { statusCounts } from '../lib/textWords';
 import { currentSet } from '../lib/writing';
@@ -16,6 +16,7 @@ import PathProgress, { UnitProgressBar } from '../components/PathProgress';
 import styles from './Library.module.css';
 import Mixed from '../components/Mixed';
 import { plain } from '../lib/mixed';
+import { language } from '../languages';
 
 const STAGE_LABEL: Record<LessonStage, string> = {
   pre: 'Guess',
@@ -82,7 +83,7 @@ export default function Library() {
                 </div>
                 {lesson && (
                   <Link to={lesson.to} className={`btn btn-primary ${styles.pathGo}`}>
-                    Next: {lesson.text ? <span lang="es">{lesson.label}</span> : <Mixed text={lesson.label} />}
+                    Next: {lesson.text ? <span lang={language.code}>{lesson.label}</span> : <Mixed text={lesson.label} />}
                   </Link>
                 )}
               </div>
@@ -173,7 +174,7 @@ export default function Library() {
                 <span className={styles.exerciseTitle}>
                   {writing ? 'Continue your writing set' : 'Write and translate'}
                 </span>
-                <span className={styles.exerciseAbout}>Five sentences about your life, in English and then in Spanish.</span>
+                <span className={styles.exerciseAbout}>Five sentences about your life, in English and then in {language.name}.</span>
               </Link>
             </li>
             <li>
@@ -221,7 +222,7 @@ function ReadingCard({ text }: { text: Text }) {
         <span className={styles.level}>{text.level}</span>
         {lesson && <span className={styles.stage}>{STAGE_LABEL[lesson.stage]}</span>}
       </div>
-      <h3 lang="es" className={styles.title}>
+      <h3 lang={language.code} className={styles.title}>
         {text.title}
       </h3>
       <p className={styles.summary}>{text.summaryEn}</p>

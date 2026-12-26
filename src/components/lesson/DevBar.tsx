@@ -2,6 +2,8 @@ import { readingQuestions } from '../../lib/textWords';
 import { useLearner } from '../../store/learnerStore';
 import type { LessonProgress, LessonStage, Target, Text } from '../../types';
 import styles from './DevBar.module.css';
+import { language } from '../../languages';
+import { lower } from '../../lib/locale';
 
 const STAGES: { stage: LessonStage; label: string }[] = [
   { stage: 'pre', label: 'Guess' },
@@ -28,7 +30,7 @@ function wrongAnswer(t: Target): string {
     const other = Object.entries(t.forms).find(([p, f]) => p !== t.person && f !== t.post.accept[0]);
     if (other) return other[1]!;
   }
-  return 'no sé';
+  return lower(language.demo.dontKnow).replace(/[.]$/, '');
 }
 
 /** Testing tools: jump to any step and fill in a mix of right and wrong answers. */
@@ -38,9 +40,9 @@ export default function DevBar({ text, lesson }: { text: Text; lesson: LessonPro
   function fillSample() {
     // Reading questions: right, a small slip, and wrong, in turn.
     readingQuestions(text).forEach((q, i) => {
-      const model = q.answer.es;
-      const slip = model.replace(/\b(un|una|el|la)\b/i, (a) => ({ un: 'una', una: 'un', el: 'la', la: 'el' })[a.toLowerCase()] ?? a);
-      const answer = [model, slip === model ? model.toLowerCase().replace(/[.]$/, '') : slip, 'No sé.'][i % 3];
+      const model = q.answer.text;
+      const slip = language.demo.genderSlip(model);
+      const answer = [model, slip === model ? lower(model).replace(/[.]$/, '') : slip, language.demo.dontKnow][i % 3];
       dispatch({ type: 'setReadingAnswer', textId: text.id, questionId: q.id, answer });
     });
     text.targets.forEach((t, i) => {

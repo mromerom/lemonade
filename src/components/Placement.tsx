@@ -7,6 +7,7 @@ import Mixed from './Mixed';
 import TestingBar, { TestButton } from './TestingBar';
 import styles from './Welcome.module.css';
 import own from './Placement.module.css';
+import { language } from '../languages';
 
 /**
  * First visit to the curriculum: where the learner is starting, in their own
@@ -52,7 +53,7 @@ export default function Placement({ open, onClose }: { open: boolean; onClose: (
         <fieldset className={own.fieldset}>
           <legend>
             <h2 id="placement-title" className={styles.title}>
-              How much can you say in Spanish?
+              How much can you say in {language.name}?
             </h2>
           </legend>
           <p className={styles.body}>

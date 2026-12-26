@@ -1,7 +1,7 @@
 import { roundSizeLabel, settingsOf, SQUEEZE_ROUND_SIZES } from '../lib/settings';
 import { useLearner } from '../store/learnerStore';
 import type { SqueezeRoundSize } from '../types';
-import styles from './RoundLength.module.css';
+import styles from './SettingSelect.module.css';
 
 /** How many items a round of The Squeeze has: the same setting wherever it's shown. */
 export default function RoundLength({ describedBy }: { describedBy?: string }) {

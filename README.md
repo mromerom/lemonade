@@ -1,6 +1,6 @@
 # Lemonade
 
-A LingQ-style Spanish reading platform built for CS6460 (Foundations of Educational Technology), Georgia Tech. Lemonade is about making the best of learner mistakes.
+A LingQ-style language reading platform, teaching Castilian Spanish, built for CS6460 (Foundations of Educational Technology), Georgia Tech. Lemonade is about making the best of learner mistakes.
 
 ## Milestone 1: reading view
 
@@ -21,15 +21,19 @@ Each reading teaches a small set of **targets**: new words and verb forms.
 
 All learner data stays in `localStorage`. **Reset demo** in the header restores the demo learner profile.
 
+## Languages
+
+Everything about one language lives in its own folder under `src/languages/` (Spanish is `src/languages/es/`): its content, its grammar and feedback rules, and the AI's instructions for it. The rest of the app names no language. `src/languages/README.md` explains how to add one.
+
 ## Writing a reading
 
-Each reading has three parts:
+Each reading has three parts (paths are inside the language's folder, `src/languages/es/` for Spanish):
 
 | File | What goes in it |
 |---|---|
-| `src/content/texts/<name>.txt` | The story and retelling with translations, and a question under each paragraph. The format is described at the top of `mercado.txt`. |
-| `src/content/lexicon.txt` | Every word and phrase, shared by all readings, with senses. The format is described at the top of the file. |
-| `src/data/texts/<name>.ts` | The questions (targets), with options and trap notes. Register it in `src/data/texts/index.ts`. |
+| `content/texts/<name>.txt` | The story and retelling with translations, and a question under each paragraph. The format is described at the top of `mercado.txt`. |
+| `content/lexicon.txt` | Every word and phrase, shared by all readings, with senses. The format is described at the top of the file. |
+| `texts/<name>.ts` | The questions (targets), with options and trap notes. Register it in `texts/index.ts`. |
 
 Markup in the story text:
 
@@ -38,9 +42,9 @@ Markup in the story text:
 
 Which terms a learner already knows is worked out at runtime from their saved words. You don't list it per story.
 
-`npm run check:content` checks everything and prints each reading's phrases and senses. It runs before every build and fails on unknown words, missing senses, a retelling that doesn't line up with the story, or a question about a word that isn't in the text.
+`npm run check:content` checks every language's content and prints each reading's phrases and senses. It runs before every build and fails on unknown words, missing senses, a retelling that doesn't line up with the story, or a question about a word that isn't in the text.
 
-Spelling mix-up rules and their explanations are in `src/lib/spellingConfusions.ts`.
+Spelling mix-up rules and their explanations are in the language's `spelling.ts`; how they're found is in `src/lib/spellingConfusions.ts`.
 
 ## Development
 
@@ -57,7 +61,7 @@ Stack: Vite, React, TypeScript, CSS Modules, React Router. Deployed on Vercel. `
 
 ### AI check
 
-`server/check.ts` (bundled into `api/check.js` by `npm run build:api`, part of `npm run build`) is a Vercel function that checks sentence answers with Claude (Haiku), one call per reading. The browser sends only the reading's id and the answers; the paragraphs, questions and model answers are read from the story files on the server, so the endpoint can't be used for anything else. The model must answer through a fixed schema (meaning: correct, partly or incorrect; issues by category with a tip; a minimally corrected answer), and results are saved with the lesson, so an answer is only checked again if it changes.
+`server/check.ts` (bundled into `api/check.js` by `npm run build:api`, part of `npm run build`) is a Vercel function that checks sentence answers with Claude (Haiku), one call per reading. The browser sends only the language, the reading's id and the answers; the paragraphs, questions and model answers are read from the story files on the server, so the endpoint can't be used for anything else. The model must answer through a fixed schema (meaning: correct, partly or incorrect; issues by category with a tip; a minimally corrected answer), and results are saved with the lesson, so an answer is only checked again if it changes.
 
 It needs an Anthropic API key:
 
@@ -70,8 +74,8 @@ Without a key, or offline, the results step asks learners to compare their answe
 
 ```
 src/
-  content/          story text files, shared lexicon, parser
-  data/texts/       questions for each reading
+  languages/        one folder per language: content, rules, AI prompts (see its README)
+  content/          parsers, and the active language's content, parsed
   lib/              tokenizer, answer grading, word stats
   store/            learner state (reducer + localStorage)
   pages/            Library, Lesson

@@ -1,11 +1,11 @@
-import type { Text } from '../../types';
-import { loadStory } from '../../content';
-import aeropuertoA2 from '../../content/texts/viaje-aeropuerto-a2.txt?raw';
-import aeropuertoB1 from '../../content/texts/viaje-aeropuerto-b1.txt?raw';
-import metroA2 from '../../content/texts/viaje-metro-a2.txt?raw';
-import metroB1 from '../../content/texts/viaje-metro-b1.txt?raw';
-import toledoA2 from '../../content/texts/viaje-toledo-a2.txt?raw';
-import toledoB1 from '../../content/texts/viaje-toledo-b1.txt?raw';
+import type { Text } from '../../../types';
+import { loadStory } from '../../../content/story';
+import aeropuertoA2 from '../content/texts/viaje-aeropuerto-a2.txt?raw';
+import aeropuertoB1 from '../content/texts/viaje-aeropuerto-b1.txt?raw';
+import metroA2 from '../content/texts/viaje-metro-a2.txt?raw';
+import metroB1 from '../content/texts/viaje-metro-b1.txt?raw';
+import toledoA2 from '../content/texts/viaje-toledo-a2.txt?raw';
+import toledoB1 from '../content/texts/viaje-toledo-b1.txt?raw';
 
 /**
  * The Travel topic: Elena's trip from Bilbao to Madrid and Toledo, in three
@@ -79,7 +79,7 @@ export const viajeAeropuertoA2: Text = {
       pre: {
         prompt: '¿Cómo se dice «flight» en español?',
         promptEn: 'How do you say “flight” in Spanish?',
-        optionsLang: 'es',
+        optionsLang: 'language',
         options: [
           { id: 'a', text: 'vuelta', note: '*La vuelta* is the return, or a turn: *billete de ida y vuelta* is a return ticket.' },
           { id: 'b', text: 'vuelo', note: '*El vuelo* is the flight, from *volar*, to fly.' },
@@ -386,7 +386,7 @@ export const viajeMetroA2: Text = {
       pre: {
         prompt: '¿Cómo se dice «ticket» (for a train or the metro) en español de España?',
         promptEn: 'How do you say “ticket” (for a train or the metro) in Spain?',
-        optionsLang: 'es',
+        optionsLang: 'language',
         options: [
           { id: 'a', text: 'billetera', note: '*La billetera* is a wallet.' },
           { id: 'b', text: 'billete', note: '*El billete* is a ticket in Spain. It’s also a banknote: *un billete de diez euros*.' },
@@ -702,7 +702,7 @@ export const viajeToledoA2: Text = {
       pre: {
         prompt: '¿Cómo se dice «a room» (in a hotel) en español?',
         promptEn: 'How do you say “a room” (in a hotel) in Spanish?',
-        optionsLang: 'es',
+        optionsLang: 'language',
         options: [
           { id: 'a', text: 'una habitación', note: '*Una habitación* is a room, in a hotel or a home. It’s feminine, like most words in *-ción*.' },
           { id: 'b', text: 'un hábito', note: '*Un hábito* is a habit.' },
@@ -887,7 +887,7 @@ export const viajeToledoB1: Text = {
       pre: {
         prompt: '¿Cómo se dice «the stairs» en español?',
         promptEn: 'How do you say “the stairs” in Spanish?',
-        optionsLang: 'es',
+        optionsLang: 'language',
         options: [
           { id: 'a', text: 'las escuelas', note: '*Las escuelas* are schools.' },
           { id: 'b', text: 'las escaleras', note: '*Las escaleras* are the stairs. *La escalera* (singular) is also a ladder.' },

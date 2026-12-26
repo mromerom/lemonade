@@ -1,7 +1,8 @@
 import { tokenize, type Token } from './tokenize';
+import { lower } from './locale';
 
 /**
- * A piece of marked-up Spanish text.
+ * A piece of marked-up text in the language being learned.
  *   term  – a word or bracketed phrase that maps to a lexicon entry
  *   other – spaces and punctuation
  */
@@ -25,7 +26,7 @@ export function parseMarkup(es: string): Segment[] {
     out.push({
       kind: 'term',
       text,
-      key: text.toLocaleLowerCase('es').replace(/\s+/g, ' '),
+      key: lower(text).replace(/\s+/g, ' '),
       sense: m[2],
       phrase: /\s/.test(text),
     });
@@ -36,8 +37,8 @@ export function parseMarkup(es: string): Segment[] {
 }
 
 /** The text as a reader sees it, with markup removed. */
-export function plainText(es: string): string {
-  return es.replace(BRACKET, '$1');
+export function plainText(text: string): string {
+  return text.replace(BRACKET, '$1');
 }
 
 /** Words inside a segment, for highlighting and evidence. */

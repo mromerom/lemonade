@@ -34,6 +34,6 @@ export function ageHistory(state: LearnerState, days: number): LearnerState {
   const proofread = state.proofread && { ...state.proofread, missed: backAll(state.proofread.missed) };
   const vocabulary =
     state.vocabulary &&
-    Object.fromEntries(Object.entries(state.vocabulary).map(([k, p]) => [k, { toSpanish: back(p.toSpanish), toEnglish: back(p.toEnglish) }]));
+    Object.fromEntries(Object.entries(state.vocabulary).map(([k, p]) => [k, { toLanguage: back(p.toLanguage), toEnglish: back(p.toEnglish) }]));
   return { ...state, lessons, writing, review, proofread, vocabulary };
 }

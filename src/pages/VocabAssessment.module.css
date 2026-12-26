@@ -49,7 +49,7 @@
 .wordHead {
   margin: 0 0 0.5rem;
 }
-.es {
+.term {
   font-family: var(--font-read);
   font-weight: 600;
   font-style: italic;

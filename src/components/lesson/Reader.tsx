@@ -10,6 +10,8 @@ import GroupCard, { type GroupItem } from './GroupCard';
 import WordCard from './WordCard';
 import shared from './shared.module.css';
 import styles from './Reader.module.css';
+import { lower } from '../../lib/locale';
+import { language } from '../../languages';
 
 interface Props {
   text: Text;
@@ -106,7 +108,7 @@ export default function Reader({ text, mode = 'lesson', onDone }: Props) {
     return next;
   };
 
-  /** Spanish text where every term (word or bracketed phrase) is a button. */
+  /** Text in the language where every term (word or bracketed phrase) is a button. */
   function tappable(es: string, block: string) {
     const segments = parseMarkup(es);
     const indexOf = new Map(segments.map((s, i) => [s, i]));
@@ -179,7 +181,7 @@ export default function Reader({ text, mode = 'lesson', onDone }: Props) {
       <div className={`${styles.question} ${flagged ? styles.questionMissing : ''}`}>
         <label htmlFor={`answer-${q.id}`} className={styles.questionText}>
           <span className={styles.questionTag}>Pregunta</span>
-          {q.question.es}
+          {q.question.text}
         </label>
         <button
           type="button"
@@ -197,7 +199,7 @@ export default function Reader({ text, mode = 'lesson', onDone }: Props) {
         <input
           id={`answer-${q.id}`}
           className={styles.answer}
-          lang="es"
+          lang={language.code}
           type="text"
           autoComplete="off"
           autoCapitalize="sentences"
@@ -217,10 +219,10 @@ export default function Reader({ text, mode = 'lesson', onDone }: Props) {
 
   function prose(id: string, paragraphs: Paragraph[]) {
     return (
-      <div className={styles.text} lang="es">
+      <div className={styles.text} lang={language.code}>
         {paragraphs.map((p, i) => (
           <div key={i} className={styles.paragraph}>
-            <p>{tappable(p.es, `${id}-${i}`)}</p>
+            <p>{tappable(p.text, `${id}-${i}`)}</p>
             {translateToggle(`${id}-${i}`, p.en)}
             {p.question && questionBlock(p.question)}
           </div>
@@ -232,7 +234,7 @@ export default function Reader({ text, mode = 'lesson', onDone }: Props) {
   const narrator = text.retelling.narrator;
   const single = selection && selection.items.length === 1 ? selection.items[0] : null;
   const group = selection && selection.items.length > 1 ? selection.items : null;
-  const groupKey = group?.map((i) => i.text).join(' ').toLocaleLowerCase('es');
+  const groupKey = group && lower(group.map((i) => i.text).join(' '));
   // A shift-selected group that matches a lexicon phrase gets the normal card.
   const groupEntry = groupKey ? lookupTerm(groupKey) : undefined;
 
@@ -248,16 +250,16 @@ export default function Reader({ text, mode = 'lesson', onDone }: Props) {
           </span>
         </div>
 
-        <Part n={1} title="La historia" hint={`The story, told about ${narrator}. Answer the question under each paragraph; you can look back at the text.`}>
+        <Part n={1} title={language.phrases.story} hint={`The story, told about ${narrator}. Answer the question under each paragraph; you can look back at the text.`}>
           {prose('story', text.story)}
         </Part>
 
         <Part
           n={2}
-          title={`${narrator} cuenta la historia`}
+          title={language.phrases.retelling(narrator)}
           hint={`The same story, told by ${narrator}. Watch how the verbs change${
             text.retelling.example ? `: “${text.retelling.example[0]}” becomes “${text.retelling.example[1]}”` : ''
-          }. Here ${narrator} asks the questions, so answer with tú.`}
+          }. Here ${narrator} asks the questions, ${language.phrases.answerNarrator}.`}
         >
           {prose('retell', text.retelling.paragraphs)}
         </Part>

@@ -1,6 +1,6 @@
-import type { Text } from '../../types';
-import { loadStory } from '../../content';
-import raw from '../../content/texts/mercado.txt?raw';
+import type { Text } from '../../../types';
+import { loadStory } from '../../../content/story';
+import raw from '../content/texts/mercado.txt?raw';
 
 /**
  * "Un sábado en el mercado" (A2), an original demo text written for Lemonade.
@@ -42,7 +42,7 @@ export const mercado: Text = {
       pre: {
         prompt: '¿Cómo se dice «scarf» en español?',
         promptEn: 'How do you say “scarf” in Spanish?',
-        optionsLang: 'es',
+        optionsLang: 'language',
         options: [
           { id: 'a', text: 'bufón', note: '*Bufón* means “jester” or “clown”.' },
           {
@@ -217,7 +217,7 @@ export const mercado: Text = {
       pre: {
         prompt: '¿Cómo se dice «afterward» en español?',
         promptEn: 'How do you say “afterward” in Spanish?',
-        optionsLang: 'es',
+        optionsLang: 'language',
         options: [
           { id: 'a', text: 'despacio', note: '*Despacio* means “slowly”.' },
           {

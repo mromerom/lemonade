@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Navigate, useParams, useSearchParams } from 'react-router-dom';
 import BackLink from '../components/BackLink';
-import { getText } from '../data/texts';
+import { getText } from '../content/texts';
 import { useLearner } from '../store/learnerStore';
 import type { LessonStage } from '../types';
 import Stepper from '../components/lesson/Stepper';
@@ -12,6 +12,7 @@ import Comparison from '../components/lesson/Comparison';
 import DevBar from '../components/lesson/DevBar';
 import { useDevMode } from '../lib/devMode';
 import styles from './Lesson.module.css';
+import { language } from '../languages';
 
 export default function Lesson() {
   const { textId = '' } = useParams();
@@ -45,7 +46,7 @@ export default function Lesson() {
     <article className={styles.lesson}>
       <header className={styles.header}>
         <BackLink />
-        <h1 lang="es" className={styles.title}>
+        <h1 lang={language.code} className={styles.title}>
           {text.title}
         </h1>
         <p className={styles.subtitle}>

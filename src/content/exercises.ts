@@ -1,18 +1,17 @@
 /**
- * Content for the exercises: writing prompts (prompts.txt), Proofread
- * sentences (proofread.txt) and the questions for each grammar unit's check
- * (unit-checks.txt). Parsed here, checked by scripts/check-content.ts.
+ * Content for the exercises, in the language being learned: writing prompts
+ * (prompts.txt), Proofread sentences (proofread.txt) and the questions for
+ * each grammar unit's check (unit-checks.txt). Parsed here, checked by
+ * scripts/check-content.ts.
  */
-import promptsSource from './exercises/prompts.txt?raw';
-import proofreadSource from './exercises/proofread.txt?raw';
-import unitChecksSource from './exercises/unit-checks.txt?raw';
+import { language } from '../languages';
 import { parsePrompts, parseProofread, parseUnitChecks } from './exercisesParse';
 
 export * from './exercisesParse';
 
-const prompts = parsePrompts(promptsSource);
-const proofread = parseProofread(proofreadSource);
-const unitChecks = parseUnitChecks(unitChecksSource);
+const prompts = parsePrompts(language.content.prompts);
+const proofread = parseProofread(language.content.proofread);
+const unitChecks = parseUnitChecks(language.content.unitChecks);
 
 export const topics = prompts.topics;
 export const addons = prompts.addons;

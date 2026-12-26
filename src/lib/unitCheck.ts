@@ -1,11 +1,13 @@
 import { curriculum, type Unit } from '../content/curriculum';
 import { proofreadSeeds, unitCheckItems, type CheckPart, type UnitCheckItem } from '../content/exercises';
-import { texts } from '../data/texts';
+import { texts } from '../content/texts';
 import type { CheckKind, CheckMiss, CheckPartScore, IssueCategory, LearnerState, Text, UnitCheckState } from '../types';
 import { plainText } from './markup';
 import { normalize, stripAccents } from './grade';
 import { gradeProofread, resolves, tokenize, type Edit, type ProofreadItem } from './proofread';
 import { mistakes, unitsForArea, unitsForTarget } from './review';
+import { language } from '../languages';
+import { askAi } from './askAi';
 
 /**
  * A grammar unit's two assessments.
@@ -213,7 +215,7 @@ export interface SentenceCheck {
   comment: string;
 }
 
-const SLIP_CATEGORIES: IssueCategory[] = ['spelling', 'accent'];
+const SLIP_CATEGORIES: readonly IssueCategory[] = language.issues.slips;
 
 export function sentenceVerdict(check: SentenceCheck | undefined): SentenceVerdict {
   if (!check) return 'unchecked';
@@ -397,13 +399,10 @@ export async function checkSentences(
 ): Promise<Record<string, SentenceCheck>> {
   const items = questions.filter((q) => q.part === 'write').map((q) => ({ id: q.id, sentence: textOf(answers[q.id]) }));
   if (!items.some((i) => i.sentence.trim())) return {};
-  const res = await fetch('/api/check', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ mode: 'sentences', items: items.filter((i) => i.sentence.trim()) }),
+  const { checks } = await askAi<{ checks: (SentenceCheck & { id: string })[] }>('Sentence check', {
+    mode: 'sentences',
+    items: items.filter((i) => i.sentence.trim()),
   });
-  if (!res.ok) throw new Error(`Sentence check failed: ${res.status}`);
-  const { checks } = (await res.json()) as { checks: (SentenceCheck & { id: string })[] };
   return Object.fromEntries(checks.map(({ id, ...c }) => [id, c]));
 }
 
@@ -424,7 +423,7 @@ export function unitPassages(unit: Unit, limit = 6): PreviewPassage[] {
     if (!words.length) continue;
     const pattern = new RegExp(`(?<![\\p{L}])(${words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?![\\p{L}])`, 'giu');
     for (const p of text.story) {
-      const plain = plainText(p.es);
+      const plain = plainText(p.text);
       if (!plain.match(pattern)) continue;
       const pieces = plain.split(pattern).map((t, i) => ({ text: t, mark: i % 2 === 1 }));
       out.push({ text, pieces, en: p.en });

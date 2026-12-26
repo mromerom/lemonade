@@ -19,8 +19,10 @@ import {
 import { useDismiss } from '../lib/useDismiss';
 import type { PartOfSpeech, WordSource, WordStatus } from '../types';
 import styles from './WordBank.module.css';
+import { language } from '../languages';
 
-type Direction = 'es-en' | 'en-es';
+/** Which side of a card shows first: the language being learned, or English */
+type Direction = 'toEnglish' | 'fromEnglish';
 type Sort = 'newest' | 'oldest' | 'az';
 const TYPE_FILTERS: { pos: PartOfSpeech; label: string }[] = [
   { pos: 'noun', label: 'Nouns' },
@@ -35,11 +37,17 @@ const PREFS_KEY = 'lemonade:wordbank:prefs';
 function loadPrefs(): { direction: Direction; sort: Sort } {
   try {
     const raw = localStorage.getItem(PREFS_KEY);
-    if (raw) return { direction: 'es-en', sort: 'newest', ...JSON.parse(raw) };
+    if (raw) {
+      const saved = JSON.parse(raw);
+      // Saved before directions were named for any language
+      if (saved.direction === 'es-en') saved.direction = 'toEnglish';
+      if (saved.direction === 'en-es') saved.direction = 'fromEnglish';
+      return { direction: 'toEnglish', sort: 'newest', ...saved };
+    }
   } catch {
     // Storage blocked: defaults.
   }
-  return { direction: 'es-en', sort: 'newest' };
+  return { direction: 'toEnglish', sort: 'newest' };
 }
 
 export default function WordBank() {
@@ -64,8 +72,8 @@ export default function WordBank() {
   }, [direction, sort]);
 
   const all = useMemo(() => bankGroups(state), [state]);
-  const front = (e: BankGroup) => (direction === 'es-en' ? e.es : e.en);
-  const back = (e: BankGroup) => (direction === 'es-en' ? e.en : e.es);
+  const front = (e: BankGroup) => (direction === 'toEnglish' ? e.text : e.en);
+  const back = (e: BankGroup) => (direction === 'toEnglish' ? e.en : e.text);
 
   const shown = useMemo(() => {
     const q = query.trim().toLocaleLowerCase();
@@ -77,10 +85,10 @@ export default function WordBank() {
         (source === 'all' || e.sources.includes(source)) &&
         (types.size === 0 || e.pos.some((p) => types.has(p))) &&
         (!q ||
-          [e.es, e.en, ...e.forms].some((t) => t.toLocaleLowerCase().includes(q))),
+          [e.text, e.en, ...e.forms].some((t) => t.toLocaleLowerCase().includes(q))),
     );
     if (sort === 'az') {
-      const lang = direction === 'es-en' ? 'es' : 'en';
+      const lang = direction === 'toEnglish' ? language.code : 'en';
       return list.sort((a, b) => front(a).localeCompare(front(b), lang, { sensitivity: 'base' }));
     }
     return list.sort((a, b) => (sort === 'newest' ? b.addedAt - a.addedAt : a.addedAt - b.addedAt));
@@ -137,14 +145,14 @@ export default function WordBank() {
           <button
             type="button"
             className={styles.direction}
-            onClick={() => setPrefs((p) => ({ ...p, direction: p.direction === 'es-en' ? 'en-es' : 'es-en' }))}
-            aria-label={`Showing ${direction === 'es-en' ? 'Spanish to English' : 'English to Spanish'}. Switch direction.`}
+            onClick={() => setPrefs((p) => ({ ...p, direction: p.direction === 'toEnglish' ? 'fromEnglish' : 'toEnglish' }))}
+            aria-label={`Showing ${direction === 'toEnglish' ? `${language.name} to English` : `English to ${language.name}`}. Switch direction.`}
           >
-            <span>{direction === 'es-en' ? 'Spanish' : 'English'}</span>
+            <span>{direction === 'toEnglish' ? language.name : 'English'}</span>
             <span className={styles.swap} aria-hidden="true">
               ⇄
             </span>
-            <span>{direction === 'es-en' ? 'English' : 'Spanish'}</span>
+            <span>{direction === 'toEnglish' ? 'English' : language.name}</span>
           </button>
 
           <label className={styles.sortLabel}>
@@ -260,10 +268,10 @@ export default function WordBank() {
                   data-bank-row
                 >
                   <span className={styles.rowMain}>
-                    <span className={styles.front} lang={direction === 'es-en' ? 'es' : 'en'}>
+                    <span className={styles.front} lang={direction === 'toEnglish' ? language.code : 'en'}>
                       {front(e)}
                     </span>
-                    <span className={styles.backText} lang={direction === 'es-en' ? 'en' : 'es'}>
+                    <span className={styles.backText} lang={direction === 'toEnglish' ? 'en' : language.code}>
                       {back(e)}
                     </span>
                   </span>
@@ -380,7 +388,7 @@ function MeaningBody({
             {meaning.forms.map((f) => (
               <li key={f.key} className={styles.form}>
                 <div className={styles.formText}>
-                  <span className={styles.formEs} lang="es">
+                  <span className={styles.formEs} lang={language.code}>
                     {f.key}
                   </span>
                   <span className={styles.formEn}>{f.en}</span>
@@ -412,7 +420,7 @@ function MeaningBody({
           <ul className={styles.contexts}>
             {contexts.map((c, i) => (
               <li key={i}>
-                <p className={styles.sentence} lang="es">
+                <p className={styles.sentence} lang={language.code}>
                   {highlightSegments(c.sentence, c.formKey).map(({ seg, hit }, j) =>
                     hit ? <mark key={j}>{seg.text}</mark> : <span key={j}>{seg.text}</span>,
                   )}
@@ -450,8 +458,8 @@ function Detail({ entry, onClose, onStatus }: { entry: BankGroup; onClose: () =>
     <div className={styles.card}>
       <div className={styles.cardHead}>
         <div>
-          <p className={styles.cardTerm} lang="es">
-            {entry.es}
+          <p className={styles.cardTerm} lang={language.code}>
+            {entry.text}
           </p>
           {entry.verb
             ? one &&
@@ -465,7 +473,7 @@ function Detail({ entry, onClose, onStatus }: { entry: BankGroup; onClose: () =>
                   {others.map((f, i) => (
                     <span key={f}>
                       {i > 0 && ' · '}
-                      {inflectionLabel(entry.key, f)}: <span lang="es">{f}</span>
+                      {inflectionLabel(entry.key, f)}: <span lang={language.code}>{f}</span>
                     </span>
                   ))}
                 </p>

@@ -1,4 +1,5 @@
-import { ISSUE_CATEGORIES, type IssueCategory, type LearnerState } from '../types';
+import { language } from '../languages';
+import type { IssueCategory, LearnerState } from '../types';
 import { gradeTarget } from './gradeTarget';
 import { issueCategories, mistakes, type Mistake, type RoundItem } from './review';
 
@@ -8,30 +9,21 @@ import { issueCategories, mistakes, type Mistake, type RoundItem } from './revie
  * Retrying never changes when a mistake comes back in The Squeeze.
  */
 
-/** Learner-facing names for the error types. */
-export const CATEGORY_LABEL: Record<IssueCategory, string> = {
-  person: 'Person (who does it)',
-  tense: 'Tenses',
-  'ser/estar': '*Ser* and *estar*',
-  gender: 'Gender',
-  number: 'Singular and plural',
-  agreement: 'Agreement',
-  spelling: 'Spelling',
-  accent: 'Accents',
-  preposition: 'Prepositions',
-  'word choice': 'Word choice',
-  'word order': 'Word order',
-  'missing word': 'Missing words',
-  meaning: 'Meaning',
-  other: 'Other',
-};
+const { issues, curriculum: curriculumRules } = language;
 
-/** Proofread areas, as error types. */
-const AREA_CATEGORY: Record<string, IssueCategory> = { 'ser-estar': 'ser/estar', 'missing-word': 'missing word' };
+/** The learner-facing name of an error type ("Tenses", "*Ser* and *estar*"). */
+export function categoryLabel(category: IssueCategory): string {
+  return issues.categories[category]?.label ?? category;
+}
+
+/** Proofread areas, as error types: the language's category -> area names, the other way round. */
+const AREA_CATEGORY: Record<string, IssueCategory> = Object.fromEntries(
+  Object.entries(curriculumRules.categoryArea).map(([category, area]) => [area, category]),
+);
 
 function asCategory(area: string | undefined): IssueCategory {
-  const c = AREA_CATEGORY[area ?? ''] ?? area;
-  return (ISSUE_CATEGORIES as readonly string[]).includes(c ?? '') ? (c as IssueCategory) : 'other';
+  const c = AREA_CATEGORY[area ?? ''] ?? area ?? '';
+  return Object.hasOwn(issues.categories, c) ? c : 'other';
 }
 
 /**

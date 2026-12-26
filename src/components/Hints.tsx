@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { hintFor } from '../lib/hints';
-import { TABLE_PERSONS, TENSE_INFO, type HintTense } from '../lib/tenses';
+import { language } from '../languages';
 import type { AnswerIssue, TranslationCheck } from '../types';
 import { Tag } from './Feedback';
 import styles from './Hints.module.css';
@@ -40,22 +40,22 @@ export function HintList({ check }: { check: TranslationCheck }) {
 }
 
 /** The tense's name, underlined; it opens the conjugation table. */
-function TenseButton({ issue, tense }: { issue: AnswerIssue; tense: HintTense }) {
+function TenseButton({ issue, tense }: { issue: AnswerIssue; tense: string }) {
   const [open, setOpen] = useState(false);
-  const info = TENSE_INFO[tense];
+  const info = language.grammar.hintTenses[tense];
   return (
     <>
       <button type="button" className={styles.tense} aria-haspopup="dialog" onClick={() => setOpen(true)}>
-        <span lang="es">{info.es}</span> ({info.en})
+        <span lang={language.code}>{info.native}</span> ({info.en})
       </button>
       {open && <ConjugationDialog issue={issue} tense={tense} onClose={() => setOpen(false)} />}
     </>
   );
 }
 
-function ConjugationDialog({ issue, tense, onClose }: { issue: AnswerIssue; tense: HintTense; onClose: () => void }) {
+function ConjugationDialog({ issue, tense, onClose }: { issue: AnswerIssue; tense: string; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
-  const info = TENSE_INFO[tense];
+  const info = language.grammar.hintTenses[tense];
   const c = issue.conjugation;
 
   useEffect(() => {
@@ -80,28 +80,28 @@ function ConjugationDialog({ issue, tense, onClose }: { issue: AnswerIssue; tens
           <h2 id="conj-title" className={styles.dialogTitle}>
             {c && (
               <>
-                <span lang="es">{c.verb}</span> ·{' '}
+                <span lang={language.code}>{c.verb}</span> ·{' '}
               </>
             )}
-            <span lang="es">{info.es}</span>
+            <span lang={language.code}>{info.native}</span>
           </h2>
           <button type="button" className={styles.close} aria-label="Close" onClick={onClose}>
             ×
           </button>
         </div>
         <p className={styles.roughly}>
-          The {info.en}: roughly “{info.roughly}”. English and Spanish tenses don’t match one to one, so think about
+          The {info.en}: roughly “{info.roughly}”. English and {language.name} tenses don’t match one to one, so think about
           what your sentence means.
         </p>
         {c ? (
           <table className={styles.table}>
             <tbody>
-              {TABLE_PERSONS.map((p) => (
+              {language.grammar.persons.map((p) => (
                 <tr key={p}>
-                  <th scope="row" lang="es">
+                  <th scope="row" lang={language.code}>
                     {p}
                   </th>
-                  <td lang="es">{c.forms[p]}</td>
+                  <td lang={language.code}>{c.forms[p]}</td>
                 </tr>
               ))}
             </tbody>

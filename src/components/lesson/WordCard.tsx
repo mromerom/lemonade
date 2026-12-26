@@ -4,6 +4,7 @@ import { wordStatus } from '../../lib/textWords';
 import { useLearner } from '../../store/learnerStore';
 import type { Sense, WordStatus } from '../../types';
 import styles from './Reader.module.css';
+import { language } from '../../languages';
 
 const STATUS_LABEL: Record<Exclude<WordStatus, 'new'>, string> = {
   learning: 'Learning',
@@ -41,7 +42,7 @@ export default function WordCard({ termKey, senseId, onClose, onAddWords }: Prop
   return (
     <div className={styles.card}>
       <div className={styles.cardHead}>
-        <p className={styles.cardWord} lang="es">
+        <p className={styles.cardWord} lang={language.code}>
           {termKey}
         </p>
         <button type="button" className={styles.close} aria-label="Close" onClick={onClose}>
@@ -50,7 +51,7 @@ export default function WordCard({ termKey, senseId, onClose, onAddWords }: Prop
       </div>
       {sense?.lemma && (
         <p className={styles.lemma}>
-          from <span lang="es">{sense.lemma}</span>
+          from <span lang={language.code}>{sense.lemma}</span>
         </p>
       )}
       <p className={styles.gloss}>{sense?.gloss ?? 'No translation yet.'}</p>
@@ -64,7 +65,7 @@ export default function WordCard({ termKey, senseId, onClose, onAddWords }: Prop
               const part = senseOf(lookupTerm(w.word), w.sense);
               return (
                 <li key={w.word}>
-                  <span lang="es">{w.word}</span>
+                  <span lang={language.code}>{w.word}</span>
                   <span>{part?.gloss ?? '?'}</span>
                 </li>
               );
@@ -126,7 +127,7 @@ function SenseList({ senses }: { senses: Sense[] }) {
           {s.lemma && (
             <span className={styles.senseMeta}>
               {' '}
-              from <span lang="es">{s.lemma}</span>
+              from <span lang={language.code}>{s.lemma}</span>
             </span>
           )}
           {s.note && <span className={styles.senseNote}>{s.note}</span>}

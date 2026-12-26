@@ -6,7 +6,7 @@ import ReviewRun from '../components/review/ReviewRun';
 // Shared by the review pages: badges for why an item is here, and the summary's headings and lists.
 import review from '../components/review/review.module.css';
 import { whenLabel, type RoundItem } from '../lib/review';
-import { CATEGORY_LABEL, EXERCISE_LABEL, sipOptions, sipRound, type SipChoice } from '../lib/sourSip';
+import { categoryLabel, EXERCISE_LABEL, sipOptions, sipRound, type SipChoice } from '../lib/sourSip';
 import { useLearner } from '../store/learnerStore';
 import styles from './SourSip.module.css';
 
@@ -108,7 +108,7 @@ export default function SourSip() {
             <div className={styles.choices}>
               {options.categories.map(({ category, count }) => (
                 <button key={category} type="button" className={styles.choice} onClick={() => start({ by: 'category', category })}>
-                  <Mixed text={CATEGORY_LABEL[category]} /> <span className={styles.count}>{count}</span>
+                  <Mixed text={categoryLabel(category)} /> <span className={styles.count}>{count}</span>
                 </button>
               ))}
             </div>

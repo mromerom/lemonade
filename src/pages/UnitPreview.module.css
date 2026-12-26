@@ -58,13 +58,13 @@
   font-size: 0.85rem;
   color: var(--muted);
 }
-.es {
+.term {
   font-family: var(--font-read);
   font-size: 1.1rem;
   line-height: 1.7;
 }
 /* The unit's words: underlined as well as highlighted, never colour alone. */
-.es mark {
+.term mark {
   background: var(--learning);
   color: inherit;
   text-decoration: underline;

@@ -1,6 +1,7 @@
 import { mainGloss } from '../../lib/vocabulary';
-import { spanishOf, type WordQuestion } from '../../lib/vocabAssessment';
+import { displayForm, type WordQuestion } from '../../lib/vocabAssessment';
 import styles from './WordPrompt.module.css';
+import { language } from '../../languages';
 
 /** What a word question asks, in either direction, with the box to answer in. */
 export default function WordPrompt({
@@ -15,27 +16,27 @@ export default function WordPrompt({
   readOnly?: boolean;
 }) {
   const { word, direction } = question;
-  const toSpanish = direction === 'toSpanish';
+  const toLanguage = direction === 'toLanguage';
   return (
     <>
-      {toSpanish ? (
-        <p className={styles.prompt}>How do you say “{mainGloss(word)}” in Spanish?</p>
+      {toLanguage ? (
+        <p className={styles.prompt}>How do you say “{mainGloss(word)}” in {language.name}?</p>
       ) : (
         <p className={styles.prompt}>
           What does{' '}
-          <span lang="es" className={styles.spanish}>
-            {spanishOf(word)}
+          <span lang={language.code} className={styles.spanish}>
+            {displayForm(word)}
           </span>{' '}
           mean?
         </p>
       )}
-      {toSpanish && word.pos === 'noun' && <p className={styles.hint}>With its article.</p>}
-      {toSpanish && word.pos === 'verb' && <p className={styles.hint}>The infinitive.</p>}
+      {toLanguage && word.pos === 'noun' && <p className={styles.hint}>With its {language.nouns.markerName}.</p>}
+      {toLanguage && word.pos === 'verb' && <p className={styles.hint}>The infinitive.</p>}
       <label className={styles.label}>
-        {toSpanish ? 'In Spanish' : 'In English'}
+        {toLanguage ? `In ${language.name}` : 'In English'}
         <input
           className={styles.input}
-          lang={toSpanish ? 'es' : 'en'}
+          lang={toLanguage ? language.code : 'en'}
           value={answer}
           onChange={(e) => onChange(e.target.value)}
           readOnly={readOnly}

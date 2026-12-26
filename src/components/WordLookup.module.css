@@ -54,7 +54,7 @@
   line-height: 1;
   cursor: pointer;
 }
-.es {
+.term {
   margin: 0;
   font-family: var(--font-read);
   font-size: 1.8rem;

@@ -35,6 +35,8 @@ import styles from './Comparison.module.css';
 import { unitsForTarget } from '../../lib/review';
 import Mixed from '../Mixed';
 import { plain } from '../../lib/mixed';
+import { lower } from '../../lib/locale';
+import { language } from '../../languages';
 
 interface Props {
   text: Text;
@@ -171,7 +173,7 @@ export default function Comparison({ text, lesson }: Props) {
   const firstWord = readingSlides.length;
 
   const focus = focusAreas(
-    questions.map((q, i) => ({ check: readingChecks[i], model: q.answer.es })),
+    questions.map((q, i) => ({ check: readingChecks[i], model: q.answer.text })),
     rows.map((r) => ({ target: r.t, grade: r.grade, typed: r.typed })),
   );
   const recommended = focus.length === 0 ? recommendText(state, text) : null;
@@ -302,7 +304,7 @@ export default function Comparison({ text, lesson }: Props) {
                 <h3 className={styles.focusTitle}>Everything right</h3>
                 {recommended ? (
                   <p>
-                    Next, try <Link to={`/read/${recommended.text.id}`} lang="es">{recommended.text.title}</Link> (
+                    Next, try <Link to={`/read/${recommended.text.id}`} lang={language.code}>{recommended.text.title}</Link> (
                     {recommended.text.level}): it has {recommended.newWords} words you haven’t seen yet.
                   </p>
                 ) : (
@@ -396,14 +398,14 @@ function ReadingSlide({
   // When the answer is right, show a different way to say it: the AI's
   // alternative, or the model answer if it isn't what the learner wrote.
   const other = correct
-    ? (check?.alternative ?? (sameWords(q.answer.es, answer) ? null : q.answer.es))
-    : q.answer.es;
+    ? (check?.alternative ?? (sameWords(q.answer.text, answer) ? null : q.answer.text))
+    : q.answer.text;
 
   return (
     <div className={shared.question}>
       <span className={shared.kind}>{slide.part}</span>
-      <span className={shared.prompt} lang="es">
-        {q.question.es}
+      <span className={shared.prompt} lang={language.code}>
+        {q.question.text}
       </span>
       <div className={styles.inlineActions}>
         <button type="button" className={styles.linkBtn} aria-expanded={showEn} onClick={() => setShowEn((v) => !v)}>
@@ -420,8 +422,8 @@ function ReadingSlide({
       </div>
       {showEn && <p className={shared.promptEn}>{q.question.en}</p>}
       {showParagraph && (
-        <p className={styles.paragraphRef} lang="es">
-          {plainText(slide.paragraph.es)}
+        <p className={styles.paragraphRef} lang={language.code}>
+          {plainText(slide.paragraph.text)}
         </p>
       )}
 
@@ -430,7 +432,7 @@ function ReadingSlide({
           <dt>Your answer</dt>
           <dd>
             {check && <Mark ok={correct} partial={slip || check.meaning === 'partly'} />}
-            <span lang="es">{answer || <em className={styles.blank}>left blank</em>}</span>
+            <span lang={language.code}>{answer || <em className={styles.blank}>left blank</em>}</span>
           </dd>
         </div>
       </dl>
@@ -441,8 +443,8 @@ function ReadingSlide({
         <div className={styles.selfCheck}>
           <p>
             The automatic check isn’t available right now, so compare for yourself. A model answer:{' '}
-            <span lang="es" className={styles.modelAnswer}>
-              {q.answer.es}
+            <span lang={language.code} className={styles.modelAnswer}>
+              {q.answer.text}
             </span>
           </p>
           <p className={styles.selfQuestion}>Does your answer say the same thing?</p>
@@ -493,13 +495,13 @@ function ReadingSlide({
           {check.corrected && (
             <p className={styles.guessNote}>
               <span className={styles.guessNoteLabel}>Your answer, fixed</span>
-              <span lang="es">{check.corrected}</span>
+              <span lang={language.code}>{check.corrected}</span>
             </p>
           )}
           {check.source !== 'self' && other && (
             <p className={styles.guessNote}>
               <span className={styles.guessNoteLabel}>{correct ? 'Another way to say it' : 'A model answer'}</span>
-              <span lang="es">{other}</span>
+              <span lang={language.code}>{other}</span>
             </p>
           )}
         </>
@@ -570,7 +572,7 @@ function WordSlide({ text, row: r, n }: { text: Text; row: Row; n: number }) {
           <dt>From memory</dt>
           <dd>
             <Mark ok={r.grade.verdict === 'correct'} partial={slip} />
-            <span lang="es">{r.typed || <em className={styles.blank}>left blank</em>}</span>
+            <span lang={language.code}>{r.typed || <em className={styles.blank}>left blank</em>}</span>
             <Tags tags={answerTags(r.grade)} />
           </dd>
           {r.grade.trapNote && (
@@ -635,32 +637,32 @@ function Mark({ ok, partial }: { ok: boolean; partial?: boolean }) {
 function EvidenceBlock({ text, target }: { text: Text; target: Target }) {
   const evidence = findEvidence(text, target.match, target.evidenceHint);
   if (!evidence) return null;
-  const forms = new Set(target.match.map((m) => m.toLocaleLowerCase('es')));
+  const forms = new Set(target.match.map((m) => lower(m)));
   const narrator = text.retelling.narrator;
 
   return (
     <div className={styles.evidence}>
       <p className={styles.evidenceHead}>
-        <span lang="es">{targetLabel(target)}</span>
+        <span lang={language.code}>{targetLabel(target)}</span>
         {target.kind === 'meaning' ? ` = ${target.gloss}` : ` (${target.tense})`}
       </p>
       {target.kind === 'form' && evidence.retelling ? (
         <dl className={styles.evidencePair}>
           <div>
             <dt>Story</dt>
-            <dd lang="es">
+            <dd lang={language.code}>
               <Highlight sentence={evidence.story} forms={forms} />
             </dd>
           </div>
           <div>
             <dt>{narrator} tells it</dt>
-            <dd lang="es">
+            <dd lang={language.code}>
               <Highlight sentence={evidence.retelling} forms={forms} />
             </dd>
           </div>
         </dl>
       ) : (
-        <p className={styles.evidenceSentence} lang="es">
+        <p className={styles.evidenceSentence} lang={language.code}>
           <Highlight sentence={evidence.story} forms={forms} />
         </p>
       )}

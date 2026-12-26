@@ -35,6 +35,7 @@ import {
 import { useLearner } from '../store/learnerStore';
 import type { CheckKind } from '../types';
 import styles from './UnitCheck.module.css';
+import { language } from '../languages';
 
 type Stage =
   | { at: 'questions' }
@@ -211,7 +212,7 @@ function CheckIntro({ unit }: { unit: Unit }) {
 function rightAnswer(q: CheckQuestion): CheckAnswer {
   if (q.part === 'fill') return { text: q.item.answers[0] };
   if (q.part === 'proofread') return q.item.fixes.length ? { edits: fixEdits(q.item, tokenize(q.item.sentence)) } : 'no-mistake';
-  return { text: 'Ayer fui al mercado y compré naranjas.' };
+  return { text: language.demo.sentence };
 }
 
 /** Testing tools: a wrong answer. */
@@ -407,26 +408,26 @@ function QuestionResult({ g, n }: { g: Graded; n: number }) {
         </span>
       </p>
       {q.part === 'write' && (
-        <p className={styles.promptLine} lang="es">
+        <p className={styles.promptLine} lang={language.code}>
           <Mixed text={q.item.text} />
         </p>
       )}
       {q.part === 'proofread' && (
-        <p className={styles.promptLine} lang="es">
+        <p className={styles.promptLine} lang={language.code}>
           {q.item.sentence}
         </p>
       )}
       <p>
-        {q.part === 'proofread' ? 'Your version' : 'You wrote'}: <span lang="es">{yours}</span>
+        {q.part === 'proofread' ? 'Your version' : 'You wrote'}: <span lang={language.code}>{yours}</span>
       </p>
       {!g.right && q.part !== 'write' && (
         <p>
-          Answer: <span lang="es">{q.part === 'proofread' && !q.item.fixes.length ? 'No mistake' : g.expected}</span>
+          Answer: <span lang={language.code}>{q.part === 'proofread' && !q.item.fixes.length ? 'No mistake' : g.expected}</span>
         </p>
       )}
       {q.part === 'write' && g.sentence?.corrected && (
         <p>
-          Corrected: <span lang="es">{g.sentence.corrected}</span>
+          Corrected: <span lang={language.code}>{g.sentence.corrected}</span>
         </p>
       )}
       {q.part === 'write' &&

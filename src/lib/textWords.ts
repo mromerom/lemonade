@@ -2,20 +2,16 @@ import { lookupTerm } from '../content';
 import type { LearnerState, Text, WordStatus } from '../types';
 import { parseMarkup, plainText } from './markup';
 import { tokenize } from './tokenize';
-
-/** Every marked-up Spanish string in a text: story and retelling. Questions are plain text. */
-export function spanishStrings(text: Text): string[] {
-  return [...text.story, ...text.retelling.paragraphs].map((p) => p.es);
-}
+import { lower } from './locale';
 
 /** Every paragraph question, story first. */
 export function readingQuestions(text: Text) {
   return [...text.story, ...text.retelling.paragraphs].flatMap((p) => (p.question ? [p.question] : []));
 }
 
-/** Spanish strings the learner reads and taps: story and retelling (questions are plain text). */
+/** The marked-up strings the learner reads and taps: story and retelling (questions are plain text). */
 export function readingStrings(text: Text): string[] {
-  return [...text.story.map((p) => p.es), ...text.retelling.paragraphs.map((p) => p.es)];
+  return [...text.story.map((p) => p.text), ...text.retelling.paragraphs.map((p) => p.text)];
 }
 
 /** A term with the meaning it has at one spot in a text. */
@@ -60,8 +56,8 @@ export function isSaved(state: LearnerState, key: string): boolean {
 }
 
 /** Split a paragraph into sentences (markup removed), keeping punctuation. */
-export function sentences(es: string): string[] {
-  return plainText(es).split(/(?<=[.!?])\s+/).filter(Boolean);
+export function sentences(text: string): string[] {
+  return plainText(text).split(/(?<=[.!?])\s+/).filter(Boolean);
 }
 
 export interface Evidence {
@@ -74,16 +70,16 @@ export interface Evidence {
  * sentence from the retelling (the two parts are written in parallel).
  */
 export function findEvidence(text: Text, match: string[], hint?: string): Evidence | null {
-  const forms = new Set(match.map((m) => m.toLocaleLowerCase('es')));
-  const needle = hint?.toLocaleLowerCase('es');
+  const forms = new Set(match.map((m) => lower(m)));
+  const needle = hint === undefined ? undefined : lower(hint);
   for (let p = 0; p < text.story.length; p++) {
-    const storySentences = sentences(text.story[p].es);
+    const storySentences = sentences(text.story[p].text);
     for (let s = 0; s < storySentences.length; s++) {
       const hit =
         tokenize(storySentences[s]).some((t) => t.kind === 'word' && forms.has(t.key)) &&
-        (!needle || storySentences[s].toLocaleLowerCase('es').includes(needle));
+        (!needle || lower(storySentences[s]).includes(needle));
       if (hit) {
-        const retold = text.retelling.paragraphs[p] && sentences(text.retelling.paragraphs[p].es)[s];
+        const retold = text.retelling.paragraphs[p] && sentences(text.retelling.paragraphs[p].text)[s];
         return { story: storySentences[s], retelling: retold };
       }
     }

@@ -3,7 +3,11 @@
  * lexicon.txt and texts/*.txt for the format). Pure functions with no Vite
  * dependencies, so the content checker can run them in Node.
  */
-import { FORM_PERSONS, PARTS_OF_SPEECH, TENSES, type FormPerson, type Tense, type VerbForm, type Lexicon, type LexiconEntry, type Paragraph, type PartOfSpeech, type ReadingQuestion, type Sense, type Translated } from '../types';
+import type { LanguageRules } from '../languages/types';
+import { PARTS_OF_SPEECH, type VerbForm, type Lexicon, type LexiconEntry, type Paragraph, type PartOfSpeech, type ReadingQuestion, type Sense, type Translated } from '../types';
+
+/** What the lexicon parser needs to know about the language. */
+type LexiconRules = Pick<LanguageRules, 'code' | 'grammar' | 'nouns'>;
 
 export interface ParseError {
   file: string;
@@ -13,29 +17,24 @@ export interface ParseError {
 
 // ---------- Lexicon ----------
 
-/** Persons as written in the lexicon; "él", "ella", "usted" all mean él/ella. */
-const PERSON_ALIASES: Record<string, FormPerson> = {
-  él: 'él/ella', ella: 'él/ella', usted: 'él/ella', ellos: 'ellos/ellas', ellas: 'ellos/ellas', ustedes: 'ellos/ellas',
-};
-
-/** "yo, preterite" or "present" or "infinitive" → VerbForm, or an error message. */
-export function parseForm(value: string): VerbForm | string {
+/** "yo, preterite" or "present" or "infinitive" → VerbForm, or an error message. Persons and tenses are the language's. */
+export function parseForm(value: string, grammar: LexiconRules['grammar']): VerbForm | string {
   const parts = value.split(',').map((p) => p.trim());
-  const tense = parts.pop() as Tense;
-  if (!(TENSES as readonly string[]).includes(tense)) {
-    return `Unknown tense "${tense}" in form. Use one of: ${TENSES.join(', ')}`;
+  const tense = parts.pop()!;
+  if (!grammar.tenses.includes(tense)) {
+    return `Unknown tense "${tense}" in form. Use one of: ${grammar.tenses.join(', ')}`;
   }
   if (!parts.length) return { tense };
   const raw = parts.join(',');
-  const person = PERSON_ALIASES[raw] ?? raw;
-  if (parts.length > 1 || !(FORM_PERSONS as readonly string[]).includes(person)) {
-    return `Unknown person "${raw}" in form. Use one of: ${FORM_PERSONS.join(', ')}`;
+  const person = grammar.personAliases[raw] ?? raw;
+  if (parts.length > 1 || !grammar.persons.includes(person)) {
+    return `Unknown person "${raw}" in form. Use one of: ${grammar.persons.join(', ')}`;
   }
-  if (['infinitive', 'gerund', 'participle'].includes(tense)) return `An ${tense} has no person: write "form: ${tense}"`;
-  return { person: person as FormPerson, tense };
+  if (grammar.personless.includes(tense)) return `An ${tense} has no person: write "form: ${tense}"`;
+  return { person, tense };
 }
 
-export function parseLexicon(raw: string, file = 'lexicon.txt'): { lexicon: Lexicon; errors: ParseError[] } {
+export function parseLexicon(raw: string, rules: LexiconRules, file = 'lexicon.txt'): { lexicon: Lexicon; errors: ParseError[] } {
   const lexicon: Lexicon = {};
   const errors: ParseError[] = [];
   let entry: LexiconEntry | null = null;
@@ -48,7 +47,7 @@ export function parseLexicon(raw: string, file = 'lexicon.txt'): { lexicon: Lexi
     const text = rawLine.trim();
 
     if (indent === 0) {
-      const term = text.toLocaleLowerCase('es');
+      const term = text.toLocaleLowerCase(rules.code);
       if (lexicon[term]) errors.push({ file, line, message: `"${term}" is defined twice` });
       entry = { term, senses: [] };
       sense = null;
@@ -108,7 +107,7 @@ export function parseLexicon(raw: string, file = 'lexicon.txt'): { lexicon: Lexi
       }
       case 'form': {
         const s = target ?? entry.senses.find((x) => x.id === 'default');
-        const parsed = parseForm(value);
+        const parsed = parseForm(value, rules.grammar);
         if (typeof parsed === 'string') errors.push({ file, line, message: parsed });
         else if (!s) errors.push({ file, line, message: `"form" before "gloss" for "${entry.term}"` });
         else s.form = parsed;
@@ -116,8 +115,8 @@ export function parseLexicon(raw: string, file = 'lexicon.txt'): { lexicon: Lexi
       }
       case 'gender': {
         const s = target ?? entry.senses.find((x) => x.id === 'default');
-        if (value !== 'm' && value !== 'f' && value !== 'm/f') {
-          errors.push({ file, line, message: `Unknown gender "${value}". Use m, f or m/f` });
+        if (!rules.nouns.genders.includes(value)) {
+          errors.push({ file, line, message: `Unknown gender "${value}". Use one of: ${rules.nouns.genders.join(', ')}` });
         } else if (!s) {
           errors.push({ file, line, message: `"gender" before "gloss" for "${entry.term}"` });
         } else {
@@ -131,7 +130,7 @@ export function parseLexicon(raw: string, file = 'lexicon.txt'): { lexicon: Lexi
       case 'words':
         entry.words = value.split(',').map((w) => {
           const [word, s] = w.trim().split(':');
-          return { word: word.toLocaleLowerCase('es'), sense: s };
+          return { word: word.toLocaleLowerCase(rules.code), sense: s };
         });
         break;
       default:
@@ -190,7 +189,7 @@ function blocks(lines: { n: number; text: string }[]): Block[] {
 }
 
 /**
- * A paragraph block: Spanish lines, "> " translation lines, then optionally
+ * A paragraph block: lines in the language, "> " translation lines, then optionally
  * its question:
  *
  *   Q: ¿Qué compra el abuelo?     the question
@@ -207,9 +206,9 @@ function paragraph(block: Block, id: string, file: string, errors: ParseError[])
     .filter((l) => l.startsWith('>'))
     .map((l) => l.slice(1).trim())
     .join(' ');
-  if (!es) errors.push({ file, line: block.line, message: 'Paragraph has a translation but no Spanish' });
+  if (!es) errors.push({ file, line: block.line, message: 'Paragraph has a translation but no text' });
   if (!en) errors.push({ file, line: block.line, message: 'Paragraph has no "> " translation' });
-  const para: Paragraph = { es, en };
+  const para: Paragraph = { text: es, en };
   if (q >= 0) {
     const question = readingQuestion(block.lines.slice(q), id, file, block.line, errors);
     if (question) para.question = question;
@@ -229,7 +228,7 @@ function readingQuestion(
     if (i < 0) return null;
     const next = lines[i + 1];
     if (!next?.startsWith('>')) errors.push({ file, line, message: `${tag}: line has no "> " translation after it` });
-    return { es: lines[i].slice(2).trim(), en: next?.startsWith('>') ? next.slice(1).trim() : '' };
+    return { text: lines[i].slice(2).trim(), en: next?.startsWith('>') ? next.slice(1).trim() : '' };
   };
   const question = part('Q');
   const answer = part('A');

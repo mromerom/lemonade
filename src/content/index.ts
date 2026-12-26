@@ -1,8 +1,11 @@
-import lexiconRaw from './lexicon.txt?raw';
-import { parseLexicon, parseStory, type ParsedStory } from './parse';
+import { language } from '../languages';
 import type { LexiconEntry, Sense } from '../types';
+import { parseLexicon } from './parse';
 
-const parsed = parseLexicon(lexiconRaw);
+export { loadStory } from './story';
+
+/** The lexicon of the language being learned (src/languages/<code>/content/lexicon.txt). */
+const parsed = parseLexicon(language.content.lexicon, language);
 if (parsed.errors.length && import.meta.env?.DEV) {
   console.warn('[lemonade] lexicon problems (run npm run check:content):', parsed.errors);
 }
@@ -17,13 +20,4 @@ export function lookupTerm(key: string): LexiconEntry | undefined {
 export function senseOf(entry: LexiconEntry | undefined, senseId?: string): Sense | undefined {
   if (!entry) return undefined;
   return entry.senses.find((s) => s.id === (senseId ?? 'default')) ?? entry.senses[0];
-}
-
-export function loadStory(raw: string, file: string): ParsedStory {
-  const { story, errors } = parseStory(raw, file);
-  if (errors.length && import.meta.env?.DEV) {
-    console.warn(`[lemonade] problems in ${file} (run npm run check:content):`, errors);
-  }
-  if (!story) throw new Error(`Couldn't read ${file}`);
-  return story;
 }

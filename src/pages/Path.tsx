@@ -34,6 +34,7 @@ import { useLearner } from '../store/learnerStore';
 import styles from './Path.module.css';
 import Mixed from '../components/Mixed';
 import { plain } from '../lib/mixed';
+import { language } from '../languages';
 
 const LEVEL_NAME: Record<Level, string> = {
   A1: 'Getting started',
@@ -266,7 +267,7 @@ export default function Path() {
                   <span className={styles.basicAbout}><Mixed text={u.about} /></span>
                   {lesson && (
                     <Link to={lesson.to} className={styles.basicLink}>
-                      Review: {lesson.text ? <span lang="es">{lesson.label}</span> : <Mixed text={lesson.label} />}
+                      Review: {lesson.text ? <span lang={language.code}>{lesson.label}</span> : <Mixed text={lesson.label} />}
                     </Link>
                   )}
                 </li>
@@ -522,7 +523,7 @@ function ReviewLink({ unit, title }: { unit?: Unit; title: string }) {
         {lesson.text ? (
           <>
             {lesson.done ? 'Read again: ' : 'Reading: '}
-            <span lang="es">{lesson.label}</span>
+            <span lang={language.code}>{lesson.label}</span>
           </>
         ) : (
           <Mixed text={lesson.label} />
@@ -582,7 +583,7 @@ function CurrentCard({ unit, onOpen }: { unit: Unit; onOpen: () => void }) {
 function LessonLine({ item }: { item: PracticeItem }) {
   return (
     <span className={styles.lessonLine}>
-      <span lang={item.text ? 'es' : undefined} className={styles.lessonName}>
+      <span lang={item.text ? language.code : undefined} className={styles.lessonName}>
         {item.text ? item.label : <Mixed text={item.label} />}
       </span>
       <span className={styles.lessonKind}>

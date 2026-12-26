@@ -1,10 +1,12 @@
 import { curriculum } from '../content/curriculum';
 import { lexicon } from '../content';
 import { vocabulary } from '../content/vocabulary';
-import { texts } from '../data/texts';
+import { texts } from '../content/texts';
 import type { LearnerState, PartOfSpeech, Target, Text } from '../types';
 import { textTerms } from './textWords';
 import { bankGroups, groupKeyOf, type GroupStatus } from './wordBank';
+import { compare } from './locale';
+import { language } from '../languages';
 
 /**
  * The Vocabulary section: every dictionary form Lemonade teaches, by topic
@@ -76,7 +78,7 @@ for (const [topic, extra] of Object.entries(vocabulary.topicExtras)) {
 }
 for (const fn of vocabulary.functions) for (const key of fn.words) add(key);
 
-const byKey = (a: VocabWord, b: VocabWord) => a.key.localeCompare(b.key, 'es');
+const byKey = (a: VocabWord, b: VocabWord) => compare(a.key, b.key);
 
 /** Every word in the section, in any group. */
 export const vocabWords: VocabWord[] = [...words.values()];
@@ -127,8 +129,8 @@ export function mainGloss(w: VocabWord): string {
 
 /**
  * A word as a recall question, graded like the readings' targets: "How do
- * you say «to land» in Spanish?" Nouns are graded with their article
- * instead (vocabAssessment.ts); this covers the other word types.
+ * you say «to land» in Spanish?" Nouns are graded with their marker (an
+ * article in Spanish) instead (vocabAssessment.ts); this covers the other word types.
  */
 export function vocabTarget(w: VocabWord): Target {
   const gloss = mainGloss(w);
@@ -140,8 +142,8 @@ export function vocabTarget(w: VocabWord): Target {
     gloss,
     pre: { prompt: '', promptEn: '', options: [], correctOptionId: '' },
     post: {
-      prompt: `¿Cómo se dice «${gloss}» en español?`,
-      promptEn: `How do you say “${gloss}” in Spanish?${w.pos === 'verb' ? ' (the infinitive)' : ''}`,
+      prompt: language.phrases.howDoYouSay(gloss),
+      promptEn: `How do you say “${gloss}” in ${language.name}?${w.pos === 'verb' ? ' (the infinitive)' : ''}`,
       accept,
     },
     match: [w.key],

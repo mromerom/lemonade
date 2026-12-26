@@ -1,4 +1,3 @@
-import { lexicon } from '../content';
 import { createContext, useContext, useEffect, useReducer, type ReactNode } from 'react';
 import type {
   LearnerState,
@@ -19,43 +18,18 @@ import type {
 } from '../types';
 import { isRightTranslation } from '../lib/writing';
 import { settingsOf } from '../lib/settings';
+import { language } from '../languages';
 import { DEMO_CHECKPOINTS } from '../lib/path';
-import { demoHistory, weekLaterExamples } from '../dev/demoHistory';
 import { ageHistory } from '../dev/ageHistory';
+import { migrate } from './migrate';
 
-const STORAGE_KEY = 'lemonade:learner:v2';
+/** Each language keeps its own learner. Spanish keeps the key it had before there were others. */
+const STORAGE_KEY = language.code === 'es' ? 'lemonade:learner:v2' : `lemonade:learner:v2:${language.code}`;
 const DAY = 24 * 60 * 60 * 1000;
-
-/**
- * The demo learner's word bank, so a reading looks like it would for a real
- * A2–B1 learner: mostly known words, some being learned, and the new ones
- * stand out. Words the readings teach (their targets) are left out on purpose.
- */
-const DEMO_KNOWN = [
-  // grammar words
-  'a', 'al', 'con', 'de', 'del', 'el', 'en', 'la', 'las', 'los', 'le', 'lo', 'me', 'mi', 'mis', 'se',
-  'su', 'sus', 'un', 'una', 'unas', 'y', 'que', 'qué', 'no', 'si', 'por', 'para', 'pero',
-  'porque', 'como', 'cómo', 'muy', 'más', 'también', 'todos', 'todas', 'mucho', 'muchos', 'yo', 'tú',
-  'algo', 'nunca', 'ahora', 'hoy', 'primero', 'segundo',
-  // common verbs
-  'es', 'son', 'está', 'hay', 'tiene', 'tengo', 'vive', 'vivo', 'quiere', 'quiero', 'va', 'van',
-  'trabaja', 'trabajando', 'comprar', 'vender', 'ayudar',
-  // everyday nouns and adjectives
-  'casa', 'años', 'mes', 'meses', 'semanas', 'domingo', 'sábados', 'dos', 'tres', 'treinta', 'treinta y dos', 'sol',
-  'pan', 'café', 'amiga', 'abuelo', 'ciudad', 'idea', 'internet', 'software', 'proyecto',
-  'productos', 'servicios', 'plataforma', 'frutas', 'flores', 'naranja', 'naranjas', 'limón', 'río',
-  'grande', 'pequeña', 'kilo', 'kilos', 'euros', 'trabajo',
-];
-
-/** Words the demo learner has looked up before but is still learning (yellow). */
-const DEMO_LEARNING = [
-  'mercado', 'plaza', 'verduras', 'vecina', 'roja', 'amarillas', 'contenta', 'ofertas', 'empleo',
-  'sueldo', 'compañeros', 'ingeniero', 'empresa', 'negocio', 'durante', 'mientras', 'mañana',
-  'tardes', 'cientos', 'iguales', 'reuniones', 'pantallas', 'ofertas de empleo', 'sin embargo',
-];
 
 function createDemoState(): LearnerState {
   const now = Date.now();
+  const { knownWords: DEMO_KNOWN, learningWords: DEMO_LEARNING } = language.demo;
   return {
     version: 2,
     profile: { name: 'Demo learner' },
@@ -72,36 +46,8 @@ function createDemoState(): LearnerState {
     ]),
     lessons: {},
     reviewQueue: [],
-    ...demoHistory(now),
+    ...language.demo.history(now),
   };
-}
-
-/**
- * Drop saved words that no longer exist in the lexicon (an author renamed or
- * removed them, e.g. "le dice nada"). The learner's own phrases are kept.
- */
-function pruneRemovedTerms(state: LearnerState): LearnerState {
-  const words = Object.fromEntries(
-    Object.entries(state.words).filter(([key]) => lexicon[key] || state.userPhrases?.[key] || state.userWords?.[key]),
-  );
-  return Object.keys(words).length === Object.keys(state.words).length ? state : { ...state, words };
-}
-
-/**
- * Before meanings had their own status, one status covered every meaning
- * looked up. Give each of those meanings that status.
- */
-function splitSenseStatus(state: LearnerState): LearnerState {
-  let changed = false;
-  const words = Object.fromEntries(
-    Object.entries(state.words).map(([key, r]) => {
-      const others = (r.senses ?? []).filter((s) => s !== 'default' && !r.senseStatus?.[s]);
-      if (!others.length || r.status === 'new') return [key, r];
-      changed = true;
-      return [key, { ...r, senseStatus: { ...r.senseStatus, ...Object.fromEntries(others.map((s) => [s, r.status])) } }];
-    }),
-  );
-  return changed ? { ...state, words } : state;
 }
 
 function load(): LearnerState {
@@ -109,7 +55,7 @@ function load(): LearnerState {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as LearnerState;
-      if (parsed.version === 2) return splitSenseStatus(pruneRemovedTerms(parsed));
+      if (parsed.version === 2) return migrate(parsed);
     }
   } catch {
     // Storage blocked or corrupt: fall through to a fresh demo profile.
@@ -148,7 +94,7 @@ type Action =
   | { type: 'startWritingSet'; set: WritingSet }
   | { type: 'setWritingEnglish'; setId: string; index: number; english: string }
   | { type: 'startTranslating'; setId: string }
-  | { type: 'addTranslationAttempt'; setId: string; index: number; spanish: string }
+  | { type: 'addTranslationAttempt'; setId: string; index: number; translation: string }
   | { type: 'setTranslationCheck'; setId: string; index: number; check?: TranslationCheck; failed?: boolean }
   | { type: 'nextTranslation'; setId: string }
   | { type: 'skipToRetries'; setId: string }
@@ -358,7 +304,7 @@ function reducer(state: LearnerState, action: Action): LearnerState {
       return updateSet(state, action.setId, (s) => ({
         ...s,
         items: s.items.map((it, i) =>
-          i === action.index ? { ...it, attempts: [...it.attempts, { spanish: action.spanish, at: now }] } : it,
+          i === action.index ? { ...it, attempts: [...it.attempts, { translation: action.translation, at: now }] } : it,
         ),
       }));
     case 'setTranslationCheck':
@@ -404,7 +350,7 @@ function reducer(state: LearnerState, action: Action): LearnerState {
     case 'ageHistory':
       return ageHistory(state, action.days);
     case 'addWeekLaterExamples': {
-      const week = weekLaterExamples(Date.now());
+      const week = language.demo.weekLater(Date.now());
       const proofread = state.proofread ?? { resolved: [] };
       const review = state.review ?? { log: {}, extra: {} };
       return {
@@ -466,7 +412,7 @@ function reducer(state: LearnerState, action: Action): LearnerState {
       // The word bank follows: right both ways is known; anything else is being learned.
       for (const key of new Set(action.results.map((r) => r.key))) {
         const p = vocabulary[key];
-        const status: WordStatus = p.toSpanish && p.toEnglish ? 'known' : 'learning';
+        const status: WordStatus = p.toLanguage && p.toEnglish ? 'known' : 'learning';
         const prev = words[key];
         words[key] = { ...withStatus(prev, 'default', status, now), source: prev?.source ?? ('vocabulary' as const) };
       }
@@ -519,7 +465,7 @@ function reducer(state: LearnerState, action: Action): LearnerState {
       return updateSet(state, action.setId, (s) => ({ ...s, keywords: action.keywords }));
     case 'addExerciseWord': {
       const { word } = action;
-      const key = word.lexiconKey ?? word.es;
+      const key = word.lexiconKey ?? word.lemma;
       const prev = state.words[key];
       const status: WordStatus = prev && prev.status !== 'new' ? prev.status : 'learning';
       const words = {
@@ -532,7 +478,7 @@ function reducer(state: LearnerState, action: Action): LearnerState {
         words,
         userWords: {
           ...state.userWords,
-          [key]: { es: word.es, gloss: word.gloss, pos: word.pos, sentence: action.sentence, createdAt: now },
+          [key]: { term: word.lemma, gloss: word.gloss, pos: word.pos, sentence: action.sentence, createdAt: now },
         },
       };
     }

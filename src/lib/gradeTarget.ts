@@ -1,6 +1,7 @@
 import type { Person, QuestionOption, Target } from '../types';
 import { gradeAnswer, normalize, stripAccents, type Grade } from './grade';
 import { plain } from './mixed';
+import { language } from '../languages';
 
 export interface TargetGrade extends Grade {
   /** For verb-form targets: the person whose form the learner typed instead */
@@ -84,8 +85,9 @@ export function isCorrectOption(target: Target, optionId: string | undefined): b
 }
 
 /** Language the before-reading options are written in. */
-export function optionsLang(target: Target): 'es' | 'en' {
-  return target.pre.optionsLang ?? (target.kind === 'meaning' ? 'en' : 'es');
+export function optionsLang(target: Target): string {
+  const lang = target.pre.optionsLang ?? (target.kind === 'meaning' ? 'en' : 'language');
+  return lang === 'en' ? 'en' : language.code;
 }
 
 /**

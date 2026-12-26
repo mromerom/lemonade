@@ -3,6 +3,7 @@ import { useLearner } from '../../store/learnerStore';
 import type { LessonProgress, Text } from '../../types';
 import TargetPrompt from './TargetPrompt';
 import shared from './shared.module.css';
+import { language } from '../../languages';
 
 interface Props {
   text: Text;
@@ -29,7 +30,7 @@ export default function PostQuestions({ text, lesson, onDone }: Props) {
           <p className={shared.noteTitle}>Now type them from memory.</p>
           <p>
             The text is hidden on purpose: pulling a word out of memory makes it stick. Type the
-            Spanish word, or the verb form that fills the blank. If you can't remember, leave it blank.
+            {language.name} word, or the verb form that fills the blank. If you can't remember, leave it blank.
           </p>
         </div>
       </div>
@@ -51,7 +52,7 @@ export default function PostQuestions({ text, lesson, onDone }: Props) {
             <input
               id={`post-${t.id}`}
               className={shared.input}
-              lang="es"
+              lang={language.code}
               autoComplete="off"
               autoCapitalize="none"
               spellCheck={false}

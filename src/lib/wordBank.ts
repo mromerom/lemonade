@@ -1,11 +1,13 @@
 import { lexicon } from '../content';
-import { texts } from '../data/texts';
-import { FORM_PERSONS, TENSES, type WordSource, type LearnerState, type PartOfSpeech, type Sense, type Target, type Text, type VerbForm, type WordStatus } from '../types';
+import { texts } from '../content/texts';
+import { language } from '../languages';
+import { type WordSource, type LearnerState, type PartOfSpeech, type Sense, type Target, type Text, type VerbForm, type WordStatus } from '../types';
 import { gradeTarget } from './gradeTarget';
 import { parseMarkup, plainText, type Segment } from './markup';
 import { tokenize } from './tokenize';
 import { normalize } from './grade';
 import { isSaved, wordStatus } from './textWords';
+import { compare, lower } from './locale';
 
 export type LevelBand = 'beginner' | 'intermediate' | 'advanced';
 
@@ -27,7 +29,7 @@ export interface Context {
   textId: string;
   textTitle: string;
   level: string;
-  /** Marked-up Spanish sentence */
+  /** Marked-up sentence in the language */
   sentence: string;
   /** Which sense of the term the sentence uses ("default" unless marked) */
   sense: string;
@@ -35,8 +37,8 @@ export interface Context {
 
 export interface BankEntry {
   key: string;
-  /** Spanish as shown */
-  es: string;
+  /** The word or phrase as shown */
+  text: string;
   /** English meaning (main sense, or the learner's own for their phrases) */
   en: string;
   senses: Sense[];
@@ -64,8 +66,8 @@ interface Occurrence {
 }
 
 /** Split marked-up text into sentences without breaking inside [brackets]. */
-function markedSentences(es: string): string[] {
-  return es.split(/(?<=[.!?])\s+(?![^[]*\])/).filter(Boolean);
+function markedSentences(text: string): string[] {
+  return text.split(/(?<=[.!?])\s+(?![^[]*\])/).filter(Boolean);
 }
 
 const occurrences = new Map<string, Occurrence[]>();
@@ -73,7 +75,7 @@ const occurrences = new Map<string, Occurrence[]>();
 const standalone = new Set<string>();
 for (const text of texts) {
   for (const para of [...text.story, ...text.retelling.paragraphs]) {
-    for (const sentence of markedSentences(para.es)) {
+    for (const sentence of markedSentences(para.text)) {
       for (const seg of parseMarkup(sentence)) {
         if (seg.kind !== 'term') continue;
         standalone.add(seg.key);
@@ -101,7 +103,7 @@ export function contextsFor(key: string, limit = 4): Context[] {
   if (!found.length && key.includes(' ')) {
     found = texts.flatMap((text) =>
       [...text.story, ...text.retelling.paragraphs]
-        .flatMap((p) => markedSentences(p.es))
+        .flatMap((p) => markedSentences(p.text))
         .filter((s) => normalize(plainText(s)).includes(normalize(key)))
         .map((sentence) => ({ text, sentence, sense: 'default' })),
     );
@@ -139,7 +141,7 @@ export function targetTerm(target: Target): string | undefined {
     target.kind === 'meaning'
       ? [target.word, ...target.match]
       : [target.post.accept[0], ...target.match];
-  return candidates.map((c) => c.toLocaleLowerCase('es')).find((c) => lexicon[c]);
+  return candidates.map((c) => lower(c)).find((c) => lexicon[c]);
 }
 
 /** Terms from questions answered wrong after reading, in readings that reached the results. */
@@ -177,22 +179,15 @@ for (const term of Object.keys(lexicon)) {
   members.set(key, [...(members.get(key) ?? []), term]);
 }
 
-const TENSE_LABEL: Partial<Record<VerbForm['tense'], string>> = {
-  preterite: 'preterite (indefinido)',
-  imperfect: 'imperfect (imperfecto)',
-  'present perfect': 'present perfect (pretérito perfecto)',
-  'present subjunctive': 'present subjunctive (subjuntivo)',
-  'imperfect subjunctive': 'imperfect subjunctive (imperfecto de subjuntivo)',
-};
-
 /** "yo · preterite (indefinido)" */
 export function formLabel(form: VerbForm): string {
-  return [form.person, TENSE_LABEL[form.tense] ?? form.tense].filter(Boolean).join(' · ');
+  return [form.person, language.grammar.tenseLabels[form.tense] ?? form.tense].filter(Boolean).join(' · ');
 }
 
 function formOrder(f?: VerbForm): number {
   if (!f) return 999;
-  return TENSES.indexOf(f.tense) * 10 + (f.person ? FORM_PERSONS.indexOf(f.person) + 1 : 0);
+  const { tenses, persons } = language.grammar;
+  return tenses.indexOf(f.tense) * 10 + (f.person ? persons.indexOf(f.person) + 1 : 0);
 }
 
 /** One form of a dictionary word, in one meaning, with its status in that meaning. */
@@ -295,7 +290,7 @@ export function wordBank(state: LearnerState): BankEntry[] {
     const statuses = [record?.status, ...Object.values(record?.senseStatus ?? {})].filter((s) => s && s !== 'new');
     entries.push({
       key,
-      es: userPhrase?.text ?? key,
+      text: userPhrase?.text ?? key,
       en: userPhrase?.gloss || userWord?.gloss || senses[0]?.gloss || '—',
       senses,
       pos: userPhrase
@@ -328,7 +323,7 @@ export type GroupStatus = 'learning' | 'known' | 'mixed';
 /** A word bank row: a dictionary form, its meanings, and the forms of it the learner has seen. */
 export interface BankGroup {
   key: string;
-  es: string;
+  text: string;
   /** Every meaning, "stall; stand | job; position" */
   en: string;
   pos: PartOfSpeech[];
@@ -405,7 +400,7 @@ export function bankGroups(state: LearnerState): BankGroup[] {
               missed: entries.some((e) => e.key === k && e.missed),
             };
           })
-          .sort((a, b) => formOrder(a.form) - formOrder(b.form) || a.key.localeCompare(b.key, 'es'));
+          .sort((a, b) => formOrder(a.form) - formOrder(b.form) || compare(a.key, b.key));
         const known = forms.filter((f) => f.status === 'known').length;
         // A verb form not saved yet counts against the meaning (you don't know
         // the tense until you know its forms). A noun's singular and plural share
@@ -429,7 +424,7 @@ export function bankGroups(state: LearnerState): BankGroup[] {
 
     groups.push({
       key,
-      es: key,
+      text: key,
       en: meanings.map((m) => m.gloss).join(' | ') || (head?.senses[0]?.gloss ?? entries[0].en),
       pos: head
         ? [...new Set(head.senses.map((s) => s.pos).filter((p): p is PartOfSpeech => !!p))]

@@ -3,16 +3,12 @@ import { hasSaved, markKeywords } from '../lib/keywords';
 import { useLearner } from '../store/learnerStore';
 import type { KeyWord } from '../types';
 import styles from './WordLookup.module.css';
+import { language } from '../languages';
 
-const FORM_NOTE: Record<KeyWord['pos'], string> = {
-  verb: 'This is the infinitive. The form you need depends on who does it and when.',
-  noun: 'The singular, without its article.',
-  adjective: 'The masculine singular: make it match your noun.',
-  adverb: 'Adverbs don’t change form.',
-};
+const FORM_NOTE = language.phrases.dictionaryForms;
 
 /**
- * An English sentence the learner wrote, with the key words whose Spanish
+ * An English sentence the learner wrote, with the key words whose dictionary form in the language
  * isn't in their word bank yet highlighted. Tapping one shows its dictionary
  * form, never the conjugated or agreeing form the sentence needs.
  */
@@ -77,8 +73,8 @@ function LookupDialog({ word, sentence, onClose }: { word: KeyWord; sentence: st
             ×
           </button>
         </div>
-        <h2 id="lookup-title" className={styles.es} lang="es">
-          {word.es}
+        <h2 id="lookup-title" className={styles.term} lang={language.code}>
+          {word.lemma}
         </h2>
         <p className={styles.meta}>
           <span className={styles.pos}>{word.pos}</span> {word.gloss}

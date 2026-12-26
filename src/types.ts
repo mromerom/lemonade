@@ -1,5 +1,4 @@
 import type { CheckPart } from './content/exercisesParse';
-import type { Conjugation, HintTense } from './lib/tenses';
 // ---------- Content ----------
 
 /** One meaning of a word or phrase. The first sense of an entry has id "default". */
@@ -14,24 +13,18 @@ export interface Sense {
   pos?: PartOfSpeech;
   /** Verbs and verb phrases: which conjugation this is */
   form?: VerbForm;
-  /** Nouns in their dictionary form: the article they take */
+  /** Nouns in their dictionary form: their gender (the article they take, in Spanish) */
   gender?: NounGender;
 }
 
-/** Masculine, feminine, or either ("el/la recepcionista") */
-export type NounGender = 'm' | 'f' | 'm/f';
+/** A gender code from the language's nouns.genders: "m", "f", "m/f" (either) for Spanish */
+export type NounGender = string;
 
-/** Persons a lexicon form can be tagged with. */
-export const FORM_PERSONS = ['yo', 'tú', 'él/ella', 'nosotros', 'vosotros', 'ellos/ellas'] as const;
-export type FormPerson = (typeof FORM_PERSONS)[number];
+/** A person from the language's grammar.persons ("yo", "tú"…). */
+export type FormPerson = string;
 
-/** Tenses and moods, plus the forms that have no person. */
-export const TENSES = [
-  'present', 'present subjunctive', 'imperfect subjunctive', 'imperfect', 'preterite', 'present perfect', 'future',
-  'conditional',
-  'infinitive', 'gerund', 'participle',
-] as const;
-export type Tense = (typeof TENSES)[number];
+/** A tense, mood or personless form from the language's grammar.tenses ("preterite", "infinitive"…). */
+export type Tense = string;
 
 /** A conjugated form: "yo, preterite" → { person: 'yo', tense: 'preterite' }. */
 export interface VerbForm {
@@ -58,13 +51,13 @@ export interface LexiconEntry {
 
 export type Lexicon = Record<string, LexiconEntry>;
 
-/** Spanish and its English translation. */
+/** Text in the language being learned, and its English translation. */
 export interface Translated {
-  es: string;
+  text: string;
   en: string;
 }
 
-/** Spanish text may contain markup: [le gusta] groups words, [mañana:morning] picks a sense. */
+/** The text may contain markup: [le gusta] groups words, [mañana:morning] picks a sense. */
 export interface Paragraph extends Translated {
   /** The reading question under this paragraph */
   question?: ReadingQuestion;
@@ -97,7 +90,8 @@ export interface QuestionOption {
 }
 
 /** Subject labels for verb forms, in display order. */
-export type Person = 'yo' | 'tú' | 'él/ella' | 'nosotros' | 'ellos/ellas';
+/** A person from the language's grammar.persons, for a verb-form target. */
+export type Person = string;
 
 interface TargetBase {
   id: string;
@@ -106,8 +100,9 @@ interface TargetBase {
   /** Before reading: multiple choice, no feedback */
   pre: {
     prompt: string;
-    /** Language of the options; defaults to English for meaning targets, Spanish for verb forms */
-    optionsLang?: 'es' | 'en';
+    /** Language of the options; defaults to English for meaning targets, the language for verb forms */
+    /** The options' language: the one being learned, or English */
+    optionsLang?: 'language' | 'en';
     /** English help for the prompt, shown on request */
     promptEn?: string;
     options: QuestionOption[];
@@ -206,12 +201,16 @@ export interface WordRecord {
   addedAt?: number;
 }
 
+/** A verb conjugated in one tense, for the table a hint opens: person -> form, in grammar.persons order. */
+export interface Conjugation {
+  verb: string;
+  tense: string;
+  forms: Record<string, string>;
+}
+
 /** What a mistake in a written answer is about; the results step suggests focus areas from these. */
-export const ISSUE_CATEGORIES = [
-  'person', 'tense', 'ser/estar', 'gender', 'number', 'agreement', 'spelling', 'accent', 'preposition', 'word choice',
-  'word order', 'missing word', 'meaning', 'other',
-] as const;
-export type IssueCategory = (typeof ISSUE_CATEGORIES)[number];
+/** A kind of mistake, from the language's issues.categories ("tense", "gender"…). */
+export type IssueCategory = string;
 
 export interface AnswerIssue {
   category: IssueCategory;
@@ -224,7 +223,8 @@ export interface AnswerIssue {
   /** Writing exercise: guidance for the second try that doesn't give the fix */
   hint?: string;
   /** Writing exercise, tense issues: the tense needed and its conjugation table */
-  tense?: HintTense;
+  /** A tense from the language's grammar.hintTenses */
+  tense?: string;
   conjugation?: Conjugation;
 }
 
@@ -260,7 +260,7 @@ export interface TranslationCheck {
 }
 
 export interface TranslationAttempt {
-  spanish: string;
+  translation: string;
   check?: TranslationCheck;
   /** The check couldn't be reached */
   failed?: boolean;
@@ -269,12 +269,12 @@ export interface TranslationAttempt {
 
 export type WordSource = 'reading' | 'exercise' | 'vocabulary';
 
-/** A key word in a learner's English sentence, with its Spanish dictionary form. */
+/** A key word in a learner's English sentence, with its dictionary form in the language. */
 export interface KeyWord {
   /** As written in the English sentence */
   text: string;
-  /** Spanish dictionary form: infinitive, singular noun, masculine singular adjective */
-  es: string;
+  /** Dictionary form in the language (Spanish: infinitive, singular noun, masculine singular adjective) */
+  lemma: string;
   pos: 'noun' | 'verb' | 'adjective' | 'adverb';
   /** English meaning in this sentence */
   gloss: string;
@@ -284,7 +284,7 @@ export interface KeyWord {
 
 /** A word the learner added from their own writing that isn't in the lexicon. */
 export interface UserWord {
-  es: string;
+  term: string;
   gloss: string;
   pos: KeyWord['pos'];
   /** The English sentence it came from */
@@ -427,8 +427,8 @@ export interface UnitCheckState {
   openedAt?: number;
 }
 
-/** English → Spanish, or Spanish → English */
-export type VocabDirection = 'toSpanish' | 'toEnglish';
+/** English → the language being learned, or the other way */
+export type VocabDirection = 'toLanguage' | 'toEnglish';
 
 /** When a word was last answered right in a vocabulary assessment, in each direction. */
 export type VocabProgress = Partial<Record<VocabDirection, number>>;
@@ -475,7 +475,7 @@ export interface PathState {
    * Undefined means "use the demo learner's checkpoints".
    */
   checkpoints?: string[];
-  /** How the learner described their Spanish on first visit; undefined: not asked yet */
+  /** How the learner described their level on first visit; undefined: not asked yet */
   placement?: Placement;
   /** Units the learner says they've touched on: shown even when locked, and probed in The Squeeze */
   claimed?: string[];
@@ -497,4 +497,5 @@ export interface Settings {
 export type SqueezeRoundSize = 5 | 8 | 12 | 20 | 'all';
 
 /** The rung of the tense ladder the learner picked on first visit */
-export type Placement = 'none' | 'present' | 'past' | 'story';
+/** A rung of the language's placement ladder (curriculum.placements). */
+export type Placement = string;

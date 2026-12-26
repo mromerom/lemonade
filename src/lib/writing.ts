@@ -2,6 +2,7 @@ import { addons, topics, type WritingAddon, type WritingTopic } from '../content
 import type { LearnerState, ReadingCheck, TranslationCheck, WritingSet } from '../types';
 import { areaFor, focusCollector, type Focus, type FocusArea } from './focus';
 import { normalize } from './grade';
+import { askAi } from './askAi';
 
 /**
  * The writing exercise: the learner writes five sentences about their own
@@ -54,13 +55,8 @@ export function pickPrompts(state: LearnerState, topicId: string): { prompts: st
 
 /** New prompts from the AI when a topic's bank runs out. Throws if the AI can't be reached. */
 export async function fetchPrompts(topic: string, count: number, avoid: string[]): Promise<string[]> {
-  const res = await fetch('/api/check', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ mode: 'prompts', topic, count, avoid }),
-  });
-  if (!res.ok) throw new Error(`Prompts failed: ${res.status}`);
-  return ((await res.json()) as { prompts: string[] }).prompts ?? [];
+  const { prompts } = await askAi<{ prompts?: string[] }>('Prompts', { mode: 'prompts', topic, count, avoid });
+  return prompts ?? [];
 }
 
 /** Fill a set: bank prompts first, then AI prompts, then (offline) already-seen prompts again. */
@@ -92,14 +88,14 @@ export function newSet(topic: string, addon: string | undefined, prompts: string
 }
 
 /** Ask the AI to check one translation. Throws if it can't be reached. */
-export async function checkTranslation(set: WritingSet, english: string, spanish: string): Promise<TranslationCheck> {
-  const res = await fetch('/api/check', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ mode: 'translation', topic: set.topic, addon: set.addon, english, spanish }),
+export async function checkTranslation(set: WritingSet, english: string, translation: string): Promise<TranslationCheck> {
+  const { check } = await askAi<{ check: TranslationCheck & { v?: number } }>('Check', {
+    mode: 'translation',
+    topic: set.topic,
+    addon: set.addon,
+    english,
+    translation,
   });
-  if (!res.ok) throw new Error(`Check failed: ${res.status}`);
-  const { check } = (await res.json()) as { check: TranslationCheck & { v?: number } };
   const { v: _v, ...rest } = check;
   return rest;
 }
@@ -168,9 +164,9 @@ const PRACTICE_FOR: Partial<Record<FocusArea, { topic?: string; addon?: string }
 };
 
 /** A reading-answer check in the shape the summaries use. */
-export const asReadingCheck = (c: TranslationCheck, spanish: string): ReadingCheck => ({
+export const asReadingCheck = (c: TranslationCheck, translation: string): ReadingCheck => ({
   ...c,
-  answer: spanish,
+  answer: translation,
   source: 'ai',
 });
 

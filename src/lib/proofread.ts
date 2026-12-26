@@ -5,8 +5,9 @@ import { plainText } from './markup';
 import { normalize, stripAccents } from './grade';
 import { isCorrectCheck } from './readingCheck';
 import { findEvidence, readingQuestions } from './textWords';
-import { texts } from '../data/texts';
+import { texts } from '../content/texts';
 import { isRightTranslation } from './writing';
+import { upper } from './locale';
 
 /**
  * Proofread: the learner reads a sentence, selects the wrong words, fixes
@@ -38,7 +39,7 @@ export function ownSentences(state: LearnerState): ProofreadItem[] {
       if (set.stage !== 'done' || !c || isRightTranslation(c) || !c.corrected) return;
       own.push({
         id: `w:${set.id}:${i}`,
-        sentence: last.spanish,
+        sentence: last.translation,
         fixes: [c.corrected],
         note: c.issues.map((x) => x.tip).join(' '),
         area: c.issues[0]?.category,
@@ -109,7 +110,7 @@ export function sentenceWithAnswer(text: Text, target: Target, typed: string): {
     if (!m) continue;
     const at = m.index + m[1].length;
     // Keep a capital letter if the answer starts the sentence.
-    const replacement = at === 0 ? typed.charAt(0).toLocaleUpperCase('es') + typed.slice(1) : typed;
+    const replacement = at === 0 ? upper(typed.charAt(0)) + typed.slice(1) : typed;
     return { right, wrong: right.slice(0, at) + replacement + right.slice(at + m[2].length) };
   }
   return null;

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { correctNote, gradeTarget, targetAnswer } from '../../lib/gradeTarget';
 import { resolves, type ProofreadResult } from '../../lib/proofread';
 import type { Exercise } from '../../lib/review';
-import { gradeWordQuestion, spanishOf, type WordGrade } from '../../lib/vocabAssessment';
+import { gradeWordQuestion, displayForm, type WordGrade } from '../../lib/vocabAssessment';
 import type { VocabWord } from '../../lib/vocabulary';
 import ProofreadSentence from '../proofread/ProofreadSentence';
 import type { Target } from '../../types';
@@ -11,6 +11,7 @@ import { WrongRight } from '../Feedback';
 import Mixed from '../Mixed';
 import TestingBar, { TestButton } from '../TestingBar';
 import styles from './ExerciseCard.module.css';
+import { language } from '../../languages';
 
 interface CardProps {
   onResult: (correct: boolean) => void;
@@ -59,7 +60,7 @@ function Recall({ target, onResult, onNext, last }: CardProps & { target: Target
   const why = checked?.trapNote ?? checked?.variantNote ?? correctNote(target)?.note;
   return (
     <form className={styles.card} onSubmit={check}>
-      <p className={styles.prompt} lang="es">
+      <p className={styles.prompt} lang={language.code}>
         {target.post.prompt}
       </p>
       {target.post.promptEn && (
@@ -80,7 +81,7 @@ function Recall({ target, onResult, onNext, last }: CardProps & { target: Target
         Your answer
         <input
           className={styles.input}
-          lang="es"
+          lang={language.code}
           value={typed}
           onChange={(e) => setTyped(e.target.value)}
           readOnly={!!checked}
@@ -114,9 +115,9 @@ function Recall({ target, onResult, onNext, last }: CardProps & { target: Target
   );
 }
 
-/** A word from a vocabulary assessment, practiced English → Spanish, with its article for nouns. */
+/** A word from a vocabulary assessment, practiced from English, with its marker (an article in Spanish) for nouns. */
 function WordRecall({ word, onResult, onNext, last }: CardProps & { word: VocabWord }) {
-  const question = { id: word.key, word, direction: 'toSpanish' as const };
+  const question = { id: word.key, word, direction: 'toLanguage' as const };
   const [typed, setTyped] = useState('');
   const [grade, setGrade] = useState<WordGrade | null>(null);
 
@@ -132,7 +133,7 @@ function WordRecall({ word, onResult, onNext, last }: CardProps & { word: VocabW
   return (
     <form className={styles.card} onSubmit={check}>
       <TestingBar>
-        <TestButton disabled={!!grade} onClick={() => setTyped(spanishOf(word))}>
+        <TestButton disabled={!!grade} onClick={() => setTyped(displayForm(word))}>
           Fill the right answer
         </TestButton>
         <TestButton disabled={!!grade} onClick={() => setTyped(word.key)}>

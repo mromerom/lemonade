@@ -1,7 +1,7 @@
 import { curriculum, shortCite } from '../content/curriculum';
 import Mixed from './Mixed';
 
-/** Text with *Spanish* and {key} citations shown as (Author, year), linked to the references list on the same page. */
+/** Text with *marked* words in the language and {key} citations shown as (Author, year), linked to the references list on the same page. */
 export default function Cited({ text }: { text: string }) {
   const parts = text.split(/(\{[a-z0-9-]+\})/);
   return (

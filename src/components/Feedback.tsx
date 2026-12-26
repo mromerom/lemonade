@@ -3,13 +3,14 @@ import { practiceLink, type Focus } from '../lib/focus';
 import type { AnswerIssue } from '../types';
 import styles from './Feedback.module.css';
 import Mixed from './Mixed';
+import { language } from '../languages';
 
 /** Pieces of feedback shared by the lesson results and the exercises. */
 
 /** A mistake and its fix, marked ✗ and ✓ (no strikethrough, so both stay readable). */
 export function WrongRight({ wrong, right }: { wrong: string; right: string }) {
   return (
-    <span className={styles.wrongRight} lang="es">
+    <span className={styles.wrongRight} lang={language.code}>
       {wrong && (
         <span className={styles.wrongLine}>
           <span className={styles.icon} aria-label="wrong">

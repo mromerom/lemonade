@@ -11,7 +11,7 @@ import {
   gradeWordQuestion,
   hasFilters,
   isFilled,
-  spanishOf,
+  displayForm,
   topicProgress,
   type AssessmentFilters,
   type StatusFilter,
@@ -21,6 +21,7 @@ import {
 import { mainGloss, vocabGroup, WORD_TYPES, type VocabWord, type WordType } from '../lib/vocabulary';
 import { useLearner } from '../store/learnerStore';
 import styles from './VocabAssessment.module.css';
+import { language } from '../languages';
 
 /** Filters from the address: ?group=travel&types=noun,verb&status=learning */
 function filtersFrom(params: URLSearchParams): AssessmentFilters {
@@ -122,12 +123,12 @@ export default function VocabAssessment() {
 
 /** Testing tools: the expected answer. */
 function rightAnswer(q: WordQuestion): string {
-  return q.direction === 'toSpanish' ? spanishOf(q.word) : mainGloss(q.word);
+  return q.direction === 'toLanguage' ? displayForm(q.word) : mainGloss(q.word);
 }
 
 /** Testing tools: a near miss (a noun without its article), or a wrong word. */
 function wrongAnswer(q: WordQuestion): string {
-  if (q.direction === 'toSpanish') return q.word.pos === 'noun' ? q.word.key : `${q.word.key}x`;
+  if (q.direction === 'toLanguage') return q.word.pos === 'noun' ? q.word.key : `${q.word.key}x`;
   return 'something else';
 }
 
@@ -196,26 +197,26 @@ function WordResult({ word, rows }: { word: VocabWord; rows: Graded[] }) {
   return (
     <li className={styles.word}>
       <p className={styles.wordHead}>
-        <span lang="es" className={styles.es}>
-          {spanishOf(word)}
+        <span lang={language.code} className={styles.term}>
+          {displayForm(word)}
         </span>{' '}
         · {mainGloss(word)}
       </p>
       <ul className={styles.rows}>
         {rows.map(({ question, answer, grade }) => (
           <li key={question.id} className={styles.row}>
-            <span className={styles.direction}>{question.direction === 'toSpanish' ? 'English → Spanish' : 'Spanish → English'}</span>
+            <span className={styles.direction}>{question.direction === 'toLanguage' ? `English → ${language.name}` : `${language.name} → English`}</span>
             <span className={grade.correct ? styles.good : styles.bad}>
               <span aria-hidden="true">{grade.correct ? '✓ ' : '✗ '}</span>
               {grade.correct ? 'Right' : 'Not quite'}
               {grade.verdict === 'accent' && ', but check the accent'}
             </span>
             <span className={styles.answer}>
-              You wrote: <span lang={question.direction === 'toSpanish' ? 'es' : 'en'}>{answer.trim() || '(no answer)'}</span>
+              You wrote: <span lang={question.direction === 'toLanguage' ? language.code : 'en'}>{answer.trim() || '(no answer)'}</span>
               {(!grade.correct || grade.verdict === 'accent') && (
                 <>
                   {' '}
-                  · Answer: <span lang={question.direction === 'toSpanish' ? 'es' : 'en'}>{grade.expected}</span>
+                  · Answer: <span lang={question.direction === 'toLanguage' ? language.code : 'en'}>{grade.expected}</span>
                 </>
               )}
             </span>

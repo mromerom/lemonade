@@ -6,6 +6,7 @@ import { curriculum } from '../content/curriculum';
 import { retryLabel, unitPassages, unlockAvailableAt, UNLOCK } from '../lib/unitCheck';
 import { useLearner } from '../store/learnerStore';
 import styles from './UnitPreview.module.css';
+import { language } from '../languages';
 
 /**
  * Exploring a unit the recommended order keeps closed: what it covers, and
@@ -55,9 +56,9 @@ export default function UnitPreview() {
             {passages.map((p) => (
               <li key={p.text.id} className={styles.passage}>
                 <p className={styles.from}>
-                  <span lang="es">{p.text.title}</span> · {p.text.level}
+                  <span lang={language.code}>{p.text.title}</span> · {p.text.level}
                 </p>
-                <p className={styles.es} lang="es">
+                <p className={styles.term} lang={language.code}>
                   {p.pieces.map((piece, i) => (piece.mark ? <mark key={i}>{piece.text}</mark> : <span key={i}>{piece.text}</span>))}
                 </p>
                 <details className={styles.en}>

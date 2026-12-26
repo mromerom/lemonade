@@ -1,14 +1,14 @@
 import { lexicon } from '../content';
-import { texts } from '../data/texts';
+import { language } from '../languages';
+import { texts } from '../content/texts';
 import type { LearnerState, NounGender, VocabDirection, VocabProgress } from '../types';
 import { editDistance, gradeAnswer, normalize, stripAccents } from './grade';
 import { gradeTarget } from './gradeTarget';
-import { nounHint } from './nounGender';
 import { mainGloss, vocabGroup, vocabStatus, vocabTarget, vocabWords, wordType, type VocabWord, type WordType } from './vocabulary';
 
 /**
  * The vocabulary assessment: a run of words, each asked once in each
- * direction (English → Spanish and Spanish → English), mixed together and
+ * direction (English → the language and back), mixed together and
  * graded at the end. A word counts toward its topic's bar once it has been
  * answered right both ways, in one run or across several.
  */
@@ -30,54 +30,41 @@ export interface WordQuestion {
   direction: Direction;
 }
 
-// ---------- Articles ----------
+// ---------- How a noun shows its gender (Spanish: the article) ----------
+
+const { nouns } = language;
 
 function nounGender(w: VocabWord): NounGender | undefined {
   return w.pos === 'noun' ? lexicon[w.key]?.senses[0]?.gender : undefined;
 }
 
-/** "verduras" (lemma "verdura") is a plural headword; "amiga" (lemma "amigo") isn't. */
+/** A plural headword ("verduras", from "verdura"), by the language's own rule. */
 function isPlural(w: VocabWord): boolean {
   const lemma = lexicon[w.key]?.senses[0]?.lemma;
-  return !!lemma && lemma !== w.key && (w.key === `${lemma}s` || w.key === `${lemma}es`);
+  return !!lemma && lemma !== w.key && nouns.isPlural(w.key, lemma);
 }
 
-const DEFINITE = { m: ['el', 'los'], f: ['la', 'las'] };
-const INDEFINITE = { m: ['un', 'unos'], f: ['una', 'unas'] };
-
-/** Articles that fit a noun: definite or indefinite, its gender and number. */
-function fittingArticles(gender: NounGender, plural: boolean): string[] {
-  const n = plural ? 1 : 0;
-  const genders = gender === 'm/f' ? (['m', 'f'] as const) : [gender];
-  return genders.flatMap((g) => [DEFINITE[g][n], INDEFINITE[g][n]]);
-}
-
-const ALL_ARTICLES = ['el', 'la', 'los', 'las', 'un', 'una', 'unos', 'unas'];
-
-/** The Spanish to show for a word: nouns with their definite article ("el aeropuerto", "el/la guía"). */
-export function spanishOf(w: VocabWord): string {
+/** How to show a word: nouns with their gender marker ("el aeropuerto", "el/la guía"). */
+export function displayForm(w: VocabWord): string {
   const gender = nounGender(w);
-  if (!gender) return w.key;
-  const n = isPlural(w) ? 1 : 0;
-  const article = gender === 'm/f' ? `${DEFINITE.m[n]}/${DEFINITE.f[n]}` : DEFINITE[gender][n];
-  return `${article} ${w.key}`;
+  return gender ? `${nouns.shown(gender, isPlural(w))} ${w.key}` : w.key;
 }
 
 // ---------- Grading ----------
 
-export type WordVerdict = 'correct' | 'accent' | 'missingArticle' | 'wrongArticle' | 'wrong';
+export type WordVerdict = 'correct' | 'accent' | 'missingMarker' | 'wrongMarker' | 'wrong';
 
 export interface WordGrade {
   correct: boolean;
   verdict: WordVerdict;
   /** The answer to show */
   expected: string;
-  /** Why it's wrong, or a note on a right answer; *Spanish* marked */
+  /** Why it's wrong, or a note on a right answer; the language *marked* */
   note?: string;
 }
 
-function gradeToSpanish(w: VocabWord, answer: string): WordGrade {
-  const expected = spanishOf(w);
+function gradeToLanguage(w: VocabWord, answer: string): WordGrade {
+  const expected = displayForm(w);
   const gender = nounGender(w);
   if (!gender) {
     const g = gradeTarget(vocabTarget(w), answer);
@@ -86,21 +73,21 @@ function gradeToSpanish(w: VocabWord, answer: string): WordGrade {
   }
 
   const [first, ...rest] = normalize(answer).split(' ');
-  const hasArticle = ALL_ARTICLES.includes(first);
-  const noun = hasArticle ? rest.join(' ') : normalize(answer);
+  const hasMarker = nouns.markers.includes(first);
+  const noun = hasMarker ? rest.join(' ') : normalize(answer);
   const nounGrade = gradeAnswer(noun, [[w.key]]).verdict;
   if (nounGrade !== 'correct' && nounGrade !== 'accent') return { correct: false, verdict: 'wrong', expected };
-  if (!hasArticle) {
-    return { correct: false, verdict: 'missingArticle', expected, note: 'Add the article: it shows the gender.' };
+  if (!hasMarker) {
+    return { correct: false, verdict: 'missingMarker', expected, note: `Add the ${nouns.markerName}: it shows the gender.` };
   }
   const plural = isPlural(w);
-  if (!fittingArticles(gender, plural).includes(first)) {
+  if (!nouns.fitting(gender, plural).includes(first)) {
     // The right gender in the wrong number ("la verduras") is about number, not gender.
-    const rightGender = fittingArticles(gender, !plural).includes(first);
+    const rightGender = nouns.fitting(gender, !plural).includes(first);
     const note = rightGender
-      ? `*${w.key}* is ${plural ? 'plural' : 'singular'}, so the article is too.`
-      : `*${w.key}* is ${gender === 'm' ? 'masculine' : 'feminine'}.${nounHint(w.key)}`;
-    return { correct: false, verdict: 'wrongArticle', expected, note };
+      ? `*${w.key}* is ${plural ? 'plural' : 'singular'}, so the ${nouns.markerName} is too.`
+      : `*${w.key}* is ${nouns.genderName(gender)}.${nouns.hint(w.key)}`;
+    return { correct: false, verdict: 'wrongMarker', expected, note };
   }
   return { correct: true, verdict: nounGrade, expected };
 }
@@ -129,7 +116,7 @@ function gradeToEnglish(w: VocabWord, answer: string): WordGrade {
 }
 
 export function gradeWordQuestion(q: WordQuestion, answer: string): WordGrade {
-  return q.direction === 'toSpanish' ? gradeToSpanish(q.word, answer) : gradeToEnglish(q.word, answer);
+  return q.direction === 'toLanguage' ? gradeToLanguage(q.word, answer) : gradeToEnglish(q.word, answer);
 }
 
 // ---------- Progress ----------
@@ -141,7 +128,7 @@ export function progressOf(state: LearnerState, key: string): VocabProgress {
 /** Right both ways: the word counts toward its topic's bar. */
 export function isFilled(state: LearnerState, key: string): boolean {
   const p = progressOf(state, key);
-  return !!p.toSpanish && !!p.toEnglish;
+  return !!p.toLanguage && !!p.toEnglish;
 }
 
 /** A topic's bar: words answered right both ways, out of all its words. */
@@ -192,7 +179,7 @@ function topicLastRead(state: LearnerState, w: VocabWord): number {
 
 function answeredRecently(state: LearnerState, key: string, now: number): boolean {
   const p = progressOf(state, key);
-  return Math.max(p.toSpanish ?? 0, p.toEnglish ?? 0) > now - RECENTLY;
+  return Math.max(p.toLanguage ?? 0, p.toEnglish ?? 0) > now - RECENTLY;
 }
 
 /**
@@ -252,11 +239,11 @@ const MIN_GAP = 3;
 /** One random mix; the end may break the gap rule, which assessmentQuestions checks. */
 function mix(words: VocabWord[], random: () => number): Omit<WordQuestion, 'id'>[] {
   const firsts = shuffle(
-    words.map((word) => ({ word, direction: (random() < 0.5 ? 'toSpanish' : 'toEnglish') as Direction })),
+    words.map((word) => ({ word, direction: (random() < 0.5 ? 'toLanguage' : 'toEnglish') as Direction })),
     random,
   );
   const seconds = new Map(
-    firsts.map(({ word, direction }) => [word, { word, direction: (direction === 'toSpanish' ? 'toEnglish' : 'toSpanish') as Direction }]),
+    firsts.map(({ word, direction }) => [word, { word, direction: (direction === 'toLanguage' ? 'toEnglish' : 'toLanguage') as Direction }]),
   );
   const out: Omit<WordQuestion, 'id'>[] = [];
   const placedAt = new Map<VocabWord, number>();

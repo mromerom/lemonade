@@ -1,7 +1,8 @@
 import type { AnswerIssue, ReadingCheck, ReadingQuestion, Text } from '../types';
 import { gradeAnswer, normalize, stripAccents } from './grade';
-import { nounHint } from './nounGender';
+import { language } from '../languages';
 import { readingQuestions } from './textWords';
+import { askAi } from './askAi';
 
 /**
  * Checking answers to the questions under each paragraph.
@@ -18,49 +19,15 @@ export function checkedInApp(text: Text): boolean {
   return text.level.startsWith('A');
 }
 
-const GENDER_PAIRS = [
-  ['el', 'la'],
-  ['un', 'una'],
-  ['los', 'las'],
-  ['unos', 'unas'],
-];
-const NUMBER_PAIRS = [
-  ['el', 'los'],
-  ['la', 'las'],
-  ['un', 'unos'],
-  ['una', 'unas'],
-];
-
-const ARTICLES = new Set(GENDER_PAIRS.flat());
-
-const pairIn = (pairs: string[][], a: string, b: string) => pairs.some(([x, y]) => (a === x && b === y) || (a === y && b === x));
-
-/** How two words differ when they're the same word with another gender or number, else null. */
-function inflectionSlip(typed: string, right: string): 'gender' | 'number' | null {
-  if (pairIn(GENDER_PAIRS, typed, right)) return 'gender';
-  if (pairIn(NUMBER_PAIRS, typed, right)) return 'number';
-  const split = (w: string) => {
-    const m = /^(.*?)([oa]?)(s?)$/.exec(w)!;
-    return { stem: m[1], vowel: m[2], plural: m[3] };
-  };
-  const a = split(typed);
-  const b = split(right);
-  if (a.stem !== b.stem || a.stem.length < 2) return null;
-  if (a.vowel !== b.vowel && a.vowel && b.vowel) return 'gender';
-  if (a.plural !== b.plural && a.vowel === b.vowel) return 'number';
-  return null;
-}
-
 const SLIP_TIPS = {
-  gender: (right: string, noun?: string) => `Match the gender: «${right}».${nounHint(noun)}`,
+  gender: (right: string, noun?: string) => `Match the gender: «${right}».${language.nouns.hint(noun)}`,
   number: (right: string) => `Match singular or plural: «${right}».`,
 };
-
 
 /** Grade a short (beginner) answer against the model answer and the accepted answers. */
 export function checkShort(q: ReadingQuestion, answer: string): ReadingCheck {
   const typed = normalize(answer);
-  const candidates = [q.answer.es, ...q.accept].map(normalize).filter(Boolean);
+  const candidates = [q.answer.text, ...q.accept].map(normalize).filter(Boolean);
   const base = { answer, source: 'app' as const, issues: [] as AnswerIssue[] };
 
   if (candidates.includes(typed)) return { ...base, meaning: 'correct' };
@@ -74,15 +41,15 @@ export function checkShort(q: ReadingQuestion, answer: string): ReadingCheck {
     let explained = true;
     words.forEach((w, i) => {
       if (w === right[i]) return;
-      const slip = inflectionSlip(w, right[i]);
+      const slip = language.nouns.slip(w, right[i]);
       if (!slip) explained = false;
       else
         issues.push({
           category: slip,
           wrong: w,
           right: right[i],
-          // For an article, the noun after it decides the gender.
-          tip: SLIP_TIPS[slip](right[i], ARTICLES.has(right[i]) ? right[i + 1] : undefined),
+          // For a marker (an article), the noun after it decides the gender.
+          tip: SLIP_TIPS[slip](right[i], language.nouns.markers.includes(right[i]) ? right[i + 1] : undefined),
         });
     });
     if (explained && issues.length) {
@@ -96,7 +63,7 @@ export function checkShort(q: ReadingQuestion, answer: string): ReadingCheck {
     case 'correct':
       return { ...base, meaning: 'correct' };
     case 'accent': {
-      const right = candidates.find((c) => stripAccents(c) === stripAccents(typed)) ?? normalize(q.answer.es);
+      const right = candidates.find((c) => stripAccents(c) === stripAccents(typed)) ?? normalize(q.answer.text);
       return {
         ...base,
         meaning: 'correct',
@@ -112,7 +79,7 @@ export function checkShort(q: ReadingQuestion, answer: string): ReadingCheck {
           {
             category: 'spelling',
             wrong: answer.trim(),
-            right: normalize(q.answer.es),
+            right: normalize(q.answer.text),
             tip: grade.confusions[0]?.label ? `${grade.confusions[0].label}.` : 'Check the spelling.',
           },
         ],
@@ -159,13 +126,7 @@ export interface CheckResponse {
 
 /** Ask the AI check for these answers. Throws when it isn't reachable (offline, preview, no key). */
 export async function fetchAiChecks(textId: string, answers: Record<string, string>): Promise<Record<string, ReadingCheck>> {
-  const res = await fetch('/api/check', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ textId, answers } satisfies CheckRequest),
-  });
-  if (!res.ok) throw new Error(`Check failed: ${res.status}`);
-  const data = (await res.json()) as CheckResponse;
+  const data = await askAi<CheckResponse>('Check', { textId, answers } satisfies CheckRequest);
   return Object.fromEntries(
     Object.entries(data.checks)
       .filter(([id]) => id in answers)

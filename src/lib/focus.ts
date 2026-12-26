@@ -1,4 +1,5 @@
-import { texts } from '../data/texts';
+import { texts } from '../content/texts';
+import { language } from '../languages';
 import type { LearnerState, ReadingCheck, Target, Text } from '../types';
 import type { TargetGrade } from './gradeTarget';
 import { targetAnswer, targetLabel } from './gradeTarget';
@@ -9,86 +10,15 @@ import { textTerms, wordStatus } from './textWords';
  * the most frequent first, each with a link to an exercise that practices it.
  */
 
-export type FocusArea =
-  | 'person'
-  | 'tense'
-  | 'verbs'
-  | 'gender'
-  | 'number'
-  | 'agreement'
-  | 'spelling'
-  | 'accent'
-  | 'vocabulary'
-  | 'sentences'
-  | 'serestar'
-  | 'prepositions'
-  | 'meaning';
+/** An area to work on, from the language's focus.areas ("tense", "gender"…). */
+export type FocusArea = string;
 
-export const FOCUS_TEXT: Record<FocusArea, { title: string; body: string }> = {
-  person: { title: 'Who’s doing it', body: 'Match the verb to its subject: *yo*, *tú*, *él/ella*, *nosotros*…' },
-  tense: {
-    title: 'Tenses',
-    body: 'What was going on (*imperfecto*), what happened once (*indefinido*), what will happen (*futuro*).',
-  },
-  verbs: { title: 'Verb forms', body: 'The forms of the new verbs in this reading.' },
-  gender: { title: 'Gender', body: 'Articles and adjectives take the gender of their noun: *un pastel*, *una bufanda roja*.' },
-  number: { title: 'Singular and plural', body: 'Articles and adjectives take the number of their noun: *las naranjas caras*.' },
-  agreement: { title: 'Agreement', body: 'Words that go together share gender and number.' },
-  spelling: { title: 'Spelling', body: 'Common mix-ups like b/v, ll/y and c/z.' },
-  accent: { title: 'Accent marks', body: 'Accents can change the meaning (*tomo*, *tomó*), so they’re worth getting right.' },
-  vocabulary: { title: 'New words', body: 'Words from this reading that didn’t stick yet.' },
-  sentences: { title: 'Building sentences', body: 'Word order and the small words that hold a sentence together.' },
-  prepositions: {
-    title: 'Prepositions',
-    body: 'Small words like *a*, *en*, *de* and *con* rarely match English, and many verbs take their own: *pensar en*, *soñar con*.',
-  },
-  serestar: { title: '*Ser* and *estar*', body: '*Ser* for what something is like, *estar* for where it is and how it is right now.' },
-  meaning: {
-    title: 'Reading for meaning',
-    body: 'Look past the words to what the paragraph tells you: why things happen, what people feel.',
-  },
-};
-
-const FROM_CATEGORY: Partial<Record<string, FocusArea>> = {
-  person: 'person',
-  tense: 'tense',
-  'ser/estar': 'serestar',
-  'ser-estar': 'serestar',
-  'missing-word': 'sentences',
-  gender: 'gender',
-  number: 'number',
-  agreement: 'agreement',
-  spelling: 'spelling',
-  accent: 'accent',
-  preposition: 'prepositions',
-  'word choice': 'vocabulary',
-  'word order': 'sentences',
-  'missing word': 'sentences',
-  meaning: 'meaning',
-};
+const { areas: FOCUS_TEXT, fromCategory: FROM_CATEGORY, practice: PRACTICE } = language.focus;
 
 /** The focus area for an issue category or a Proofread area. */
 export function areaFor(category: string | undefined): FocusArea | undefined {
   return category ? FROM_CATEGORY[category] : undefined;
 }
-
-/**
- * Where to practice each area: a writing topic, a writing add-on, or
- * Proofread. Areas without one (meaning, new words) aren't linked.
- */
-export const PRACTICE: Partial<Record<FocusArea, { topic?: string; addon?: string; proofread?: boolean }>> = {
-  person: { topic: 'present' },
-  tense: { topic: 'past' },
-  verbs: { addon: 'irregular' },
-  serestar: { topic: 'serestar' },
-  prepositions: { proofread: true },
-  gender: { addon: 'gender' },
-  number: { addon: 'adjectives' },
-  agreement: { addon: 'adjectives' },
-  accent: { addon: 'accents' },
-  spelling: { proofread: true },
-  sentences: { proofread: true },
-};
 
 /** A link to practice an area, or null. */
 export function practiceLink(area: FocusArea): string | null {

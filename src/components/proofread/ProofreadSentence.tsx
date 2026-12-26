@@ -15,6 +15,7 @@ import {
 import Mixed from '../Mixed';
 import TestingBar, { TestButton } from '../TestingBar';
 import styles from './ProofreadSentence.module.css';
+import { language } from '../../languages';
 
 /**
  * One Proofread sentence: the learner taps or drags over wrong words, which
@@ -140,7 +141,7 @@ export function ProofreadEditor({
               else inputs.current.delete(edit.start);
             }}
             className={styles.fieldInput}
-            lang="es"
+            lang={language.code}
             value={edit.text}
             placeholder={original}
             aria-label={`Fix for “${original}”`}
@@ -194,7 +195,7 @@ export function ProofreadEditor({
   });
 
   return (
-    <p className={styles.sentence} lang="es">
+    <p className={styles.sentence} lang={language.code}>
       {parts}
     </p>
   );
@@ -288,7 +289,7 @@ function Marked({ text, spans, found }: { text: string; spans: number[][]; found
   // Each word's position among the words, as mistakeSpans counts them.
   const wordIndex = tokens.map((_, i) => tokens.slice(0, i + 1).filter((t) => t.kind === 'word').length - 1);
   return (
-    <span lang="es">
+    <span lang={language.code}>
       {tokens.map((t, i) => {
         if (t.kind !== 'word') return <span key={i}>{t.text}</span>;
         const s = spans.findIndex((span) => span.includes(wordIndex[i]));
@@ -343,7 +344,7 @@ function Feedback({
         {edited && (
           <div>
             <dt>Your version</dt>
-            <dd className={styles.sentenceSmall} lang="es">
+            <dd className={styles.sentenceSmall} lang={language.code}>
               <span className={styles[resolves(result.verdict) ? 'good' : 'bad']} aria-hidden="true">
                 {resolves(result.verdict) ? '✓ ' : '✗ '}
               </span>
@@ -354,7 +355,7 @@ function Feedback({
         {fix && result.verdict !== 'fixed' && (
           <div>
             <dt>Corrected</dt>
-            <dd className={styles.sentenceSmall} lang="es">
+            <dd className={styles.sentenceSmall} lang={language.code}>
               <span className={styles.good} aria-hidden="true">
                 ✓{' '}
               </span>

@@ -1,6 +1,6 @@
-import type { Text } from '../../types';
-import { loadStory } from '../../content';
-import raw from '../../content/texts/andres-a2.txt?raw';
+import type { Text } from '../../../types';
+import { loadStory } from '../../../content/story';
+import raw from '../content/texts/andres-a2.txt?raw';
 
 /**
  * "Andrés busca otro trabajo" (A2), the A2 version of "Andrés quiere emprender".
@@ -48,7 +48,7 @@ export const andresA2: Text = {
       pre: {
         prompt: '¿Cómo se dice «salary» en español?',
         promptEn: 'How do you say “salary” in Spanish?',
-        optionsLang: 'es',
+        optionsLang: 'language',
         options: [
           { id: 'a', text: 'suelo', note: '*Suelo* is the floor, or the ground.' },
           {

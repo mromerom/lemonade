@@ -3,6 +3,8 @@ import { lookupTerm, senseOf } from '../../content';
 import { wordStatus } from '../../lib/textWords';
 import { useLearner } from '../../store/learnerStore';
 import styles from './Reader.module.css';
+import { lower } from '../../lib/locale';
+import { language } from '../../languages';
 
 /** One selected term: its position in the paragraph, lexicon key, sense and text. */
 export interface GroupItem {
@@ -27,7 +29,7 @@ interface Props {
 export default function GroupCard({ items, adding, onDoneAdding, onClose }: Props) {
   const { state, dispatch } = useLearner();
   const text = items.map((i) => i.text).join(' ');
-  const key = text.toLocaleLowerCase('es');
+  const key = lower(text);
   const saved = state.userPhrases?.[key];
   const [gloss, setGloss] = useState(saved?.gloss ?? '');
   const [justSaved, setJustSaved] = useState(false);
@@ -41,7 +43,7 @@ export default function GroupCard({ items, adding, onDoneAdding, onClose }: Prop
   return (
     <div className={styles.card}>
       <div className={styles.cardHead}>
-        <p className={styles.cardWord} lang="es">
+        <p className={styles.cardWord} lang={language.code}>
           {text}
         </p>
         <button type="button" className={styles.close} aria-label="Close" onClick={onClose}>
@@ -65,7 +67,7 @@ export default function GroupCard({ items, adding, onDoneAdding, onClose }: Prop
             <ul className={styles.parts}>
               {items.map((i) => (
                 <li key={i.idx}>
-                  <span lang="es">{i.text}</span>
+                  <span lang={language.code}>{i.text}</span>
                   <span>{senseOf(lookupTerm(i.key), i.sense)?.gloss ?? '?'}</span>
                 </li>
               ))}

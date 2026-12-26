@@ -1,6 +1,6 @@
 import { curriculum, type Unit } from '../content/curriculum';
 import { proofreadSeeds } from '../content/exercises';
-import { texts } from '../data/texts';
+import { texts } from '../content/texts';
 import type { LearnerState, ReviewAttempt, Target, Text } from '../types';
 import { gradeTarget, isCorrectOption, targetLabel } from './gradeTarget';
 import { alternatives, currentUnit, isReached, pathState } from './path';
@@ -9,9 +9,10 @@ import { isCorrectCheck } from './readingCheck';
 import { readingQuestions } from './textWords';
 import { isRightTranslation } from './writing';
 import { vocabWord, type VocabWord } from './vocabulary';
-import { spanishOf } from './vocabAssessment';
+import { displayForm } from './vocabAssessment';
 import { groupKeyOf } from './wordBank';
 import { DEFAULT_SETTINGS, settingsOf } from './settings';
+import { language } from '../languages';
 
 /**
  * Spaced review: the learner's mistakes come back in The Squeeze a few days
@@ -42,7 +43,7 @@ export type MistakePlace = 'squeeze' | 'limoncello';
 export type Exercise =
   | { kind: 'recall'; id: string; text?: Text; target: Target }
   | { kind: 'proofread'; id: string; item: ProofreadItem }
-  /** A word from a vocabulary assessment, asked English → Spanish */
+  /** A word from a vocabulary assessment, asked from English */
   | { kind: 'word'; id: string; word: VocabWord };
 
 export interface Mistake {
@@ -53,7 +54,7 @@ export interface Mistake {
   fixed: boolean;
   /** Where it happened */
   from: string;
-  /** Short English label, with *Spanish* marked */
+  /** Short English label, with the language *marked* */
   label: string;
   units: Unit[];
   attempts: ReviewAttempt[];
@@ -64,23 +65,7 @@ export interface Mistake {
 
 // ---------- Which unit a mistake belongs to ----------
 
-const TENSE_UNIT: Record<string, string> = {
-  present: 'a1-present',
-  'pretérito indefinido': 'a2-preterite',
-  'pretérito imperfecto': 'a2-imperfect',
-  'pretérito perfecto': 'a2-perfect',
-  'present subjunctive': 'b1-subjunctive',
-  'imperfect subjunctive': 'b1-hypotheticals',
-  pluperfect: 'a2-perfect',
-  future: 'b1-future-conditional',
-  conditional: 'b1-future-conditional',
-};
-
-/** Writing and reading check categories, as Proofread areas. */
-const CATEGORY_AREA: Record<string, string> = {
-  'ser/estar': 'ser-estar',
-  'missing word': 'missing-word',
-};
+const { tenseUnit: TENSE_UNIT, categoryArea: CATEGORY_AREA, areaUnit: AREA_UNIT } = language.curriculum;
 
 const unitById = (id?: string) => curriculum.units.find((u) => u.id === id);
 
@@ -90,10 +75,7 @@ export function unitsForTarget(target: Target): Unit[] {
   return unit ? [unit] : [];
 }
 
-/** Units that list this Proofread area as practice, e.g. gender → Gender and agreement. */
-/** Areas no unit lists as Proofread practice, but that belong to one. */
-const AREA_UNIT: Record<string, string> = { person: 'a1-present', preposition: 'a2-prepositions' };
-
+/** Units that list this Proofread area as practice (gender → Gender and agreement), or that it belongs to. */
 export function unitsForArea(area?: string): Unit[] {
   if (!area) return [];
   if (AREA_UNIT[area]) return [unitById(AREA_UNIT[area])!].filter(Boolean);
@@ -146,7 +128,7 @@ export function exerciseById(id: string, state: LearnerState): Exercise | undefi
       id,
       item: {
         id,
-        sentence: first.spanish,
+        sentence: first.translation,
         fixes: [c.corrected],
         note: c.issues.map((x) => x.tip).join(' '),
         area: c.issues[0]?.category,
@@ -293,7 +275,7 @@ function labelFor(exercise: Exercise): string {
     const t = exercise.target;
     return t.kind === 'meaning' ? `The word *${t.word}*` : `The form of *${t.verb}* for *${t.person}*`;
   }
-  if (exercise.kind === 'word') return `The word *${spanishOf(exercise.word)}*`;
+  if (exercise.kind === 'word') return `The word *${displayForm(exercise.word)}*`;
   return exercise.item.mine ? `A sentence of yours: *${exercise.item.sentence}*` : `*${exercise.item.sentence}*`;
 }
 
@@ -379,8 +361,8 @@ export function limoncelloRound(state: LearnerState, now = Date.now()): RoundIte
 /** Probe items per round */
 const PROBES = 2;
 
-/** Typos aren't something to practice: they don't steer what The Squeeze asks. */
-const UNWEIGHTED = new Set(['spelling', 'accent']);
+/** Slips (typos, accents) aren't something to practice: they don't steer what The Squeeze asks. */
+const UNWEIGHTED = new Set(language.issues.slips);
 
 /** Every error category in the learner's own answers (a translation or a reading answer), not just the first. */
 export function issueCategories(id: string, state: LearnerState): string[] | undefined {

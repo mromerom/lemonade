@@ -3,6 +3,7 @@ import { ProofreadEditor } from '../proofread/ProofreadSentence';
 import type { CheckAnswer, CheckQuestion } from '../../lib/unitCheck';
 import type { Edit } from '../../lib/proofread';
 import styles from './CheckQuestionView.module.css';
+import { language } from '../../languages';
 
 /** One question of a unit check or unlock assessment, with its answer control; nothing is graded here. */
 export default function CheckQuestionView({
@@ -21,11 +22,11 @@ export default function CheckQuestionView({
     return (
       <>
         <p className={styles.instructions}>Fill in the blank.</p>
-        <p className={styles.sentence} lang="es">
+        <p className={styles.sentence} lang={language.code}>
           {before}
           <input
             className={styles.blank}
-            lang="es"
+            lang={language.code}
             value={text}
             aria-label="The missing words"
             onChange={(e) => onAnswer({ text: e.target.value })}
@@ -58,7 +59,7 @@ export default function CheckQuestionView({
         </p>
         {question.item.mine && <p className={styles.mine}>You wrote this: {question.item.mine.from}</p>}
         {noMistake ? (
-          <p className={styles.sentence} lang="es">
+          <p className={styles.sentence} lang={language.code}>
             {question.item.sentence}
           </p>
         ) : (
@@ -83,15 +84,15 @@ export default function CheckQuestionView({
 
   return (
     <>
-      <p className={styles.instructions}>Write one sentence in Spanish.</p>
-      <p className={styles.prompt} lang="es">
+      <p className={styles.instructions}>Write one sentence in {language.name}.</p>
+      <p className={styles.prompt} lang={language.code}>
         <Mixed text={question.item.text} />
       </p>
       <label className={styles.label}>
         Your sentence
         <textarea
           className={styles.textarea}
-          lang="es"
+          lang={language.code}
           rows={3}
           value={text}
           onChange={(e) => onAnswer({ text: e.target.value })}

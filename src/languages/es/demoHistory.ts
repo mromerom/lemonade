@@ -1,7 +1,7 @@
-import { topics } from '../content/exercises';
-import { texts } from '../data/texts';
-import { readingQuestions } from '../lib/textWords';
-import type { LearnerState, LessonProgress, Target, TranslationCheck, WritingSet } from '../types';
+import { parsePrompts } from '../../content/exercisesParse';
+import promptsRaw from './content/exercises/prompts.txt?raw';
+import { texts } from './texts';
+import type { LearnerState, LessonProgress, Target, TranslationCheck, WritingSet } from '../../types';
 import { sampleFor } from './writingSamples';
 
 /**
@@ -21,7 +21,7 @@ function finishedLesson(
 ): [string, LessonProgress] {
   const text = texts.find((t) => t.id === textId)!;
   const wrongOption = (t: Target) => t.pre.options.find((o) => o.id !== t.pre.correctOptionId)!.id;
-  const questions = readingQuestions(text);
+  const questions = [...text.story, ...text.retelling.paragraphs].flatMap((p) => (p.question ? [p.question] : []));
   return [
     textId,
     {
@@ -31,9 +31,9 @@ function finishedLesson(
       ),
       postAnswers: Object.fromEntries(text.targets.map((t) => [t.id, wrongRecall[t.id] ?? t.post.accept[0]])),
       corrections: {},
-      readingAnswers: Object.fromEntries(questions.map((q) => [q.id, q.answer.es])),
+      readingAnswers: Object.fromEntries(questions.map((q) => [q.id, q.answer.text])),
       readingChecks: Object.fromEntries(
-        questions.map((q) => [q.id, { answer: q.answer.es, source: 'app' as const, meaning: 'correct' as const, issues: [] }]),
+        questions.map((q) => [q.id, { answer: q.answer.text, source: 'app' as const, meaning: 'correct' as const, issues: [] }]),
       ),
       startedAt: at - 20 * 60_000,
       completedAt: at,
@@ -44,7 +44,7 @@ function finishedLesson(
 const RIGHT: TranslationCheck = { meaning: 'correct', issues: [] };
 
 function writingSet(at: number): WritingSet {
-  const prompts = topics.find((t) => t.id === 'present')!.prompts.slice(0, 5);
+  const prompts = parsePrompts(promptsRaw).topics.find((t) => t.id === 'present')!.prompts.slice(0, 5);
   const items = prompts.map((prompt, i) => {
     const s = sampleFor(prompt);
     const t = at - (5 - i) * 2 * 60_000;
@@ -55,7 +55,7 @@ function writingSet(at: number): WritingSet {
         english: s.en,
         attempts: [
           {
-            spanish: s.wrong,
+            translation: s.wrong,
             at: t,
             check: {
               meaning: 'partly',
@@ -67,10 +67,10 @@ function writingSet(at: number): WritingSet {
                   tip: 'Instruments are played with tocar; jugar is for games and sports.',
                 },
               ],
-              corrected: s.es,
+              corrected: s.translation,
             } satisfies TranslationCheck,
           },
-          { spanish: s.es, at: t + 8 * 60_000, check: RIGHT },
+          { translation: s.translation, at: t + 8 * 60_000, check: RIGHT },
         ],
       };
     }
@@ -86,18 +86,18 @@ function writingSet(at: number): WritingSet {
             tip: 'Trabajo is yo. For your sister (ella), it’s trabaja.',
           },
         ],
-        corrected: s.es,
+        corrected: s.translation,
       };
       return {
         prompt,
         english: s.en,
         attempts: [
-          { spanish: s.wrong, at: t, check },
-          { spanish: s.wrong, at: t + 8 * 60_000, check },
+          { translation: s.wrong, at: t, check },
+          { translation: s.wrong, at: t + 8 * 60_000, check },
         ],
       };
     }
-    return { prompt, english: s.en, attempts: [{ spanish: s.es, at: t, check: RIGHT }] };
+    return { prompt, english: s.en, attempts: [{ translation: s.translation, at: t, check: RIGHT }] };
   });
   return {
     id: `demo-${at}`,
@@ -154,3 +154,31 @@ export function demoHistory(now: number): Partial<LearnerState> {
     review: { log: week.log, extra: {} },
   };
 }
+
+/**
+ * The demo learner's word bank, so a reading looks like it would for a real
+ * A2–B1 learner: mostly known words, some being learned, and the new ones
+ * stand out. Words the readings teach (their targets) are left out on purpose.
+ */
+export const DEMO_KNOWN = [
+  // grammar words
+  'a', 'al', 'con', 'de', 'del', 'el', 'en', 'la', 'las', 'los', 'le', 'lo', 'me', 'mi', 'mis', 'se',
+  'su', 'sus', 'un', 'una', 'unas', 'y', 'que', 'qué', 'no', 'si', 'por', 'para', 'pero',
+  'porque', 'como', 'cómo', 'muy', 'más', 'también', 'todos', 'todas', 'mucho', 'muchos', 'yo', 'tú',
+  'algo', 'nunca', 'ahora', 'hoy', 'primero', 'segundo',
+  // common verbs
+  'es', 'son', 'está', 'hay', 'tiene', 'tengo', 'vive', 'vivo', 'quiere', 'quiero', 'va', 'van',
+  'trabaja', 'trabajando', 'comprar', 'vender', 'ayudar',
+  // everyday nouns and adjectives
+  'casa', 'años', 'mes', 'meses', 'semanas', 'domingo', 'sábados', 'dos', 'tres', 'treinta', 'treinta y dos', 'sol',
+  'pan', 'café', 'amiga', 'abuelo', 'ciudad', 'idea', 'internet', 'software', 'proyecto',
+  'productos', 'servicios', 'plataforma', 'frutas', 'flores', 'naranja', 'naranjas', 'limón', 'río',
+  'grande', 'pequeña', 'kilo', 'kilos', 'euros', 'trabajo',
+];
+
+/** Words the demo learner has looked up before but is still learning (yellow). */
+export const DEMO_LEARNING = [
+  'mercado', 'plaza', 'verduras', 'vecina', 'roja', 'amarillas', 'contenta', 'ofertas', 'empleo',
+  'sueldo', 'compañeros', 'ingeniero', 'empresa', 'negocio', 'durante', 'mientras', 'mañana',
+  'tardes', 'cientos', 'iguales', 'reuniones', 'pantallas', 'ofertas de empleo', 'sin embargo',
+];

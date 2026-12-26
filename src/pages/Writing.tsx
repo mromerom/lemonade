@@ -7,7 +7,7 @@ import { EnglishWithLookups } from '../components/WordLookup';
 import { hasSaved, keywordsForSet } from '../lib/keywords';
 import { givesAway } from '../lib/hints';
 import TestingBar, { TestButton } from '../components/TestingBar';
-import { sampleFor, sampleForEnglish } from '../dev/writingSamples';
+import { language } from '../languages';
 import { addons, topics } from '../content/exercises';
 import {
   addonById,
@@ -141,7 +141,7 @@ function Setup({ initialTopic, initialAddon }: { initialTopic?: string; initialA
       <h1 className={styles.h1}>Write and translate</h1>
       <p className={styles.lead}>
         You’ll get five prompts about your own life. Write a sentence in English for each, then translate them into
-        Spanish one by one. Each translation gets feedback straight away, and the ones that need work come back once at
+        {language.name} one by one. Each translation gets feedback straight away, and the ones that need work come back once at
         the end.
       </p>
       <TopicPicker topic={topic} addon={addon} onTopic={setTopic} onAddon={setAddon} />
@@ -169,7 +169,7 @@ function WriteStage({ set }: { set: WritingSet }) {
         <TestButton
           onClick={() =>
             set.items.forEach((item, i) =>
-              dispatch({ type: 'setWritingEnglish', setId: set.id, index: i, english: sampleFor(item.prompt).en }),
+              dispatch({ type: 'setWritingEnglish', setId: set.id, index: i, english: language.demo.sampleFor(item.prompt).en }),
             )
           }
         >
@@ -243,13 +243,13 @@ function TranslationFeedback({ check }: { check: TranslationCheck }) {
       {check.corrected && (
         <p className={styles.note}>
           <span className={styles.noteLabel}>Your sentence, fixed</span>
-          <span lang="es">{check.corrected}</span>
+          <span lang={language.code}>{check.corrected}</span>
         </p>
       )}
       {check.alternative && (
         <p className={styles.note}>
           <span className={styles.noteLabel}>Another way to say it</span>
-          <span lang="es">{check.alternative}</span>
+          <span lang={language.code}>{check.alternative}</span>
         </p>
       )}
     </div>
@@ -286,7 +286,7 @@ function TranslateStage({ set }: { set: WritingSet }) {
   const turn = retry ? item.attempts[1] : item.attempts[0];
   const retries = set.queue.length - set.items.length;
   // Testing tools: translations for the sample English sentences.
-  const sample = sampleForEnglish(item.english);
+  const sample = language.demo.sampleForEnglish(item.english);
 
   // Key words to look up, found once for the whole set.
   const asked = useRef(false);
@@ -296,10 +296,10 @@ function TranslateStage({ set }: { set: WritingSet }) {
     void keywordsForSet(set).then((keywords) => dispatch({ type: 'setKeywords', setId: set.id, keywords }));
   }, [set, dispatch]);
 
-  async function runCheck(spanish: string) {
+  async function runCheck(translation: string) {
     setChecking(true);
     try {
-      const check = await checkTranslation(set, item.english, spanish);
+      const check = await checkTranslation(set, item.english, translation);
       dispatch({ type: 'setTranslationCheck', setId: set.id, index, check });
     } catch {
       dispatch({ type: 'setTranslationCheck', setId: set.id, index, failed: true });
@@ -308,11 +308,11 @@ function TranslateStage({ set }: { set: WritingSet }) {
   }
 
   function submit() {
-    const spanish = draft.trim();
-    if (!spanish) return;
-    dispatch({ type: 'addTranslationAttempt', setId: set.id, index, spanish });
+    const translation = draft.trim();
+    if (!translation) return;
+    dispatch({ type: 'addTranslationAttempt', setId: set.id, index, translation });
     setDraft('');
-    void runCheck(spanish);
+    void runCheck(translation);
   }
 
   const navigate = useNavigate();
@@ -329,9 +329,9 @@ function TranslateStage({ set }: { set: WritingSet }) {
         {setLabel(set)} · Step 2 of 2 ·{' '}
         {retry ? `Second try, ${set.pos - set.items.length + 1} of ${retries}` : `Sentence ${set.pos + 1} of ${set.items.length}`}
       </p>
-      <h1 className={styles.h1}>Translate it into Spanish</h1>
+      <h1 className={styles.h1}>Translate it into {language.name}</h1>
       <TestingBar note={sample ? undefined : 'Filling works for the sample sentences only.'}>
-        <TestButton disabled={!sample || Boolean(turn)} onClick={() => setDraft(sample!.es)}>
+        <TestButton disabled={!sample || Boolean(turn)} onClick={() => setDraft(sample!.translation)}>
           Fill the right translation
         </TestButton>
         <TestButton disabled={!sample || Boolean(turn)} onClick={() => setDraft(sample!.wrong)}>
@@ -361,8 +361,8 @@ function TranslateStage({ set }: { set: WritingSet }) {
         {retry && item.attempts[0]?.check && (
           <div className={styles.lastTime}>
             <p className={styles.noteLabel}>Last time</p>
-            <p lang="es" className={styles.attempt}>
-              {item.attempts[0].spanish}
+            <p lang={language.code} className={styles.attempt}>
+              {item.attempts[0].translation}
             </p>
             <HintList check={item.attempts[0].check} />
           </div>
@@ -382,13 +382,13 @@ function TranslateStage({ set }: { set: WritingSet }) {
             <input
               id="es"
               className={styles.input}
-              lang="es"
+              lang={language.code}
               type="text"
               maxLength={300}
               autoComplete="off"
               spellCheck={false}
               autoFocus
-              placeholder="En español"
+              placeholder={language.phrases.inLanguage}
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
             />
@@ -400,7 +400,7 @@ function TranslateStage({ set }: { set: WritingSet }) {
           <>
             <p className={styles.yourAnswer}>
               <span className={styles.noteLabel}>Your translation</span>
-              <span lang="es">{turn.spanish}</span>
+              <span lang={language.code}>{turn.translation}</span>
             </p>
             {checking || (!turn.check && !turn.failed) ? (
               <p className={styles.checking}>Checking…</p>
@@ -413,7 +413,7 @@ function TranslateStage({ set }: { set: WritingSet }) {
               <div className={styles.feedback}>
                 <p className={styles.checking}>The check isn’t available right now.</p>
                 <div className={styles.actions}>
-                  <button type="button" className="btn btn-quiet" onClick={() => void runCheck(turn.spanish)}>
+                  <button type="button" className="btn btn-quiet" onClick={() => void runCheck(turn.translation)}>
                     Try again
                   </button>
                 </div>
@@ -484,13 +484,13 @@ function Summary({ set }: { set: WritingSet }) {
                       {a.check ? (right ? '✓' : '✗') : '·'}
                     </span>
                     <span className={styles.noteLabel}>{k === 0 ? 'First try' : 'Second try'}</span>
-                    <span lang="es">{a.spanish}</span>
+                    <span lang={language.code}>{a.translation}</span>
                   </p>
                   {a.check && !right && <TranslationFeedback check={a.check} />}
                   {a.check && right && a.check.alternative && (
                     <p className={styles.note}>
                       <span className={styles.noteLabel}>Another way to say it</span>
-                      <span lang="es">{a.check.alternative}</span>
+                      <span lang={language.code}>{a.check.alternative}</span>
                     </p>
                   )}
                 </div>

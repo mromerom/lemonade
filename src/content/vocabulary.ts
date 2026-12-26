@@ -1,6 +1,7 @@
-import raw from './vocabulary.txt?raw';
+import { language } from '../languages';
 import { parseVocabulary } from './vocabularyParse';
 
 export * from './vocabularyParse';
 
-export const vocabulary = parseVocabulary(raw);
+/** The Vocabulary section's lists for the language being learned. */
+export const vocabulary = parseVocabulary(language.content.vocabulary);
