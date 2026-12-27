@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import ProgressBar from './ProgressBar';
-import { curriculum, LEVELS } from '../content/curriculum';
+import { curriculum, levels } from '../content/curriculum';
 import { currentUnit, isReached } from '../lib/path';
 import { useLearner } from '../store/learnerStore';
 import styles from './PathProgress.module.css';
@@ -56,7 +56,7 @@ export default function PathProgress({ compact = false }: { compact?: boolean })
             );
           })}
         </ol>
-        {LEVELS.map((level) => {
+        {levels.map((level) => {
           const first = units.findIndex((u) => u.level === level);
           const count = units.filter((u) => u.level === level).length;
           if (first < 0) return null;

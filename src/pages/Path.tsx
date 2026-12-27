@@ -7,13 +7,14 @@ import TestingBar, { TestButton } from '../components/TestingBar';
 import Switch from '../components/Switch';
 import LevelBars from '../components/LevelBars';
 import RoundLength from '../components/RoundLength';
-import { curriculum, LEVELS, type Level, type Unit } from '../content/curriculum';
+import { curriculum, levels, type Level, type Unit } from '../content/curriculum';
 import Placement from '../components/Placement';
 import {
   alternatives,
   isVisible,
   orderVisibility,
   placementOf,
+  PLACEMENTS,
   checkpoints,
   currentUnit,
   isReached,
@@ -101,25 +102,30 @@ export default function Path() {
           Where you are
         </h2>
         {settingsOf(state).recommendedOrder ? <PathProgress /> : <LevelBars />}
-        <p className={styles.startLine}>
-          {placementOf(state) ? <>You said: “{placementOf(state)?.label}.” </> : null}
-          <button type="button" className={styles.linkBtn} onClick={() => setPlacing(true)}>
-            {placementOf(state) ? 'Change' : 'Tell us where you’re starting'}
-          </button>
-        </p>
-        <Placement
-          open={placing || (!!state.onboarded && !placementOf(state) && !dismissed)}
-          onClose={() => {
-            setPlacing(false);
-            setDismissed(true);
-          }}
-        />
+        {/* A language with no starting points to choose from doesn't ask. */}
+        {PLACEMENTS.length > 1 && (
+          <>
+            <p className={styles.startLine}>
+              {placementOf(state) ? <>You said: “{placementOf(state)?.label}.” </> : null}
+              <button type="button" className={styles.linkBtn} onClick={() => setPlacing(true)}>
+                {placementOf(state) ? 'Change' : 'Tell us where you’re starting'}
+              </button>
+            </p>
+            <Placement
+              open={placing || (!!state.onboarded && !placementOf(state) && !dismissed)}
+              onClose={() => {
+                setPlacing(false);
+                setDismissed(true);
+              }}
+            />
+          </>
+        )}
         <details className={styles.disclosure}>
           <summary>About levels and checkpoints</summary>
           <p>
-            The levels (A1, A2, B1) are only a reference for how the path is organized, following the Plan Curricular
-            del Instituto Cervantes. Finishing a level here doesn’t mean you have that level officially: only an
-            exam such as the DELE can say that.
+            The levels ({levels.join(', ')}) are only a reference for how the path is organized, following{' '}
+            {language.phrases.levelsFrom}. Finishing a level here doesn’t mean you have that level officially: only{' '}
+            {language.phrases.exam} can say that.
           </p>
           <p>
             Each dot is a checkpoint. You reach it by completing the unit: passing its check, which has three parts (fill
@@ -189,7 +195,7 @@ export default function Path() {
           <OrderLock />
         </div>
         <div className={styles.levels} role="group" aria-label="Level">
-          {LEVELS.map((l) => (
+          {levels.map((l) => (
             <button
               key={l}
               type="button"

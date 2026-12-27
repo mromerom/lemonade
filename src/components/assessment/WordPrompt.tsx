@@ -30,7 +30,7 @@ export default function WordPrompt({
           mean?
         </p>
       )}
-      {toLanguage && word.pos === 'noun' && <p className={styles.hint}>With its {language.nouns.markerName}.</p>}
+      {toLanguage && word.pos === 'noun' && language.nouns.marked && <p className={styles.hint}>With its {language.nouns.markerName}.</p>}
       {toLanguage && word.pos === 'verb' && <p className={styles.hint}>The infinitive.</p>}
       <label className={styles.label}>
         {toLanguage ? `In ${language.name}` : 'In English'}

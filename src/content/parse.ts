@@ -4,7 +4,7 @@
  * dependencies, so the content checker can run them in Node.
  */
 import type { LanguageRules } from '../languages/types';
-import { PARTS_OF_SPEECH, type VerbForm, type Lexicon, type LexiconEntry, type Paragraph, type PartOfSpeech, type ReadingQuestion, type Sense, type Translated } from '../types';
+import { PARTS_OF_SPEECH, type VerbForm, type Lexicon, type LexiconEntry, type Notice, type Paragraph, type PartOfSpeech, type ReadingQuestion, type Sense, type Translated } from '../types';
 
 /** What the lexicon parser needs to know about the language. */
 type LexiconRules = Pick<LanguageRules, 'code' | 'grammar' | 'nouns'>;
@@ -27,8 +27,9 @@ export function parseForm(value: string, grammar: LexiconRules['grammar']): Verb
   if (!parts.length) return { tense };
   const raw = parts.join(',');
   const person = grammar.personAliases[raw] ?? raw;
-  if (parts.length > 1 || !grammar.persons.includes(person)) {
-    return `Unknown person "${raw}" in form. Use one of: ${grammar.persons.join(', ')}`;
+  const slots = [...grammar.persons, ...grammar.agreement];
+  if (parts.length > 1 || !slots.includes(person)) {
+    return `Unknown person "${raw}" in form. Use one of: ${slots.join(', ')}`;
   }
   if (grammar.personless.includes(tense)) return `An ${tense} has no person: write "form: ${tense}"`;
   return { person, tense };
@@ -162,6 +163,7 @@ export interface ParsedStory {
   level: string;
   topic: string;
   summaryEn: string;
+  notice?: Notice;
   story: Paragraph[];
   retelling: { narrator: string; example?: [string, string]; paragraphs: Paragraph[] };
 }
@@ -195,8 +197,10 @@ function blocks(lines: { n: number; text: string }[]): Block[] {
  *   Q: ¿Qué compra el abuelo?     the question
  *   > What does grandpa buy?
  *   A: Naranjas.                  a model answer
- *   > Oranges.
+ *   > Oranges.                    (its translation is optional)
  *   accept: unas naranjas | dos kilos de naranjas
+ *   area: gender                  optional: the issue category it practices
+ *   endings: any                  optional, where the language allows it: any | case
  */
 function paragraph(block: Block, id: string, file: string, errors: ParseError[]): Paragraph {
   const q = block.lines.findIndex((l) => /^Q:/.test(l));
@@ -227,8 +231,13 @@ function readingQuestion(
     const i = lines.findIndex((l) => l.startsWith(`${tag}:`));
     if (i < 0) return null;
     const next = lines[i + 1];
-    if (!next?.startsWith('>')) errors.push({ file, line, message: `${tag}: line has no "> " translation after it` });
+    // The answer's translation is never shown, so only the question needs one.
+    if (tag === 'Q' && !next?.startsWith('>')) errors.push({ file, line, message: 'Q: line has no "> " translation after it' });
     return { text: lines[i].slice(2).trim(), en: next?.startsWith('>') ? next.slice(1).trim() : '' };
+  };
+  const field = (name: string) => {
+    const l = lines.find((x) => x.toLowerCase().startsWith(`${name}:`));
+    return l?.slice(l.indexOf(':') + 1).trim();
   };
   const question = part('Q');
   const answer = part('A');
@@ -236,21 +245,30 @@ function readingQuestion(
     errors.push({ file, line, message: 'A paragraph question needs a Q: line and an A: line' });
     return null;
   }
-  const acceptLine = lines.find((l) => /^accept:/i.test(l));
-  const accept = acceptLine
-    ? acceptLine
-        .slice(acceptLine.indexOf(':') + 1)
-        .split('|')
-        .map((s) => s.trim())
-        .filter(Boolean)
-    : [];
-  for (const l of lines) {
-    if (!/^(Q:|A:|>|accept:)/i.test(l)) errors.push({ file, line, message: `Can't read "${l}" in the question` });
+  const accept = (field('accept') ?? '')
+    .split('|')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const area = field('area');
+  const endings = field('endings');
+  if (endings && endings !== 'any' && endings !== 'case') {
+    errors.push({ file, line, message: `endings: is "any" or "case", not "${endings}"` });
   }
-  return { id, question, answer, accept };
+  for (const l of lines) {
+    if (!/^(Q:|A:|>|accept:|area:|endings:)/i.test(l)) errors.push({ file, line, message: `Can't read "${l}" in the question` });
+  }
+  return {
+    id,
+    question,
+    answer,
+    accept,
+    ...(area && { area }),
+    ...((endings === 'any' || endings === 'case') && { endings }),
+  };
 }
 
-const SECTIONS = { historia: 'story', retelling: 'retelling' } as const;
+/** Section headings: "Historia" was the Spanish name for the story, before there were other languages. */
+const SECTIONS = { story: 'story', historia: 'story', retelling: 'retelling' } as const;
 
 export function parseStory(raw: string, file: string): { story: ParsedStory | null; errors: ParseError[] } {
   const errors: ParseError[] = [];
@@ -288,7 +306,7 @@ export function parseStory(raw: string, file: string): { story: ParsedStory | nu
         errors.push({ file, line: l.n, message: 'There is no Preguntas section any more: put a Q:/A: question under each paragraph.' });
         current = null;
       } else if (!(name in SECTIONS)) {
-        errors.push({ file, line: l.n, message: `Unknown section "${heading[1]}". Use Historia or Retelling.` });
+        errors.push({ file, line: l.n, message: `Unknown section "${heading[1]}". Use Story (or Historia) and Retelling.` });
         current = null;
       } else {
         current = SECTIONS[name];
@@ -323,6 +341,7 @@ export function parseStory(raw: string, file: string): { story: ParsedStory | nu
       level: meta.level ?? '',
       topic: meta.topic ?? '',
       summaryEn: meta.summary ?? '',
+      ...(meta.notice && { notice: { title: meta.noticeTitle ?? 'A closer look', paragraphs: meta.notice.split(' / ').map((s) => s.trim()) } }),
       story,
       retelling: { narrator: meta.narrator ?? '', example, paragraphs: retold },
     },

@@ -1,6 +1,6 @@
 import type { SpellingConfusion } from '../lib/spellingConfusions';
 import type { Unit } from '../content/curriculumParse';
-import type { LearnerState, ReviewAttempt, Text } from '../types';
+import type { Grade, GradeContext, LearnerState, ReviewAttempt, Text } from '../types';
 
 /**
  * What Lemonade needs to know about a language. Each language is a pack in
@@ -36,6 +36,8 @@ export interface GrammarRules {
   tenses: readonly string[];
   /** The forms that have no person (infinitive, gerund…) */
   personless: readonly string[];
+  /** Labels a form can have in place of a person: the Ukrainian past agrees in gender ("past, feminine") */
+  agreement: readonly string[];
   /** Tenses a hint can point to, with the language's own name for each and a rough English equivalent */
   hintTenses: Readonly<Record<string, { native: string; en: string; roughly: string }>>;
   /** Word-bank labels for tenses whose English name alone is unclear: "preterite (indefinido)" */
@@ -62,6 +64,11 @@ export interface IssueRules {
 export interface NounRules {
   /** Gender codes used in the lexicon ("m", "f", "n", "m/f") */
   genders: readonly string[];
+  /**
+   * The vocabulary assessment asks for nouns with their marker, which shows
+   * the gender (Spanish: "la playa"). Without it, a noun is just the word.
+   */
+  marked: boolean;
   /** What the marker is called in feedback: "article" */
   markerName: string;
   /** Every word that can mark a noun this way, to recognise one in an answer */
@@ -205,10 +212,16 @@ export interface DemoData {
   sentence: string;
 }
 
-/** Interface text in the language being learned, for the places that use it. */
+/** Interface text that depends on the language: in the language itself, or about it. */
 export interface Phrases {
+  /** Where the levels come from, in English: "the Plan Curricular del Instituto Cervantes" */
+  levelsFrom: string;
+  /** What can certify a level: "an exam such as the DELE" */
+  exam: string;
   /** Title of a reading's story */
   story: string;
+  /** Label over a reading question: "Pregunta" */
+  question: string;
   /** Title of the retelling: "Lucía cuenta la historia" */
   retelling: (narrator: string) => string;
   /** How to answer the narrator, in plain English: "so answer with tú" */
@@ -229,4 +242,11 @@ export interface LanguagePack extends LanguageRules {
   focus: FocusRules;
   phrases: Phrases;
   demo: DemoData;
+  /**
+   * Shown in the language picker. A language that isn't is still there with
+   * ?lang=<code> in the address, for trying it out before it's ready.
+   */
+  listed: boolean;
+  /** The language's own grading of typed answers, in place of the core's (lib/grade.ts) */
+  grade?: (answer: string, accepted: readonly string[], context: GradeContext) => Grade;
 }

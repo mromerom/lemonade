@@ -3,6 +3,7 @@ import { language } from '../languages';
 import type { LearnerState, ReadingCheck, Target, Text } from '../types';
 import type { TargetGrade } from './gradeTarget';
 import { targetAnswer, targetLabel } from './gradeTarget';
+import { slipCategory } from './grade';
 import { textTerms, wordStatus } from './textWords';
 
 /**
@@ -88,13 +89,13 @@ export function focusAreas(
         add('accent', example);
         break;
       case 'spelling':
-        add('spelling', example);
+        add(areaFor(slipCategory(grade)) ?? 'spelling', example);
         break;
       case 'typo':
         // A slip of the fingers, not something to study.
         break;
       case 'form':
-        add(grade.usedPerson ? 'person' : 'tense', example);
+        add(areaFor(target.area) ?? (grade.usedPerson ? 'person' : 'tense'), example);
         break;
       case 'incorrect':
         add(target.kind === 'form' ? 'verbs' : 'vocabulary', { wrong: typed, right: target.kind === 'form' ? `${targetLabel(target)}: ${right}` : right });

@@ -34,8 +34,9 @@ export interface WordQuestion {
 
 const { nouns } = language;
 
+/** A noun's gender, when the language asks for nouns with their marker (Spanish: the article). */
 function nounGender(w: VocabWord): NounGender | undefined {
-  return w.pos === 'noun' ? lexicon[w.key]?.senses[0]?.gender : undefined;
+  return nouns.marked && w.pos === 'noun' ? lexicon[w.key]?.senses[0]?.gender : undefined;
 }
 
 /** A plural headword ("verduras", from "verdura"), by the language's own rule. */

@@ -1,4 +1,5 @@
 import { spanish } from './es';
+import { ukrainian } from './uk';
 import { setTextRules } from '../lib/locale';
 import { DEFAULT_LANGUAGE } from './rules';
 import type { LanguagePack } from './types';
@@ -10,14 +11,16 @@ import type { LanguagePack } from './types';
  * The language is chosen once, when the app starts: everything else reads
  * `language` and never names one. Switching saves the choice and reloads.
  */
-export const LANGUAGES: readonly LanguagePack[] = [spanish];
+export const LANGUAGES: readonly LanguagePack[] = [spanish, ukrainian];
 
 const CHOICE_KEY = 'lemonade:language';
 
+/** ?lang=<code> in the address, saved as the choice; otherwise the saved choice. */
 function chosen(): string {
   try {
     const fromUrl = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('lang') : null;
-    return fromUrl ?? localStorage.getItem(CHOICE_KEY) ?? DEFAULT_LANGUAGE;
+    if (fromUrl && LANGUAGES.some((l) => l.code === fromUrl)) localStorage.setItem(CHOICE_KEY, fromUrl);
+    return localStorage.getItem(CHOICE_KEY) ?? DEFAULT_LANGUAGE;
   } catch {
     return DEFAULT_LANGUAGE;
   }
@@ -30,6 +33,9 @@ export const language: LanguagePack =
 // Lowercasing, sorting and word splitting follow the language from here on.
 setTextRules({ code: language.code, wordJoiners: language.wordJoiners });
 
+/** The languages to offer: the listed ones, and the one in use even if it isn't listed yet. */
+export const OFFERED: readonly LanguagePack[] = LANGUAGES.filter((l) => l.listed || l === language);
+
 /** Switch to another language: each keeps its own progress. */
 export function chooseLanguage(code: string) {
   try {
@@ -37,7 +43,7 @@ export function chooseLanguage(code: string) {
   } catch {
     // Storage unavailable: the choice lasts until the page reloads.
   }
-  // A ?lang= in the address would win over the saved choice, so drop it.
+  // A ?lang= in the address would choose again on reload, so drop it.
   const url = new URL(location.href);
   if (url.searchParams.has('lang')) {
     url.searchParams.delete('lang');

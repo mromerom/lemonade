@@ -1,0 +1,63 @@
+---
+id: vykhidni
+title: Плани на вихідні
+titleEn: Weekend plans
+level: A2
+topic: day
+summary: Sofiia plans two days off.
+narrator: Софія
+---
+
+# The format is described at the top of kava.txt.
+
+## Story
+
+У суботу Софія [не буде працювати]. Вона довго спатиме, а потім приготує сніданок.
+> On Saturday Sofiia won't be working. She'll sleep in, and then she'll make breakfast.
+Q: Що приготує Софія?
+> What will Sofiia make?
+A: Сніданок.
+accept: Вона приготує сніданок | Софія приготує сніданок
+area: accusative
+
+[Після обіду] вона зустрінеться з Дмитром [біля театру]. Спочатку вони гулятимуть у парку, а потім [підуть у кіно]. Якщо [буде дощ], вони сидітимуть у кав'ярні.
+> In the afternoon she'll meet Dmytro near the theater. First they'll walk in the park, and then they'll go to the movies. If it rains, they'll sit in a café.
+Q: Де вони сидітимуть, якщо буде дощ?
+> Where will they sit if it rains?
+A: У кав'ярні.
+accept: В кав'ярні | Вони сидітимуть у кав'ярні
+area: locative
+
+У неділю Софія [поїде до батьків]. Вона допоможе мамі в саду, а тато приготує обід. Увечері вони [будуть дивитися] старі фільми.
+> On Sunday Sofiia will go to her parents'. She'll help her mom in the garden, and her dad will make lunch. In the evening they'll watch old films.
+Q: Кому допоможе Софія?
+> Who will Sofiia help?
+A: Мамі.
+accept: Вона допоможе мамі | Софія допоможе мамі
+area: dative
+
+## Retelling
+
+У суботу я [не буду працювати]. Я довго спатиму, а потім приготую сніданок.
+> On Saturday I won't be working. I'll sleep in, and then I'll make breakfast.
+Q: Коли я не буду працювати?
+> When won't I be working?
+A: У суботу.
+accept: В суботу | Ти не будеш працювати в суботу | Ти не будеш працювати у суботу
+area: accusative
+
+[Після обіду] я зустрінуся з Дмитром [біля театру]. Спочатку ми гулятимемо в парку, а потім [підемо в кіно]. Якщо [буде дощ], ми сидітимемо в кав'ярні.
+> In the afternoon I'll meet Dmytro near the theater. First we'll walk in the park, and then we'll go to the movies. If it rains, we'll sit in a café.
+Q: З ким я зустрінуся?
+> Who will I meet?
+A: З Дмитром.
+accept: Із Дмитром | Дмитром | Ти зустрінешся з Дмитром
+area: instrumental
+
+У неділю я [поїду до батьків]. Я допоможу мамі в саду, а тато приготує обід. Увечері ми [будемо дивитися] старі фільми.
+> On Sunday I'll go to my parents'. I'll help Mom in the garden, and Dad will make lunch. In the evening we'll watch old films.
+Q: Хто приготує обід?
+> Who will make lunch?
+A: Тато.
+accept: Твій тато | Тато приготує обід
+area: word choice

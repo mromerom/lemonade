@@ -1,0 +1,1097 @@
+# Unit checks, Ukrainian: the questions for each grammar unit's check and
+# unlock assessment. Same format as the Spanish file
+# (src/languages/es/content/exercises/unit-checks.txt). Drafted with AI and
+# checked against a morphological dictionary in the beta; a Ukrainian
+# speaker hasn't read them yet.
+#
+# Sentences with no mistake go in proofread.txt, marked "correct", with the
+# unit's area: they join the unit's check from there.
+
+## unit a1-gender
+
+fill: ___ брат працює в банку.
+  answer: Мій
+  en: My brother works at a bank. (мій, моя or моє)
+  note: *Брат* ends in a consonant: masculine, *мій*.
+
+fill: Це ___ нова адреса.
+  answer: моя
+  en: This is my new address. (мій, моя or моє)
+  note: *Адреса* ends in *-а*: feminine.
+
+fill: Де ___ пальто?
+  answer: моє
+  en: Where is my coat? (мій, моя or моє)
+  note: *Пальто* ends in *-о*: neuter. It's a borrowed word, but in Ukrainian it changes like any other neuter noun.
+
+fill: Це дуже ___ місто.
+  answer: гарне
+  en: This is a very beautiful city. (гарний)
+  note: *Місто* is neuter, so the adjective ends in *-е*.
+
+fill: Наша вулиця дуже ___.
+  answer: тиха
+  en: Our street is very quiet. (тихий)
+  note: *Вулиця* is feminine: *тиха*.
+
+fill: Сьогодні дуже ___ ніч.
+  answer: тепла
+  en: It's a very warm night. (теплий)
+  note: *Ніч* ends in a consonant but is feminine, one of the exceptions.
+
+fill: ___ день був довгий.
+  answer: Мій
+  en: My day was long. (мій, моя or моє)
+  note: *День* ends in *-ь* and is masculine. With *-ь* you have to learn it.
+
+fill: Це ___ вікно.
+  answer: велике
+  en: This is a big window. (великий)
+  note: *Вікно* is neuter: *велике*.
+
+proofread: Моя дідусь живе в селі.
+  fix: Мій дідусь живе в селі.
+  area: gender
+  note: *Дідусь* is a man, so it's masculine: *мій*.
+
+proofread: Це велика місто.
+  fix: Це велике місто.
+  area: gender
+  note: *Місто* ends in *-о*: neuter, *велике*.
+
+proofread: Моя кава гарячий.
+  fix: Моя кава гаряча.
+  area: gender
+  note: *Кава* is feminine: *гаряча*.
+
+write: Say what your street or neighborhood is like, with two adjectives.
+  form: a possessive and adjectives that agree in gender with the noun
+
+write: Describe your kitchen or your room.
+  form: adjectives that agree in gender with the noun
+
+write: Say that something of yours is new, and something else is old.
+  form: possessives and adjectives agreeing with two nouns of different gender
+
+write: Say what your city is like.
+  form: neuter agreement with *місто*
+
+## unit a1-present
+
+fill: Я ___ в офісі.
+  answer: працюю
+  en: I work in an office. (працювати)
+  note: *-ювати* verbs swap *-юва-* for *-ю-*: *працюю*.
+
+fill: Ти ___ українською?
+  answer: говориш | розмовляєш
+  en: Do you speak Ukrainian? (говорити)
+  note: Second pattern: *-иш* for *ти*.
+
+fill: Моя сестра ___ книжку.
+  answer: читає
+  en: My sister is reading a book. (читати)
+  note: First pattern, *вона*: *-є*, with no soft sign.
+
+fill: Ми ___ в Києві.
+  answer: живемо | живем
+  en: We live in Kyiv. (жити)
+  note: *Жити* adds a *в*: *живу, живеш, живе, живемо*.
+
+fill: Вони ___ новини щовечора.
+  answer: дивляться
+  en: They watch the news every evening. (дивитися)
+  note: The *вони* form of *дивитися* adds an *л*: *дивляться*.
+
+fill: Що ви ___?
+  answer: робите
+  en: What are you doing? (робити, ви)
+  note: Second pattern: *-ите* for *ви*.
+
+fill: Андрій добре ___.
+  answer: готує
+  en: Andrii cooks well. (готувати)
+  note: *Готувати → готує*.
+
+fill: Діти ___ в парку.
+  answer: гуляють
+  en: The children are out in the park. (гуляти)
+  note: *Діти* is *вони*: *-ють*.
+
+proofread: Мій брат працюю в школі.
+  fix: Мій брат працює в школі.
+  area: person
+  note: *Мій брат* is *він*: *працює*.
+
+proofread: Вони читаєть газету.
+  fix: Вони читають газету.
+  area: person
+  note: *Вони* in the first pattern: *-ють*.
+
+proofread: Ми говориш про роботу.
+  fix: Ми говоримо про роботу.
+  area: person
+  note: *Ми*: *-имо* in the second pattern.
+
+write: Say what you do every morning.
+  form: present tense, first person singular
+
+write: Say where someone in your family works.
+  form: present tense, third person singular
+
+write: Say what you and your friends do on Saturdays.
+  form: present tense, first person plural
+
+write: Ask someone whether they speak English.
+  form: present tense, second person
+
+## unit a1-irregular
+
+fill: Я не ___ м'яса.
+  answer: їм
+  en: I don't eat meat. (їсти)
+  note: *Їсти* is irregular: *я їм*.
+
+fill: Ти ___ каву?
+  answer: хочеш
+  en: Do you want coffee? (хотіти)
+  note: *Т* becomes *ч*: *хочу, хочеш*.
+
+fill: Вони не ___ прийти сьогодні.
+  answer: можуть
+  en: They can't come today. (могти)
+  note: *Г* becomes *ж*: *можу, можуть*.
+
+fill: Діти ___ суп.
+  answer: їдять
+  en: The children are eating soup. (їсти)
+  note: *Вони їдять*: the *д* only appears here.
+
+fill: Ми ___ чай без цукру.
+  answer: п'ємо | п'єм
+  en: We drink tea without sugar. (пити)
+  note: *П'ю, п'єш, п'є, п'ємо*: always with an apostrophe.
+
+fill: Вона ___ до Львова поїздом.
+  answer: їде
+  en: She's going to Lviv by train. (їхати)
+  note: By vehicle: *їхати → їде*.
+
+fill: Він завжди ___ таксі.
+  answer: бере
+  en: He always takes a taxi. (брати)
+  note: *Брати* gains an *е*: *беру, береш, бере*.
+
+fill: Що ти ___ на сніданок?
+  answer: їси
+  en: What do you eat for breakfast? (їсти)
+  note: *Ти їси*: an ending almost no other verb has.
+
+proofread: Я хотю спати.
+  fix: Я хочу спати.
+  area: person
+  note: *Хотіти* changes *т* to *ч* in every present form.
+
+proofread: Мій тато їсить борщ.
+  fix: Мій тато їсть борщ.
+  area: person
+  note: *Він їсть*: short, with no *и*.
+
+proofread: Вони пють воду.
+  fix: Вони п'ють воду.
+  area: spelling
+  note: *П'ю* needs an apostrophe: *п* and *ю* are said separately.
+
+write: Say what you usually eat for breakfast.
+  form: the verb *їсти* in the first person
+
+write: Say what you want to do tonight.
+  form: *хотіти* + infinitive
+
+write: Say something you can't do today, and why.
+  form: *могти* + infinitive
+
+write: Ask a friend what they are drinking.
+  form: *пити* in the *ти* form
+
+## unit a1-plural
+
+fill: У місті є старі ___.
+  answer: парки
+  en: There are old parks in the city. (парк)
+  note: Hard consonant: *-и*.
+
+fill: Ці ___ дуже цікаві.
+  answer: книги | книжки
+  en: These books are very interesting. (книга)
+  note: *Книга → книги*.
+
+fill: Мої ___ живуть у Канаді.
+  answer: друзі
+  en: My friends live in Canada. (друг)
+  note: Irregular: *друг → друзі*, with *г* turning into *з*.
+
+fill: Які гарні ___!
+  answer: міста
+  en: What beautiful cities! (місто)
+  note: Neuter *-о → -а*, and the stress moves to the end.
+
+fill: ___ дуже довгі.
+  answer: Ночі
+  en: The nights are very long. (ніч)
+  note: *Ніч → ночі*: *і* turns into *о*.
+
+fill: Ці ___ старі.
+  answer: музеї
+  en: These museums are old. (музей)
+  note: *-й* becomes *-ї*.
+
+fill: Яблука сьогодні ___.
+  answer: дорогі
+  en: The apples are expensive today. (дорогий)
+  note: Plural adjectives end in *-і*, whatever the gender.
+
+fill: На столі лежать ___.
+  answer: ключі
+  en: There are keys on the table. (ключ)
+  note: After *ж, ч, ш, щ*, many masculine nouns take *-і*: *ключі*.
+
+proofread: Мої браті живуть тут.
+  fix: Мої брати живуть тут.
+  area: plural
+  note: *Брат* ends in a hard consonant: *брати*.
+
+proofread: Нови машини дорогі.
+  fix: Нові машини дорогі.
+  area: plural
+  note: Plural adjectives end in *-і*: *нові*.
+
+proofread: Вікни відчинені.
+  fix: Вікна відчинені.
+  area: plural
+  note: Neuter *-о* becomes *-а*: *вікна*.
+
+write: Say what there is in your city, using two plurals.
+  form: nominative plural nouns
+
+write: Say what your friends are like.
+  form: plural noun with plural adjectives
+
+write: Say that some things at the store are expensive.
+  form: nominative plurals with a plural adjective
+
+## unit a1-locative
+
+fill: Мій брат живе у ___.
+  answer: Львові
+  en: My brother lives in Lviv. (Львів)
+  note: *Львів → у Львові*: *і* turns into *о* when the syllable opens.
+
+fill: Діти зараз у ___.
+  answer: школі
+  en: The children are at school now. (школа)
+  note: *Школа → школі*.
+
+fill: Паспорт у ___.
+  answer: сумці
+  en: The passport is in the bag. (сумка)
+  note: *К* changes to *ц* before *-і*: *сумці*.
+
+fill: Влітку ми відпочиваємо на ___.
+  answer: морі
+  en: In summer we vacation at the seaside. (море)
+  note: *Море → морі*.
+
+fill: Я люблю гуляти в ___.
+  answer: парку
+  en: I love walking in the park. (парк)
+  note: Masculine nouns in *-к* use *-у*: *у парку*.
+
+fill: Вони живуть на другому ___.
+  answer: поверсі
+  en: They live on the second floor. (поверх)
+  note: *Х* changes to *с*: *поверсі*.
+
+fill: Що ти читаєш у цій ___?
+  answer: книзі
+  en: What are you reading in this book? (книга)
+  note: *Г* changes to *з*: *книзі*.
+
+fill: Моя подруга вчиться в ___.
+  answer: Іспанії
+  en: My friend studies in Spain. (Іспанія)
+  note: *-ія* becomes *-ії*.
+
+proofread: Книга лежить на стіл.
+  fix: Книга лежить на столі.
+  area: locative
+  note: For where something is, use the locative: *на столі*.
+
+proofread: Я живу в Україна.
+  fix: Я живу в Україні.
+  area: locative
+  note: After *в* for a place: *в Україні*.
+
+proofread: Ми відпочиваємо в селу.
+  fix: Ми відпочиваємо в селі.
+  area: locative
+  note: *Село → у селі*: the ending is *-і*.
+
+write: Say where you live.
+  form: the locative after *в/у*
+
+write: Say where your phone or your keys are right now.
+  form: the locative after *на* or *в/у*
+
+write: Say where someone in your family works.
+  form: the locative after *в/у* or *на*
+
+write: Say where you like to walk or relax.
+  form: the locative after *в/у* or *на*
+
+## unit a1-accusative
+
+fill: Я п'ю ___.
+  answer: каву
+  en: I'm drinking coffee. (кава)
+  note: *Кава → каву*.
+
+fill: Вона читає цікаву ___.
+  answer: книгу | книжку
+  en: She's reading an interesting book. (книга)
+  note: *Книга → книгу*, and the adjective follows: *цікаву*.
+
+fill: Ти знаєш мого ___?
+  answer: брата
+  en: Do you know my brother? (брат)
+  note: A man as the object: *-а*.
+
+fill: Щодня я їжджу на ___.
+  answer: роботу
+  en: Every day I go to work. (робота)
+  note: Where to: accusative, *на роботу*.
+
+fill: Ми любимо ___ море.
+  answer: Чорне
+  en: We love the Black Sea. (Чорний)
+  note: Neuter doesn't change: *Чорне море*.
+
+fill: Він купує ___ машину.
+  answer: нову
+  en: He's buying a new car. (новий)
+  note: Feminine adjective: *-у*.
+
+fill: Вони говорять про ___.
+  answer: погоду
+  en: They're talking about the weather. (погода)
+  note: *Про* always takes the accusative.
+
+fill: Бабуся годує ___.
+  answer: кота
+  en: Grandma is feeding the cat. (кіт)
+  note: Animals count as living: *кіт → кота*.
+
+proofread: Я бачу сестра.
+  fix: Я бачу сестру.
+  area: accusative
+  note: *Сестра* is the object: *сестру*.
+
+proofread: Ми йдемо в школі.
+  fix: Ми йдемо в школу.
+  area: accusative
+  note: Where to is accusative (*в школу*). *В школі* is where you already are.
+
+proofread: Він знає мій брат.
+  fix: Він знає мого брата.
+  area: accusative
+  note: A man as the object: *мого брата*.
+
+write: Say what you usually drink in the morning.
+  form: an accusative object
+
+write: Say what you are going to buy today.
+  form: accusative objects, at least one feminine
+
+write: Say where you are going now.
+  form: *в/у* or *на* + accusative for direction
+
+write: Say who you see every day.
+  form: an animate accusative object
+
+## unit a1-pronouns
+
+fill: ___ звати Матвій.
+  answer: Мене
+  en: My name is Matvii. (я)
+  note: Literally "they call me": *мене звати*.
+
+fill: У ___ є сестра.
+  answer: мене
+  en: I have a sister. (я)
+  note: *У мене є* is how you say "I have".
+
+fill: ___ подобається це місто.
+  answer: Мені
+  en: I like this city. (я)
+  note: *Подобатися* works like *gustar*: the city pleases *to me*.
+
+fill: Я люблю ___.
+  answer: тебе
+  en: I love you. (ти)
+  note: The object form of *ти*.
+
+fill: Скільки ___ років?
+  answer: вам
+  en: How old are you? (ви)
+  note: Age is "to you": *вам*.
+
+fill: Я йду в кіно з ___.
+  answer: нею
+  en: I'm going to the movies with her. (вона)
+  note: After *з*: *з нею*.
+
+fill: Це подарунок для ___.
+  answer: нього
+  en: This is a gift for him. (він)
+  note: After a preposition, *його* becomes *нього*.
+
+fill: Ти знаєш ___?
+  answer: їх
+  en: Do you know them? (вони)
+  note: No preposition, no *н-*: *їх*.
+
+proofread: Я подобається ця пісня.
+  fix: Мені подобається ця пісня.
+  area: pronoun
+  note: The song is the subject; you are *мені*.
+
+proofread: Я маю подарунок для її.
+  fix: Я маю подарунок для неї.
+  area: pronoun
+  note: After a preposition: *для неї*.
+
+proofread: Він часто телефонує мене.
+  fix: Він часто телефонує мені.
+  area: pronoun
+  note: You phone *to* someone: *мені*.
+
+write: Say your name and how old you are.
+  form: *мене звати* and *мені … років*
+
+write: Say something you have.
+  form: *у мене є*
+
+write: Say what kind of music or food you like.
+  form: *мені подобається*
+
+## unit a1-past
+
+fill: Учора Марія ___ вдома.
+  answer: була
+  en: Yesterday Mariia was at home. (бути)
+  note: A woman: *була*.
+
+fill: Андрій ___ листа.
+  answer: писав | написав
+  en: Andrii was writing a letter. (писати)
+  note: A man: *-в*.
+
+fill: Ми довго ___.
+  answer: чекали
+  en: We waited for a long time. (чекати)
+  note: *Ми*: always *-ли*.
+
+fill: Моє дитинство ___ щасливе.
+  answer: було
+  en: My childhood was happy. (бути)
+  note: *Дитинство* is neuter: *було*.
+
+fill: Вона не ___ прийти.
+  answer: могла | змогла
+  en: She couldn't come. (могти)
+  note: *Міг* for a man, *могла* for a woman.
+
+fill: Мій дідусь ___ в селі.
+  answer: жив
+  en: My grandfather lived in a village. (жити)
+  note: *Жити → жив*.
+
+fill: Діти ___ морозиво.
+  answer: їли | з'їли
+  en: The children were eating ice cream. (їсти)
+  note: *Їсти → їв, їла, їли*.
+
+fill: Він ___ додому пішки.
+  answer: ішов | йшов | пішов
+  en: He was walking home. (іти)
+  note: Irregular: *ішов*, but *ішла*.
+
+proofread: Моя мама працював у банку.
+  fix: Моя мама працювала в банку.
+  area: gender
+  note: *Мама* is a woman: *працювала*.
+
+proofread: Вони жила в Одесі.
+  fix: Вони жили в Одесі.
+  area: plural
+  note: *Вони*: *-ли*.
+
+proofread: Він могв допомогти.
+  fix: Він міг допомогти.
+  area: tense
+  note: *Могти* has no *-в* in the masculine: *міг*.
+
+write: Say what you did yesterday evening.
+  form: past tense, first person singular
+
+write: Say where your parents or grandparents used to live.
+  form: past tense, plural
+
+write: Say what the weather was like yesterday.
+  form: neuter past *було*
+
+## unit a1-future
+
+fill: Завтра я ___ вдома.
+  answer: буду
+  en: Tomorrow I'll be at home. (бути)
+  note: *Бути* in the future: *буду*.
+
+fill: Ми ___ вивчати українську.
+  answer: будемо | будем
+  en: We're going to study Ukrainian. (бути)
+  note: *Будемо* + infinitive.
+
+fill: Увечері вони ___ дивитися фільм.
+  answer: будуть
+  en: In the evening they'll watch a film. (бути)
+  note: *Вони будуть*.
+
+fill: Улітку я ___ в саду.
+  answer: працюватиму | буду працювати
+  en: In summer I'll work in the garden. (працювати, one word)
+  note: *Працювати + му*.
+
+fill: Вона ___ українською.
+  answer: говоритиме | буде говорити | розмовлятиме
+  en: She will speak Ukrainian. (говорити, one word)
+  note: *Говорити + ме*.
+
+fill: Завтра ___ дощ.
+  answer: буде
+  en: It will rain tomorrow. (бути)
+  note: Literally "there will be rain".
+
+fill: Де ти ___ жити?
+  answer: будеш
+  en: Where will you live? (бути)
+  note: *Ти будеш*.
+
+fill: Ми ___ на вас.
+  answer: чекатимемо | будемо чекати | чекатимем
+  en: We'll be waiting for you. (чекати, one word)
+  note: *Чекати + мемо*.
+
+proofread: Я буду читаю книгу.
+  fix: Я буду читати книгу.
+  area: tense
+  note: After *буду* comes the infinitive: *читати*.
+
+proofread: Вони буде готувати вечерю.
+  fix: Вони будуть готувати вечерю.
+  area: person
+  note: *Вони будуть*.
+
+proofread: Я читатиме завтра.
+  fix: Я читатиму завтра.
+  area: person
+  note: For *я*, the ending is *-му*.
+
+write: Say what you will be doing tomorrow.
+  form: imperfective future, either form
+
+write: Say what the weather will be like tomorrow.
+  form: *буде*
+
+write: Say what you and a friend will do on the weekend.
+  form: imperfective future, first person plural
+
+## unit a1-vocative
+
+fill: ___, де мої ключі?
+  answer: Мамо
+  en: Mom, where are my keys? (мама)
+  note: *-а* becomes *-о*.
+
+fill: Привіт, ___!
+  answer: друже
+  en: Hi, friend! (друг)
+  note: *Г* turns into *ж*: *друже*.
+
+fill: Дякую, ___!
+  answer: тату
+  en: Thanks, Dad! (тато)
+  note: *Тато → тату*.
+
+fill: ___, ти вдома?
+  answer: Андрію
+  en: Andrii, are you home? (Андрій)
+  note: *-й* becomes *-ю*.
+
+fill: Добрий день, ___ Ірино!
+  answer: пані
+  en: Good afternoon, Ms. Iryna! (пані)
+  note: *Пані* never changes.
+
+fill: Пане ___, вас чекають.
+  answer: Іване
+  en: Mr. Ivan, someone's waiting for you. (Іван)
+  note: Both words are vocative: *пане Іване*.
+
+fill: ___, як справи?
+  answer: Маріє
+  en: Mariia, how are you? (Марія)
+  note: *-ія* becomes *-іє*.
+
+fill: ___, розкажи казку!
+  answer: Бабусю
+  en: Grandma, tell us a story! (бабуся)
+  note: Affectionate *-ся* gives *-сю*.
+
+proofread: Привіт, Оксана!
+  fix: Привіт, Оксано!
+  area: vocative
+  note: Calling someone: *Оксано*.
+
+proofread: Друг, допоможи мені!
+  fix: Друже, допоможи мені!
+  area: vocative
+  note: *Друг → друже*.
+
+proofread: Пан Олеже, заходьте!
+  fix: Пане Олеже, заходьте!
+  area: vocative
+  note: *Пан* changes too: *пане*.
+
+write: Greet your mother or father and ask how they are.
+  form: a vocative
+
+write: Thank a friend by name.
+  form: a vocative name
+
+write: Politely say good afternoon to Mr. Taras.
+  form: *пане* + vocative name
+
+## unit a2-genitive
+
+fill: У холодильнику немає ___.
+  answer: молока
+  en: There's no milk in the fridge. (молоко)
+  note: *Немає* always takes the genitive.
+
+fill: Я п'ю каву без ___.
+  answer: цукру
+  en: I drink coffee without sugar. (цукор)
+  note: A substance: *-у*.
+
+fill: Вона з ___.
+  answer: України
+  en: She's from Ukraine. (Україна)
+  note: *З* for where from: genitive.
+
+fill: Після ___ ми йдемо додому.
+  answer: роботи
+  en: After work we go home. (робота)
+  note: *Після* takes the genitive.
+
+fill: Дайте, будь ласка, пляшку ___.
+  answer: води
+  en: A bottle of water, please. (вода)
+  note: "Of water": *води*.
+
+fill: У кімнаті п'ять ___.
+  answer: стільців
+  en: There are five chairs in the room. (стілець)
+  note: Five and up: genitive plural.
+
+fill: Це квартира мого ___.
+  answer: брата
+  en: This is my brother's apartment. (брат)
+  note: Possession: *квартира брата*.
+
+fill: У мене зовсім немає ___.
+  answer: часу
+  en: I have no time at all. (час)
+  note: An idea, not a thing: *-у*.
+
+proofread: У мене немає брат.
+  fix: У мене немає брата.
+  area: genitive
+  note: After *немає*: *брата*.
+
+proofread: Я їду до Київ.
+  fix: Я їду до Києва.
+  area: genitive
+  note: After *до*: *Києва*.
+
+proofread: У нас десять книги.
+  fix: У нас десять книг.
+  area: genitive
+  note: Ten takes the genitive plural: *книг* (or *книжок*).
+
+write: Say something you don't have.
+  form: *немає* + genitive
+
+write: Say where you are from.
+  form: *з/зі* + genitive
+
+write: Say how you drink your coffee or tea, using *без*.
+  form: *без* + genitive
+
+write: Say who a gift is for.
+  form: *для* + genitive
+
+## unit a2-dative
+
+fill: Я купую квіти ___.
+  answer: мамі
+  en: I'm buying flowers for Mom. (мама)
+  note: Who receives them: *мамі*.
+
+fill: ___ подобається ця пісня.
+  answer: Мені
+  en: I like this song. (я)
+  note: The song pleases *to me*.
+
+fill: Мені ___ українські пісні.
+  answer: подобаються
+  en: I like Ukrainian songs. (подобатися)
+  note: The songs are the subject, and they're plural, like *me gustan*.
+
+fill: Моєму ___ двадцять років.
+  answer: братові | брату
+  en: My brother is twenty. (брат)
+  note: Age: "to my brother twenty years".
+
+fill: Вона допомагає ___.
+  answer: подрузі
+  en: She's helping a friend. (подруга)
+  note: *Г* turns into *з*: *подрузі*.
+
+fill: Тобі ___?
+  answer: холодно
+  en: Are you cold? (холодний, as a feeling)
+  note: How you feel: dative + adverb in *-о*.
+
+fill: Дякую ___ за допомогу!
+  answer: вам
+  en: Thank you for the help! (ви)
+  note: *Дякувати* takes the dative.
+
+fill: Дай, будь ласка, ___ ключі.
+  answer: сусідці
+  en: Please give the keys to the neighbor. (сусідка)
+  note: *К* turns into *ц*: *сусідці*.
+
+proofread: Я допомагаю мама.
+  fix: Я допомагаю мамі.
+  area: dative
+  note: *Допомагати* takes the dative.
+
+proofread: Мені подобається ці фільми.
+  fix: Мені подобаються ці фільми.
+  area: plural
+  note: The films are the subject: *подобаються*.
+
+proofread: Дякую тебе!
+  fix: Дякую тобі!
+  area: dative
+  note: You give thanks *to* someone: *тобі*.
+
+write: Say what you like about your city.
+  form: *мені подобається* / *подобаються*
+
+write: Say who you often phone.
+  form: *телефонувати* + dative
+
+write: Say how old a relative is.
+  form: dative for age
+
+write: Say who you help and how.
+  form: *допомагати* + dative
+
+## unit a2-instrumental
+
+fill: Ми їдемо до моря ___.
+  answer: поїздом
+  en: We're going to the seaside by train. (поїзд)
+  note: Transport: no preposition, just *-ом*.
+
+fill: Моя мама працює ___.
+  answer: вчителькою | учителькою
+  en: My mom works as a teacher. (вчителька)
+  note: A job after *працювати*.
+
+fill: Я люблю чай з ___.
+  answer: лимоном
+  en: I love tea with lemon. (лимон)
+  note: Together with: *з* + instrumental.
+
+fill: Кіт спить під ___.
+  answer: столом
+  en: The cat is sleeping under the table. (стіл)
+  note: *Під* for a position: instrumental.
+
+fill: Він ріже хліб ___.
+  answer: ножем
+  en: He's cutting the bread with a knife. (ніж)
+  note: A tool: no *з*.
+
+fill: Вона пішла в кіно з ___.
+  answer: подругою
+  en: She went to the movies with a friend. (подруга)
+  note: *-а → -ою*.
+
+fill: Я цікавлюся ___.
+  answer: музикою
+  en: I'm interested in music. (музика)
+  note: *Цікавитися* takes the instrumental.
+
+fill: Перед ___ я п'ю каву.
+  answer: роботою
+  en: Before work I drink coffee. (робота)
+  note: *Перед* (before): instrumental.
+
+proofread: Я пишу з ручкою.
+  fix: Я пишу ручкою.
+  area: preposition
+  note: A tool takes no preposition: *ручкою*.
+
+proofread: Мій тато працює лікар.
+  fix: Мій тато працює лікарем.
+  area: instrumental
+  note: Works *as* a doctor: *лікарем*.
+
+proofread: Кава з молоко, будь ласка.
+  fix: Кава з молоком, будь ласка.
+  area: instrumental
+  note: *З* (with) + instrumental: *молоком*.
+
+write: Say what your job is, or a relative's, using *працювати*.
+  form: *працювати* + instrumental
+
+write: Say how you usually get to work or to the store.
+  form: instrumental of transport
+
+write: Say how you like your coffee or tea, using *з*.
+  form: *з* + instrumental
+
+write: Say who you spend weekends with.
+  form: *з* + instrumental
+
+## unit a2-aspect
+
+fill: Учора я нарешті ___ цю книгу.
+  answer: прочитав | прочитала
+  en: Yesterday I finally finished reading this book. (читати / прочитати)
+  note: *Нарешті* and a result: perfective.
+
+fill: Щодня вона ___ хліб у цьому магазині.
+  answer: купувала | купує
+  en: Every day she bought bread at this store. (купувати / купити)
+  note: A habit: imperfective.
+
+fill: Він довго ___ листа.
+  answer: писав
+  en: He spent a long time writing the letter. (писати / написати)
+  note: *Довго* looks at the process.
+
+fill: Я ___ вечерю за годину.
+  answer: приготував | приготувала | приготую
+  en: I made dinner in an hour. (готувати / приготувати)
+  note: *За годину*, start to finish: perfective.
+
+fill: Завтра я ___ тобі квиток.
+  answer: куплю
+  en: Tomorrow I'll buy you a ticket. (купувати / купити)
+  note: One result in the future: *куплю*.
+
+fill: Вона почала ___ українську.
+  answer: вивчати | вчити
+  en: She started studying Ukrainian. (вивчати / вивчити)
+  note: After *почати*: always imperfective.
+
+fill: Раптом хтось ___ двері.
+  answer: відчинив | відкрив
+  en: Suddenly someone opened the door. (відчиняти / відчинити)
+  note: *Раптом*: one completed event.
+
+fill: У дитинстві ми часто ___ в шахи.
+  answer: грали
+  en: As children we often played chess. (грати / зіграти)
+  note: *Часто*: imperfective.
+
+proofread: Щодня я прочитав новини.
+  fix: Щодня я читав новини.
+  area: aspect
+  note: *Щодня* is a habit: *читав*.
+
+proofread: Я буду написати листа.
+  fix: Я напишу листа. | Я буду писати листа.
+  area: aspect
+  note: *Буду* never goes with a perfective verb.
+
+proofread: Він почав зробити вечерю.
+  fix: Він почав робити вечерю. | Він почав готувати вечерю.
+  area: aspect
+  note: After *почати*, use the imperfective.
+
+write: Say something you finally finished this week.
+  form: a perfective past verb
+
+write: Say something you often did as a child.
+  form: an imperfective past verb
+
+write: Say one thing you will get done tomorrow.
+  form: a perfective future verb
+
+write: Say what you were doing for a long time yesterday.
+  form: an imperfective past verb
+
+## unit a2-motion
+
+fill: Зараз я ___ в магазин.
+  answer: йду | іду
+  en: I'm walking to the store now. (іти / ходити)
+  note: One trip, happening now: *іду*.
+
+fill: Щодня діти ___ до школи.
+  answer: ходять
+  en: The children go to school every day. (іти / ходити)
+  note: A habit: *ходити*.
+
+fill: Влітку ми часто ___ на море.
+  answer: їздимо | їздили
+  en: In summer we often go to the seaside. (їхати / їздити)
+  note: *Часто*, by vehicle: *їздити*.
+
+fill: Дивись, автобус ___!
+  answer: їде
+  en: Look, the bus is coming! (їхати / їздити)
+  note: One direction, now.
+
+fill: Завтра Олена ___ до Львова.
+  answer: їде | поїде | їхатиме
+  en: Tomorrow Olena is going to Lviv. (їхати / їздити)
+  note: One trip, between cities: by vehicle.
+
+fill: Я не люблю ___ літаком.
+  answer: літати
+  en: I don't like flying. (летіти / літати)
+  note: In general: *літати*.
+
+fill: Щоранку я ___ в парку.
+  answer: бігаю
+  en: Every morning I run in the park. (бігти / бігати)
+  note: A habit, no single direction: *бігати*.
+
+fill: Учора гості ___ о сьомій.
+  answer: прийшли | приїхали
+  en: Yesterday the guests arrived at seven. (прийти / приїхати)
+  note: Arriving: the prefix *при-*.
+
+proofread: Щодня я йду в спортзал.
+  fix: Щодня я ходжу в спортзал.
+  area: motion
+  note: A habit: *ходжу*.
+
+proofread: Ми йдемо до Одеси поїздом.
+  fix: Ми їдемо до Одеси поїздом.
+  area: motion
+  note: By train, so *їхати*.
+
+proofread: Зараз вона ходить додому.
+  fix: Зараз вона йде додому. | Зараз вона іде додому.
+  area: motion
+  note: Right now, one direction: *йде*.
+
+write: Say how you usually get to work.
+  form: a back-and-forth motion verb
+
+write: Say where you are going right now or later today.
+  form: a one-direction motion verb
+
+write: Say where you went last summer.
+  form: a motion verb in the past
+
+write: Say where you often walk to.
+  form: *ходити*
+
+## unit a2-prepositions
+
+fill: Я граю ___ гітарі.
+  answer: на
+  en: I play the guitar.
+  note: An instrument: *грати на* + locative.
+
+fill: Вона мріє ___ море.
+  answer: про
+  en: She dreams of the sea.
+  note: *Мріяти про* + accusative.
+
+fill: Дякую ___ допомогу!
+  answer: за
+  en: Thanks for the help!
+  note: *Дякувати за* + accusative.
+
+fill: Ми чекаємо ___ автобус.
+  answer: на
+  en: We're waiting for the bus.
+  note: *Чекати на* + accusative.
+
+fill: Я приїхав ___ Канади.
+  answer: з | із
+  en: I came from Canada.
+  note: *З* + genitive: from.
+
+fill: Цей подарунок ___ тебе.
+  answer: для
+  en: This gift is for you.
+  note: *Для* + genitive: meant for someone.
+
+fill: Діти грають ___ футбол.
+  answer: у | в
+  en: The children are playing soccer.
+  note: A sport: *грати в/у* + accusative.
+
+fill: Поїзд ___ Львова о дев'ятій.
+  answer: до
+  en: The train to Lviv is at nine.
+  note: *До* + genitive: destination.
+
+proofread: Я думаю на відпустку.
+  fix: Я думаю про відпустку.
+  area: preposition
+  note: "Think about" is *думати про*.
+
+proofread: Дякую для подарунок!
+  fix: Дякую за подарунок!
+  area: preposition
+  note: Thanks *for*: *за*.
+
+proofread: Він грає в гітару.
+  fix: Він грає на гітарі.
+  area: preposition
+  note: An instrument: *на* + locative. *В* is for sports.
+
+write: Say what instrument or sport you or a friend plays.
+  form: *грати на* + locative, or *грати в/у* + accusative
+
+write: Say what you often think or dream about.
+  form: *думати про* or *мріяти про* + accusative
+
+write: Thank someone for something.
+  form: *дякувати за* + accusative
+
+write: Say where you are waiting, and for what.
+  form: *чекати на* + accusative, and a locative place

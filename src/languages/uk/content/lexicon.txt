@@ -1,0 +1,3120 @@
+# Lemonade lexicon, Ukrainian: every word and phrase the readings use, and
+# every word in the vocabulary lists.
+#
+# Same format as the Spanish lexicon (src/languages/es/content/lexicon.txt):
+#   term          lowercase, at the start of the line
+#     gloss:      the main meaning
+#     pos:        noun, verb, adjective, adverb, pronoun, preposition,
+#                 conjunction, number, particle, name, or phrase
+#     lemma:      the dictionary form, if different: the word bank groups
+#                 forms under it
+#     form:       verbs: person and tense, "я, present", "feminine, past",
+#                 "ви, imperative", "infinitive". The past agrees in gender
+#                 and number instead of person.
+#     note:       for nouns, adjectives and pronouns, the case and number
+#                 of this form; any usage note after it
+#     gender:     nouns in their dictionary form: m, f, n, or p (plural only)
+#     name: yes   proper noun: never highlighted or tracked
+#     words:      phrases only: the words in it
+#
+# Converted from the Ukrainian beta, where every form was checked against a
+# morphological dictionary (pymorphy3-dicts-uk). New forms need the same care.
+# Every form of each word, for grading, is in forms.txt.
+
+# ---------- Phrases ----------
+
+світить сонце
+  gloss: the sun is shining
+  pos: phrase
+  note: The subject can come after the verb: literally "shines the sun".
+  words: світить, сонце
+
+йде на роботу
+  gloss: goes to work
+  pos: phrase
+  note: *На роботу* is where to: accusative.
+  words: йде, на, роботу
+
+на роботі
+  gloss: at work
+  pos: phrase
+  note: Where you are: locative. *На роботу*, with *-у*, is where you're going.
+  words: на, роботі
+
+після роботи
+  gloss: after work
+  pos: phrase
+  note: *Після* changes the word after it: *робота → роботи*. That's the genitive, which comes at A2. For now, learn it whole.
+  words: після, роботи
+
+говорять про життя
+  gloss: they talk about life
+  pos: phrase
+  note: *Говорити про*: to talk about.
+  words: говорять, про, життя
+
+йду на роботу
+  gloss: I go to work
+  pos: phrase
+  note: *На роботу* is where to: accusative.
+  words: йду, на, роботу
+
+говоримо про життя
+  gloss: we talk about life
+  pos: phrase
+  note: *Говорити про*: to talk about.
+  words: говоримо, про, життя
+
+на першому поверсі
+  gloss: on the first floor
+  pos: phrase
+  note: The ground floor counts as the first, as in the US.
+  words: на, першому, поверсі
+
+на сходах
+  gloss: on the stairs
+  pos: phrase
+  note: *Сходи* is always plural.
+  words: на, сходах
+
+дає йому
+  gloss: gives him
+  pos: phrase
+  note: *Йому* is "to him". For now, learn it whole.
+  words: дає, йому
+
+у нього є
+  gloss: he has
+  pos: phrase
+  note: Literally "at him there is". The thing he has is the subject.
+  words: у, нього, є
+
+даю йому
+  gloss: I give him
+  pos: phrase
+  note: *Йому* is "to him". For now, learn it whole.
+  words: даю, йому
+
+у мене є
+  gloss: I have
+  pos: phrase
+  note: Literally "at me there is". The thing you have is the subject.
+  words: у, мене, є
+
+йде на ринок
+  gloss: goes to the market
+  pos: phrase
+  note: Where to. When you're already there, it's *на ринку*.
+  words: йде, на, ринок
+
+багато людей
+  gloss: a lot of people
+  pos: phrase
+  note: *Багато* takes the genitive plural.
+  words: багато, людей
+
+ні, дякую
+  gloss: no, thank you
+  pos: phrase
+  note: *Дякую* is literally "I thank".
+  words: ні, дякую
+
+у мене
+  gloss: at my place; I have
+  pos: phrase
+  note: Part of *у мене є*, split up here: *мед у мене вже є*.
+  words: у, мене
+
+йду на ринок
+  gloss: I go to the market
+  pos: phrase
+  note: Where to. When you're already there, it's *на ринку*.
+  words: йду, на, ринок
+
+минулого місяця
+  gloss: last month
+  pos: phrase
+  note: The genitive on its own says when something happened.
+  words: минулого, місяця
+
+в центрі міста
+  gloss: in the city center
+  pos: phrase
+  note: *Центр* + genitive: the center *of the city*.
+  words: в, центрі, міста
+
+дві кімнати
+  gloss: two rooms
+  pos: phrase
+  note: 2, 3 and 4 go with the plural.
+  words: дві, кімнати
+
+в олега
+  gloss: Oleh has (or doesn't)
+  pos: phrase
+  note: *У/в* + genitive: who has it.
+  words: в, олега
+
+немає ні ліжка, ні стола
+  gloss: there's neither a bed nor a table
+  pos: phrase
+  note: *Немає* takes the genitive; *ні … ні …* is neither … nor.
+  words: немає, ні, ліжка, ні, стола
+
+поїхав до магазину
+  gloss: went to the store (by vehicle)
+  pos: phrase
+  note: *До* + genitive: where to.
+  words: поїхав, до, магазину
+
+разом із сестрою
+  gloss: together with (one's) sister
+  pos: phrase
+  note: *Разом із* + instrumental.
+  words: разом, із, сестрою
+
+чотири стільці
+  gloss: four chairs
+  pos: phrase
+  note: 2, 3 and 4 go with the plural.
+  words: чотири, стільці
+
+в мене
+  gloss: I have (or don't)
+  pos: phrase
+  note: *У/в* + genitive: who has it.
+  words: в, мене
+
+у п'ятницю
+  gloss: on Friday
+  pos: phrase
+  note: *В/у* + accusative for days of the week.
+  words: у, п'ятницю
+
+їхала поїздом
+  gloss: went by train
+  pos: phrase
+  note: The instrumental on its own says how you travel.
+  words: їхала, поїздом
+
+на вокзалі
+  gloss: at the station
+  pos: phrase
+  note: *Вокзал* goes with *на*, not *в*.
+  words: на, вокзалі
+
+поруч із нею
+  gloss: next to her
+  pos: phrase
+  note: *Поруч із* + instrumental.
+  words: поруч, із, нею
+
+чоловік із гітарою
+  gloss: a man with a guitar
+  pos: phrase
+  note: *Із* meaning "with" + instrumental.
+  words: чоловік, із, гітарою
+
+розмовляли про музику
+  gloss: talked about music
+  pos: phrase
+  note: *Розмовляти про* + accusative.
+  words: розмовляли, про, музику
+
+грала на гітарі
+  gloss: played the guitar
+  pos: phrase
+  note: *Грати на* + locative for an instrument.
+  words: грала, на, гітарі
+
+наступного дня
+  gloss: the next day
+  pos: phrase
+  note: The genitive on its own says when something happened.
+  words: наступного, дня
+
+разом із подругою
+  gloss: together with a friend
+  pos: phrase
+  note: *Разом із* + instrumental.
+  words: разом, із, подругою
+
+поруч зі мною
+  gloss: next to me
+  pos: phrase
+  note: *Поруч із* + instrumental. *Зі* is *із*, easier to say before *мн-*.
+  words: поруч, зі, мною
+
+вісімдесят років
+  gloss: eighty years (old)
+  pos: phrase
+  note: From 5 up, numbers go with the genitive plural: *років*.
+  words: вісімдесят, років
+
+щось особливе
+  gloss: something special
+  pos: phrase
+  note: After *щось*, the adjective is neuter.
+  words: щось, особливе
+
+своїм голосом
+  gloss: in one's own voice
+  pos: phrase
+  note: Instrumental, with no preposition: the voice is the tool.
+  words: своїм, голосом
+
+читав уголос
+  gloss: read aloud
+  pos: phrase
+  note: *Уголос* comes from *голос*, voice.
+  words: читав, уголос
+
+за місяць
+  gloss: within a month
+  pos: phrase
+  note: *За* + a length of time: how long something took to finish.
+  words: за, місяць
+
+на день народження
+  gloss: on (someone's) birthday; for a birthday
+  pos: phrase
+  note: *День народження*: "day of birth".
+  words: на, день, народження
+
+за столом
+  gloss: at the table
+  pos: phrase
+  note: *За* + instrumental. Literally "behind the table".
+  words: за, столом
+
+вареники з картоплею
+  gloss: varenyky with potato
+  pos: phrase
+  note: *З* meaning "with" + instrumental.
+  words: вареники, з, картоплею
+
+від радості
+  gloss: for joy
+  pos: phrase
+  note: *Від* + genitive gives the cause of a feeling.
+  words: від, радості
+
+не буде працювати
+  gloss: won't be working
+  pos: phrase
+  note: *Буде* + infinitive is the future; *не* goes in front.
+  words: не, буде, працювати
+
+після обіду
+  gloss: in the afternoon
+  pos: phrase
+  note: Literally "after lunch".
+  words: після, обіду
+
+біля театру
+  gloss: near the theater
+  pos: phrase
+  note: *Біля* + genitive.
+  words: біля, театру
+
+підуть у кіно
+  gloss: they'll go to the movies
+  pos: phrase
+  note: *Піти в кіно*: to go to the movies.
+  words: підуть, у, кіно
+
+буде дощ
+  gloss: it will rain
+  pos: phrase
+  note: Literally "there will be rain".
+  words: буде, дощ
+
+поїде до батьків
+  gloss: will go to her parents'
+  pos: phrase
+  note: *До* + a person: to their place.
+  words: поїде, до, батьків
+
+будуть дивитися
+  gloss: they'll watch
+  pos: phrase
+  note: *Бути* in the future + infinitive.
+  words: будуть, дивитися
+
+не буду працювати
+  gloss: I won't be working
+  pos: phrase
+  note: *Буду* + infinitive is the future; *не* goes in front.
+  words: не, буду, працювати
+
+підемо в кіно
+  gloss: we'll go to the movies
+  pos: phrase
+  note: *Піти в кіно*: to go to the movies.
+  words: підемо, в, кіно
+
+поїду до батьків
+  gloss: I'll go to my parents'
+  pos: phrase
+  note: *До* + a person: to their place.
+  words: поїду, до, батьків
+
+будемо дивитися
+  gloss: we'll watch
+  pos: phrase
+  note: *Бути* in the future + infinitive.
+  words: будемо, дивитися
+
+# ---------- Words ----------
+
+а
+  gloss: and; but (contrast)
+  pos: conjunction
+
+автобус
+  gloss: bus
+  pos: noun
+  gender: m
+
+але
+  gloss: but
+  pos: conjunction
+
+андрій
+  gloss: Andrii
+  pos: name
+  name: yes
+
+аптека
+  gloss: pharmacy
+  pos: noun
+  gender: f
+
+бабуся
+  gloss: grandma
+  pos: noun
+  gender: f
+
+багато
+  gloss: a lot; many
+  pos: adverb
+
+балкон
+  gloss: balcony
+  pos: noun
+  gender: m
+
+балконі
+  gloss: balcony
+  pos: noun
+  lemma: балкон
+  note: Locative singular.
+
+банк
+  gloss: bank
+  pos: noun
+  gender: m
+
+батьки
+  gloss: parents
+  pos: noun
+  note: Always plural in this meaning.
+  gender: p
+
+батьків
+  gloss: parents
+  pos: noun
+  lemma: батьки
+  note: Genitive plural.
+
+бачити
+  gloss: to see
+  pos: verb
+  form: infinitive
+  note: Done once, as a result: *побачити* (perfective).
+
+бачить
+  gloss: to see
+  pos: verb
+  lemma: бачити
+  form: він/вона, present
+
+бачу
+  gloss: to see
+  pos: verb
+  lemma: бачити
+  form: я, present
+
+без
+  gloss: without
+  pos: preposition
+  note: Always followed by the genitive.
+
+бере
+  gloss: to take
+  pos: verb
+  lemma: брати
+  form: він/вона, present
+
+беру
+  gloss: to take
+  pos: verb
+  lemma: брати
+  form: я, present
+
+бо
+  gloss: because
+  pos: conjunction
+
+борщ
+  gloss: borshch
+  pos: noun
+  note: Also the accusative singular: the same form.
+  gender: m
+
+брат
+  gloss: brother
+  pos: noun
+  gender: m
+
+брати
+  gloss: to take
+  pos: verb
+  form: infinitive
+  note: Done once, as a result: *взяти* (perfective).
+
+буде
+  gloss: to be
+  pos: verb
+  lemma: бути
+  form: він/вона, future
+
+будемо
+  gloss: to be
+  pos: verb
+  lemma: бути
+  form: ми, future
+
+будинку
+  gloss: building; house
+  pos: noun
+  lemma: будинок
+  note: Locative singular.
+
+будинок
+  gloss: building; house
+  pos: noun
+  gender: m
+
+буду
+  gloss: to be
+  pos: verb
+  lemma: бути
+  form: я, future
+
+будуть
+  gloss: to be
+  pos: verb
+  lemma: бути
+  form: вони, future
+
+була
+  gloss: to be
+  pos: verb
+  lemma: бути
+  form: feminine, past
+
+буряк
+  gloss: beet
+  pos: noun
+  note: Also the accusative singular: the same form.
+  gender: m
+
+бутерброд
+  gloss: sandwich
+  pos: noun
+  note: Also the accusative singular: the same form.
+  gender: m
+
+бути
+  gloss: to be
+  pos: verb
+  form: infinitive
+
+біля
+  gloss: near; by
+  pos: preposition
+  note: Always followed by the genitive.
+
+в
+  gloss: in; at; to
+  pos: preposition
+  note: Where (locative) or where to (accusative). The same word as у.
+
+вареник
+  gloss: varenyk (filled dumpling)
+  pos: noun
+  gender: m
+
+вареники
+  gloss: varenyk (filled dumpling)
+  pos: noun
+  lemma: вареник
+  note: Accusative plural.
+
+велика
+  gloss: big
+  pos: adjective
+  lemma: великий
+  note: Nominative feminine.
+
+велике
+  gloss: big
+  pos: adjective
+  lemma: великий
+  note: Nominative neuter.
+
+великий
+  gloss: big
+  pos: adjective
+
+весь
+  gloss: all; the whole
+  pos: pronoun
+
+вечеря
+  gloss: dinner
+  pos: noun
+  gender: f
+
+вечір
+  gloss: evening
+  pos: noun
+  gender: m
+
+вже
+  gloss: already
+  pos: adverb
+
+взяти
+  gloss: to take
+  pos: verb
+  form: infinitive
+  note: The process or habit: *брати* (imperfective).
+
+ви
+  gloss: you (polite, or several people)
+  pos: pronoun
+
+вирішив
+  gloss: to decide
+  pos: verb
+  lemma: вирішити
+  form: masculine, past
+
+вирішити
+  gloss: to decide
+  pos: verb
+  form: infinitive
+  note: The process or habit: *вирішувати* (imperfective).
+
+вихідні
+  gloss: weekend; days off
+  pos: noun
+  note: Plural, and it changes like an adjective.
+  gender: p
+
+вода
+  gloss: water
+  pos: noun
+  gender: f
+
+воду
+  gloss: water
+  pos: noun
+  lemma: вода
+  note: Accusative singular.
+
+вокзал
+  gloss: (train) station
+  pos: noun
+  gender: m
+
+вокзалі
+  gloss: (train) station
+  pos: noun
+  lemma: вокзал
+  note: Locative singular.
+
+вона
+  gloss: she; it
+  pos: pronoun
+
+вони
+  gloss: they
+  pos: pronoun
+
+воно
+  gloss: it
+  pos: pronoun
+
+вся
+  gloss: all; the whole
+  pos: pronoun
+  lemma: весь
+  note: Nominative feminine.
+
+вулиця
+  gloss: street
+  pos: noun
+  gender: f
+
+вчитель
+  gloss: teacher (a man)
+  pos: noun
+  gender: m
+
+вчителька
+  gloss: teacher (a woman)
+  pos: noun
+  gender: f
+
+від
+  gloss: from (a person or cause)
+  pos: preposition
+  note: Always followed by the genitive.
+
+відповідати
+  gloss: to answer
+  pos: verb
+  form: infinitive
+  note: Done once, as a result: *відповісти* (perfective).
+
+відповідаю
+  gloss: to answer
+  pos: verb
+  lemma: відповідати
+  form: я, present
+
+відповідає
+  gloss: to answer
+  pos: verb
+  lemma: відповідати
+  form: він/вона, present
+
+відпустка
+  gloss: vacation (from work)
+  pos: noun
+  gender: f
+
+візьміть
+  gloss: to take
+  pos: verb
+  lemma: взяти
+  form: ви, imperative
+
+вікно
+  gloss: window
+  pos: noun
+  gender: n
+
+він
+  gloss: he; it
+  pos: pronoun
+
+вісімдесят
+  gloss: eighty
+  pos: number
+
+галина
+  gloss: Halyna
+  pos: name
+  name: yes
+
+гарна
+  gloss: beautiful; nice
+  pos: adjective
+  lemma: гарний
+  note: Nominative feminine.
+
+гарний
+  gloss: beautiful; nice
+  pos: adjective
+
+говоримо
+  gloss: to speak; to talk
+  pos: verb
+  lemma: говорити
+  form: ми, present
+
+говорити
+  gloss: to speak; to talk
+  pos: verb
+  form: infinitive
+  note: Done once, as a result: *сказати* (perfective).
+
+говорять
+  gloss: to speak; to talk
+  pos: verb
+  lemma: говорити
+  form: вони, present
+
+голодний
+  gloss: hungry
+  pos: adjective
+
+голос
+  gloss: voice
+  pos: noun
+  note: Also the accusative singular: the same form.
+  gender: m
+
+голосом
+  gloss: voice
+  pos: noun
+  lemma: голос
+  note: Instrumental singular.
+
+готова
+  gloss: ready
+  pos: adjective
+  lemma: готовий
+  note: Nominative feminine.
+
+готовий
+  gloss: ready
+  pos: adjective
+
+готувати
+  gloss: to cook; to make
+  pos: verb
+  form: infinitive
+  note: Done once, as a result: *приготувати* (perfective).
+
+готую
+  gloss: to cook; to make
+  pos: verb
+  lemma: готувати
+  form: я, present
+
+готує
+  gloss: to cook; to make
+  pos: verb
+  lemma: готувати
+  form: він/вона, present
+
+грала
+  gloss: to play
+  pos: verb
+  lemma: грати
+  form: feminine, past
+
+грати
+  gloss: to play
+  pos: verb
+  form: infinitive
+  note: Done once, as a result: *зіграти* (perfective).
+
+гроші
+  gloss: money
+  pos: noun
+  note: Always plural.
+  gender: p
+
+груша
+  gloss: pear
+  pos: noun
+  gender: f
+
+груші
+  gloss: pear
+  pos: noun
+  lemma: груша
+  note: Accusative plural.
+
+гуляти
+  gloss: to go for a walk; to hang out
+  pos: verb
+  form: infinitive
+  note: Done once, as a result: *погуляти* (perfective).
+
+гулятимемо
+  gloss: to go for a walk; to hang out
+  pos: verb
+  lemma: гуляти
+  form: ми, future
+
+гулятимуть
+  gloss: to go for a walk; to hang out
+  pos: verb
+  lemma: гуляти
+  form: вони, future
+
+гітара
+  gloss: guitar
+  pos: noun
+  gender: f
+
+гітарою
+  gloss: guitar
+  pos: noun
+  lemma: гітара
+  note: Instrumental singular.
+
+гітарі
+  gloss: guitar
+  pos: noun
+  lemma: гітара
+  note: Locative singular.
+
+давати
+  gloss: to give
+  pos: verb
+  form: infinitive
+  note: Done once, as a result: *дати* (perfective).
+
+дати
+  gloss: to give
+  pos: verb
+  form: infinitive
+  note: The process or habit: *давати* (imperfective).
+
+даю
+  gloss: to give
+  pos: verb
+  lemma: давати
+  form: я, present
+
+дає
+  gloss: to give
+  pos: verb
+  lemma: давати
+  form: він/вона, present
+
+двері
+  gloss: door
+  pos: noun
+  note: Always plural.
+  gender: p
+
+дві
+  gloss: two
+  pos: number
+  note: For feminine nouns; masculine and neuter use два.
+
+де
+  gloss: where
+  pos: adverb
+
+день
+  gloss: day
+  pos: noun
+  note: Also the accusative singular: the same form.
+  gender: m
+
+диван
+  gloss: couch
+  pos: noun
+  gender: m
+
+дивані
+  gloss: couch
+  pos: noun
+  lemma: диван
+  note: Locative singular.
+
+дивитися
+  gloss: to watch; to look
+  pos: verb
+  form: infinitive
+  note: Done once, as a result: *подивитися* (perfective).
+
+для
+  gloss: for
+  pos: preposition
+  note: Always followed by the genitive.
+
+дмитро
+  gloss: Dmytro
+  pos: name
+  name: yes
+
+дмитром
+  gloss: Dmytro
+  pos: name
+  lemma: дмитро
+  note: Instrumental singular.
+  name: yes
+
+дня
+  gloss: day
+  pos: noun
+  lemma: день
+  note: Genitive singular.
+
+до
+  gloss: to; until
+  pos: preposition
+  note: Always followed by the genitive.
+
+довго
+  gloss: for a long time
+  pos: adverb
+
+допомогти
+  gloss: to help
+  pos: verb
+  form: infinitive
+  note: The process or habit: *допомагати* (imperfective).
+
+допоможе
+  gloss: to help
+  pos: verb
+  lemma: допомогти
+  form: він/вона, future
+
+допоможу
+  gloss: to help
+  pos: verb
+  lemma: допомогти
+  form: я, future
+
+дорогий
+  gloss: expensive; dear
+  pos: adjective
+
+дорогі
+  gloss: expensive; dear
+  pos: adjective
+  lemma: дорогий
+  note: Nominative plural.
+
+дочка
+  gloss: daughter
+  pos: noun
+  gender: f
+
+дощ
+  gloss: rain
+  pos: noun
+  gender: m
+
+друг
+  gloss: friend (a man)
+  pos: noun
+  gender: m
+
+дуже
+  gloss: very
+  pos: adverb
+
+думав
+  gloss: to think
+  pos: verb
+  lemma: думати
+  form: masculine, past
+
+думати
+  gloss: to think
+  pos: verb
+  form: infinitive
+  note: Done once, as a result: *подумати* (perfective).
+
+думаю
+  gloss: to think
+  pos: verb
+  lemma: думати
+  form: я, present
+
+думає
+  gloss: to think
+  pos: verb
+  lemma: думати
+  form: він/вона, present
+
+дякую
+  gloss: thank you
+  pos: verb
+  form: infinitive
+
+дідусеві
+  gloss: grandpa
+  pos: noun
+  lemma: дідусь
+  note: Dative singular.
+
+дідусь
+  gloss: grandpa
+  pos: noun
+  gender: m
+
+діти
+  gloss: children
+  pos: noun
+  note: The plural of дитина (child).
+  gender: p
+
+живе
+  gloss: to live
+  pos: verb
+  lemma: жити
+  form: він/вона, present
+
+живу
+  gloss: to live
+  pos: verb
+  lemma: жити
+  form: я, present
+
+жити
+  gloss: to live
+  pos: verb
+  form: infinitive
+
+життя
+  gloss: life
+  pos: noun
+  note: Also the accusative singular: the same form.
+  gender: n
+
+жінка
+  gloss: woman
+  pos: noun
+  gender: f
+
+з
+  gloss: with; from
+  pos: preposition
+  note: "With" takes the instrumental, "from" takes the genitive.
+
+за
+  gloss: at (the table); within (a time); behind; for
+  pos: preposition
+
+завжди
+  gloss: always
+  pos: adverb
+
+завтра
+  gloss: tomorrow
+  pos: adverb
+
+записав
+  gloss: to record; to write down
+  pos: verb
+  lemma: записати
+  form: masculine, past
+
+записати
+  gloss: to record; to write down
+  pos: verb
+  form: infinitive
+  note: The process or habit: *записувати* (imperfective).
+
+записував
+  gloss: to record; to write down
+  pos: verb
+  lemma: записувати
+  form: masculine, past
+
+записувати
+  gloss: to record; to write down
+  pos: verb
+  form: infinitive
+  note: Done once, as a result: *записати* (perfective).
+
+заплакав
+  gloss: to start crying
+  pos: verb
+  lemma: заплакати
+  form: masculine, past
+
+заплакати
+  gloss: to start crying
+  pos: verb
+  form: infinitive
+  note: The process or habit: *плакати* (imperfective).
+
+зараз
+  gloss: now; right now
+  pos: adverb
+
+затишно
+  gloss: cozy
+  pos: adverb
+  note: An adverb, for how it is: *тут затишно*. To describe a thing, use the adjective: *затишна кімната*.
+
+знайти
+  gloss: to find
+  pos: verb
+  form: infinitive
+  note: The process or habit: *знаходити* (imperfective).
+
+знайшов
+  gloss: to find
+  pos: verb
+  lemma: знайти
+  form: masculine, past
+
+зустрінеться
+  gloss: to meet up
+  pos: verb
+  lemma: зустрітися
+  form: він/вона, future
+
+зустрінуся
+  gloss: to meet up
+  pos: verb
+  lemma: зустрітися
+  form: я, future
+
+зустрітися
+  gloss: to meet up
+  pos: verb
+  form: infinitive
+  note: The process or habit: *зустрічатися* (imperfective).
+
+зі
+  gloss: with; from
+  pos: preposition
+  note: The same word as з, before some clusters: зі мною.
+
+зібралася
+  gloss: to gather
+  pos: verb
+  lemma: зібратися
+  form: feminine, past
+
+зібратися
+  gloss: to gather
+  pos: verb
+  form: infinitive
+  note: The process or habit: *збиратися* (imperfective).
+
+й
+  gloss: and
+  pos: conjunction
+  note: The same word as і, used after a vowel because it's easier to say.
+
+йде
+  gloss: to go (on foot)
+  pos: verb
+  lemma: йти
+  form: він/вона, present
+
+йду
+  gloss: to go (on foot)
+  pos: verb
+  lemma: йти
+  form: я, present
+
+його
+  gloss: his
+  pos: pronoun
+
+йому
+  gloss: he; it
+  pos: pronoun
+  lemma: він
+  note: Dative.
+
+йти
+  gloss: to go (on foot)
+  pos: verb
+  form: infinitive
+  note: Done once, as a result: *піти* (perfective).
+
+кава
+  gloss: coffee
+  pos: noun
+  gender: f
+
+каву
+  gloss: coffee
+  pos: noun
+  lemma: кава
+  note: Accusative singular.
+
+кав'ярню
+  gloss: café
+  pos: noun
+  lemma: кав'ярня
+  note: Accusative singular.
+
+кав'ярня
+  gloss: café
+  pos: noun
+  gender: f
+
+кав'ярні
+  gloss: café
+  pos: noun
+  lemma: кав'ярня
+  note: Locative singular.
+
+каже
+  gloss: to say
+  pos: verb
+  lemma: казати
+  form: він/вона, present
+
+казати
+  gloss: to say
+  pos: verb
+  form: infinitive
+  note: Done once, as a result: *сказати* (perfective).
+
+капуста
+  gloss: cabbage
+  pos: noun
+  gender: f
+
+капусту
+  gloss: cabbage
+  pos: noun
+  lemma: капуста
+  note: Accusative singular.
+
+картоплею
+  gloss: potatoes
+  pos: noun
+  lemma: картопля
+  note: Instrumental singular.
+
+картоплю
+  gloss: potatoes
+  pos: noun
+  lemma: картопля
+  note: Accusative singular.
+
+картопля
+  gloss: potatoes
+  pos: noun
+  gender: f
+
+квартира
+  gloss: apartment
+  pos: noun
+  gender: f
+
+квартиру
+  gloss: apartment
+  pos: noun
+  lemma: квартира
+  note: Accusative singular.
+
+квартирі
+  gloss: apartment
+  pos: noun
+  lemma: квартира
+  note: Locative singular.
+
+квиток
+  gloss: ticket
+  pos: noun
+  note: Also the accusative singular: the same form.
+  gender: m
+
+києві
+  gloss: Kyiv
+  pos: name
+  lemma: київ
+  note: Locative singular.
+  name: yes
+
+київ
+  gloss: Kyiv
+  pos: name
+  name: yes
+
+кладе
+  gloss: to put
+  pos: verb
+  lemma: класти
+  form: він/вона, present
+
+кладу
+  gloss: to put
+  pos: verb
+  lemma: класти
+  form: я, present
+
+класти
+  gloss: to put
+  pos: verb
+  form: infinitive
+  note: Done once, as a result: *покласти* (perfective).
+
+ключ
+  gloss: key
+  pos: noun
+  gender: m
+
+книга
+  gloss: book
+  pos: noun
+  gender: f
+
+книжка
+  gloss: book
+  pos: noun
+  note: The everyday word for книга.
+  gender: f
+
+книжку
+  gloss: book
+  pos: noun
+  lemma: книжка
+  note: Accusative singular.
+
+коли
+  gloss: when
+  pos: adverb
+
+колись
+  gloss: once; at some time
+  pos: adverb
+
+концерт
+  gloss: concert
+  pos: noun
+  note: Also the accusative singular: the same form.
+  gender: m
+
+кота
+  gloss: cat
+  pos: noun
+  lemma: кіт
+  note: Accusative singular.
+
+куди
+  gloss: where to
+  pos: adverb
+
+купила
+  gloss: to buy
+  pos: verb
+  lemma: купити
+  form: feminine, past
+
+купили
+  gloss: to buy
+  pos: verb
+  lemma: купити
+  form: plural, past
+
+купити
+  gloss: to buy
+  pos: verb
+  form: infinitive
+  note: The process or habit: *купувати* (imperfective).
+
+купувати
+  gloss: to buy
+  pos: verb
+  form: infinitive
+  note: Done once, as a result: *купити* (perfective).
+
+купую
+  gloss: to buy
+  pos: verb
+  lemma: купувати
+  form: я, present
+
+купує
+  gloss: to buy
+  pos: verb
+  lemma: купувати
+  form: він/вона, present
+
+куртка
+  gloss: jacket
+  pos: noun
+  gender: f
+
+куртку
+  gloss: jacket
+  pos: noun
+  lemma: куртка
+  note: Accusative singular.
+
+кухня
+  gloss: kitchen
+  pos: noun
+  gender: f
+
+кухні
+  gloss: kitchen
+  pos: noun
+  lemma: кухня
+  note: Locative singular.
+
+кімната
+  gloss: room
+  pos: noun
+  gender: f
+
+кімнати
+  gloss: room
+  pos: noun
+  lemma: кімната
+  note: Nominative plural.
+
+кіно
+  gloss: movies; cinema
+  pos: noun
+  note: Also the accusative singular: the same form. Never changes its form: *у кіно*.
+  gender: n
+
+кіт
+  gloss: cat
+  pos: noun
+  gender: m
+
+лампа
+  gloss: lamp
+  pos: noun
+  gender: f
+
+лампу
+  gloss: lamp
+  pos: noun
+  lemma: лампа
+  note: Accusative singular.
+
+лесю
+  gloss: Lesia
+  pos: name
+  lemma: леся
+  note: Vocative singular.
+  name: yes
+
+леся
+  gloss: Lesia
+  pos: name
+  name: yes
+
+львова
+  gloss: Lviv
+  pos: name
+  lemma: львів
+  note: Genitive singular.
+  name: yes
+
+львів
+  gloss: Lviv
+  pos: name
+  name: yes
+
+любити
+  gloss: to love; to like
+  pos: verb
+  form: infinitive
+
+любить
+  gloss: to love; to like
+  pos: verb
+  lemma: любити
+  form: він/вона, present
+
+люблю
+  gloss: to love; to like
+  pos: verb
+  lemma: любити
+  form: я, present
+
+людей
+  gloss: people
+  pos: noun
+  lemma: люди
+  note: Genitive plural.
+
+люди
+  gloss: people
+  pos: noun
+  note: The plural of людина (person).
+  gender: p
+
+ліжка
+  gloss: bed
+  pos: noun
+  lemma: ліжко
+  note: Genitive singular.
+
+ліжко
+  gloss: bed
+  pos: noun
+  note: Also the accusative singular: the same form.
+  gender: n
+
+лікар
+  gloss: doctor
+  pos: noun
+  gender: m
+
+лікарня
+  gloss: hospital
+  pos: noun
+  gender: f
+
+лікарні
+  gloss: hospital
+  pos: noun
+  lemma: лікарня
+  note: Locative singular.
+
+літак
+  gloss: plane
+  pos: noun
+  gender: m
+
+літати
+  gloss: to fly (often)
+  pos: verb
+  form: infinitive
+
+магазин
+  gloss: store
+  pos: noun
+  gender: m
+
+магазину
+  gloss: store
+  pos: noun
+  lemma: магазин
+  note: Genitive singular.
+
+маленька
+  gloss: small
+  pos: adjective
+  lemma: маленький
+  note: Nominative feminine.
+
+маленький
+  gloss: small
+  pos: adjective
+  note: Also the accusative masculine: the same form.
+
+мама
+  gloss: mom
+  pos: noun
+  gender: f
+
+мамі
+  gloss: mom
+  pos: noun
+  lemma: мама
+  note: Dative singular.
+
+марію
+  gloss: Mariia
+  pos: name
+  lemma: марія
+  note: Accusative singular.
+  name: yes
+
+марія
+  gloss: Mariia
+  pos: name
+  name: yes
+
+машина
+  gloss: car
+  pos: noun
+  gender: f
+
+меблі
+  gloss: furniture
+  pos: noun
+  note: Always plural.
+  gender: p
+
+меблів
+  gloss: furniture
+  pos: noun
+  lemma: меблі
+  note: Genitive plural.
+
+мед
+  gloss: honey
+  pos: noun
+  note: Also the accusative singular: the same form.
+  gender: m
+
+мене
+  gloss: I
+  pos: pronoun
+  lemma: я
+  note: Genitive singular.
+
+мені
+  gloss: I
+  pos: pronoun
+  lemma: я
+  note: Dative singular.
+
+ми
+  gloss: we
+  pos: pronoun
+
+минулий
+  gloss: last; past
+  pos: adjective
+
+минулого
+  gloss: last; past
+  pos: adjective
+  lemma: минулий
+  note: Genitive masculine.
+
+мною
+  gloss: I
+  pos: pronoun
+  lemma: я
+  note: Instrumental singular.
+
+могти
+  gloss: can; to be able to
+  pos: verb
+  form: infinitive
+  note: Done once, as a result: *змогти* (perfective).
+
+молоко
+  gloss: milk
+  pos: noun
+  gender: n
+
+море
+  gloss: sea
+  pos: noun
+  gender: n
+
+моя
+  gloss: my
+  pos: pronoun
+  lemma: мій
+  note: Nominative feminine.
+
+моєму
+  gloss: my
+  pos: pronoun
+  lemma: мій
+  note: Dative masculine.
+
+музей
+  gloss: museum
+  pos: noun
+  gender: m
+
+музика
+  gloss: music
+  pos: noun
+  gender: f
+
+музику
+  gloss: music
+  pos: noun
+  lemma: музика
+  note: Accusative singular.
+
+м'ясо
+  gloss: meat
+  pos: noun
+  gender: n
+
+мій
+  gloss: my
+  pos: pronoun
+  note: Also the accusative masculine: the same form.
+
+міста
+  gloss: city
+  pos: noun
+  lemma: місто
+  note: Genitive singular.
+
+місто
+  gloss: city
+  pos: noun
+  gender: n
+
+місяць
+  gloss: month; moon
+  pos: noun
+  note: Also the accusative singular: the same form.
+  gender: m
+
+місяця
+  gloss: month; moon
+  pos: noun
+  lemma: місяць
+  note: Genitive singular.
+
+на
+  gloss: on; at; to
+  pos: preposition
+  note: Where (locative) or where to (accusative).
+
+нарешті
+  gloss: finally; at last
+  pos: adverb
+
+народження
+  gloss: birth
+  pos: noun
+  note: Also the genitive singular: the same form.
+  gender: n
+
+наступний
+  gloss: next
+  pos: adjective
+
+наступного
+  gloss: next
+  pos: adjective
+  lemma: наступний
+  note: Genitive masculine.
+
+не
+  gloss: not
+  pos: particle
+
+недалеко
+  gloss: not far
+  pos: adverb
+
+неділю
+  gloss: Sunday
+  pos: noun
+  lemma: неділя
+  note: Accusative singular.
+
+неділя
+  gloss: Sunday
+  pos: noun
+  gender: f
+
+немає
+  gloss: there isn't; doesn't have
+  pos: verb
+  form: infinitive
+  note: Always followed by the genitive.
+
+нею
+  gloss: she; it
+  pos: pronoun
+  lemma: вона
+  note: Instrumental.
+
+новий
+  gloss: new
+  pos: adjective
+
+новини
+  gloss: news
+  pos: noun
+  note: Also the accusative plural: the same form. Usually plural.
+  gender: p
+
+нову
+  gloss: new
+  pos: adjective
+  lemma: новий
+  note: Accusative feminine.
+
+нього
+  gloss: he; it
+  pos: pronoun
+  lemma: він
+  note: Genitive.
+
+ні
+  gloss: no; neither, nor
+  pos: particle
+
+ніколи
+  gloss: never
+  pos: adverb
+
+ніч
+  gloss: night
+  pos: noun
+  note: Feminine, although it ends in a consonant.
+  gender: f
+
+нічий
+  gloss: nobody's
+  pos: pronoun
+
+обід
+  gloss: lunch
+  pos: noun
+  note: Also the accusative singular: the same form.
+  gender: m
+
+обіду
+  gloss: lunch
+  pos: noun
+  lemma: обід
+  note: Genitive singular.
+
+овочі
+  gloss: vegetables
+  pos: noun
+  note: Also the accusative plural: the same form. The plural of овоч.
+  gender: p
+
+озеро
+  gloss: lake
+  pos: noun
+  gender: n
+
+оксана
+  gloss: Oksana
+  pos: name
+  name: yes
+
+олег
+  gloss: Oleh
+  pos: name
+  name: yes
+
+олега
+  gloss: Oleh
+  pos: name
+  lemma: олег
+  note: Genitive singular.
+  name: yes
+
+онук
+  gloss: grandson
+  pos: noun
+  gender: m
+
+онука
+  gloss: grandson
+  pos: noun
+  lemma: онук
+  note: Genitive singular.
+
+особливе
+  gloss: special
+  pos: adjective
+  lemma: особливий
+  note: Accusative neuter.
+
+особливий
+  gloss: special
+  pos: adjective
+
+офіс
+  gloss: office
+  pos: noun
+  gender: m
+
+парк
+  gloss: park
+  pos: noun
+  gender: m
+
+парку
+  gloss: park
+  pos: noun
+  lemma: парк
+  note: Genitive or locative singular.
+
+паспорт
+  gloss: passport
+  pos: noun
+  gender: m
+
+перший
+  gloss: first
+  pos: adjective
+
+першому
+  gloss: first
+  pos: adjective
+  lemma: перший
+  note: Locative masculine.
+
+писати
+  gloss: to write
+  pos: verb
+  form: infinitive
+  note: Done once, as a result: *написати* (perfective).
+
+питати
+  gloss: to ask
+  pos: verb
+  form: infinitive
+  note: Done once, as a result: *спитати* (perfective).
+
+питаю
+  gloss: to ask
+  pos: verb
+  lemma: питати
+  form: я, present
+
+питає
+  gloss: to ask
+  pos: verb
+  lemma: питати
+  form: він/вона, present
+
+пити
+  gloss: to drink
+  pos: verb
+  form: infinitive
+  note: Done once, as a result: *випити* (perfective).
+
+план
+  gloss: plan
+  pos: noun
+  gender: m
+
+плеєр
+  gloss: player (for audio)
+  pos: noun
+  note: Also the accusative singular: the same form.
+  gender: m
+
+поверсі
+  gloss: floor (story of a building)
+  pos: noun
+  lemma: поверх
+  note: Locative singular.
+
+поверх
+  gloss: floor (story of a building)
+  pos: noun
+  gender: m
+
+погано
+  gloss: badly
+  pos: adverb
+
+погода
+  gloss: weather
+  pos: noun
+  gender: f
+
+подарував
+  gloss: to give (as a present)
+  pos: verb
+  lemma: подарувати
+  form: masculine, past
+
+подарувала
+  gloss: to give (as a present)
+  pos: verb
+  lemma: подарувати
+  form: feminine, past
+
+подарувати
+  gloss: to give (as a present)
+  pos: verb
+  form: infinitive
+  note: The process or habit: *дарувати* (imperfective).
+
+подарунок
+  gloss: present; gift
+  pos: noun
+  gender: m
+
+подорож
+  gloss: trip; journey
+  pos: noun
+  note: Feminine: моя подорож.
+  gender: f
+
+подруга
+  gloss: friend (a woman)
+  pos: noun
+  gender: f
+
+подругою
+  gloss: friend (a woman)
+  pos: noun
+  lemma: подруга
+  note: Instrumental singular.
+
+подругу
+  gloss: friend (a woman)
+  pos: noun
+  lemma: подруга
+  note: Accusative singular.
+
+поруч
+  gloss: next to; nearby
+  pos: adverb
+
+потім
+  gloss: then; afterward
+  pos: adverb
+
+почув
+  gloss: to hear
+  pos: verb
+  lemma: почути
+  form: masculine, past
+
+почути
+  gloss: to hear
+  pos: verb
+  form: infinitive
+  note: The process or habit: *чути* (imperfective).
+
+поїде
+  gloss: to go; to leave (by vehicle)
+  pos: verb
+  lemma: поїхати
+  form: він/вона, future
+
+поїду
+  gloss: to go; to leave (by vehicle)
+  pos: verb
+  lemma: поїхати
+  form: я, future
+
+поїзд
+  gloss: train
+  pos: noun
+  gender: m
+
+поїздом
+  gloss: train
+  pos: noun
+  lemma: поїзд
+  note: Instrumental singular.
+
+поїзді
+  gloss: train
+  pos: noun
+  lemma: поїзд
+  note: Locative singular.
+
+поїхав
+  gloss: to go; to leave (by vehicle)
+  pos: verb
+  lemma: поїхати
+  form: masculine, past
+
+поїхала
+  gloss: to go; to leave (by vehicle)
+  pos: verb
+  lemma: поїхати
+  form: feminine, past
+
+поїхати
+  gloss: to go; to leave (by vehicle)
+  pos: verb
+  form: infinitive
+  note: The process or habit: *їхати* (imperfective).
+
+працювати
+  gloss: to work
+  pos: verb
+  form: infinitive
+
+працюю
+  gloss: to work
+  pos: verb
+  lemma: працювати
+  form: я, present
+
+працює
+  gloss: to work
+  pos: verb
+  lemma: працювати
+  form: він/вона, present
+
+приготувала
+  gloss: to cook; to make
+  pos: verb
+  lemma: приготувати
+  form: feminine, past
+
+приготувати
+  gloss: to cook; to make
+  pos: verb
+  form: infinitive
+  note: The process or habit: *готувати* (imperfective).
+
+приготую
+  gloss: to cook; to make
+  pos: verb
+  lemma: приготувати
+  form: я, future
+
+приготує
+  gloss: to cook; to make
+  pos: verb
+  lemma: приготувати
+  form: він/вона, future
+
+приходити
+  gloss: to come; to arrive (on foot)
+  pos: verb
+  form: infinitive
+  note: Done once, as a result: *прийти* (perfective).
+
+приходить
+  gloss: to come; to arrive (on foot)
+  pos: verb
+  lemma: приходити
+  form: він/вона, present
+
+приїхав
+  gloss: to arrive (by vehicle)
+  pos: verb
+  lemma: приїхати
+  form: masculine, past
+
+приїхати
+  gloss: to arrive (by vehicle)
+  pos: verb
+  form: infinitive
+  note: The process or habit: *приїжджати* (imperfective).
+
+про
+  gloss: about
+  pos: preposition
+  note: Always followed by the accusative.
+
+продавець
+  gloss: seller; salesperson
+  pos: noun
+  gender: m
+
+п'ю
+  gloss: to drink
+  pos: verb
+  lemma: пити
+  form: я, present
+
+п'ють
+  gloss: to drink
+  pos: verb
+  lemma: пити
+  form: вони, present
+
+п'ятницю
+  gloss: Friday
+  pos: noun
+  lemma: п'ятниця
+  note: Accusative singular.
+
+п'ятниця
+  gloss: Friday
+  pos: noun
+  gender: f
+
+п'є
+  gloss: to drink
+  pos: verb
+  lemma: пити
+  form: він/вона, present
+
+п'ємо
+  gloss: to drink
+  pos: verb
+  lemma: пити
+  form: ми, present
+
+підемо
+  gloss: to go; to leave (on foot)
+  pos: verb
+  lemma: піти
+  form: ми, future
+
+підлога
+  gloss: floor (you stand on)
+  pos: noun
+  gender: f
+
+підлозі
+  gloss: floor (you stand on)
+  pos: noun
+  lemma: підлога
+  note: Locative singular.
+
+підуть
+  gloss: to go; to leave (on foot)
+  pos: verb
+  lemma: піти
+  form: вони, future
+
+після
+  gloss: after
+  pos: preposition
+  note: Always followed by the genitive.
+
+пісня
+  gloss: song
+  pos: noun
+  gender: f
+
+піти
+  gloss: to go; to leave (on foot)
+  pos: verb
+  form: infinitive
+  note: The process or habit: *іти* (imperfective).
+
+пішки
+  gloss: on foot
+  pos: adverb
+
+пішла
+  gloss: to go; to leave (on foot)
+  pos: verb
+  lemma: піти
+  form: feminine, past
+
+радий
+  gloss: glad
+  pos: adjective
+
+радості
+  gloss: joy
+  pos: noun
+  lemma: радість
+  note: Genitive singular.
+
+радість
+  gloss: joy
+  pos: noun
+  note: Feminine: words in -ість always are.
+  gender: f
+
+разом
+  gloss: together
+  pos: adverb
+
+ранок
+  gloss: morning
+  pos: noun
+  gender: m
+
+ресторан
+  gloss: restaurant
+  pos: noun
+  gender: m
+
+риба
+  gloss: fish
+  pos: noun
+  gender: f
+
+рибу
+  gloss: fish
+  pos: noun
+  lemma: риба
+  note: Accusative singular.
+
+ринку
+  gloss: market
+  pos: noun
+  lemma: ринок
+  note: Locative singular.
+
+ринок
+  gloss: market
+  pos: noun
+  note: Also the accusative singular: the same form.
+  gender: m
+
+робота
+  gloss: work; job
+  pos: noun
+  gender: f
+
+роботи
+  gloss: work; job
+  pos: noun
+  lemma: робота
+  note: Genitive singular.
+
+роботу
+  gloss: work; job
+  pos: noun
+  lemma: робота
+  note: Accusative singular.
+
+роботі
+  gloss: work; job
+  pos: noun
+  lemma: робота
+  note: Locative singular.
+
+родина
+  gloss: family
+  pos: noun
+  gender: f
+
+розмовляли
+  gloss: to talk (with someone)
+  pos: verb
+  lemma: розмовляти
+  form: plural, past
+
+розмовляти
+  gloss: to talk (with someone)
+  pos: verb
+  form: infinitive
+
+розповіла
+  gloss: to tell
+  pos: verb
+  lemma: розповісти
+  form: feminine, past
+
+розповісти
+  gloss: to tell
+  pos: verb
+  form: infinitive
+  note: The process or habit: *розповідати* (imperfective).
+
+років
+  gloss: year
+  pos: noun
+  lemma: рік
+  note: Genitive plural.
+
+рік
+  gloss: year
+  pos: noun
+  gender: m
+
+річка
+  gloss: river
+  pos: noun
+  gender: f
+
+сад
+  gloss: garden; orchard
+  pos: noun
+  gender: m
+
+саду
+  gloss: garden; orchard
+  pos: noun
+  lemma: сад
+  note: Locative singular.
+
+своїм
+  gloss: one's own
+  pos: pronoun
+  lemma: свій
+  note: Instrumental masculine.
+
+свіжий
+  gloss: fresh
+  pos: adjective
+
+свіжі
+  gloss: fresh
+  pos: adjective
+  lemma: свіжий
+  note: Accusative plural.
+
+свій
+  gloss: one's own
+  pos: pronoun
+  note: My, your, his… when it belongs to the subject.
+
+світити
+  gloss: to shine
+  pos: verb
+  form: infinitive
+
+світить
+  gloss: to shine
+  pos: verb
+  lemma: світити
+  form: він/вона, present
+
+світла
+  gloss: bright; light
+  pos: adjective
+  lemma: світлий
+  note: Nominative feminine.
+
+світлий
+  gloss: bright; light
+  pos: adjective
+
+село
+  gloss: village
+  pos: noun
+  gender: n
+
+сестра
+  gloss: sister
+  pos: noun
+  gender: f
+
+сестрою
+  gloss: sister
+  pos: noun
+  lemma: сестра
+  note: Instrumental singular.
+
+сидів
+  gloss: to sit; to be sitting
+  pos: verb
+  lemma: сидіти
+  form: masculine, past
+
+сидіти
+  gloss: to sit; to be sitting
+  pos: verb
+  form: infinitive
+
+сидітимемо
+  gloss: to sit; to be sitting
+  pos: verb
+  lemma: сидіти
+  form: ми, future
+
+сидітимуть
+  gloss: to sit; to be sitting
+  pos: verb
+  lemma: сидіти
+  form: вони, future
+
+син
+  gloss: son
+  pos: noun
+  gender: m
+
+синій
+  gloss: (dark) blue
+  pos: adjective
+
+сир
+  gloss: cheese
+  pos: noun
+  gender: m
+
+скоро
+  gloss: soon
+  pos: adverb
+
+скільки
+  gloss: how many; how much
+  pos: adverb
+
+слухати
+  gloss: to listen (to)
+  pos: verb
+  form: infinitive
+  note: Done once, as a result: *послухати* (perfective).
+
+смачно
+  gloss: delicious; tasty
+  pos: adverb
+  note: An adverb, for how it is or how it's done: *дуже смачно!* To describe a thing, use the adjective: *смачний борщ*.
+
+сніданок
+  gloss: breakfast
+  pos: noun
+  note: Also the accusative singular: the same form.
+  gender: m
+
+собака
+  gloss: dog
+  pos: noun
+  note: Masculine in the dictionary, although it ends in *-а*: *мій собака*. You'll hear *моя собака* too.
+  gender: m
+
+сонце
+  gloss: sun
+  pos: noun
+  gender: n
+
+софія
+  gloss: Sofiia
+  pos: name
+  name: yes
+
+спати
+  gloss: to sleep
+  pos: verb
+  form: infinitive
+
+спатиме
+  gloss: to sleep
+  pos: verb
+  lemma: спати
+  form: він/вона, future
+
+спатиму
+  gloss: to sleep
+  pos: verb
+  lemma: спати
+  form: я, future
+
+спить
+  gloss: to sleep
+  pos: verb
+  lemma: спати
+  form: він/вона, present
+
+сплю
+  gloss: to sleep
+  pos: verb
+  lemma: спати
+  form: я, present
+
+спочатку
+  gloss: first; at first
+  pos: adverb
+
+старий
+  gloss: old
+  pos: adjective
+
+старому
+  gloss: old
+  pos: adjective
+  lemma: старий
+  note: Locative masculine.
+
+старі
+  gloss: old
+  pos: adjective
+  lemma: старий
+  note: Accusative plural.
+
+стола
+  gloss: table
+  pos: noun
+  lemma: стіл
+  note: Genitive singular.
+
+столом
+  gloss: table
+  pos: noun
+  lemma: стіл
+  note: Instrumental singular.
+
+стояти
+  gloss: to stand
+  pos: verb
+  form: infinitive
+
+стоїть
+  gloss: to stand
+  pos: verb
+  lemma: стояти
+  form: він/вона, present
+
+студент
+  gloss: student (a man)
+  pos: noun
+  gender: m
+
+студентка
+  gloss: student (a woman)
+  pos: noun
+  gender: f
+
+стіл
+  gloss: table
+  pos: noun
+  note: Also the accusative singular: the same form.
+  gender: m
+
+стілець
+  gloss: chair
+  pos: noun
+  gender: m
+
+стільці
+  gloss: chair
+  pos: noun
+  lemma: стілець
+  note: Accusative plural.
+
+субота
+  gloss: Saturday
+  pos: noun
+  gender: f
+
+суботу
+  gloss: Saturday
+  pos: noun
+  lemma: субота
+  note: Accusative singular.
+
+сумка
+  gloss: bag
+  pos: noun
+  gender: f
+
+сумку
+  gloss: bag
+  pos: noun
+  lemma: сумка
+  note: Accusative singular.
+
+сусід
+  gloss: neighbor (a man)
+  pos: noun
+  gender: m
+
+сусідка
+  gloss: neighbor (a woman)
+  pos: noun
+  gender: f
+
+сусідку
+  gloss: neighbor (a woman)
+  pos: noun
+  lemma: сусідка
+  note: Accusative singular.
+
+сходах
+  gloss: stairs
+  pos: noun
+  lemma: сходи
+  note: Locative plural.
+
+сходи
+  gloss: stairs
+  pos: noun
+  note: Always plural.
+  gender: p
+
+сьогодні
+  gloss: today
+  pos: adverb
+
+сіль
+  gloss: salt
+  pos: noun
+  gender: f
+
+сірий
+  gloss: gray
+  pos: adjective
+
+та
+  gloss: and
+  pos: conjunction
+  note: The same as і.
+
+там
+  gloss: there
+  pos: adverb
+
+тарас
+  gloss: Taras
+  pos: name
+  name: yes
+
+тараса
+  gloss: Taras
+  pos: name
+  lemma: тарас
+  note: Genitive singular.
+  name: yes
+
+тато
+  gloss: dad
+  pos: noun
+  gender: m
+
+твій
+  gloss: your
+  pos: pronoun
+
+театр
+  gloss: theater
+  pos: noun
+  gender: m
+
+театру
+  gloss: theater
+  pos: noun
+  lemma: театр
+  note: Genitive singular.
+
+теж
+  gloss: too; also
+  pos: adverb
+
+тепер
+  gloss: now
+  pos: adverb
+
+теплий
+  gloss: warm
+  pos: adjective
+
+теплу
+  gloss: warm
+  pos: adjective
+  lemma: теплий
+  note: Accusative feminine.
+
+ти
+  gloss: you
+  pos: pronoun
+
+тому
+  gloss: so; that's why
+  pos: conjunction
+
+торт
+  gloss: cake
+  pos: noun
+  note: Also the accusative singular: the same form.
+  gender: m
+
+туди
+  gloss: there (to there)
+  pos: adverb
+
+тут
+  gloss: here
+  pos: adverb
+
+у
+  gloss: in; at; to; (someone) has
+  pos: preposition
+  note: The same word as в: chosen for sound, not meaning.
+
+увечері
+  gloss: in the evening
+  pos: adverb
+
+уголос
+  gloss: aloud
+  pos: adverb
+
+удома
+  gloss: at home
+  pos: adverb
+
+усю
+  gloss: all; the whole
+  pos: pronoun
+  lemma: весь
+  note: Accusative feminine.
+
+учора
+  gloss: yesterday
+  pos: adverb
+
+фрукти
+  gloss: fruit
+  pos: noun
+  note: Also the accusative plural: the same form. The plural of фрукт.
+  gender: p
+
+фільм
+  gloss: film
+  pos: noun
+  gender: m
+
+фільми
+  gloss: film
+  pos: noun
+  lemma: фільм
+  note: Accusative plural.
+
+хліб
+  gloss: bread
+  pos: noun
+  gender: m
+
+ходити
+  gloss: to go (on foot, often)
+  pos: verb
+  form: infinitive
+
+холодний
+  gloss: cold
+  pos: adjective
+
+холодно
+  gloss: cold (it's cold)
+  pos: adverb
+  note: An adverb, for how it is: *сьогодні холодно*. To describe a thing, use the adjective: *холодний чай*.
+
+хотіти
+  gloss: to want
+  pos: verb
+  form: infinitive
+  note: Done once, as a result: *захотіти* (perfective).
+
+хоче
+  gloss: to want
+  pos: verb
+  lemma: хотіти
+  form: він/вона, present
+
+хочу
+  gloss: to want
+  pos: verb
+  lemma: хотіти
+  form: я, present
+
+хто
+  gloss: who
+  pos: pronoun
+
+худий
+  gloss: thin
+  pos: adjective
+
+це
+  gloss: this; it is
+  pos: pronoun
+
+центр
+  gloss: center
+  pos: noun
+  gender: m
+
+центрі
+  gloss: center
+  pos: noun
+  lemma: центр
+  note: Locative singular.
+
+церква
+  gloss: church
+  pos: noun
+  gender: f
+
+цукор
+  gloss: sugar
+  pos: noun
+  gender: m
+
+чай
+  gloss: tea
+  pos: noun
+  gender: m
+
+час
+  gloss: time
+  pos: noun
+  gender: m
+
+часто
+  gloss: often
+  pos: adverb
+
+чий
+  gloss: whose
+  pos: pronoun
+
+читав
+  gloss: to read
+  pos: verb
+  lemma: читати
+  form: masculine, past
+
+читати
+  gloss: to read
+  pos: verb
+  form: infinitive
+  note: Done once, as a result: *прочитати* (perfective).
+
+читаю
+  gloss: to read
+  pos: verb
+  lemma: читати
+  form: я, present
+
+читає
+  gloss: to read
+  pos: verb
+  lemma: читати
+  form: він/вона, present
+
+чоловік
+  gloss: man; husband
+  pos: noun
+  gender: m
+
+чому
+  gloss: why
+  pos: adverb
+
+чотири
+  gloss: four
+  pos: number
+
+чудова
+  gloss: wonderful
+  pos: adjective
+  lemma: чудовий
+  note: Nominative feminine.
+
+чудовий
+  gloss: wonderful
+  pos: adjective
+
+школа
+  gloss: school
+  pos: noun
+  gender: f
+
+ще
+  gloss: still; yet; more
+  pos: adverb
+
+що
+  gloss: what; that
+  pos: pronoun
+
+щовечора
+  gloss: every evening
+  pos: adverb
+
+щоранку
+  gloss: every morning
+  pos: adverb
+
+щосуботи
+  gloss: every Saturday
+  pos: adverb
+
+щось
+  gloss: something
+  pos: pronoun
+  note: Also the accusative neuter: the same form.
+
+я
+  gloss: I
+  pos: pronoun
+
+яблука
+  gloss: apple
+  pos: noun
+  lemma: яблуко
+  note: Nominative plural.
+
+яблуко
+  gloss: apple
+  pos: noun
+  gender: n
+
+як
+  gloss: how
+  pos: adverb
+
+який
+  gloss: what kind of; which
+  pos: pronoun
+
+якщо
+  gloss: if
+  pos: conjunction
+
+є
+  gloss: there is; is
+  pos: verb
+  form: infinitive
+  note: The present of бути. Usually left out, except to say something exists.
+
+і
+  gloss: and
+  pos: conjunction
+
+ідемо
+  gloss: to go (on foot)
+  pos: verb
+  lemma: іти
+  form: ми, present
+
+ідуть
+  gloss: to go (on foot)
+  pos: verb
+  lemma: іти
+  form: вони, present
+
+із
+  gloss: with; from
+  pos: preposition
+  note: The same word as з, before a cluster of consonants.
+
+ірина
+  gloss: Iryna
+  pos: name
+  name: yes
+
+іти
+  gloss: to go (on foot)
+  pos: verb
+  form: infinitive
+  note: Done once, as a result: *піти* (perfective).
+
+їдять
+  gloss: to eat
+  pos: verb
+  lemma: їсти
+  form: вони, present
+
+їздити
+  gloss: to go (by vehicle, often)
+  pos: verb
+  form: infinitive
+
+їй
+  gloss: she; it
+  pos: pronoun
+  lemma: вона
+  note: Dative.
+
+їм
+  gloss: to eat
+  pos: verb
+  lemma: їсти
+  form: я, present
+
+їмо
+  gloss: to eat
+  pos: verb
+  lemma: їсти
+  form: ми, present
+
+їсти
+  gloss: to eat
+  pos: verb
+  form: infinitive
+  note: Done once, as a result: *з'їсти* (perfective).
+
+їсть
+  gloss: to eat
+  pos: verb
+  lemma: їсти
+  form: він/вона, present
+
+їхав
+  gloss: to go (by vehicle)
+  pos: verb
+  lemma: їхати
+  form: masculine, past
+
+їхала
+  gloss: to go (by vehicle)
+  pos: verb
+  lemma: їхати
+  form: feminine, past
+
+їхати
+  gloss: to go (by vehicle)
+  pos: verb
+  form: infinitive
+  note: Done once, as a result: *поїхати* (perfective).
+
+її
+  gloss: her
+  pos: pronoun
+  note: As "her" (*її квартира*), it never changes.

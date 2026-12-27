@@ -25,6 +25,8 @@ All learner data stays in `localStorage`. **Reset demo** in the header restores 
 
 Everything about one language lives in its own folder under `src/languages/` (Spanish is `src/languages/es/`): its content, its grammar and feedback rules, and the AI's instructions for it. The rest of the app names no language. `src/languages/README.md` explains how to add one.
 
+Ukrainian (`src/languages/uk/`) is a beta, ported from a separate Ukrainian Lemonade: 16 units from gender to prepositions, 8 readings, Proofread and unit checks, with its own grading. It isn't in the language picker yet: open the app with `?lang=uk` to try it. Its text was written with AI and checked against a morphological dictionary, but not yet by a Ukrainian speaker. `npm test` runs its grading cases.
+
 ## Writing a reading
 
 Each reading has three parts (paths are inside the language's folder, `src/languages/es/` for Spanish):

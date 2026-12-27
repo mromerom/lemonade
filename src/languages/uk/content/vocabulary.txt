@@ -1,0 +1,66 @@
+# The Vocabulary section, Ukrainian. Same format as the Spanish file
+# (src/languages/es/content/vocabulary.txt). Every word must be a lexicon.txt
+# entry. Put Ukrainian between asterisks.
+
+## intro
+text: The more words you know, the more you can say, even before your grammar is perfect: without grammar very little can be conveyed, but without vocabulary nothing can {wilkins1972}. Browse the words here with the English hidden, test yourself in your head, and take an assessment when you're ready. A word counts as known once you've got it right in both directions.
+
+## function people
+title: People
+about: Family, friends and the people around you.
+words: мама, тато, брат, сестра, дідусь, бабуся, син, дочка, онук, батьки, родина, друг, подруга, сусід, сусідка, чоловік, жінка, люди, діти
+
+## function home
+title: Home
+about: Rooms, furniture and things at home.
+words: квартира, будинок, кімната, кухня, балкон, меблі, стіл, стілець, ліжко, диван, лампа, підлога, поверх, сходи, вікно, двері, ключ, сад, кіт, собака, удома
+
+## function food
+title: Food
+about: Things to eat and drink, and buying them.
+words: кава, чай, вода, молоко, хліб, сир, цукор, сіль, м'ясо, риба, картопля, капуста, буряк, овочі, фрукти, яблуко, груша, мед, борщ, торт, вареник, бутерброд, сніданок, обід, вечеря
+
+## function town
+title: Around town
+about: Places in a town and getting about.
+words: місто, село, вулиця, центр, парк, ринок, магазин, аптека, кав'ярня, ресторан, театр, кіно, музей, церква, річка, озеро
+
+## function travel
+title: Travel
+about: Trains, tickets and stations.
+words: море, вокзал, поїзд, автобус, машина, літак, квиток, паспорт, подорож, відпустка, концерт, пішки, недалеко, поруч, там, тут, туди
+
+## function time
+title: Time and weather
+about: Days, times of day and the weather.
+words: сонце, дощ, погода, день, ніч, ранок, вечір, місяць, рік, час, субота, неділя, п'ятниця, вихідні, план, сьогодні, завтра, учора, тепер, зараз, щоранку, щовечора, щосуботи, увечері, завжди, часто, ніколи, колись, нарешті, потім, спочатку, скоро, довго, вже, ще
+
+## function work
+title: Work
+about: Jobs and where people do them.
+words: лікар, вчитель, вчителька, продавець, студент, студентка, робота, офіс, школа, лікарня, банк, гроші
+
+## function feel
+title: Culture and feelings
+about: How people feel, and what they do for fun.
+words: подарунок, книга, книжка, новини, фільм, музика, пісня, гітара, плеєр, голос, життя, радість, холодно, смачно, затишно, погано, уголос
+
+## function verbs
+title: Verbs
+about: Everyday verbs, with their aspect partners where they have one.
+words: жити, працювати, читати, писати, пити, їсти, брати, взяти, давати, дати, бачити, любити, хотіти, могти, говорити, казати, розмовляти, питати, відповідати, розповісти, думати, вирішити, спати, сидіти, стояти, класти, купувати, купити, готувати, приготувати, подарувати, допомогти, знайти, дивитися, слухати, почути, записувати, записати, заплакати, зібратися, зустрітися, грати, світити, бути, іти, піти, ходити, їхати, поїхати, їздити, приходити, приїхати, літати, гуляти
+
+## function describe
+title: Describing things
+about: Adjectives and adverbs for what things are like.
+words: куртка, сумка, новий, старий, великий, маленький, гарний, чудовий, світлий, теплий, холодний, дорогий, свіжий, голодний, худий, сірий, синій, перший, наступний, минулий, особливий, радий, готовий
+
+## function link
+title: Joining ideas
+about: Words that link clauses and sentences: *і*, *але*, *бо*.
+words: дуже, разом, багато, теж, бо, але, тому, якщо, і, а, в, на, до, з, для, без, про, після, біля, від, за, немає
+
+## function ask
+title: Questions
+about: Question words: *хто*, *що*, *де*, *куди*.
+words: що, хто, де, куди, коли, чому, як, скільки, чий, який

@@ -74,7 +74,12 @@ function answerTags(grade: TargetGrade): { text: string; bad: boolean }[] {
       // Common mix-ups (b/v, h, ll/y…) are real spelling mistakes, so they're marked wrong.
       return [...new Set(grade.confusions.map((c) => c.label))].map((text) => ({ text, bad: true }));
     case 'form':
-      return [{ text: grade.usedPerson ? `${grade.usedPerson} form` : shortTense(grade.usedTense) || 'wrong form', bad: true }];
+      return [
+        {
+          text: grade.usedPerson ? `${grade.usedPerson} form` : (grade.usedForm ?? (shortTense(grade.usedTense) || 'wrong form')),
+          bad: true,
+        },
+      ];
     default:
       return [];
   }
@@ -546,7 +551,7 @@ function WordSlide({ text, row: r, n }: { text: Text; row: Row; n: number }) {
   const slip = r.grade.verdict === 'accent' || r.grade.verdict === 'typo';
   return (
     <div className={shared.question}>
-      <TargetPrompt target={r.t} prompt={r.t.post.prompt} index={n} />
+      <TargetPrompt target={r.t} part="post" index={n} />
       {r.t.post.promptEn && <p className={shared.promptEn}>{r.t.post.promptEn}</p>}
 
       <dl className={styles.answers}>

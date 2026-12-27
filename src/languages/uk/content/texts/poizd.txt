@@ -1,0 +1,63 @@
+---
+id: poizd
+title: Поїзд до Львова
+titleEn: The train to Lviv
+level: A2
+topic: travel
+summary: Iryna meets a man with a guitar on the train.
+narrator: Ірина
+---
+
+# The format is described at the top of kava.txt.
+
+## Story
+
+[У п'ятницю] Ірина поїхала до Львова. Вона [їхала поїздом], бо не любить літати. [На вокзалі] вона купила каву й бутерброд.
+> On Friday Iryna went to Lviv. She went by train, because she doesn't like flying. At the station she bought coffee and a sandwich.
+Q: Чим їхала Ірина?
+> How did Iryna travel?
+A: Поїздом.
+accept: Вона їхала поїздом | Ірина їхала поїздом
+area: instrumental
+
+У поїзді [поруч із нею] сидів [чоловік із гітарою]. Він їхав на концерт. Вони довго [розмовляли про музику]. Ірина розповіла, що колись теж [грала на гітарі].
+> On the train a man with a guitar was sitting next to her. He was on his way to a concert. They talked about music for a long time. Iryna said that she used to play the guitar too.
+Q: Куди їхав чоловік?
+> Where was the man going?
+A: На концерт.
+accept: Він їхав на концерт | До Львова
+area: accusative
+
+Коли поїзд приїхав до Львова, вже була ніч. Чоловік подарував їй квиток на концерт. [Наступного дня] Ірина пішла туди [разом із подругою]. Музика була чудова!
+> When the train arrived in Lviv, it was already night. The man gave her a ticket to the concert. The next day Iryna went there with a friend. The music was wonderful!
+Q: Що подарував їй чоловік?
+> What did the man give her?
+A: Квиток.
+accept: Квиток на концерт | Він подарував їй квиток | Він подарував їй квиток на концерт
+area: accusative
+
+## Retelling
+
+[У п'ятницю] я поїхала до Львова. Я [їхала поїздом], бо не люблю літати. [На вокзалі] я купила каву й бутерброд.
+> On Friday I went to Lviv. I went by train, because I don't like flying. At the station I bought coffee and a sandwich.
+Q: Що я купила на вокзалі?
+> What did I buy at the station?
+A: Каву й бутерброд.
+accept: Каву і бутерброд | Каву та бутерброд | Бутерброд і каву | Бутерброд та каву | Ти купила каву й бутерброд
+area: accusative
+
+У поїзді [поруч зі мною] сидів [чоловік із гітарою]. Він їхав на концерт. Ми довго [розмовляли про музику]. Я розповіла, що колись теж [грала на гітарі].
+> On the train a man with a guitar was sitting next to me. He was on his way to a concert. We talked about music for a long time. I said that I used to play the guitar too.
+Q: Про що ми розмовляли?
+> What did we talk about?
+A: Про музику.
+accept: Ви розмовляли про музику | Музику
+area: accusative
+
+Коли поїзд приїхав до Львова, вже була ніч. Чоловік подарував мені квиток на концерт. [Наступного дня] я пішла туди [разом із подругою]. Музика була чудова!
+> When the train arrived in Lviv, it was already night. The man gave me a ticket to the concert. The next day I went there with a friend. The music was wonderful!
+Q: З ким я пішла на концерт?
+> Who did I go to the concert with?
+A: З подругою.
+accept: Із подругою | Разом із подругою | Разом з подругою | Ти пішла з подругою
+area: instrumental

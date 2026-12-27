@@ -138,7 +138,8 @@ for (const text of texts) {
     text.story.forEach((p, i) => {
       const a = sentences(p.text).length;
       const b = sentences(text.retelling.paragraphs[i].text).length;
-      if (a !== b) errors.push(`${file}  Paragraph ${i + 1}: story has ${a} sentences, retelling has ${b}`);
+      // Sentences are shown side by side; one without a partner is shown on its own.
+      if (a !== b) warnings.push(`${file}  Paragraph ${i + 1}: story has ${a} sentences, retelling has ${b}`);
     });
   }
 

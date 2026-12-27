@@ -1,6 +1,7 @@
 import { language } from '../languages';
-import { findConfusions, type SpellingConfusion } from './spellingConfusions';
-import { lower } from './locale';
+import type { Grade, GradeContext, Verdict } from '../types';
+import { findConfusions, type NamedSlip } from './spellingConfusions';
+import { lower, textRules } from './locale';
 
 /**
  * Grading for typed comprehension answers.
@@ -11,28 +12,28 @@ import { lower } from './locale';
  *   accent    – right word, missing or wrong accent marks
  *   spelling  – right word, with one of the language's spelling confusions (Spanish b/v, ll/y, …)
  *   typo      – right word, off by one letter
- *   form      – a real form of the verb, but for the wrong subject (set by gradeTarget)
+ *   form      – a real form of the word, but not the one needed (a verb's form for another subject)
  *   incorrect – the keyword isn't there
+ *
+ * A language can grade in its own way instead (`grade` in its pack): Ukrainian
+ * has no typo verdict, names every misspelling, and knows every form of a word.
  */
-export type Verdict = 'correct' | 'accent' | 'spelling' | 'typo' | 'form' | 'incorrect';
 
-export interface Grade {
-  verdict: Verdict;
-  /** Confusions found, when verdict is 'spelling' */
-  confusions: SpellingConfusion[];
-}
+export type { Grade, GradeContext, Verdict } from '../types';
 
 const RANK: Record<Verdict, number> = { correct: 5, accent: 4, spelling: 3, typo: 2, form: 1, incorrect: 0 };
 
-export function isSlip(v: Verdict): boolean {
-  return v === 'accent' || v === 'spelling' || v === 'typo';
-}
-
+/** Lowercase, punctuation gone, but a word's own joiners kept (the Ukrainian apostrophe in *п'ю*), written one way. */
 export function normalize(s: string): string {
-  return lower(s)
-    .replace(/[^\p{L}\p{N}\s]/gu, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
+  const { wordJoiners } = textRules();
+  const text = lower(s);
+  const joined = wordJoiners
+    ? text
+        .replace(new RegExp(`[${wordJoiners}]`, 'g'), "'")
+        .replace(/(?<!\p{L})'|'(?!\p{L})/gu, ' ')
+        .replace(/[^\p{L}\p{N}\s']/gu, ' ')
+    : text.replace(/[^\p{L}\p{N}\s]/gu, ' ');
+  return joined.replace(/\s+/g, ' ').trim();
 }
 
 const { accentMarks, keepMarks, confusions } = language.spelling;
@@ -97,7 +98,8 @@ function gradeWord(keyword: string, tokens: string[]): Grade {
   return { verdict: 'incorrect', confusions: [] };
 }
 
-export function gradeAnswer(answer: string, keywordSets: string[][]): Grade {
+export function gradeAnswer(answer: string, keywordSets: string[][], context: GradeContext = {}): Grade {
+  if (language.grade) return language.grade(answer, keywordSets.map((set) => set.join(' ')), context);
   const tokens = normalize(answer).split(' ').filter(Boolean);
   let best: Grade = { verdict: 'incorrect', confusions: [] };
   for (const set of keywordSets) {
@@ -106,7 +108,7 @@ export function gradeAnswer(answer: string, keywordSets: string[][]): Grade {
     const grades = words.map((w) => gradeWord(w, tokens));
     const worst = grades.reduce((a, g) => (RANK[g.verdict] < RANK[a.verdict] ? g : a), {
       verdict: 'correct' as Verdict,
-      confusions: [] as SpellingConfusion[],
+      confusions: [] as NamedSlip[],
     });
     const confusions = grades.flatMap((g) => g.confusions);
     if (RANK[worst.verdict] > RANK[best.verdict]) best = { verdict: worst.verdict, confusions };
@@ -114,11 +116,8 @@ export function gradeAnswer(answer: string, keywordSets: string[][]): Grade {
   return best;
 }
 
-export const VERDICT_LABEL: Record<Verdict, string> = {
-  correct: 'Correct',
-  accent: 'Check the accents',
-  spelling: 'Common spelling mix-up',
-  typo: 'Looks like a typo',
-  form: 'Wrong verb form',
-  incorrect: 'Not quite',
-};
+/** A spelling slip's issue category: its own, when the language files spelling by kind (Ukrainian *і/и*), or "spelling". */
+export function slipCategory(grade: Grade): string {
+  const id = grade.confusions[0]?.id;
+  return id && Object.hasOwn(language.issues.categories, id) ? id : 'spelling';
+}

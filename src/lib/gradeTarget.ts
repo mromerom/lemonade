@@ -1,5 +1,5 @@
 import type { Person, QuestionOption, Target } from '../types';
-import { gradeAnswer, normalize, stripAccents, type Grade } from './grade';
+import { gradeAnswer, normalize, slipCategory, stripAccents, type Grade } from './grade';
 import { plain } from './mixed';
 import { language } from '../languages';
 
@@ -60,7 +60,32 @@ export function gradeTarget(target: Target, answer: string): TargetGrade {
     }
   }
 
-  return gradeAnswer(typed, target.post.accept.map((a) => [a]));
+  const lemma = target.kind === 'form' ? target.verb : target.word;
+  const grade = gradeAnswer(
+    typed,
+    target.post.accept.map((a) => [a]),
+    { lemma, area: target.area, endings: target.endings },
+  );
+  return grade.note ? { ...grade, variantNote: grade.note } : grade;
+}
+
+/**
+ * What a wrong answer to a target is about, as an issue category. Another form
+ * of the word counts against what the target practices, when it says;
+ * `otherwise` is for a wrong word.
+ */
+export function targetCategory(target: Target, grade: TargetGrade, otherwise: string): string {
+  switch (grade.verdict) {
+    case 'form':
+      return target.area ?? (grade.usedPerson ? 'person' : 'tense');
+    case 'accent':
+      return 'accent';
+    case 'spelling':
+    case 'typo':
+      return slipCategory(grade);
+    default:
+      return otherwise;
+  }
 }
 
 /** Short label for a target, e.g. "bufanda" or "ir · nosotros". */

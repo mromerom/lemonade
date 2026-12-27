@@ -1,6 +1,6 @@
 import { language } from '../languages';
 import type { IssueCategory, LearnerState } from '../types';
-import { gradeTarget } from './gradeTarget';
+import { gradeTarget, targetCategory } from './gradeTarget';
 import { issueCategories, mistakes, type Mistake, type RoundItem } from './review';
 
 /**
@@ -39,11 +39,7 @@ export function mistakeCategories(m: Mistake, state: LearnerState): IssueCategor
   if (e.kind === 'word') return ['meaning'];
   if (e.target.kind === 'meaning') return ['meaning'];
   const typed = e.text ? (state.lessons[e.text.id]?.postAnswers[e.target.id] ?? '') : '';
-  const g = gradeTarget(e.target, typed);
-  if (g.usedPerson) return ['person'];
-  if (g.verdict === 'accent') return ['accent'];
-  if (g.verdict === 'spelling' || g.verdict === 'typo') return ['spelling'];
-  return ['tense'];
+  return [asCategory(targetCategory(e.target, gradeTarget(e.target, typed), 'tense'))];
 }
 
 export type ExerciseType = 'reading' | 'writing' | 'proofread' | 'vocabulary';

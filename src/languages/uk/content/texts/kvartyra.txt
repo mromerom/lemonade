@@ -1,0 +1,63 @@
+---
+id: kvartyra
+title: Нова квартира
+titleEn: The new apartment
+level: A2
+topic: home
+summary: Oleh finds an apartment, but it's empty.
+narrator: Олег
+---
+
+# The format is described at the top of kava.txt.
+
+## Story
+
+[Минулого місяця] Олег знайшов нову квартиру. Вона [в центрі міста], біля парку. У квартирі є [дві кімнати], велика кухня й балкон.
+> Last month Oleh found a new apartment. It's in the city center, near the park. The apartment has two rooms, a big kitchen and a balcony.
+Q: Біля чого квартира Олега?
+> What is Oleh's apartment near?
+A: Біля парку.
+accept: Парку | Квартира біля парку | Вона біля парку
+area: genitive
+
+Але [в Олега] ще немає меблів. [Немає ні ліжка, ні стола]. Він спить на підлозі та їсть на балконі.
+> But Oleh has no furniture yet. There's no bed and no table. He sleeps on the floor and eats on the balcony.
+Q: Чого немає в Олега?
+> What doesn't Oleh have?
+A: Меблів.
+accept: Ліжка | Стола | Ліжка й стола | Ліжка і стола | Немає меблів | Столу
+area: genitive
+
+У суботу він [поїхав до магазину] [разом із сестрою]. Вони купили ліжко, стіл і [чотири стільці]. Сестра подарувала йому лампу. Тепер лампа стоїть біля ліжка, і в квартирі затишно.
+> On Saturday he went to the store with his sister. They bought a bed, a table and four chairs. His sister gave him a lamp. Now the lamp stands by the bed, and the apartment is cozy.
+Q: Скільки стільців вони купили?
+> How many chairs did they buy?
+A: Чотири.
+accept: Чотири стільці | Вони купили чотири стільці
+area: word choice
+
+## Retelling
+
+[Минулого місяця] я знайшов нову квартиру. Вона [в центрі міста], біля парку. У квартирі є [дві кімнати], велика кухня й балкон.
+> Last month I found a new apartment. It's in the city center, near the park. The apartment has two rooms, a big kitchen and a balcony.
+Q: Скільки кімнат у моїй квартирі?
+> How many rooms does my apartment have?
+A: Дві.
+accept: Дві кімнати | У твоїй квартирі дві кімнати
+area: word choice
+
+Але [в мене] ще немає меблів. [Немає ні ліжка, ні стола]. Я сплю на підлозі та їм на балконі.
+> But I have no furniture yet. There's no bed and no table. I sleep on the floor and eat on the balcony.
+Q: Де я сплю?
+> Where do I sleep?
+A: На підлозі.
+accept: Ти спиш на підлозі
+area: locative
+
+У суботу я [поїхав до магазину] [разом із сестрою]. Ми купили ліжко, стіл і [чотири стільці]. Сестра подарувала мені лампу. Тепер лампа стоїть біля ліжка, і в квартирі затишно.
+> On Saturday I went to the store with my sister. We bought a bed, a table and four chairs. My sister gave me a lamp. Now the lamp stands by the bed, and the apartment is cozy.
+Q: Що подарувала мені сестра?
+> What did my sister give me?
+A: Лампу.
+accept: Сестра подарувала тобі лампу | Вона подарувала тобі лампу
+area: accusative

@@ -138,7 +138,7 @@ export interface UnitCheckItem {
   en?: string;
   /** write: what the sentence has to use, for the AI check ("the pretérito indefinido") */
   form?: string;
-  /** Questions on the same point stand in for each other when a missed one comes back */
+  /** Questions on the same point stand in for each other when a missed one comes back; without one, any question can */
   point: string;
   note?: string;
   /** proofread: the Proofread area (for The Squeeze) */
@@ -161,7 +161,6 @@ export function parseUnitChecks(source: string, file = 'exercises/unit-checks.tx
   const finish = (n: number) => {
     if (!item) return;
     const where = { file, line: n };
-    if (!item.point) errors.push({ ...where, message: `${item.part}: add a point: line` });
     if (item.part === 'fill' && item.text.split('___').length !== 2) errors.push({ ...where, message: 'A fill sentence needs exactly one ___' });
     if (item.part !== 'write' && !item.answers.length) errors.push({ ...where, message: `${item.part}: add an answer: / fix: line` });
     if (item.part === 'write' && !item.form) errors.push({ ...where, message: 'write: add a form: line (what the sentence has to use)' });

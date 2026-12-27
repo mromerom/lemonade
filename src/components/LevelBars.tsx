@@ -1,4 +1,4 @@
-import { curriculum, LEVELS } from '../content/curriculum';
+import { curriculum, levels } from '../content/curriculum';
 import { isReached } from '../lib/path';
 import { useLearner } from '../store/learnerStore';
 import ProgressBar from './ProgressBar';
@@ -9,7 +9,7 @@ export default function LevelBars() {
   const { state } = useLearner();
   return (
     <ul className={styles.bars}>
-      {LEVELS.map((level) => {
+      {levels.map((level) => {
         const units = curriculum.units.filter((u) => u.level === level);
         const done = units.filter((u) => isReached(u, state)).length;
         return (

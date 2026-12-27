@@ -106,6 +106,7 @@ export const rules: LanguageRules = {
     personAliases: { él: 'él/ella', ella: 'él/ella', usted: 'él/ella', ellos: 'ellos/ellas', ellas: 'ellos/ellas', ustedes: 'ellos/ellas' },
     tenses: TENSES,
     personless: ['infinitive', 'gerund', 'participle'],
+    agreement: [],
     hintTenses: HINT_TENSES,
     tenseLabels: {
       preterite: 'preterite (indefinido)',
@@ -141,6 +142,7 @@ export const rules: LanguageRules = {
   // A noun on its own shows its gender with an article: el or un, la or una.
   nouns: {
     genders: ['m', 'f', 'm/f'],
+    marked: true,
     markerName: 'article',
     // "amiga" (lemma "amigo") is a feminine headword, not a plural.
     isPlural: (word, lemma) => word === `${lemma}s` || word === `${lemma}es`,

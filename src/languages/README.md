@@ -2,7 +2,7 @@
 
 Each language Lemonade teaches is one folder here, named by its code (`es` for Spanish). The rest of the app names no language: it reads `language` from `src/languages/index.ts`, chosen once when the app starts, and the server reads the request's language from `rulesFor()` in `rules.ts`.
 
-`types.ts` describes everything a language provides, with a comment on each field. Spanish (`es/`) is the worked example for all of it.
+`types.ts` describes everything a language provides, with a comment on each field. Spanish (`es/`) is the worked example for all of it. Ukrainian (`uk/`, a beta) shows what changes for a language that works differently: cases instead of articles, its own grading, no starting-point question.
 
 ## What's in a language's folder
 
@@ -14,7 +14,8 @@ Each language Lemonade teaches is one folder here, named by its code (`es` for S
 | `index.ts` | The whole pack: the rules, the content, the curriculum's ladder and focus areas, interface phrases in the language, and the demo learner. | App |
 | `content/` | The readings (`texts/*.txt`), the lexicon, the curriculum, the vocabulary lists, and the exercises (`exercises/`). Formats are described at the top of each file. | App, server, content check |
 | `texts/` | The questions for each reading (targets), registered in `texts/index.ts`. | App |
-| `demoHistory.ts`, `writingSamples.ts` | The demo learner's history and sample answers, for the testing tools. | App |
+| `demoHistory.ts`, `writingSamples.ts` | The demo learner's history and sample answers, for the testing tools (Ukrainian: `demo.ts`). | App |
+| `grade.ts`, `forms.ts`, `content/forms.txt` | Ukrainian only: its own grading of typed answers, and every form of each word it uses. | App |
 
 `rules.ts` is kept apart from `index.ts` because the server can't import the content files (they're loaded with Vite's `?raw`). Anything the server needs goes in `rules.ts`.
 
@@ -25,13 +26,25 @@ Each language Lemonade teaches is one folder here, named by its code (`es` for S
 3. Register it twice: its rules in `LANGUAGE_RULES` (`rules.ts` here) and its pack in `LANGUAGES` (`index.ts` here).
 4. Run `npm run check:content`. It checks every language, each on its own, and lists what's wrong with file and line.
 
-With two or more languages, Settings shows a language picker. Each language keeps its own learner in `localStorage` (Spanish keeps the original key, `lemonade:learner:v2`; others add their code). `?lang=<code>` in the address opens the app in a language without saving the choice.
+Settings shows a language picker once there are two languages to offer. A language with `listed: false` in its pack isn't offered there: open the app with `?lang=<code>` in the address to try it, which also saves it as the choice (and puts the picker in Settings, to switch back). Each language keeps its own learner in `localStorage` (Spanish keeps the original key, `lemonade:learner:v2`; others add their code).
+
+## Where a language can differ
+
+A pack can change these without touching the core (Ukrainian uses each):
+
+- **Grading.** `grade` in the pack replaces the core's grading of typed answers (`lib/grade.ts`). Ukrainian's has no typo verdict, names every misspelling by kind, counts у/в and і/й as the same word, and knows every form of a word, so it can tell another form (*книги* for *книгу*) from a misspelling.
+- **Endings that aren't graded yet.** A reading question (`endings:` in the story file) or a target (`endings`) can accept any form of the right word, or ignore only the case ending. Ukrainian A1 readings do this.
+- **What a question practices.** `area:` on a reading question and `area` on a target name the issue category a mistake counts against. Spanish leaves them out: the kind of target says it.
+- **Nouns' gender in the vocabulary assessment.** `nouns.marked` asks for nouns with their marker (Spanish *la playa*); off, a noun is just the word.
+- **Verb forms.** `grammar.agreement` lists what a form can agree with instead of a person (the Ukrainian past: *читала*, feminine).
+- **The starting point.** An empty `curriculum.placements` skips the starting-point question.
+- **Levels.** Only the levels a curriculum has units in are shown (Ukrainian stops at A2).
+- **Readings.** A story can have a `notice`, something to point out under it, and a prompt can be in English with the language marked (`promptLang: 'en'`).
 
 ## What the core assumes
 
 These are built into the app, so a language that differs needs a change outside its folder:
 
 - Issue categories: `spelling`, `meaning` and `other` always exist; `accent` if the language writes accents. Others are the language's own.
-- Nouns have a gender, shown by a marker word in the vocabulary assessment (an article in Spanish). `nouns` in `rules.ts` says which words those are and which fit each gender.
 - Readings are a story and a retelling by one of its characters, with a question under each paragraph.
-- The levels are CEFR's: A1, A2, B1.
+- The levels are CEFR's, from A1 to B1.

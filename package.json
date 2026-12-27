@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "build:preview": "npm run check:content && tsc -b && vite build --base ./ --outDir dist-preview",
     "check:content": "tsx --import ./scripts/register-raw.mjs scripts/check-content.ts",
-    "build:api": "esbuild server/check.ts --bundle --platform=node --format=esm --target=node22 --outfile=api/check.js --log-level=warning --banner:js=\"// Generated from server/check.ts by npm run build:api. Don't edit this file.\""
+    "build:api": "esbuild server/check.ts --bundle --platform=node --format=esm --target=node22 --outfile=api/check.js --log-level=warning --banner:js=\"// Generated from server/check.ts by npm run build:api. Don't edit this file.\"",
+    "test": "tsx --import ./scripts/register-raw.mjs scripts/test-uk-grade.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

@@ -15,6 +15,7 @@
 #     answer: <what goes in the blank>        several: separate with |
 #     en: <the English, with any hint>        e.g. "(irse)" for the verb to use
 #     point: <short id>                       questions on the same point stand in for each other
+#                                             (optional: without one, any question of the part can)
 #     note: <why, shown with the results>     put Spanish between *asterisks*
 #
 #   proofread: <a sentence with a mistake>    B1: longer, or two sentences that belong together

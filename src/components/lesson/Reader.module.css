@@ -477,3 +477,20 @@
   font-size: 0.8rem;
   color: var(--good);
 }
+
+/* Something the reading points out, under it: closed until asked for */
+.notice {
+  padding: 0.9rem 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.notice summary {
+  cursor: pointer;
+  font-weight: 600;
+  width: fit-content;
+}
+.notice p {
+  margin: 0.6rem 0 0;
+  line-height: 1.55;
+}

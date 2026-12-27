@@ -1,6 +1,6 @@
 import { proofreadSeeds } from '../content/exercises';
 import type { LearnerState, Target, Text } from '../types';
-import { correctNote, gradeTarget, targetAnswer } from './gradeTarget';
+import { correctNote, gradeTarget, targetAnswer, targetCategory } from './gradeTarget';
 import { plainText } from './markup';
 import { normalize, stripAccents } from './grade';
 import { isCorrectCheck } from './readingCheck';
@@ -79,18 +79,7 @@ export function ownSentences(state: LearnerState): ProofreadItem[] {
         sentence: sentence.wrong,
         fixes: [sentence.right],
         note: correctNote(t)?.note ?? `Here it’s *${targetAnswer(t)}*.`,
-        area:
-          grade.verdict === 'form'
-            ? grade.usedPerson
-              ? 'person'
-              : 'tense'
-            : grade.verdict === 'accent'
-              ? 'accent'
-              : grade.verdict === 'spelling' || grade.verdict === 'typo'
-                ? 'spelling'
-                : t.kind === 'form'
-                  ? 'tense'
-                  : 'word choice',
+        area: targetCategory(t, grade, t.kind === 'form' ? 'tense' : 'word choice'),
         mine: { from: `your answer in «${text.title}»` },
       });
     }

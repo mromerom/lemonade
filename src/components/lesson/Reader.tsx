@@ -12,6 +12,7 @@ import shared from './shared.module.css';
 import styles from './Reader.module.css';
 import { lower } from '../../lib/locale';
 import { language } from '../../languages';
+import Mixed from '../Mixed';
 
 interface Props {
   text: Text;
@@ -180,7 +181,7 @@ export default function Reader({ text, mode = 'lesson', onDone }: Props) {
     return (
       <div className={`${styles.question} ${flagged ? styles.questionMissing : ''}`}>
         <label htmlFor={`answer-${q.id}`} className={styles.questionText}>
-          <span className={styles.questionTag}>Pregunta</span>
+          <span className={styles.questionTag} lang={language.code}>{language.phrases.question}</span>
           {q.question.text}
         </label>
         <button
@@ -263,6 +264,17 @@ export default function Reader({ text, mode = 'lesson', onDone }: Props) {
         >
           {prose('retell', text.retelling.paragraphs)}
         </Part>
+
+        {text.notice && (
+          <details className={styles.notice}>
+            <summary>{text.notice.title}</summary>
+            {text.notice.paragraphs.map((p) => (
+              <p key={p}>
+                <Mixed text={p} />
+              </p>
+            ))}
+          </details>
+        )}
 
         <div className={shared.actions}>
           {newTerms.length > 0 && (

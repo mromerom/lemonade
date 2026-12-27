@@ -5,7 +5,7 @@ import { setDevMode, useDevMode } from '../lib/devMode';
 import { settingsOf } from '../lib/settings';
 import LanguagePicker from '../components/LanguagePicker';
 import RoundLength from '../components/RoundLength';
-import { LANGUAGES } from '../languages';
+import { OFFERED } from '../languages';
 import { useLearner } from '../store/learnerStore';
 import styles from './Settings.module.css';
 
@@ -43,7 +43,7 @@ export default function Settings() {
         <p>How Lemonade works for you. Changes are saved straight away, in this browser.</p>
       </header>
 
-      {LANGUAGES.length > 1 && (
+      {OFFERED.length > 1 && (
         <section aria-labelledby="settings-language" className={styles.group}>
           <h2 id="settings-language">Language</h2>
           <ul className={styles.list}>

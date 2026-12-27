@@ -1,0 +1,69 @@
+---
+id: kit
+title: Кіт на сходах
+titleEn: The cat on the stairs
+level: A1
+topic: home
+summary: Andrii finds a hungry cat in his building.
+narrator: Андрій
+---
+
+# The format is described at the top of kava.txt.
+
+## Story
+
+Андрій живе в старому будинку. Його квартира маленька, але дуже світла. Сусідка Галина живе [на першому поверсі].
+> Andrii lives in an old building. His apartment is small but very bright. His neighbor Halyna lives on the first floor.
+Q: Який будинок Андрія, новий чи старий?
+> Is Andrii's building new or old?
+A: Старий.
+accept: Будинок старий | Його будинок старий
+area: gender
+endings: case
+
+Увечері Андрій бачить [на сходах] кота. Кіт сірий і дуже худий. Він голодний. Андрій [дає йому] рибу й воду.
+> In the evening Andrii sees a cat on the stairs. The cat is gray and very thin. He's hungry. Andrii gives him fish and water.
+Q: Якого кольору кіт?
+> What color is the cat?
+A: Сірий.
+accept: Кіт сірий | Він сірий | Сірого
+area: gender
+endings: case
+
+Потім кіт спить на дивані. Андрій думає: «Чий це кіт?» Він питає сусідку. Галина каже: «Це нічий кіт. Тепер він твій!» Андрій радий. Тепер [у нього є] друг.
+> Then the cat sleeps on the couch. Andrii thinks, "Whose cat is this?" He asks his neighbor. Halyna says, "He's nobody's cat. Now he's yours!" Andrii is glad. Now he has a friend.
+Q: Де спить кіт?
+> Where does the cat sleep?
+A: На дивані.
+accept: Кіт спить на дивані | Він спить на дивані
+area: locative
+endings: any
+
+## Retelling
+
+Я живу в старому будинку. Моя квартира маленька, але дуже світла. Моя сусідка Галина живе [на першому поверсі].
+> I live in an old building. My apartment is small but very bright. My neighbor Halyna lives on the first floor.
+Q: Яка моя квартира?
+> What is my apartment like?
+A: Маленька.
+accept: Світла | Дуже світла | Маленька, але світла | Маленька, але дуже світла | Маленька й світла | Маленька і світла | Твоя квартира маленька
+area: gender
+endings: case
+
+Увечері я бачу [на сходах] кота. Кіт сірий і дуже худий. Він голодний. Я [даю йому] рибу й воду.
+> In the evening I see a cat on the stairs. The cat is gray and very thin. He's hungry. I give him fish and water.
+Q: Що я даю?
+> What do I give him?
+A: Рибу й воду.
+accept: Рибу і воду | Рибу та воду | Воду й рибу | Воду і рибу | Ти даєш рибу й воду | Ти даєш йому рибу й воду
+area: accusative
+endings: any
+
+Потім кіт спить на дивані. Я думаю: «Чий це кіт?» Я питаю сусідку. Галина каже: «Це нічий кіт. Тепер він твій!» Я радий. Тепер [у мене є] друг.
+> Then the cat sleeps on the couch. I think, "Whose cat is this?" I ask my neighbor. Halyna says, "He's nobody's cat. Now he's yours!" I'm glad. Now I have a friend.
+Q: Чий тепер кіт?
+> Whose cat is it now?
+A: Твій.
+accept: Мій | Тепер він твій | Андрія
+area: pronoun
+endings: case

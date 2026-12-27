@@ -1,0 +1,93 @@
+---
+id: kava
+title: Кава й кіт
+titleEn: Coffee and a cat
+level: A1
+topic: home
+summary: Start here if grammar cases are new to you.
+narrator: Марія
+noticeTitle: Did you spot the word that changed?
+notice: You read *Це моя кава*, and right after it *Я люблю каву*. Same word, different last letter. / *Кава* is the dictionary form. It names the thing, or whoever is doing something. When the coffee is what someone loves, drinks or sees, *-а* turns into *-у*. A change like that is called a case. / English does this with a few words: you say "I see him", not "I see he". Ukrainian does it with almost every noun. / You don't need any rules yet. Just remember this: when a word looks almost like one you know, it probably is that word.
+---
+
+# How to write a story
+#
+# Front matter: id, title, titleEn, level, topic (from curriculum.txt),
+# summary, narrator. Optional: noticeTitle and notice, something to point out
+# under the reading (paragraphs separated by " / "; Ukrainian between *asterisks*).
+#
+# Two parts, in this order: "## Story", "## Retelling". Paragraphs are
+# separated by a blank line. Ukrainian first, then its translation on lines
+# starting with ">". [у мене є] groups words into one term (in lexicon.txt).
+#
+# Each paragraph ends with its reading question:
+#
+#   Q: Де живе Оксана?            the question, then "> " translation
+#   A: У Києві.                   a model answer
+#   accept: В Києві | Вона живе в Києві     other correct answers
+#   area: locative                what it practices (an issue category)
+#   endings: any                  A1: any form of the right word counts
+#                                 (the case isn't graded yet), or
+#   endings: case                 A1: the case ending doesn't count, others do
+#
+# In A1 stories, forms above A1 (genitive, dative, instrumental, past,
+# future) only appear inside [grouped terms].
+# Lines starting with # are comments.
+
+## Story
+
+Це Марія. Вона студентка. Це її квартира. Квартира маленька, але дуже гарна.
+> This is Mariia. She's a student. This is her apartment. The apartment is small, but very nice.
+Q: Яка квартира, велика чи маленька?
+> Is the apartment big or small?
+A: Маленька.
+accept: Квартира маленька | Вона маленька | Маленька, але гарна | Маленька, але дуже гарна
+area: gender
+endings: case
+
+Це кухня. Тут є стіл і вікно. Стіл старий, а вікно велике. Кава вже готова.
+> This is the kitchen. There's a table and a window here. The table is old, and the window is big. The coffee is already ready.
+Q: Який стіл, новий чи старий?
+> Is the table new or old?
+A: Старий.
+accept: Стіл старий | Він старий
+area: gender
+endings: case
+
+Сьогодні неділя. Марія читає, а кіт спить. Кіт сірий і дуже старий.
+> Today is Sunday. Mariia is reading, and the cat is sleeping. The cat is gray and very old.
+Q: Хто спить?
+> Who is sleeping?
+A: Кіт.
+accept: Кіт спить
+area: word choice
+endings: case
+
+## Retelling
+
+Я Марія. Я студентка. Це моя квартира. Квартира маленька, але дуже гарна.
+> I'm Mariia. I'm a student. This is my apartment. The apartment is small, but very nice.
+Q: Хто я?
+> Who am I?
+A: Марія.
+accept: Студентка | Ти Марія | Ти студентка
+area: word choice
+endings: case
+
+Це моя кухня. Тут є стіл і вікно. Стіл старий, а вікно велике. Мій кіт теж тут.
+> This is my kitchen. There's a table and a window here. The table is old, and the window is big. My cat is here too.
+Q: Хто тут?
+> Who is here?
+A: Кіт.
+accept: Твій кіт | Мій кіт | Кіт тут | Твій кіт тут | Марія | Марія і кіт
+area: word choice
+endings: case
+
+Сьогодні неділя. Я читаю, а кіт спить. Це моя кава. Я люблю каву.
+> Today is Sunday. I'm reading, and the cat is sleeping. This is my coffee. I love coffee.
+Q: Що я люблю?
+> What do I love?
+A: Каву.
+accept: Ти любиш каву
+area: accusative
+endings: any

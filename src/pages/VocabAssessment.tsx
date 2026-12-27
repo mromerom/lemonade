@@ -126,9 +126,9 @@ function rightAnswer(q: WordQuestion): string {
   return q.direction === 'toLanguage' ? displayForm(q.word) : mainGloss(q.word);
 }
 
-/** Testing tools: a near miss (a noun without its article), or a wrong word. */
+/** Testing tools: a near miss (a noun without its marker, an article in Spanish), or a wrong word. */
 function wrongAnswer(q: WordQuestion): string {
-  if (q.direction === 'toLanguage') return q.word.pos === 'noun' ? q.word.key : `${q.word.key}x`;
+  if (q.direction === 'toLanguage') return q.word.pos === 'noun' && language.nouns.marked ? q.word.key : `${q.word.key}x`;
   return 'something else';
 }
 

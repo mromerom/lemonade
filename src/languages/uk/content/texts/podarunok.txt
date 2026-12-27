@@ -1,0 +1,63 @@
+---
+id: podarunok
+title: Подарунок для дідуся
+titleEn: A present for Grandpa
+level: A2
+topic: family
+summary: Taras makes a gift with his own voice.
+narrator: Тарас
+---
+
+# The format is described at the top of kava.txt.
+
+## Story
+
+Дідусеві Тараса скоро [вісімдесят років]. Тарас хоче подарувати йому [щось особливе]. Дідусь любить читати, але вже погано бачить.
+> Taras's grandfather will soon be eighty. Taras wants to give him something special. His grandfather loves to read, but doesn't see well anymore.
+Q: Що любить робити дідусь?
+> What does the grandfather love to do?
+A: Читати.
+accept: Дідусь любить читати | Він любить читати
+area: word choice
+
+Тарас довго думав. Нарешті він вирішив записати книжку [своїм голосом]. Щовечора він [читав уголос] і записував. [За місяць] він записав усю книжку.
+> Taras thought for a long time. Finally he decided to record a book in his own voice. Every evening he read aloud and recorded. Within a month he had recorded the whole book.
+Q: Що Тарас робив щовечора?
+> What did Taras do every evening?
+A: Читав.
+accept: Читав уголос | Записував | Читав і записував | Читав уголос і записував | Він читав | Він читав уголос | Читав книжку | Записував книжку
+area: aspect
+
+[На день народження] вся родина зібралася [за столом]. Бабуся приготувала [вареники з картоплею]. Тарас подарував дідусеві маленький плеєр. Дідусь почув голос онука й заплакав [від радості].
+> On the birthday the whole family gathered around the table. Grandma made varenyky with potato. Taras gave his grandfather a small player. Grandpa heard his grandson's voice and cried for joy.
+Q: З чим були вареники?
+> What were the varenyky filled with?
+A: З картоплею.
+accept: Із картоплею | Вареники були з картоплею
+area: instrumental
+
+## Retelling
+
+Моєму дідусеві скоро [вісімдесят років]. Я хочу подарувати йому [щось особливе]. Дідусь любить читати, але вже погано бачить.
+> My grandfather will soon be eighty. I want to give him something special. Grandpa loves to read, but doesn't see well anymore.
+Q: Кому я хочу зробити подарунок?
+> Who do I want to give a present to?
+A: Дідусеві.
+accept: Дідусю | Твоєму дідусеві | Твоєму дідусю | Своєму дідусеві | Своєму дідусю
+area: dative
+
+Я довго думав. Нарешті я вирішив записати книжку [своїм голосом]. Щовечора я [читав уголос] і записував. [За місяць] я записав усю книжку.
+> I thought for a long time. Finally I decided to record a book in my own voice. Every evening I read aloud and recorded. Within a month I had recorded the whole book.
+Q: Що я записав за місяць?
+> What did I record within a month?
+A: Книжку.
+accept: Усю книжку | Всю книжку | Книгу | Ти записав книжку | Ти записав усю книжку
+area: accusative
+
+[На день народження] вся родина зібралася [за столом]. Бабуся приготувала [вареники з картоплею]. Я подарував дідусеві маленький плеєр. Дідусь почув мій голос і заплакав [від радості].
+> On the birthday the whole family gathered around the table. Grandma made varenyky with potato. I gave Grandpa a small player. Grandpa heard my voice and cried for joy.
+Q: Хто приготував вареники?
+> Who made the varenyky?
+A: Бабуся.
+accept: Твоя бабуся | Бабуся приготувала вареники
+area: word choice

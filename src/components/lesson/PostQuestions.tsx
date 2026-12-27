@@ -46,7 +46,7 @@ export default function PostQuestions({ text, lesson, onDone }: Props) {
         {text.targets.map((t, i) => (
           <li key={t.id} className={shared.question}>
             <label htmlFor={`post-${t.id}`}>
-              <TargetPrompt target={t} prompt={t.post.prompt} index={i} />
+              <TargetPrompt target={t} part="post" index={i} />
             </label>
             {showEnglish && t.post.promptEn && <p className={shared.promptEn}>{t.post.promptEn}</p>}
             <input

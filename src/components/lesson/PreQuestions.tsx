@@ -49,7 +49,7 @@ export default function PreQuestions({ text, lesson, onDone }: Props) {
           <li key={t.id} className={shared.question}>
             <fieldset className={styles.fieldset}>
               <legend className={styles.legend}>
-                <TargetPrompt target={t} prompt={t.pre.prompt} index={i} />
+                <TargetPrompt target={t} part="pre" index={i} />
               </legend>
               {showEnglish && t.pre.promptEn && <p className={shared.promptEn}>{t.pre.promptEn}</p>}
               <div className={styles.options}>

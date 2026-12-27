@@ -1,3 +1,4 @@
+import type { NamedSlip } from './lib/spellingConfusions';
 import type { CheckPart } from './content/exercisesParse';
 // ---------- Content ----------
 
@@ -34,7 +35,7 @@ export interface VerbForm {
 
 export const PARTS_OF_SPEECH = [
   'noun', 'verb', 'adjective', 'adverb', 'pronoun', 'article', 'determiner',
-  'preposition', 'conjunction', 'number', 'name', 'phrase',
+  'preposition', 'conjunction', 'number', 'particle', 'name', 'phrase',
 ] as const;
 export type PartOfSpeech = (typeof PARTS_OF_SPEECH)[number];
 
@@ -76,7 +77,18 @@ export interface ReadingQuestion {
   answer: Translated;
   /** Other answers that count as correct (beginner levels) */
   accept: string[];
+  /** What it practices: an issue category of the language */
+  area?: string;
+  /** How strictly endings are graded, where the language says they can be loose */
+  endings?: Endings;
 }
+
+/**
+ * Where endings aren't graded yet (Ukrainian A1 readings and case endings):
+ *   any   any form of the right word counts
+ *   case  the case ending doesn't count; other endings (a verb's person) do
+ */
+export type Endings = 'any' | 'case';
 
 export interface QuestionOption {
   id: string;
@@ -89,7 +101,6 @@ export interface QuestionOption {
   note?: string;
 }
 
-/** Subject labels for verb forms, in display order. */
 /** A person from the language's grammar.persons, for a verb-form target. */
 export type Person = string;
 
@@ -100,8 +111,9 @@ interface TargetBase {
   /** Before reading: multiple choice, no feedback */
   pre: {
     prompt: string;
-    /** Language of the options; defaults to English for meaning targets, the language for verb forms */
-    /** The options' language: the one being learned, or English */
+    /** The prompt's language: the one being learned (the default), or English with the language *marked* */
+    promptLang?: 'language' | 'en';
+    /** The options' language: the one being learned, or English. Defaults to English for meaning targets, the language for forms */
     optionsLang?: 'language' | 'en';
     /** English help for the prompt, shown on request */
     promptEn?: string;
@@ -134,6 +146,10 @@ interface TargetBase {
   match: string[];
   /** Optional phrase the evidence sentence must contain, when the forms appear more than once */
   evidenceHint?: string;
+  /** What it practices, an issue category, when the target's kind doesn't say (it always does in Spanish) */
+  area?: string;
+  /** How strictly endings are graded, where the language allows it */
+  endings?: Endings;
 }
 
 /** "What does X mean?" before, "How do you say Y?" after. */
@@ -160,6 +176,12 @@ export interface FormTarget extends TargetBase {
 
 export type Target = MeaningTarget | FormTarget;
 
+/** Something to point out in a reading: "Did you spot the word that changed?" */
+export interface Notice {
+  title: string;
+  paragraphs: string[];
+}
+
 export interface Text {
   id: string;
   /** Source file, relative to src/content */
@@ -172,6 +194,8 @@ export interface Text {
   summaryEn: string;
   /** Part 1: told about the character */
   story: Paragraph[];
+  /** Optional explanation under the reading, in English with the language *marked*, opened by its title */
+  notice?: Notice;
   /** Part 2: the same story told by the character */
   retelling: {
     narrator: string;
@@ -496,6 +520,29 @@ export interface Settings {
 /** A number of items, or every item that's due */
 export type SqueezeRoundSize = 5 | 8 | 12 | 20 | 'all';
 
-/** The rung of the tense ladder the learner picked on first visit */
 /** A rung of the language's placement ladder (curriculum.placements). */
 export type Placement = string;
+
+// ---------- Grading (lib/grade.ts) ----------
+
+/** How a typed answer was graded: see lib/grade.ts. */
+export type Verdict = 'correct' | 'accent' | 'spelling' | 'typo' | 'form' | 'incorrect';
+
+export interface Grade {
+  verdict: Verdict;
+  /** Confusions found, when verdict is 'spelling' */
+  confusions: NamedSlip[];
+  /** verdict 'form': the form that was typed ("genitive singular"), when the language can name it */
+  usedForm?: string;
+  /** A right answer that isn't quite what the sentence needs (see Endings): what to say about it */
+  note?: string;
+}
+
+/** What a language's own grading knows about the question. */
+export interface GradeContext {
+  /** The dictionary form of the word asked for */
+  lemma?: string;
+  /** What the question practices, an issue category */
+  area?: string;
+  endings?: Endings;
+}

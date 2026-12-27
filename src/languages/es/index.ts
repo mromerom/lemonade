@@ -58,6 +58,7 @@ const PLACEMENTS: PlacementRung[] = [
 /** Castilian Spanish: the rules (./rules.ts), plus its content and curriculum. */
 export const spanish: LanguagePack = {
   ...rules,
+  listed: true,
 
   content: { lexicon, curriculum, vocabulary, prompts, proofread, unitChecks },
   texts,
@@ -156,7 +157,10 @@ export const spanish: LanguagePack = {
   },
 
   phrases: {
+    levelsFrom: 'the Plan Curricular del Instituto Cervantes',
+    exam: 'an exam such as the DELE',
     story: 'La historia',
+    question: 'Pregunta',
     retelling: (narrator) => `${narrator} cuenta la historia`,
     answerNarrator: 'so answer with tú',
     howDoYouSay: (gloss) => `¿Cómo se dice «${gloss}» en español?`,

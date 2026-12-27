@@ -1,10 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { useDevMode } from '../lib/devMode';
 import styles from './Welcome.module.css';
+import { language } from '../languages';
 
 /** Shown on the first slide only while Testing tools are on (demos and evaluation sessions). */
-const DEMO_NOTE =
-  'You’re using a demo learner who already has a few days of history, so you can see how things build up. “Reset demo” in Settings (the gear, top right) starts it over.';
+const DEMO_NOTE = `${
+  Object.keys(language.demo.history(Date.now())).length
+    ? 'You’re using a demo learner who already has a few days of history, so you can see how things build up.'
+    : 'You’re using a demo learner.'
+} “Reset demo” in Settings (the gear, top right) starts it over.`;
 
 const STEPS: { title: string; body: string[] }[] = [
   {

@@ -1,0 +1,52 @@
+# Writing prompts, Ukrainian. Same format as the Spanish file
+# (src/languages/es/content/exercises/prompts.txt): five prompts from one
+# topic, each answered with one true sentence in English, then translated.
+# Keep the prompts to what an A1–A2 learner can say: one short sentence.
+# When a topic runs out, the AI writes more in the same style.
+# Lines starting with # are comments.
+
+## topic present
+title: The present
+about: What you do, have and like, with the two verb patterns.
+- Write about what you usually do on a weekday morning.
+- Write about where you live and who you live with.
+- Write about what you want to eat tonight.
+- Write about your work or your studies.
+- Write about a friend or someone in your family, and what they do.
+- Write about what's in your fridge.
+- Write about what the weather is like today and how you feel about it.
+- Write about a place you like to go in your town.
+
+## topic past
+title: The past
+about: What happened and what you did: *-в, -ла, -ло, -ли*, and which aspect.
+- Write about what you did this morning.
+- Write about who you talked to today.
+- Write about something you finally finished recently.
+- Write about a meal you cooked or ate yesterday.
+- Write about where you went last weekend.
+- Write about something you bought recently.
+- Write about a book, film or song you liked as a child.
+- Write about how you got to work or school today.
+
+## topic future
+title: The future
+about: Plans: *буду + infinitive*, *-тиму*, and the perfective future.
+- Write about what you are going to do this weekend.
+- Write about where you would like to travel, and with whom.
+- Write about what you will cook or eat tomorrow.
+- Write about something you will buy soon.
+- Write about who you will see this week.
+- Write about what you will do after work or class today.
+- Write about a plan you have for next summer.
+- Write about something you will learn next year.
+
+## addon gender
+title: Gender
+about: *Мій, моя, моє*, and adjectives that match their noun.
+twist: Describe one thing in your sentence with an adjective.
+
+## addon place
+title: Where: the locative
+about: *У, в* and *на* with the locative, for where something is.
+twist: Say where it happens.

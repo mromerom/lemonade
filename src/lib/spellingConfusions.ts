@@ -6,12 +6,16 @@
  * Each rule finds sites in the CORRECT word and says what a learner might
  * write there instead.
  */
-export interface SpellingConfusion {
+/** A spelling mistake with a name: what the learner is told. */
+export interface NamedSlip {
   id: string;
   /** Short name shown to the learner */
   label: string;
   /** One-line explanation shown to the learner */
   explain: string;
+}
+
+export interface SpellingConfusion extends NamedSlip {
   /** Where the mix-up can happen in the correct word (must be global) */
   site: RegExp;
   /** What the learner writes instead */

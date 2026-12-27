@@ -1,5 +1,5 @@
 import type { AnswerIssue, ReadingCheck, ReadingQuestion, Text } from '../types';
-import { gradeAnswer, normalize, stripAccents } from './grade';
+import { gradeAnswer, normalize, slipCategory, stripAccents } from './grade';
 import { language } from '../languages';
 import { readingQuestions } from './textWords';
 import { askAi } from './askAi';
@@ -58,10 +58,11 @@ export function checkShort(q: ReadingQuestion, answer: string): ReadingCheck {
   }
 
   // The right words, maybe with an accent or spelling slip.
-  const grade = gradeAnswer(answer, candidates.map((c) => [c]));
+  // As written, so a language's own grading can quote them
+  const grade = gradeAnswer(answer, [q.answer.text, ...q.accept].map((c) => [c]), { endings: q.endings, area: q.area });
   switch (grade.verdict) {
     case 'correct':
-      return { ...base, meaning: 'correct' };
+      return { ...base, meaning: 'correct', ...(grade.note && { comment: grade.note }) };
     case 'accent': {
       const right = candidates.find((c) => stripAccents(c) === stripAccents(typed)) ?? normalize(q.answer.text);
       return {
@@ -77,10 +78,24 @@ export function checkShort(q: ReadingQuestion, answer: string): ReadingCheck {
         meaning: 'correct',
         issues: [
           {
-            category: 'spelling',
+            category: slipCategory(grade),
             wrong: answer.trim(),
             right: normalize(q.answer.text),
             tip: grade.confusions[0]?.label ? `${grade.confusions[0].label}.` : 'Check the spelling.',
+          },
+        ],
+      };
+    // Only a language's own grading finds another form of the word here (Ukrainian).
+    case 'form':
+      return {
+        ...base,
+        meaning: 'correct',
+        issues: [
+          {
+            category: q.area ?? 'other',
+            wrong: answer.trim(),
+            right: normalize(q.answer.text),
+            tip: grade.usedForm ? `That's the ${grade.usedForm}; the sentence needs another form.` : 'The right word, in another form.',
           },
         ],
       };

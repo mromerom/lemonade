@@ -1,0 +1,590 @@
+# Proofread sentences, Ukrainian. Same format as the Spanish file
+# (src/languages/es/content/exercises/proofread.txt):
+#
+#   Мій сестра живе в Києві.        the sentence as shown
+#   fix: Моя сестра живе в Києві.   the corrected sentence; one fix: line per good fix
+#   note: ...                       why, in English; Ukrainian between *asterisks*
+#   area: gender                    what the mistake is about (an issue category)
+#
+# A sentence with no mistake has "correct" instead of fix: lines. Grouped
+# by unit for whoever edits them; the area is what links a sentence to a unit.
+# Lines starting with # are comments.
+
+# ---------- a1-gender ----------
+
+Мій сестра живе в Києві.
+fix: Моя сестра живе в Києві.
+note: *Сестра* is feminine: *моя*.
+area: gender
+
+Це мій нова куртка.
+fix: Це моя нова куртка.
+note: *Куртка* ends in *-а*: *моя*.
+area: gender
+
+Наше озеро дуже гарне.
+correct
+note: *Озеро* is neuter, so *наше* and *гарне* both match.
+area: gender
+
+Твоя кіт сірий.
+fix: Твій кіт сірий.
+note: *Кіт* ends in a consonant: *твій*.
+area: gender
+
+Це стара будинок.
+fix: Це старий будинок.
+note: *Будинок* is masculine: *старий*.
+area: gender
+
+Сьогодні теплий ніч.
+fix: Сьогодні тепла ніч.
+note: *Ніч* ends in a consonant but is feminine: *тепла*.
+area: gender
+
+Наша кухня маленька.
+correct
+note: *Кухня* is feminine, so *наша* and *маленька* both match.
+area: gender
+
+# ---------- a1-present ----------
+
+Вона читаю новини.
+fix: Вона читає новини.
+note: *Вона*: *читає*.
+area: person
+
+Ти багато працює.
+fix: Ти багато працюєш.
+note: *Ти*: always *-ш*.
+area: person
+
+Ми живемо в Україні.
+correct
+note: *Ми*: *живемо*.
+area: person
+
+Діти грає в парку.
+fix: Діти грають у парку.
+note: *Діти* is *вони*: *грають*.
+area: person
+
+Він говорит українською.
+fix: Він говорить українською.
+note: *Він* verbs in *-ить* end in a soft sign.
+area: spelling-soft
+
+Я купуваю хліб.
+fix: Я купую хліб.
+note: *Купувати* drops *-ува-*: *купую*.
+area: person
+
+Я розумію українську.
+correct
+note: *Я розумію*: first pattern, *-ю*.
+area: person
+
+# ---------- a1-irregular ----------
+
+Я їсть яблуко.
+fix: Я їм яблуко.
+note: *Їсти* is irregular: *я їм*, *він їсть*.
+area: person
+
+Ми хочимо спати.
+fix: Ми хочемо спати.
+note: *Хотіти* uses *-е-*: *хочемо*.
+area: person
+
+Вони їдуть торт.
+fix: Вони їдять торт.
+note: *Їдуть* is "they're going". They eat: *їдять*.
+area: person
+
+Ти можеш допомогти мені?
+correct
+note: *Можеш*, with *ж*, is right.
+area: person
+
+Я береш сумку.
+fix: Я беру сумку.
+note: *Я*: *беру*.
+area: person
+
+Він пє каву.
+fix: Він п'є каву.
+note: *П'є* needs an apostrophe.
+area: spelling-apostrophe
+
+Ми можемо піти завтра.
+correct
+note: *Можемо* is right: *г* becomes *ж*.
+area: person
+
+# ---------- a1-plural ----------
+
+Мої други живуть тут.
+fix: Мої друзі живуть тут.
+note: *Друг → друзі*: irregular.
+area: plural
+
+У місті є старі музеї.
+correct
+note: *Музей → музеї*: *й* becomes *ї*.
+area: plural
+
+Ці книга дуже цікаві.
+fix: Ці книги дуже цікаві.
+fix: Ці книжки дуже цікаві.
+note: *Ці* means these, so the noun is plural: *книги*.
+area: plural
+
+Яблука дуже дорога.
+fix: Яблука дуже дорогі.
+note: Plural adjectives end in *-і*: *дорогі*.
+area: plural
+
+На столі лежать ключи.
+fix: На столі лежать ключі.
+note: *Ключ* takes *-і*: *ключі*.
+area: plural
+
+Ці місто дуже гарні.
+fix: Ці міста дуже гарні.
+note: Neuter *-о* becomes *-а*: *міста*.
+area: plural
+
+Ці вулиці дуже тихі.
+correct
+note: *Вулиця* is soft (*-ця*), so *вулиці* is right.
+area: plural
+
+# ---------- a1-locative ----------
+
+Мій брат живе у Львів.
+fix: Мій брат живе у Львові.
+note: Where he lives: *у Львові*.
+area: locative
+
+Кава на столу.
+fix: Кава на столі.
+note: *Стіл → на столі*.
+area: locative
+
+Вони зараз у школу.
+fix: Вони зараз у школі.
+note: Where they are is locative. *У школу* is where they're going.
+area: locative
+
+Ми гуляємо в парку.
+correct
+note: *Парк* uses *-у* here: *у парку*.
+area: locative
+
+Паспорт у сумкі.
+fix: Паспорт у сумці.
+note: *К* turns into *ц* before *-і*: *сумці*.
+area: locative
+
+Я працюю в лікарня.
+fix: Я працюю в лікарні.
+note: *Лікарня → у лікарні*.
+area: locative
+
+Ключі в руці.
+correct
+note: *Рука → у руці*, with *к* changing to *ц*.
+area: locative
+
+# ---------- a1-accusative ----------
+
+Я люблю кава.
+fix: Я люблю каву.
+note: What you love is accusative: *каву*.
+area: accusative
+
+Ми бачимо море.
+correct
+note: Neuter nouns don't change here.
+area: accusative
+
+Він читає нова книгу.
+fix: Він читає нову книгу.
+note: The adjective changes too: *нову книгу*.
+area: accusative
+
+Вона йде на роботі.
+fix: Вона йде на роботу.
+note: Where to: *на роботу*. *На роботі* is at work.
+area: accusative
+
+Я знаю твій сестру.
+fix: Я знаю твою сестру.
+note: *Моя, твоя* become *мою, твою*.
+area: accusative
+
+Ти бачиш кіт?
+fix: Ти бачиш кота?
+note: A living masculine object: *кота*.
+area: accusative
+
+Я люблю чай.
+correct
+note: Masculine things don't change: *чай*.
+area: accusative
+
+# ---------- a1-pronouns ----------
+
+У я є брат.
+fix: У мене є брат.
+note: To have something: *у мене є*.
+area: pronoun
+
+Він подобається музика.
+fix: Йому подобається музика.
+note: The music pleases *to him*: *йому*.
+area: pronoun
+
+Я люблю ти.
+fix: Я люблю тебе.
+note: *Ти* as the object: *тебе*.
+area: pronoun
+
+Як вас звати?
+correct
+note: Literally "how do they call you": *вас*.
+area: pronoun
+
+Ми говоримо про його.
+fix: Ми говоримо про нього.
+note: After a preposition: *нього*.
+area: pronoun
+
+Я йду в кіно з вона.
+fix: Я йду в кіно з нею.
+note: *З* + *вона*: *з нею*.
+area: pronoun
+
+У нас є собака.
+correct
+note: *У нас є*: we have.
+area: pronoun
+
+# ---------- a1-past ----------
+
+Учора Андрій була вдома.
+fix: Учора Андрій був удома.
+note: A man: *був*.
+area: tense
+
+Моя сестра купив квиток.
+fix: Моя сестра купила квиток.
+note: A woman: *-ла*.
+area: tense
+
+Діти довго спали.
+correct
+note: More than one: *-ли*.
+area: tense
+
+Сонце світила.
+fix: Сонце світило.
+note: *Сонце* is neuter: *-ло*.
+area: tense
+
+Оксана їв борщ.
+fix: Оксана їла борщ.
+note: A woman: *їла*.
+area: tense
+
+Ми жив у Львові.
+fix: Ми жили у Львові.
+note: *Ми*: always *-ли*.
+area: tense
+
+Учора було холодно.
+correct
+note: No subject, so it's neuter: *було*.
+area: tense
+
+# ---------- a1-future ----------
+
+Завтра я буде вдома.
+fix: Завтра я буду вдома.
+note: *Я*: *буду*.
+area: person
+
+Вони будуть працюють.
+fix: Вони будуть працювати.
+note: After *будуть* comes the infinitive.
+area: tense
+
+Увечері ми будемо слухати музику.
+correct
+note: *Будемо* + infinitive.
+area: tense
+
+Ти читатиму цю книгу?
+fix: Ти читатимеш цю книгу?
+note: *Ти*: *-меш*.
+area: person
+
+Завтра був дощ.
+fix: Завтра буде дощ.
+note: Tomorrow is the future: *буде*.
+area: tense
+
+Завтра вона буде працювати.
+correct
+note: *Буде* + infinitive.
+area: tense
+
+# ---------- a1-vocative ----------
+
+Мама, де ти?
+fix: Мамо, де ти?
+note: Calling her: *мамо*.
+area: vocative
+
+Добрий день, пан Андрію!
+fix: Добрий день, пане Андрію!
+note: *Пан* changes too: *пане*.
+area: vocative
+
+Дякую, брат!
+fix: Дякую, брате!
+note: *Брат → брате*.
+area: vocative
+
+Привіт, Маріє!
+correct
+note: *Марія → Маріє* is right.
+area: vocative
+
+Іван, ходи сюди!
+fix: Іване, ходи сюди!
+note: *Іван → Іване*.
+area: vocative
+
+Дякую, бабусю!
+correct
+note: *Бабуся → бабусю* is right.
+area: vocative
+
+# ---------- a2-genitive ----------
+
+У мене немає час.
+fix: У мене немає часу.
+note: After *немає*: *часу*.
+area: genitive
+
+Я п'ю чай без цукор.
+fix: Я п'ю чай без цукру.
+note: *Без* takes the genitive: *цукру*.
+area: genitive
+
+Це машина мій брата.
+fix: Це машина мого брата.
+note: *Мій* changes along with *брат*: *мого брата*.
+area: genitive
+
+Ми живемо біля парку.
+correct
+note: *Біля* + genitive: *парку*.
+area: genitive
+
+Вона приїхала з Україну.
+fix: Вона приїхала з України.
+note: *З* for where from: *з України*.
+area: genitive
+
+У нас п'ять кімнати.
+fix: У нас п'ять кімнат.
+note: From five up, the genitive plural: *кімнат*.
+area: genitive
+
+На столі чашка чаю.
+correct
+note: "A cup of tea": *чаю*.
+area: genitive
+
+# ---------- a2-dative ----------
+
+Я телефоную сестру.
+fix: Я телефоную сестрі.
+note: You phone *to* someone: *сестрі*.
+area: dative
+
+Їй холодно.
+correct
+note: How she feels: dative *їй*.
+area: dative
+
+Ми допомагаємо бабуся.
+fix: Ми допомагаємо бабусі.
+note: *Допомагати* takes the dative.
+area: dative
+
+Йому подобається ці пісні.
+fix: Йому подобаються ці пісні.
+note: The songs are the subject: *подобаються*.
+area: plural
+
+Моя сестра двадцять років.
+fix: Моїй сестрі двадцять років.
+note: Age uses the dative: *моїй сестрі*.
+area: dative
+
+Дякую ви за каву!
+fix: Дякую вам за каву!
+note: You give thanks *to* someone: *вам*.
+area: dative
+
+Мені тридцять років.
+correct
+note: Age uses the dative: *мені*.
+area: dative
+
+# ---------- a2-instrumental ----------
+
+Я їду на роботу автобус.
+fix: Я їду на роботу автобусом.
+note: How you travel: *автобусом*.
+area: instrumental
+
+Він розмовляє з сестра.
+fix: Він розмовляє з сестрою.
+note: *З* (with) + instrumental.
+area: instrumental
+
+Чай з лимоном, будь ласка.
+correct
+note: *З* + *лимоном* is right.
+area: instrumental
+
+Кіт спить під стіл.
+fix: Кіт спить під столом.
+note: *Під* for a position: *столом*.
+area: instrumental
+
+Я їм суп з ложкою.
+fix: Я їм суп ложкою.
+note: A tool takes no preposition.
+area: preposition
+
+Ми цікавимося музика.
+fix: Ми цікавимося музикою.
+note: *Цікавитися* takes the instrumental.
+area: instrumental
+
+Я живу з братом.
+correct
+note: Company: *з братом*.
+area: instrumental
+
+# ---------- a2-aspect ----------
+
+Він часто купив каву тут.
+fix: Він часто купував каву тут.
+note: *Часто* is a habit: *купував*.
+area: aspect
+
+Завтра я буду купити квиток.
+fix: Завтра я куплю квиток.
+fix: Завтра я буду купувати квиток.
+note: *Буду* never goes with a perfective verb.
+area: aspect
+
+Вона почала приготувати вечерю.
+fix: Вона почала готувати вечерю.
+note: After *почати*, use the imperfective.
+area: aspect
+
+Щовечора я читав уголос.
+correct
+note: A habit: *читав*.
+area: aspect
+
+Щодня вони подивилися новини.
+fix: Щодня вони дивилися новини.
+note: *Щодня* is a habit: *дивилися*.
+area: aspect
+
+Учора я нарешті купила машину.
+correct
+note: *Нарешті* and a result: *купила*.
+area: aspect
+
+Нарешті я зробив усю роботу.
+correct
+note: A result: *зробив* is right.
+area: aspect
+
+# ---------- a2-motion ----------
+
+Він часто йде в кіно.
+fix: Він часто ходить у кіно.
+note: A habit: *ходить*.
+area: motion
+
+Зараз ми їздимо до Києва.
+fix: Зараз ми їдемо до Києва.
+note: One trip, right now: *їдемо*.
+area: motion
+
+Я йду до Львова машиною.
+fix: Я їду до Львова машиною.
+note: By car, so *їхати*.
+area: motion
+
+Діти люблять ходити в парк.
+correct
+note: In general, on foot: *ходити*.
+area: motion
+
+Вона не любить летіти.
+fix: Вона не любить літати.
+note: Flying in general: *літати*.
+area: motion
+
+Він часто їздить у Київ.
+correct
+note: *Часто*, by vehicle: *їздить*.
+area: motion
+
+# ---------- a2-prepositions ----------
+
+Я чекаю до автобус.
+fix: Я чекаю на автобус.
+note: *Чекати на* + accusative.
+area: preposition
+
+Вона розповідає за Україну.
+fix: Вона розповідає про Україну.
+note: To tell about: *розповідати про*.
+area: preposition
+
+Дякую за вечерю!
+correct
+note: Thanks *for*: *за*.
+area: preposition
+
+Вони грають на футбол.
+fix: Вони грають у футбол.
+note: A sport: *грати в/у* + accusative.
+area: preposition
+
+Він мріє на море.
+fix: Він мріє про море.
+note: *Мріяти про* + accusative.
+area: preposition
+
+Ми сидимо на кухні.
+correct
+note: *Кухня* goes with *на*.
+area: preposition
+
+Вона чекає на подругу.
+correct
+note: *Чекати на* + accusative.
+area: preposition

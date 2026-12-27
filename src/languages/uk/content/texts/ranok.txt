@@ -1,0 +1,69 @@
+---
+id: ranok
+title: Ранок Оксани
+titleEn: Oksana's morning
+level: A1
+topic: day
+summary: Coffee, a cold day, and a friend at work.
+narrator: Оксана
+---
+
+# The format is described at the top of kava.txt.
+
+## Story
+
+Оксана живе в Києві. Вона працює в лікарні. Щоранку вона п'є каву на кухні й читає новини.
+> Oksana lives in Kyiv. She works in a hospital. Every morning she drinks coffee in the kitchen and reads the news.
+Q: Де живе Оксана?
+> Where does Oksana live?
+A: У Києві.
+accept: В Києві | Оксана живе в Києві | Вона живе в Києві
+area: locative
+endings: any
+
+Сьогодні холодно, але [світить сонце]. Оксана бере теплу куртку й сумку. Вона [йде на роботу] пішки, бо лікарня недалеко.
+> It's cold today, but the sun is shining. Oksana takes a warm jacket and a bag. She walks to work, because the hospital isn't far.
+Q: Як Оксана йде на роботу?
+> How does Oksana get to work?
+A: Пішки.
+accept: Вона йде пішки | Вона йде на роботу пішки
+area: word choice
+endings: case
+
+[На роботі] Оксана бачить подругу Марію. Марія теж любить каву. [Після роботи] вони разом ідуть у кав'ярню. Там вони п'ють каву, їдять торт і [говорять про життя].
+> At work Oksana sees her friend Mariia. Mariia loves coffee too. After work they go to a café together. There they drink coffee, eat cake and talk about life.
+Q: Куди вони йдуть після роботи?
+> Where do they go after work?
+A: У кав'ярню.
+accept: В кав'ярню | До кав'ярні | Вони йдуть у кав'ярню
+area: accusative
+endings: any
+
+## Retelling
+
+Я живу в Києві. Я працюю в лікарні. Щоранку я п'ю каву на кухні й читаю новини.
+> I live in Kyiv. I work in a hospital. Every morning I drink coffee in the kitchen and read the news.
+Q: Де я працюю?
+> Where do I work?
+A: У лікарні.
+accept: В лікарні | Ти працюєш у лікарні | Ти працюєш в лікарні
+area: locative
+endings: any
+
+Сьогодні холодно, але [світить сонце]. Я беру теплу куртку й сумку. Я [йду на роботу] пішки, бо лікарня недалеко.
+> It's cold today, but the sun is shining. I take a warm jacket and a bag. I walk to work, because the hospital isn't far.
+Q: Що я беру?
+> What do I take?
+A: Куртку й сумку.
+accept: Куртку і сумку | Теплу куртку й сумку | Теплу куртку і сумку | Куртку та сумку | Теплу куртку та сумку
+area: accusative
+endings: any
+
+[На роботі] я бачу подругу Марію. Марія теж любить каву. [Після роботи] ми разом ідемо в кав'ярню. Там ми п'ємо каву, їмо торт і [говоримо про життя].
+> At work I see my friend Mariia. Mariia loves coffee too. After work we go to a café together. There we drink coffee, eat cake and talk about life.
+Q: Що ми їмо?
+> What do we eat?
+A: Торт.
+accept: Ви їсте торт
+area: accusative
+endings: any

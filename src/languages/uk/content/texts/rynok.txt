@@ -1,0 +1,66 @@
+---
+id: rynok
+title: На ринку
+titleEn: At the market
+level: A1
+topic: food
+summary: Lesia buys beets, and her brother comes for borshch.
+narrator: Леся
+---
+
+# The format is described at the top of kava.txt.
+
+## Story
+
+Щосуботи Леся [йде на ринок]. Вона любить свіжі овочі та фрукти. На ринку завжди [багато людей].
+> Every Saturday Lesia goes to the market. She loves fresh vegetables and fruit. There are always a lot of people at the market.
+Q: Куди йде Леся щосуботи?
+> Where does Lesia go every Saturday?
+A: На ринок.
+accept: Вона йде на ринок | Леся йде на ринок
+area: accusative
+endings: any
+
+Леся купує буряк, картоплю й капусту. Яблука дуже дорогі, тому вона купує груші. Продавець каже: «Візьміть ще мед!» Леся відповідає: «[Ні, дякую]. Мед [у мене] вже є».
+> Lesia buys beets, potatoes and cabbage. The apples are very expensive, so she buys pears. The seller says, "Take some honey too!" Lesia answers, "No, thank you. I already have honey."
+Q: Які сьогодні яблука?
+> What are the apples like today?
+A: Дорогі.
+accept: Дуже дорогі | Яблука дорогі | Яблука дуже дорогі | Вони дорогі
+area: plural
+
+Удома Леся готує борщ. Вона кладе в борщ буряк, картоплю й капусту. Увечері приходить брат. Він їсть борщ і каже: «Лесю, це дуже смачно!»
+> At home Lesia makes borshch. She puts beets, potatoes and cabbage in the borshch. In the evening her brother comes. He eats the borshch and says, "Lesia, this is delicious!"
+Q: Що готує Леся?
+> What does Lesia make?
+A: Борщ.
+accept: Вона готує борщ | Леся готує борщ
+area: accusative
+endings: any
+
+## Retelling
+
+Щосуботи я [йду на ринок]. Я люблю свіжі овочі та фрукти. На ринку завжди [багато людей].
+> Every Saturday I go to the market. I love fresh vegetables and fruit. There are always a lot of people at the market.
+Q: Що я люблю?
+> What do I love?
+A: Овочі та фрукти.
+accept: Овочі й фрукти | Овочі і фрукти | Свіжі овочі та фрукти | Свіжі овочі й фрукти | Свіжі овочі і фрукти | Фрукти та овочі | Фрукти й овочі
+area: plural
+
+Я купую буряк, картоплю й капусту. Яблука дуже дорогі, тому я купую груші. Продавець каже: «Візьміть ще мед!» Я відповідаю: «[Ні, дякую]. Мед [у мене] вже є».
+> I buy beets, potatoes and cabbage. The apples are very expensive, so I buy pears. The seller says, "Take some honey too!" I answer, "No, thank you. I already have honey."
+Q: Які фрукти я купую?
+> What fruit do I buy?
+A: Груші.
+accept: Ти купуєш груші
+area: plural
+
+Удома я готую борщ. Я кладу в борщ буряк, картоплю й капусту. Увечері приходить брат. Він їсть борщ і каже: «Лесю, це дуже смачно!»
+> At home I make borshch. I put beets, potatoes and cabbage in the borshch. In the evening my brother comes. He eats the borshch and says, "Lesia, this is delicious!"
+Q: Хто приходить увечері?
+> Who comes in the evening?
+A: Брат.
+accept: Твій брат | Мій брат | Приходить брат
+area: pronoun
+endings: case

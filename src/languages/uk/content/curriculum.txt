@@ -1,0 +1,177 @@
+# The curriculum, Ukrainian: the path from A1 to A2, the topics the readings
+# are about, and the sources behind both. Same format as the Spanish
+# curriculum (src/languages/es/content/curriculum.txt).
+#
+# What belongs in A1 and A2 follows Ukraine's state standard (2024); which
+# unit builds on which (requires:) is a judgment call, open to review.
+# Put Ukrainian between asterisks: it's shown in italics.
+
+## intro
+text: Sixteen units, from gender to prepositions. What belongs in A1 and A2 follows Ukraine's state standard for Ukrainian as a foreign language {standard2024}. The order of the cases also draws on research into learners of Russian {cherepovskaia2022}, since comparable studies of Ukrainian learners are hard to find: the two case systems are close, but not identical. Knowing another language changes the order less than you'd expect. In a study of Polish, learners whose first language was Slavic and learners whose first language wasn't followed largely the same sequence; the Slavic speakers were just further along {saturno2023}.
+
+## lock
+text: The recommended order shows a unit once the units it builds on are complete. What comes first follows the state standard {standard2024} and the order in which learners acquire the cases {cherepovskaia2022}. It's a recommendation, not the only order that works. Turn it off to see every unit. Turning it back on hides the units you aren't ready for yet, except units where you've scored 70% or more over at least 10 answers. Your progress is kept either way.
+
+# ---------- The path ----------
+
+## unit a1-gender
+level: A1
+title: Gender and *мій, моя, моє*
+about: Every noun is he, she or it, and the words around it match.
+why: Gender comes first because nearly every later ending depends on it: you can't pick a case ending without knowing whether a noun is masculine, feminine or neuter. Unlike Spanish, the ending of the word almost always gives it away, and there are no articles to memorize. The state standard opens the A1 noun system with it {standard2024}.
+practice: reading kava | reading kit | writing addon=gender | proofread gender
+
+## unit a1-present
+level: A1
+title: The present tense
+about: What you do and are doing: the two verb patterns.
+why: Ukrainian has one present tense where English has two (*я читаю* is both "I read" and "I'm reading"), so it gives you the most to say for the least grammar. There are only two sets of endings, and the *ви* and *ми* forms tell you which one you're in. The standard places it at A1 {standard2024}.
+practice: reading kava | reading ranok | reading rynok | writing topic=present | proofread person
+
+## unit a1-irregular
+level: A1
+title: Irregular verbs you need now
+about: *Бути, їсти, дати, хотіти, могти, іти, їхати*.
+why: Ukrainian has very few truly irregular verbs, but they're among the ones you use most. *Їсти* and *дати* keep endings no other verbs have. The others change a consonant in the middle, which looks irregular until you see that the endings are the normal ones.
+requires: a1-present
+practice: reading kava | reading ranok | reading rynok | writing topic=present | proofread person
+
+## unit a1-plural
+level: A1
+title: More than one
+about: Nominative plurals: *столи, книги, міста*.
+why: Plurals are the gentlest introduction to changing endings: no new meaning to learn, only a new last letter. They're also where *и* and *і* compete most directly, so it's good spelling practice. The standard includes them, with vowel changes like *рік – роки*, at A1 {standard2024}.
+requires: a1-gender
+practice: proofread plural
+
+## unit a1-locative
+level: A1
+title: Where things are: the locative
+about: *У місті, на столі, в Україні*.
+why: The locative is the easiest case to start with: it only appears after a preposition, and most of its endings are *-і*. In a study of students' written Russian, whose case system is close to Ukrainian's, it was the first case learners mastered after the dictionary form {cherepovskaia2022}. The Ukrainian standard also puts it at A1 {standard2024}.
+requires: a1-gender
+practice: writing addon=place | proofread locative
+
+## unit a1-accusative
+level: A1
+title: What you see, want and buy: the accusative
+about: *Я бачу книгу*, and where you're going: *я йду в школу*.
+why: Most sentences with a verb need an object, and the object goes in the accusative. For half of all nouns nothing changes, so the real work is feminine *-у/-ю*. Learners of Russian mastered it right after the locative {cherepovskaia2022}, and pairing the two pays off: *у школі* is where you are, *у школу* is where you're going.
+requires: a1-present, a1-locative
+practice: reading rynok | proofread accusative
+
+## unit a1-pronouns
+level: A1
+title: Pronouns: me, you, him
+about: *Мене, мені, мною*, and having things: *у мене є*.
+why: Pronouns change by case too, and they turn up in set phrases long before the case itself is on your path: *мене звати*, *у мене є*, *мені подобається*. The standard lists *мене/мені, тебе/тобі, нас/нам, вас/вам* at A1 for exactly that reason {standard2024}.
+requires: a1-accusative
+practice: proofread pronoun
+
+## unit a1-past
+level: A1
+title: The past tense
+about: *Читав, читала, читали*: it agrees like an adjective.
+why: The past is the best deal in Ukrainian: four forms per verb, no persons to learn, and almost no exceptions. It agrees with who did it in gender and number, so it doubles as practice for the first unit. The standard includes it from A1 {standard2024}.
+requires: a1-gender, a1-present
+practice: reading vykhidni | writing topic=past | proofread tense
+
+## unit a1-future
+level: A1
+title: The future
+about: *Буду читати* and *читатиму*: two ways to say the same thing.
+why: The first future is one you can already build: *буду* plus any infinitive, much like "will". Ukrainian also has a one-word version, *читатиму*, that its closest relatives don't, and you'll meet it constantly in real texts. Recognizing it early keeps you from taking it for a new verb.
+requires: a1-present
+practice: reading vykhidni | writing topic=future | proofread tense
+
+## unit a1-vocative
+level: A1
+title: Calling someone: the vocative
+about: *Мамо! Андрію! Пане Олеже!*
+why: The vocative is a small case with a big social effect: calling someone by the dictionary form of their name is understood, but sounds abrupt. It's part of A1 in the standard {standard2024}, and it only affects names and people.
+requires: a1-gender
+practice: proofread vocative
+
+## unit a2-genitive
+level: A2
+title: Of, from, without: the genitive
+about: *Немає часу, чашка чаю, до школи*, and counting: *п'ять книжок*.
+why: The genitive is the hardest-working case in Ukrainian: possession, absence, quantities, and a long list of prepositions. Learners of Russian mastered it after the locative and accusative {cherepovskaia2022}, and the standard leaves it for A2 {standard2024}. Start with *немає* and *до*, which you'll use every day.
+requires: a1-plural, a1-accusative
+practice: reading kvartyra | reading poizd | proofread genitive
+
+## unit a2-dative
+level: A2
+title: To someone: the dative
+about: *Мамі, братові, мені подобається*.
+why: You already know half of this unit from Spanish: *мені подобається* works exactly like *me gusta*, with the thing liked as the subject. The dative is also for giving, helping, age and how you feel (*мені холодно*). In the study of Russian learners it was the last case to settle {cherepovskaia2022}, so lean on the pronouns first: they're the forms you'll use most.
+requires: a1-locative, a1-pronouns
+practice: reading podarunok | reading vykhidni | proofread dative
+
+## unit a2-instrumental
+level: A2
+title: With and by: the instrumental
+about: *З другом, поїздом, працюю лікарем*.
+why: English needs "with", "by" and "as" where Ukrainian often needs only an ending: *їду поїздом* (by train), *пишу ручкою* (with a pen), *працюю лікарем* (as a doctor). It comes late in the research order {cherepovskaia2022}, but its endings are fairly regular and easy to hear.
+requires: a1-accusative
+practice: reading kvartyra | proofread instrumental
+
+## unit a2-aspect
+level: A2
+title: Aspect: doing and getting done
+about: *Робити / зробити*, *читати / прочитати*.
+why: Almost every verb comes in a pair: one for the process or habit, one for the finished result. If you know Spanish, you've already made this choice between *leía* and *leí*. It isn't the same split, but the instinct (was it going on, or did it get done?) carries over. The standard introduces the pairs at A2 {standard2024}.
+requires: a1-past, a1-future
+practice: reading poizd | reading podarunok | writing topic=past | proofread aspect
+
+## unit a2-motion
+level: A2
+title: Going: *іти, ходити, їхати, їздити*
+about: On foot or by vehicle, one way or back and forth.
+why: "To go" hides two questions that Ukrainian always asks: on foot or by vehicle? And one trip in progress, or back and forth? English and Spanish both skip them, so it's a new habit for speakers of either. The standard sets the pairs *іти – ходити* and *їхати – їздити* at A2 {standard2024}.
+requires: a1-irregular, a1-accusative, a1-past
+practice: reading poizd | proofread motion
+
+## unit a2-prepositions
+level: A2
+title: Which preposition, which case
+about: *До, з, на, в, про, за*, and verbs with their own.
+why: Prepositions don't map one to one onto English, and in Ukrainian each one also picks a case, sometimes two. By now you've met every case, so this unit is about choosing. As in Spanish (*soñar con, pensar en*), the fastest way in is to learn a preposition together with the verb it goes with.
+requires: a2-genitive, a2-instrumental
+practice: proofread preposition
+
+# ---------- Topics ----------
+
+## topic home
+title: Home
+about: Apartments, kitchens, neighbors, and a cat on the stairs.
+
+## topic day
+title: Everyday life
+about: Mornings, work, and plans for the weekend.
+
+## topic food
+title: Shopping and food
+about: The market, vegetables, cooking borshch.
+
+## topic travel
+title: Travel
+about: Trains, stations, and a trip to Lviv.
+
+## topic family
+title: Family
+about: Grandparents, presents, and doing things together.
+
+# ---------- Sources ----------
+
+## source cherepovskaia2022
+Cherepovskaia, N., Slioussar, N., & Denissenko Denissenko, A. (2022). Acquisition of the nominal case system in Russian as a second language. Second Language Research, 38(3), 555–580.
+
+## source saturno2023
+Saturno, J. (2023). L2 Polish developmental sequences in an intercomprehension context. European Journal of Applied Linguistics, 11(2), 374–409.
+
+## source standard2024
+National Commission on State Language Standards. (2024). Ukrainian as a foreign language: Levels of general proficiency A1–C2 [Українська мова як іноземна. Рівні загального володіння А1–С2]. https://mova.gov.ua
+
+## source wilkins1972
+Wilkins, D. A. (1972). Linguistics in language teaching. Edward Arnold.
