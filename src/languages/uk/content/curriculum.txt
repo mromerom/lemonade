@@ -18,7 +18,7 @@ text: The recommended order shows a unit once the units it builds on are complet
 level: A1
 title: Gender and *мій, моя, моє*
 about: Every noun is he, she or it, and the words around it match.
-why: Gender comes first because nearly every later ending depends on it: you can't pick a case ending without knowing whether a noun is masculine, feminine or neuter. Unlike Spanish, the ending of the word almost always gives it away, and there are no articles to memorize. The state standard opens the A1 noun system with it {standard2024}.
+why: Gender comes first because nearly every later ending depends on it: you can't pick a case ending without knowing whether a noun is masculine, feminine or neuter. English has no grammatical gender, but in Ukrainian the noun's ending almost always gives it away: a consonant for masculine, *-а* or *-я* for feminine, *-о* or *-е* for neuter. Nouns ending in *-ь* can be masculine or feminine, so those are the ones to learn word by word. The state standard opens the A1 noun system with it {standard2024}.
 practice: reading kava | reading kit | writing addon=gender | proofread gender
 
 ## unit a1-present
@@ -104,7 +104,7 @@ practice: reading kvartyra | reading poizd | proofread genitive
 level: A2
 title: To someone: the dative
 about: *Мамі, братові, мені подобається*.
-why: You already know half of this unit from Spanish: *мені подобається* works exactly like *me gusta*, with the thing liked as the subject. The dative is also for giving, helping, age and how you feel (*мені холодно*). In the study of Russian learners it was the last case to settle {cherepovskaia2022}, so lean on the pronouns first: they're the forms you'll use most.
+why: *Мені подобається* turns the English sentence around: the thing you like is the subject, and you're in the dative, as if saying "it is pleasing to me". The dative is also for giving, helping, age and how you feel (*мені холодно*). In the study of Russian learners it was the last case to settle {cherepovskaia2022}, so lean on the pronouns first: they're the forms you'll use most.
 requires: a1-locative, a1-pronouns
 practice: reading podarunok | reading vykhidni | proofread dative
 
@@ -120,7 +120,7 @@ practice: reading kvartyra | proofread instrumental
 level: A2
 title: Aspect: doing and getting done
 about: *Робити / зробити*, *читати / прочитати*.
-why: Almost every verb comes in a pair: one for the process or habit, one for the finished result. If you know Spanish, you've already made this choice between *leía* and *leí*. It isn't the same split, but the instinct (was it going on, or did it get done?) carries over. The standard introduces the pairs at A2 {standard2024}.
+why: Almost every verb comes in a pair: one for the process or habit, one for the finished result. English shows the difference with its tenses ("I was reading" and "I read it"), so the question to ask is the same: was it going on, or did it get done? The standard introduces the pairs at A2 {standard2024}.
 requires: a1-past, a1-future
 practice: reading poizd | reading podarunok | writing topic=past | proofread aspect
 
@@ -128,7 +128,7 @@ practice: reading poizd | reading podarunok | writing topic=past | proofread asp
 level: A2
 title: Going: *іти, ходити, їхати, їздити*
 about: On foot or by vehicle, one way or back and forth.
-why: "To go" hides two questions that Ukrainian always asks: on foot or by vehicle? And one trip in progress, or back and forth? English and Spanish both skip them, so it's a new habit for speakers of either. The standard sets the pairs *іти – ходити* and *їхати – їздити* at A2 {standard2024}.
+why: "To go" hides two questions that Ukrainian always asks: on foot or by vehicle? And one trip in progress, or back and forth? English skips both, so it's a new habit to build. The standard sets the pairs *іти – ходити* and *їхати – їздити* at A2 {standard2024}.
 requires: a1-irregular, a1-accusative, a1-past
 practice: reading poizd | proofread motion
 
@@ -136,7 +136,7 @@ practice: reading poizd | proofread motion
 level: A2
 title: Which preposition, which case
 about: *До, з, на, в, про, за*, and verbs with their own.
-why: Prepositions don't map one to one onto English, and in Ukrainian each one also picks a case, sometimes two. By now you've met every case, so this unit is about choosing. As in Spanish (*soñar con, pensar en*), the fastest way in is to learn a preposition together with the verb it goes with.
+why: Prepositions don't map one to one onto English, and in Ukrainian each one also picks a case, sometimes two. By now you've met every case, so this unit is about choosing. As with English verbs like "depend on" or "listen to", the fastest way in is to learn a preposition together with the verb it goes with.
 requires: a2-genitive, a2-instrumental
 practice: proofread preposition
 
