@@ -6,7 +6,8 @@ import BackLink from '../components/BackLink';
 import Mixed from '../components/Mixed';
 import TestingBar, { TestButton } from '../components/TestingBar';
 import { curriculum, type Unit } from '../content/curriculum';
-import { reviewLesson } from '../lib/path';
+import { isVisible, reviewLesson, unitPath } from '../lib/path';
+import Pointers from '../components/curriculum/Pointers';
 import { applyEdits, fixEdits, tokenize, wrongEdits } from '../lib/proofread';
 import { FIRST_GAP } from '../lib/review';
 import {
@@ -60,7 +61,7 @@ function Run({ unit, kind }: { unit: Unit; kind: CheckKind }) {
   const [stage, setStage] = useState<Stage>({ at: 'questions' });
   const [waitUntil] = useState(() => (kind === 'unlock' ? unlockAvailableAt(state, unit) : undefined));
   const title = kind === 'check' ? 'Unit check' : 'Unlock assessment';
-  const back = `/curriculum?unit=${unit.id}`;
+  const back = unitPath(unit.id);
 
   /** Grade a set of questions, asking the AI about any written sentences. */
   async function grade(qs: CheckQuestion[], answers: Record<string, CheckAnswer>): Promise<Graded[]> {
@@ -290,9 +291,10 @@ function Results({
         {kind === 'check' && missedCount > 0 && (
           <p>
             The questions you missed come back in The Squeeze in {Math.round(FIRST_GAP / 86_400_000)} days, as sentences
-            to fix.
+            to fix. Don’t want to wait? <Link to="/exercises/sour-sip">Try them now in The Sour Sip</Link>.
           </p>
         )}
+        {kind === 'check' && !outcome.unchecked && <Conclusion unit={unit} passed={outcome.passed} />}
         <div className={styles.actions}>
           {!outcome.passed && review && (
             <Link to={review.to} className="btn">
@@ -304,7 +306,7 @@ function Results({
               Take the check
             </Link>
           )}
-          <Link to={`/curriculum?unit=${unit.id}`} className="btn btn-quiet">
+          <Link to={unitPath(unit.id)} className="btn btn-quiet">
             Back to the curriculum
           </Link>
         </div>
@@ -331,6 +333,59 @@ function Results({
           <QuestionResult key={`${i}:${g.question.id}`} g={g} n={i + 1} />
         ))}
       </ol>
+    </div>
+  );
+}
+
+/**
+ * How a unit ends: the rules it taught and the exceptions to keep in mind,
+ * and, once it's complete, what that opens. Not passed, the rules are the
+ * thing to look over before trying again.
+ */
+function Conclusion({ unit, passed }: { unit: Unit; passed: boolean }) {
+  const { state } = useLearner();
+  if (!unit.rules.length && !unit.exceptions.length) return null;
+  const opened = curriculum.units.filter((u) => u.requires.includes(unit.id) && isVisible(u, state));
+  return (
+    <div className={styles.conclusion}>
+      {unit.rules.length > 0 && (
+        <>
+          <h3 className={styles.h3}>{passed ? 'What you’ve learned' : 'The rules to look over'}</h3>
+          <ul className={styles.rules}>
+            {unit.rules.map((r) => (
+              <li key={r}>
+                <Mixed text={r} />
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      {unit.exceptions.length > 0 && (
+        <>
+          <h3 className={styles.h3}>{passed ? 'Keep in mind' : 'Watch out for'}</h3>
+          <Pointers items={unit.exceptions} />
+        </>
+      )}
+      {passed && opened.length > 0 && (
+        <>
+          <h3 className={styles.h3}>Now open</h3>
+          <ul className={styles.rules}>
+            {opened.map((u) => (
+              <li key={u.id}>
+                <Link to={unitPath(u.id)}>
+                  <Mixed text={u.title} />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      {!passed && (
+        <p>
+          <Link to={unitPath(unit.id, 'how')}>See how it works</Link>, practice a little more, and take the check again
+          whenever you’re ready. There’s no limit on tries.
+        </p>
+      )}
     </div>
   );
 }

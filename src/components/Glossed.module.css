@@ -1,0 +1,46 @@
+/* A glossary term: dotted underline, so it reads as text you can tap rather than a link away. */
+.term {
+  font: inherit;
+  color: inherit;
+  padding: 0;
+  background: none;
+  border: none;
+  border-bottom: 2px dotted var(--accent-strong);
+  cursor: help;
+}
+.term[aria-expanded='true'] {
+  background: var(--surface-2);
+  border-bottom-style: solid;
+}
+.term:focus-visible,
+.close:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.meaning {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.65rem 0.8rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  background: var(--surface-2);
+  border-left: 3px solid var(--accent-strong);
+  border-radius: 4px;
+}
+.meaning p {
+  margin: 0;
+  flex: 1;
+}
+.close {
+  flex: none;
+  font: inherit;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--muted);
+  background: none;
+  border: none;
+  padding: 0.1rem 0.3rem;
+  cursor: pointer;
+}

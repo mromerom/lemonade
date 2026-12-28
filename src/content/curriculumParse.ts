@@ -8,6 +8,22 @@ export type Practice =
   | { kind: 'writing'; topic?: string; addon?: string }
   | { kind: 'proofread'; area: string };
 
+/** A sentence that shows what a unit teaches: the language, with the part it's about ==highlighted==. */
+export interface UnitExample {
+  text: string;
+  en: string;
+  /** How the highlighted form comes about, in English with the language *marked*: "*Київ → у Києві*" */
+  form?: string;
+}
+
+/** Something a unit points elsewhere for: an exception, or what it leaves out. */
+export interface Pointer {
+  /** English, with the language *marked* */
+  text: string;
+  /** The unit that covers it, if one does */
+  unit?: string;
+}
+
 export interface Unit {
   id: string;
   level: Level;
@@ -17,6 +33,20 @@ export interface Unit {
   why: string;
   requires: string[];
   practice: Practice[];
+  /** What the learner will be able to do: "You'll be able to say where things are…" */
+  can?: string;
+  examples: UnitExample[];
+  /** What it's about, in a paragraph or two; [[grammar case]] links to the glossary */
+  intro: string[];
+  /** How it works, as a table: the first row is the header */
+  table: string[][];
+  /** How it works, as short cards beside the table */
+  notes: { title: string; body: string }[];
+  /** The rules, as the conclusion sums them up */
+  rules: string[];
+  exceptions: Pointer[];
+  /** What it leaves out, and where that's covered */
+  later: Pointer[];
 }
 
 export interface Topic {
@@ -33,8 +63,13 @@ export interface Curriculum {
   topics: Topic[];
   /** key → APA reference */
   sources: Record<string, string>;
+  /** Grammar terms a unit's intro can link to with [[term]]: term → what it means, in English */
+  terms: Record<string, string>;
   errors: { line: number; message: string }[];
 }
+
+/** "a | b | c" → ["a", "b", "c"] */
+const cells = (value: string) => value.split('|').map((c) => c.trim());
 
 function parsePractice(item: string): Practice | string {
   const [kind, ...rest] = item.trim().split(/\s+/);
@@ -49,18 +84,42 @@ function parsePractice(item: string): Practice | string {
 }
 
 export function parseCurriculum(source: string): Curriculum {
-  const out: Curriculum = { intro: '', lock: '', units: [], topics: [], sources: {}, errors: [] };
-  type Section = { kind: 'unit'; unit: Unit } | { kind: 'topic'; topic: Topic } | { kind: 'source'; key: string } | { kind: 'intro' | 'lock' };
+  const out: Curriculum = { intro: '', lock: '', units: [], topics: [], sources: {}, terms: {}, errors: [] };
+  type Section =
+    | { kind: 'unit'; unit: Unit }
+    | { kind: 'topic'; topic: Topic }
+    | { kind: 'source' | 'term'; key: string }
+    | { kind: 'intro' | 'lock' };
   let section: Section | null = null;
 
   source.split('\n').forEach((raw, i) => {
     const line = raw.trim();
     const n = i + 1;
     if (!line || (line.startsWith('#') && !line.startsWith('## '))) return;
+    const term = /^## term ([\p{L} -]+)$/u.exec(line);
+    if (term) {
+      section = { kind: 'term', key: term[1].trim().toLowerCase() };
+      return;
+    }
     const head = /^## (unit|topic|source) ([a-z0-9-]+)$/.exec(line);
     if (head) {
       if (head[1] === 'unit') {
-        const unit: Unit = { id: head[2], level: 'A1', title: '', about: '', why: '', requires: [], practice: [] };
+        const unit: Unit = {
+          id: head[2],
+          level: 'A1',
+          title: '',
+          about: '',
+          why: '',
+          requires: [],
+          practice: [],
+          examples: [],
+          intro: [],
+          table: [],
+          notes: [],
+          rules: [],
+          exceptions: [],
+          later: [],
+        };
         out.units.push(unit);
         section = { kind: 'unit', unit };
       } else if (head[1] === 'topic') {
@@ -76,8 +135,9 @@ export function parseCurriculum(source: string): Curriculum {
     }
     const s = section as Section | null;
     if (!s) return out.errors.push({ line: n, message: `Text outside a section: ${line}` }) && undefined;
-    if (s.kind === 'source') {
-      out.sources[s.key] = out.sources[s.key] ? `${out.sources[s.key]} ${line}` : line;
+    if (s.kind === 'source' || s.kind === 'term') {
+      const into = s.kind === 'source' ? out.sources : out.terms;
+      into[s.key] = into[s.key] ? `${into[s.key]} ${line}` : line;
       return;
     }
     const field = /^([a-z]+):\s*(.*)$/.exec(line);
@@ -102,8 +162,36 @@ export function parseCurriculum(source: string): Curriculum {
       case 'title':
       case 'about':
       case 'why':
+      case 'can':
         u[name] = value;
         break;
+      case 'intro':
+        u.intro.push(value);
+        break;
+      case 'rule':
+        u.rules.push(value);
+        break;
+      case 'example': {
+        const [text, en, form] = cells(value);
+        if (!text || !en) out.errors.push({ line: n, message: 'example: is "sentence | English", optionally "| how the form comes about"' });
+        else u.examples.push({ text, en, ...(form && { form }) });
+        break;
+      }
+      case 'table':
+        u.table.push(cells(value));
+        break;
+      case 'note': {
+        const [title, body] = cells(value);
+        if (!body) out.errors.push({ line: n, message: 'note: is "title | text"' });
+        else u.notes.push({ title, body });
+        break;
+      }
+      case 'exception':
+      case 'later': {
+        const [text, unit] = cells(value);
+        (name === 'exception' ? u.exceptions : u.later).push({ text, ...(unit && { unit }) });
+        break;
+      }
       case 'requires':
         u.requires = value.split(',').map((x) => x.trim()).filter(Boolean);
         break;
@@ -119,6 +207,22 @@ export function parseCurriculum(source: string): Curriculum {
     }
   });
   return out;
+}
+
+/** A piece of text: plain, or a link to a glossary term. */
+export type TermPart = { text: string; term?: string };
+
+/** Splits out [[term]] and [[shown|term]] links: [[grammar case]], [[cases|grammar case]]. */
+export function termParts(text: string): TermPart[] {
+  return text.split(/(\[\[[^\]]+\]\])/).map((part) => {
+    const link = /^\[\[([^\]|]+)(?:\|([^\]]+))?\]\]$/.exec(part);
+    return link ? { text: link[1], term: (link[2] ?? link[1]).trim().toLowerCase() } : { text: part };
+  });
+}
+
+/** The glossary terms a text links to. */
+export function termLinks(text: string): string[] {
+  return termParts(text).flatMap((p) => (p.term ? [p.term] : []));
 }
 
 /** The {key} citations in a text. */

@@ -1,6 +1,12 @@
 import { addonById, topicById } from './writing';
 import { curriculum, LEVELS, type Level, type Practice, type Unit } from '../content/curriculum';
 export { LEVELS };
+
+/** The tabs of a unit's page. */
+export type UnitTab = 'about' | 'how' | 'practice' | 'check';
+
+/** A unit's page, on a tab or on the tab that suits where the learner is. */
+export const unitPath = (id: string, tab?: UnitTab) => `/curriculum/unit/${id}${tab ? `?tab=${tab}` : ''}`;
 import { proofreadSeeds } from '../content/exercises';
 import { texts } from '../content/texts';
 import type { LearnerState, PathState, Text } from '../types';
@@ -198,11 +204,6 @@ export function reviewLesson(unit: Unit, state: LearnerState): PracticeItem | un
   if (fresh) return fresh;
   if (readings[0]) return { ...readings[0], to: `${readings[0].to}?view=text` };
   return items[0];
-}
-
-/** Units with their checkpoint reached, for Back to Basics. */
-export function reachedUnits(state: LearnerState): Unit[] {
-  return curriculum.units.filter((u) => isReached(u, state));
 }
 
 /** Readings grouped by topic, the learner's topics first; versions by level. */

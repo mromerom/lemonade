@@ -17,7 +17,7 @@ import { lower } from '../src/lib/locale';
 import { findEvidence, readingStrings, sentences } from '../src/lib/textWords';
 import { tokenize } from '../src/lib/tokenize';
 import { addons, exerciseErrors, proofreadSeeds, topics, unitCheckItems } from '../src/content/exercises';
-import { citations, parseCurriculum } from '../src/content/curriculumParse';
+import { citations, parseCurriculum, termLinks } from '../src/content/curriculumParse';
 import { parseVocabulary } from '../src/content/vocabularyParse';
 import { vocabWords } from '../src/lib/vocabulary';
 
@@ -199,6 +199,7 @@ for (const text of texts) {
   const cur = parseCurriculum(language.content.curriculum);
   for (const e of cur.errors) errors.push(`${file}:${e.line}  ${e.message}`);
   const unitIds = new Set<string>();
+  const used = new Set<string>();
   const cited = new Set([...citations(cur.intro), ...citations(cur.lock), ...citations(parseVocabulary(language.content.vocabulary).intro)]);
   const areas = new Set(proofreadSeeds.map((p) => p.area).filter(Boolean));
   cur.units.forEach((u, i) => {
@@ -217,12 +218,27 @@ for (const text of texts) {
       if (p.kind === 'writing' && p.addon && !addons.some((a) => a.id === p.addon)) errors.push(`${file}  unit "${u.id}": no writing add-on "${p.addon}"`);
       if (p.kind === 'proofread' && !areas.has(p.area)) errors.push(`${file}  unit "${u.id}": no proofread sentences have area "${p.area}"`);
     }
+    // What a unit points to: other units, and the glossary
+    for (const p of [...u.exceptions, ...u.later]) {
+      if (p.unit && !cur.units.some((other) => other.id === p.unit)) errors.push(`${file}  unit "${u.id}" points to "${p.unit}", which isn't a unit`);
+    }
+    for (const t of [...u.intro, u.can ?? ''].flatMap(termLinks)) {
+      if (!cur.terms[t]) errors.push(`${file}  unit "${u.id}" links to the term "${t}", which has no ## term section`);
+      used.add(t);
+    }
+    for (const e of u.examples) {
+      if (!/==.+==/.test(e.text)) warnings.push(`${file}  unit "${u.id}": example "${e.text}" highlights nothing (mark it ==like this==)`);
+    }
+    if (u.table.some((row) => row.length !== u.table[0].length)) {
+      errors.push(`${file}  unit "${u.id}": every table: row needs ${u.table[0].length} cells, like its first (header) row`);
+    }
     if (i > 0 && 'A1A2B1'.indexOf(u.level) < 'A1A2B1'.indexOf(cur.units[i - 1].level)) {
       errors.push(`${file}  unit "${u.id}" (${u.level}) comes after a ${cur.units[i - 1].level} unit`);
     }
   });
   for (const c of cited) if (!cur.sources[c]) errors.push(`${file}  {${c}} is cited but has no source`);
   for (const k of Object.keys(cur.sources)) if (!cited.has(k)) warnings.push(`${file}  source "${k}" isn't cited`);
+  for (const t of Object.keys(cur.terms)) if (!used.has(t)) warnings.push(`${file}  term "${t}" isn't linked from any unit`);
   for (const text of texts) {
     if (!cur.topics.some((t) => t.id === text.topic)) errors.push(`${text.source}  topic "${text.topic}" isn't in curriculum.txt`);
   }

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import ProgressBar from './ProgressBar';
 import { curriculum, levels } from '../content/curriculum';
-import { currentUnit, isReached } from '../lib/path';
+import { currentUnit, isReached, unitPath } from '../lib/path';
 import { useLearner } from '../store/learnerStore';
 import styles from './PathProgress.module.css';
 import Mixed from './Mixed';
@@ -44,7 +44,7 @@ export default function PathProgress({ compact = false }: { compact?: boolean })
             return (
               <li key={u.id} className={styles.dotCell}>
                 <Link
-                  to={`/curriculum?unit=${u.id}`}
+                  to={unitPath(u.id)}
                   className={`${styles.dot} ${done ? styles.done : ''} ${isCurrent ? styles.current : ''}`}
                   aria-label={label}
                   aria-current={isCurrent ? 'step' : undefined}

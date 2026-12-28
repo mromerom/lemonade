@@ -16,6 +16,21 @@
 #                             writing topic=<id>  /  writing addon=<id>
 #                             proofread <area>
 #
+# A unit's page (all optional; without them it shows the about and the why):
+#   can: ...                what the learner will be able to do
+#   example: ... | ... | ...   a sentence with the point ==highlighted==, its
+#                           English, and how the form comes about (optional)
+#   intro: ...              a paragraph on what the unit is about; one line
+#                           per paragraph. [[term]] links to a ## term
+#   table: ... | ...        How it works, as a table: the first line is the
+#                           header, every line has the same number of cells
+#   note: <title> | ...     How it works, as short cards beside the table
+#   rule: ...               a rule, as the conclusion sums it up
+#   exception: ... | <id>   an exception, and the unit that covers it (optional)
+#   later: ... | <id>       what the unit leaves out, and where it's covered
+#
+#   ## term <words>         a grammar term, and what it means, in English
+#
 #   ## topic <id>           a subject the readings are about; each topic has
 #   title: ...              versions of a reading at different levels
 #   about: ...

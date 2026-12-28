@@ -51,6 +51,28 @@ about: *У місті, на столі, в Україні*.
 why: The locative is the easiest case to start with: it only appears after a preposition, and most of its endings are *-і*. In a study of students' written Russian, whose case system is close to Ukrainian's, it was the first case learners mastered after the dictionary form {cherepovskaia2022}. The Ukrainian standard also puts it at A1 {standard2024}.
 requires: a1-gender
 practice: writing addon=place | proofread locative
+can: You’ll be able to say where things are, and where you live and work.
+example: Я живу ==в Києві==. | I live in Kyiv. | *Київ → в Києві*
+example: Телефон лежить ==на столі==. | The phone is on the table. | *стіл → на столі*
+intro: The locative is a [[grammar case]] for where something is. It only ever comes after *у/в* (in, at) and *на* (on, at), so as soon as you see one of those, you know which ending to reach for.
+intro: Almost every noun takes *-і*, whatever its [[gender]]. Your work in this unit is the handful of spelling changes that come with it.
+table: Dictionary form | Ending | Where
+table: *стіл* (masculine) | -і | *на столі*
+table: *школа* (feminine) | -і | *у школі*
+table: *місто* (neuter) | -і | *у місті*
+table: *лабораторія* (-ія) | -ії | *у лабораторії*
+note: Consonants that change | Before *-і*, *к* becomes *ц*, *г* becomes *з* and *х* becomes *с*: *рука → у руці*, *нога → на нозі*, *вухо → у вусі*.
+note: Adjectives | Masculine and neuter adjectives end in *-ому* (*у великому місті*), feminine ones in *-ій* (*у новій школі*).
+note: у or в? | They mean the same. Use *у* after a consonant and *в* after a vowel, so the sentence flows: *вона в школі*, *брат у школі*.
+rule: Most nouns take *-і*: *стіл → на столі*, *школа → у школі*.
+rule: Nouns in *-ія* take *-ії*: *лабораторія → у лабораторії*.
+rule: Before *-і*, *к → ц*, *г → з*, *х → с*: *рука → у руці*.
+rule: Adjectives take *-ому* (masculine and neuter) or *-ій* (feminine): *у новій школі*.
+exception: Some masculine nouns take *-у* instead, and you learn them with the word: *у парку*, *на ринку*.
+exception: Masculine nouns for people can take *-ові*: *на братові*. You’ll meet that ending again in the dative. | a2-dative
+exception: Plurals have their own endings (*у містах*), which aren’t on the path yet.
+later: Going somewhere, not being there: *я йду в школу*. That’s the next unit. | a1-accusative
+later: Plural places: *у містах*.
 
 ## unit a1-accusative
 level: A1
@@ -163,6 +185,12 @@ title: Family
 about: Grandparents, presents, and doing things together.
 
 # ---------- Sources ----------
+
+## term grammar case
+A form of a noun that shows what it’s doing in the sentence. English keeps cases only in its pronouns: *she* sees *me*, *I* see *her*. Ukrainian has seven, and almost every noun changes its ending for each one. The form in the dictionary is the nominative, the case for the subject.
+
+## term gender
+Every Ukrainian noun is masculine, feminine or neuter, and you can usually tell which from its ending: *стіл* (masculine), *школа* (feminine), *місто* (neuter). Adjectives and past-tense verbs change to match.
 
 ## source cherepovskaia2022
 Cherepovskaia, N., Slioussar, N., & Denissenko Denissenko, A. (2022). Acquisition of the nominal case system in Russian as a second language. Second Language Research, 38(3), 555–580.

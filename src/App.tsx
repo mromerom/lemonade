@@ -23,6 +23,7 @@ export default function App() {
         <Route index element={<Library />} />
         <Route path="read/:textId" element={<Lesson />} />
         <Route path="curriculum" element={<Path />} />
+        <Route path="curriculum/unit/:unitId" element={<Path />} />
         <Route path="curriculum/unit/:unitId/preview" element={<UnitPreview />} />
         <Route path="curriculum/unit/:unitId/:kind" element={<UnitCheck />} />
         {/* The old address, for links from before the rename */}

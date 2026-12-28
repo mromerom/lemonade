@@ -3,6 +3,7 @@ import BackLink from '../components/BackLink';
 import Cited from '../components/Cited';
 import Mixed from '../components/Mixed';
 import { curriculum } from '../content/curriculum';
+import { unitPath } from '../lib/path';
 import { retryLabel, unitPassages, unlockAvailableAt, UNLOCK } from '../lib/unitCheck';
 import { useLearner } from '../store/learnerStore';
 import styles from './UnitPreview.module.css';
@@ -24,7 +25,7 @@ export default function UnitPreview() {
 
   return (
     <div className={styles.page}>
-      <BackLink to={`/curriculum?unit=${unit.id}`} label="Curriculum" />
+      <BackLink to={unitPath(unit.id)} label="Curriculum" />
       <header>
         <p className={styles.eyebrow}>Exploring · {unit.level}</p>
         <h1 className={styles.h1}>
@@ -92,7 +93,7 @@ export default function UnitPreview() {
               Unlock this unit
             </Link>
           )}
-          <Link to={`/curriculum?unit=${unit.id}`} className="btn btn-quiet">
+          <Link to={unitPath(unit.id)} className="btn btn-quiet">
             Leave for now
           </Link>
         </div>

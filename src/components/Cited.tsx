@@ -22,10 +22,11 @@ export default function Cited({ text }: { text: string }) {
 }
 
 function scrollToRef(e: React.MouseEvent, key: string) {
-  // The app may use a hash router, so don't let the browser change the hash.
+  // The app may use a hash router, so never let the browser change the hash.
+  // With no references list on the screen, the link's title shows the reference.
+  e.preventDefault();
   const el = document.getElementById(`ref-${key}`);
   if (!el) return;
-  e.preventDefault();
   // The references list is collapsed by default: open it first.
   const details = el.closest('details');
   if (details) details.open = true;
