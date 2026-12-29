@@ -305,7 +305,7 @@ fill: Влітку ми відпочиваємо на ___.
 fill: Я люблю гуляти в ___.
   answer: парку
   en: I love walking in the park. (парк)
-  note: Masculine nouns in *-к* use *-у*: *у парку*.
+  note: Masculine nouns ending in *-к* take *-у*: *у парку*.
 
 fill: Вони живуть на другому ___.
   answer: поверсі
@@ -781,7 +781,7 @@ fill: Вона допомагає ___.
 fill: Тобі ___?
   answer: холодно
   en: Are you cold? (холодний, as a feeling)
-  note: How you feel: dative + adverb in *-о*.
+  note: How you feel: dative + an adverb ending in *-о*.
 
 fill: Дякую ___ за допомогу!
   answer: вам

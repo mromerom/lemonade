@@ -71,7 +71,7 @@ area: person
 
 Він говорит українською.
 fix: Він говорить українською.
-note: *Він* verbs in *-ить* end in a soft sign.
+note: With *він*, verbs like *говорити* end in *-ить*, with a soft sign.
 area: spelling-soft
 
 Я купуваю хліб.

@@ -1976,7 +1976,7 @@ estación
   gloss: station
   pos: noun
   gender: f
-  note: feminine, like most words in -ción
+  note: feminine, like most words ending in -ción
 máquina
   gloss: machine
   pos: noun

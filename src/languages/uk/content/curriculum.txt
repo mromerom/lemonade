@@ -31,9 +31,9 @@ table: My | *мій* | *моя* | *моє* | *мої*
 table: New | *новий* | *нова* | *нове* | *нові*
 note: No word for “is” | Ukrainian usually leaves out “is” in the present: *Мій брат високий* is “My brother (is) tall”.
 rule: A consonant at the end: masculine. *-а* or *-я*: feminine. *-о* or *-е*: neuter.
-rule: *Мій*, *моя*, *моє*, *мої*, and adjectives in *-ий*, *-а*, *-е*, *-і*, match their noun.
-exception: Nouns in *-ь* can be either: *готель* (masculine), *осінь* (feminine). Learn them with the word.
-exception: Some feminine nouns end in a consonant: *ніч*, *річ*, and every noun in *-ість*: *молодість*.
+rule: *Мій*, *моя*, *моє*, *мої*, and adjectives ending in *-ий*, *-а*, *-е*, *-і*, match their noun.
+exception: Nouns ending in *-ь* can be either: *готель* (masculine), *осінь* (feminine). Learn them with the word.
+exception: Some feminine nouns end in a consonant: *ніч*, *річ*, and every noun ending in *-ість*: *молодість*.
 exception: Men are masculine whatever the ending: *тато*, *батько*, *Микола*.
 exception: Borrowed words like *кафе* and *меню* are neuter and never change.
 checked: Each rule and example on this page was checked against an open textbook for English speakers {wallo2022} and, for the adjective forms, Wiktionary’s tables {wiktionary}.
@@ -56,11 +56,11 @@ table: *він*, *вона*, *воно* | *читає* | *говорить*
 table: *ми* | *читаємо* | *говоримо*
 table: *ви* | *читаєте* | *говорите*
 table: *вони* | *читають* | *говорять*
-note: Verbs in -увати, -ювати | They drop *-ва-* and then follow *читати*: *працювати → працюю*, *працюєш*; *готувати → готую*.
+note: Verbs ending in -увати, -ювати | They drop *-ва-* and then follow *читати*: *працювати → працюю*, *працюєш*; *готувати → готую*.
 note: The hard first pattern | Some first-pattern verbs take *-у*, *-еш*, *-е*, *-уть*: *жити → живу*, *живеш*, *живе*, *живуть*; *писати → пишу*, *пишеш*.
 rule: First pattern: *-ю*, *-єш*, *-є*, *-ємо*, *-єте*, *-ють*: *читаю*, *читаєш*.
 rule: Second pattern: *-ю*, *-иш*, *-ить*, *-имо*, *-ите*, *-ять*: *говорю*, *говориш*.
-rule: Verbs in *-увати* and *-ювати* drop *-ва-*: *працюю*.
+rule: Verbs ending in *-увати* and *-ювати* drop *-ва-*: *працюю*.
 exception: Some second-pattern verbs add *л* for *я* and *вони*: *любити → люблю*, *люблять*; *дивитися → дивлюся*, *дивляться*.
 later: The verbs that don’t follow either pattern. | a1-irregular
 checked: Each form on this page was checked against an open textbook for English speakers {wallo2022}.
@@ -141,10 +141,10 @@ table: *школа* (feminine) | -і | *у школі*
 table: *місто* (neuter) | -і | *у місті*
 table: *лабораторія* (-ія) | -ії | *у лабораторії*
 note: Consonants that change | Before *-і*, *к* becomes *ц*, *г* becomes *з* and *х* becomes *с*: *рука → у руці*, *нога → на нозі*, *вухо → у вусі*.
-note: Adjectives | Masculine and neuter adjectives end in *-ому* (*у великому місті*), feminine ones in *-ій* (*у новій школі*).
+note: Adjectives | Masculine and neuter adjectives end in *-ому* (*у великому місті*), and feminine ones in *-ій* (*у новій школі*).
 note: у or в? | They mean the same; the choice is about sound. After a vowel, write *в*: *вона в школі*. Between consonants, *у*: *брат у школі*. Before *в* or *ф*, always *у*: *вона у Вінниці*.
 rule: Most nouns take *-і*: *стіл → на столі*, *школа → у школі*.
-rule: Nouns in *-ія* take *-ії*: *лабораторія → у лабораторії*.
+rule: Nouns ending in *-ія* take *-ії*: *лабораторія → у лабораторії*.
 rule: Before *-і*, *к → ц*, *г → з*, *х → с*: *рука → у руці*.
 rule: Adjectives take *-ому* (masculine and neuter) or *-ій* (feminine): *у новій школі*.
 exception: Masculine nouns ending in *-к* or *-ок* usually take *-у* instead: *у парку*, *на ринку*. A handful of others do too (*в саду*, *в аеропорту*), and those you learn with the word.

@@ -2284,7 +2284,7 @@
 радість
   gloss: joy
   pos: noun
-  note: Feminine: words in -ість always are.
+  note: Feminine: words ending in -ість always are.
   gender: f
 
 разом

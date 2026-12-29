@@ -171,7 +171,7 @@ fill: Es ___ ciudad muy tranquila.
   answer: una
   en: It's a very quiet city.
   point: article-f
-  note: Words in *-dad* are feminine: *la ciudad*, *la verdad*.
+  note: Words ending in *-dad* are feminine: *la ciudad*, *la verdad*.
 
 proofread: Compro el leche en el supermercado.
   fix: Compro la leche en el supermercado.

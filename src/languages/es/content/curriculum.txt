@@ -98,14 +98,14 @@ table: | Masculine | Feminine
 table: The | *el*, *los* | *la*, *las*
 table: A, some | *un*, *unos* | *una*, *unas*
 table: Adjective | *alto*, *altos* | *alta*, *altas*
-note: Telling the gender | Nouns in *-o* are usually masculine (*el amigo*), and nouns in *-a* usually feminine (*la amiga*). Nouns ending in a consonant can be either: *el árbol*, *la catedral*.
+note: Telling the gender | Nouns ending in *-o* are usually masculine (*el amigo*), and nouns ending in *-a* usually feminine (*la amiga*). Nouns ending in a consonant can be either: *el árbol*, *la catedral*.
 note: More than one | Add *-s* after a vowel and *-es* after a consonant: *alta → altas*, *fácil → fáciles*.
 note: Adjectives with one form | Some adjectives are the same for both genders: *un hombre feliz*, *una mujer feliz*. Only the number changes: *felices*.
 rule: Articles and adjectives take the noun’s gender and number: *la casa blanca*, *los coches blancos*.
-rule: Nouns in *-o* are usually masculine, nouns in *-a* usually feminine.
+rule: Nouns ending in *-o* are usually masculine, and nouns ending in *-a* usually feminine.
 rule: Plurals add *-s* after a vowel, *-es* after a consonant.
 exception: A few go against their ending: *el día* is masculine, *la mano* feminine.
-exception: Many nouns in *-ma* are masculine: *el problema*, *el tema*.
+exception: Many nouns ending in *-ma* are masculine: *el problema*, *el tema*.
 exception: Feminine nouns that start with a stressed *a* take *el*: *el agua*. They’re still feminine, so adjectives are too: *el agua fría*.
 checked: Each rule and example on this page was checked against the Plan Curricular’s grammar inventory for A1–A2 {cervantes2006}, the RAE’s *Diccionario panhispánico de dudas* {raedpd} and its glossary of grammar terms {raegtg}.
 
