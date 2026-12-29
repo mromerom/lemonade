@@ -16,6 +16,8 @@ import Mixed from '../Mixed';
 import TestingBar, { TestButton } from '../TestingBar';
 import styles from './ProofreadSentence.module.css';
 import { language } from '../../languages';
+import Lang from '../Lang';
+import { useStressMarks } from '../../lib/useStressMarks';
 
 /**
  * One Proofread sentence: the learner taps or drags over wrong words, which
@@ -39,6 +41,9 @@ export function ProofreadEditor({
   submitted?: boolean;
 }) {
   const tokens = tokenize(item.sentence);
+  // Until it's answered, no marks: the mistake isn't in the stress list, so it would be the one word without one.
+  const stressed = useStressMarks();
+  const mark = submitted ? stressed : (text: string) => text;
   const [drag, setDrag] = useState<{ anchor: number; current: number } | null>(null);
   const inputs = useRef(new Map<number, HTMLInputElement>());
   const [focusStart, setFocusStart] = useState<number | null>(null);
@@ -183,21 +188,21 @@ export function ProofreadEditor({
           onPointerDown={(e) => onWordDown(e, i)}
           onKeyDown={(e) => onWordKey(e, i)}
         >
-          {t.text}
+          {mark(t.text)}
         </span>
       );
     }
     return (
       <span key={i} data-token={t.kind === 'word' ? i : undefined}>
-        {t.text}
+        {mark(t.text)}
       </span>
     );
   });
 
   return (
-    <p className={styles.sentence} lang={language.code}>
+    <Lang as="p" className={styles.sentence}>
       {parts}
-    </p>
+    </Lang>
   );
 }
 
@@ -286,6 +291,7 @@ const VERDICT: Record<ProofreadResult['verdict'], { text: string; tone: 'good' |
 /** The sentence with its words marked: mistakes in red (found or not). */
 function Marked({ text, spans, found }: { text: string; spans: number[][]; found?: boolean[] }) {
   const tokens = tokenize(text);
+  const mark = useStressMarks();
   // Each word's position among the words, as mistakeSpans counts them.
   const wordIndex = tokens.map((_, i) => tokens.slice(0, i + 1).filter((t) => t.kind === 'word').length - 1);
   return (
@@ -293,10 +299,10 @@ function Marked({ text, spans, found }: { text: string; spans: number[][]; found
       {tokens.map((t, i) => {
         if (t.kind !== 'word') return <span key={i}>{t.text}</span>;
         const s = spans.findIndex((span) => span.includes(wordIndex[i]));
-        if (s < 0) return <span key={i}>{t.text}</span>;
+        if (s < 0) return <span key={i}>{mark(t.text)}</span>;
         return (
           <mark key={i} className={`${styles.mistake} ${found?.[s] ? styles.found : ''}`}>
-            {t.text}
+            {mark(t.text)}
           </mark>
         );
       })}
@@ -355,12 +361,12 @@ function Feedback({
         {fix && result.verdict !== 'fixed' && (
           <div>
             <dt>Corrected</dt>
-            <dd className={styles.sentenceSmall} lang={language.code}>
+            <Lang as="dd" className={styles.sentenceSmall}>
               <span className={styles.good} aria-hidden="true">
                 ✓{' '}
               </span>
               {fix}
-            </dd>
+            </Lang>
           </div>
         )}
       </dl>

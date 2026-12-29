@@ -4,11 +4,11 @@ import type { Unit } from '../../content/curriculum';
 import { reviewLesson } from '../../lib/path';
 import { dueMistakes, limoncelloMistakes, waitingMistakes, whenLabel, type Mistake } from '../../lib/review';
 import { plain } from '../../lib/mixed';
-import { language } from '../../languages';
 import { useLearner } from '../../store/learnerStore';
 import Mixed from '../Mixed';
 import RoundLength from '../RoundLength';
 import styles from './Curriculum.module.css';
+import Lang from '../Lang';
 
 /** The learner's mistakes, by unit, and when each comes back in The Squeeze. */
 export default function SqueezeSection() {
@@ -134,7 +134,7 @@ function ReviewLink({ unit, title }: { unit?: Unit; title: string }) {
         {lesson.text ? (
           <>
             {lesson.done ? 'Read again: ' : 'Reading: '}
-            <span lang={language.code}>{lesson.label}</span>
+            <Lang>{lesson.label}</Lang>
           </>
         ) : (
           <Mixed text={lesson.label} />

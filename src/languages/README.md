@@ -16,6 +16,7 @@ Each language Lemonade teaches is one folder here, named by its code (`es` for S
 | `texts/` | The questions for each reading (targets), registered in `texts/index.ts`. | App |
 | `demoHistory.ts`, `writingSamples.ts` | The demo learner's history and sample answers, for the testing tools (Ukrainian: `demo.ts`). | App |
 | `grade.ts`, `forms.ts`, `content/forms.txt` | Ukrainian only: its own grading of typed answers, and every form of each word it uses. | App |
+| `content/stress.txt` | Ukrainian only: where each word is stressed, for the "Show stress marks" setting. | App, content check |
 
 `rules.ts` is kept apart from `index.ts` because the server can't import the content files (they're loaded with Vite's `?raw`). Anything the server needs goes in `rules.ts`.
 
@@ -40,6 +41,7 @@ A pack can change these without touching the core (Ukrainian uses each):
 - **The starting point.** An empty `curriculum.placements` skips the starting-point question.
 - **Levels.** Only the levels a curriculum has units in are shown (Ukrainian stops at A2).
 - **Readings.** A story can have a `notice`, something to point out under it, and a prompt can be in English with the language marked (`promptLang: 'en'`).
+- **Stress marks.** A pack with `stress` (a stress list and its vowels) gets a "Show stress marks" setting, and `readingMarks` in its rules lists the marks to ignore when comparing, so a copied *ка́ва* is still *кава*. Marks are added only when text is shown, and only to Lemonade's own text (the `Lang` component, `Mixed`, the reader), never to what the learner typed or the AI wrote. Choices are marked all together or not at all, and a Proofread sentence isn't marked until it's answered, so a mark never gives away an answer. The content check lists reading words with no stress.
 
 ## What the core assumes
 

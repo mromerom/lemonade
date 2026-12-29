@@ -7,7 +7,7 @@ import { unitPath } from '../lib/path';
 import { retryLabel, unitPassages, unlockAvailableAt, UNLOCK } from '../lib/unitCheck';
 import { useLearner } from '../store/learnerStore';
 import styles from './UnitPreview.module.css';
-import { language } from '../languages';
+import Lang from '../components/Lang';
 
 /**
  * Exploring a unit the recommended order keeps closed: what it covers, and
@@ -57,11 +57,11 @@ export default function UnitPreview() {
             {passages.map((p) => (
               <li key={p.text.id} className={styles.passage}>
                 <p className={styles.from}>
-                  <span lang={language.code}>{p.text.title}</span> · {p.text.level}
+                  <Lang>{p.text.title}</Lang> · {p.text.level}
                 </p>
-                <p className={styles.term} lang={language.code}>
+                <Lang as="p" className={styles.term}>
                   {p.pieces.map((piece, i) => (piece.mark ? <mark key={i}>{piece.text}</mark> : <span key={i}>{piece.text}</span>))}
-                </p>
+                </Lang>
                 <details className={styles.en}>
                   <summary>In English</summary>
                   {p.en}

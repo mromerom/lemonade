@@ -37,6 +37,7 @@ import { useLearner } from '../store/learnerStore';
 import type { CheckKind } from '../types';
 import styles from './UnitCheck.module.css';
 import { language } from '../languages';
+import Lang from '../components/Lang';
 
 type Stage =
   | { at: 'questions' }
@@ -463,21 +464,21 @@ function QuestionResult({ g, n }: { g: Graded; n: number }) {
         </span>
       </p>
       {q.part === 'write' && (
-        <p className={styles.promptLine} lang={language.code}>
+        <Lang as="p" className={styles.promptLine}>
           <Mixed text={q.item.text} />
-        </p>
+        </Lang>
       )}
       {q.part === 'proofread' && (
-        <p className={styles.promptLine} lang={language.code}>
+        <Lang as="p" className={styles.promptLine}>
           {q.item.sentence}
-        </p>
+        </Lang>
       )}
       <p>
         {q.part === 'proofread' ? 'Your version' : 'You wrote'}: <span lang={language.code}>{yours}</span>
       </p>
       {!g.right && q.part !== 'write' && (
         <p>
-          Answer: <span lang={language.code}>{q.part === 'proofread' && !q.item.fixes.length ? 'No mistake' : g.expected}</span>
+          Answer: <Lang>{q.part === 'proofread' && !q.item.fixes.length ? 'No mistake' : g.expected}</Lang>
         </p>
       )}
       {q.part === 'write' && g.sentence?.corrected && (

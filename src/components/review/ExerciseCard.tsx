@@ -12,6 +12,7 @@ import Mixed from '../Mixed';
 import TestingBar, { TestButton } from '../TestingBar';
 import styles from './ExerciseCard.module.css';
 import { language } from '../../languages';
+import Lang from '../Lang';
 
 interface CardProps {
   onResult: (correct: boolean) => void;
@@ -60,9 +61,9 @@ function Recall({ target, onResult, onNext, last }: CardProps & { target: Target
   const why = checked?.trapNote ?? checked?.variantNote ?? correctNote(target)?.note;
   return (
     <form className={styles.card} onSubmit={check}>
-      <p className={styles.prompt} lang={language.code}>
+      <Lang as="p" className={styles.prompt}>
         {target.post.prompt}
-      </p>
+      </Lang>
       {target.post.promptEn && (
         <details className={styles.promptEn}>
           <summary>In English</summary>

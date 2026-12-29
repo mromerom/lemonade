@@ -4,6 +4,7 @@ import type { CheckAnswer, CheckQuestion } from '../../lib/unitCheck';
 import type { Edit } from '../../lib/proofread';
 import styles from './CheckQuestionView.module.css';
 import { language } from '../../languages';
+import Lang from '../Lang';
 
 /** One question of a unit check or unlock assessment, with its answer control; nothing is graded here. */
 export default function CheckQuestionView({
@@ -22,7 +23,7 @@ export default function CheckQuestionView({
     return (
       <>
         <p className={styles.instructions}>Fill in the blank.</p>
-        <p className={styles.sentence} lang={language.code}>
+        <Lang as="p" className={styles.sentence}>
           {before}
           <input
             className={styles.blank}
@@ -37,7 +38,7 @@ export default function CheckQuestionView({
             autoFocus
           />
           {after}
-        </p>
+        </Lang>
         {question.item.en && (
           <details className={styles.english}>
             <summary>In English</summary>
@@ -59,9 +60,9 @@ export default function CheckQuestionView({
         </p>
         {question.item.mine && <p className={styles.mine}>You wrote this: {question.item.mine.from}</p>}
         {noMistake ? (
-          <p className={styles.sentence} lang={language.code}>
+          <Lang as="p" className={styles.sentence}>
             {question.item.sentence}
-          </p>
+          </Lang>
         ) : (
           <ProofreadEditor
             item={question.item}
@@ -85,9 +86,9 @@ export default function CheckQuestionView({
   return (
     <>
       <p className={styles.instructions}>Write one sentence in {language.name}.</p>
-      <p className={styles.prompt} lang={language.code}>
+      <Lang as="p" className={styles.prompt}>
         <Mixed text={question.item.text} />
-      </p>
+      </Lang>
       <label className={styles.label}>
         Your sentence
         <textarea

@@ -20,6 +20,9 @@ import { addons, exerciseErrors, proofreadSeeds, topics, unitCheckItems } from '
 import { citations, parseCurriculum, termLinks } from '../src/content/curriculumParse';
 import { parseVocabulary } from '../src/content/vocabularyParse';
 import { vocabWords } from '../src/lib/vocabulary';
+import { mixedParts } from '../src/lib/mixed';
+import { parseStress } from '../src/content/stressParse';
+import { stressKey } from '../src/lib/stress';
 
 const errors: string[] = [];
 const warnings: string[] = [];
@@ -279,6 +282,37 @@ const vocabListed = new Set<string>();
 
 for (const term of Object.keys(lexicon)) {
   if (!used.has(term) && !lemmas.has(term) && !vocabListed.has(term)) warnings.push(`lexicon.txt  "${term}" isn't used by any reading or vocabulary list`);
+}
+
+// ---------- Stress marks ----------
+// Every word of more than one syllable in a reading should have a stress, so
+// the marks don't stop halfway through a text. Elsewhere, misses are expected
+// (Proofread's deliberate mistakes, endings like -ювати), so they're counted.
+if (language.stress) {
+  const file = 'stress.txt';
+  const { vowels, marks } = language.stress;
+  for (const e of parseStress(contentFile(file)).errors) errors.push(`${file}:${e.line}  ${e.message}`);
+  const syllables = new RegExp(`[${vowels}]`, 'gu');
+  const unmarked = (text: string) =>
+    tokenize(text)
+      .filter((t) => t.kind === 'word' && (lower(t.text).match(syllables)?.length ?? 0) > 1 && !marks.has(stressKey(t.text)))
+      .map((t) => stressKey(t.text));
+  for (const t of texts) {
+    const missing = [...new Set(readingStrings(t).flatMap(unmarked))];
+    if (missing.length) warnings.push(`${file}  no stress for ${missing.length} word(s) in "${t.id}": ${missing.join(', ')}`);
+  }
+  // Unit pages: the examples are all in the language; everything else is English with it *marked*.
+  const marked = (english: string) => mixedParts(english).filter((_, i) => i % 2);
+  const elsewhere = new Set(
+    parseCurriculum(language.content.curriculum).units.flatMap((u) => [
+      ...u.examples.flatMap((e) => unmarked(e.text.replaceAll('==', ''))),
+      ...[u.title, u.about, u.can ?? '', ...u.intro, ...u.rules, ...u.table.flat()]
+        .concat(u.notes.flatMap((n) => [n.title, n.body]), [...u.exceptions, ...u.later].map((p) => p.text))
+        .flatMap(marked)
+        .flatMap(unmarked),
+    ]),
+  );
+  if (elsewhere.size) warnings.push(`${file}  ${elsewhere.size} word(s) on unit pages have no stress: ${[...elsewhere].join(', ')}`);
 }
 
 console.log('');

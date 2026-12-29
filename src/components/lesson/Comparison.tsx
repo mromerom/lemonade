@@ -37,6 +37,8 @@ import Mixed from '../Mixed';
 import { plain } from '../../lib/mixed';
 import { lower } from '../../lib/locale';
 import { language } from '../../languages';
+import Lang from '../Lang';
+import { useStressMarks } from '../../lib/useStressMarks';
 
 interface Props {
   text: Text;
@@ -309,7 +311,7 @@ export default function Comparison({ text, lesson }: Props) {
                 <h3 className={styles.focusTitle}>Everything right</h3>
                 {recommended ? (
                   <p>
-                    Next, try <Link to={`/read/${recommended.text.id}`} lang={language.code}>{recommended.text.title}</Link> (
+                    Next, try <Lang as={Link} to={`/read/${recommended.text.id}`}>{recommended.text.title}</Lang> (
                     {recommended.text.level}): it has {recommended.newWords} words you haven’t seen yet.
                   </p>
                 ) : (
@@ -409,9 +411,9 @@ function ReadingSlide({
   return (
     <div className={shared.question}>
       <span className={shared.kind}>{slide.part}</span>
-      <span className={shared.prompt} lang={language.code}>
+      <Lang className={shared.prompt}>
         {q.question.text}
-      </span>
+      </Lang>
       <div className={styles.inlineActions}>
         <button type="button" className={styles.linkBtn} aria-expanded={showEn} onClick={() => setShowEn((v) => !v)}>
           {showEn ? 'Hide translation' : 'Translate'}
@@ -427,9 +429,9 @@ function ReadingSlide({
       </div>
       {showEn && <p className={shared.promptEn}>{q.question.en}</p>}
       {showParagraph && (
-        <p className={styles.paragraphRef} lang={language.code}>
+        <Lang as="p" className={styles.paragraphRef}>
           {plainText(slide.paragraph.text)}
-        </p>
+        </Lang>
       )}
 
       <dl className={styles.answers}>
@@ -448,9 +450,9 @@ function ReadingSlide({
         <div className={styles.selfCheck}>
           <p>
             The automatic check isn’t available right now, so compare for yourself. A model answer:{' '}
-            <span lang={language.code} className={styles.modelAnswer}>
+            <Lang className={styles.modelAnswer}>
               {q.answer.text}
-            </span>
+            </Lang>
           </p>
           <p className={styles.selfQuestion}>Does your answer say the same thing?</p>
           <div className={styles.inlineActions}>
@@ -506,7 +508,7 @@ function ReadingSlide({
           {check.source !== 'self' && other && (
             <p className={styles.guessNote}>
               <span className={styles.guessNoteLabel}>{correct ? 'Another way to say it' : 'A model answer'}</span>
-              <span lang={language.code}>{other}</span>
+              <Lang>{other}</Lang>
             </p>
           )}
         </>
@@ -544,6 +546,9 @@ function Tags({ tags }: { tags: { text: string; bad: boolean }[] }) {
  * explanation of the right answer (instead of three notes saying the same).
  */
 function WordSlide({ text, row: r, n }: { text: Text; row: Row; n: number }) {
+  const mark = useStressMarks();
+  // A choice is in the language or in English, by the question.
+  const inOptionsLang = (s: string) => (optionsLang(r.t) === language.code ? mark(s) : s);
   const guessLabel = optionTag(r.t, r.guess);
   const guessTag = guessLabel && (r.t.kind === 'form' && guessLabel.endsWith(' form') ? guessLabel : shortTense(guessLabel));
   const guessTenseNote = guessLabel && !guessLabel.endsWith(' form') ? tenseNote(guessLabel) : null;
@@ -559,7 +564,7 @@ function WordSlide({ text, row: r, n }: { text: Text; row: Row; n: number }) {
           <dt>Your guess</dt>
           <dd>
             <Mark ok={r.guessedRight} />
-            <span lang={optionsLang(r.t)}>{r.guess?.text ?? '—'}</span>
+            <span lang={optionsLang(r.t)}>{r.guess ? inOptionsLang(r.guess.text) : '—'}</span>
             <Tags tags={guessTag ? [{ text: guessTag, bad: true }] : []} />
           </dd>
           {r.guessNote && (
@@ -604,7 +609,7 @@ function WordSlide({ text, row: r, n }: { text: Text; row: Row; n: number }) {
       {r.why && (
         <p className={styles.guessNote}>
           <span className={styles.guessNoteLabel}>
-            Why «<span lang={optionsLang(r.t)}>{r.why.answer}</span>»
+            Why «<span lang={optionsLang(r.t)}>{inOptionsLang(r.why.answer)}</span>»
           </span>
           <Mixed text={r.why.note} />
         </p>
@@ -648,7 +653,7 @@ function EvidenceBlock({ text, target }: { text: Text; target: Target }) {
   return (
     <div className={styles.evidence}>
       <p className={styles.evidenceHead}>
-        <span lang={language.code}>{targetLabel(target)}</span>
+        <Lang>{targetLabel(target)}</Lang>
         {target.kind === 'meaning' ? ` = ${target.gloss}` : ` (${target.tense})`}
       </p>
       {target.kind === 'form' && evidence.retelling ? (
@@ -667,19 +672,20 @@ function EvidenceBlock({ text, target }: { text: Text; target: Target }) {
           </div>
         </dl>
       ) : (
-        <p className={styles.evidenceSentence} lang={language.code}>
+        <Lang as="p" className={styles.evidenceSentence}>
           <Highlight sentence={evidence.story} forms={forms} />
-        </p>
+        </Lang>
       )}
     </div>
   );
 }
 
 function Highlight({ sentence, forms }: { sentence: string; forms: Set<string> }) {
+  const mark = useStressMarks();
   return (
     <>
       {tokenize(sentence).map((t, i) =>
-        t.kind === 'word' && forms.has(t.key) ? <mark key={i}>{t.text}</mark> : <span key={i}>{t.text}</span>,
+        t.kind === 'word' && forms.has(t.key) ? <mark key={i}>{mark(t.text)}</mark> : <span key={i}>{mark(t.text)}</span>,
       )}
     </>
   );

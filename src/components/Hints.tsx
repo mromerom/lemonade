@@ -5,6 +5,7 @@ import type { AnswerIssue, TranslationCheck } from '../types';
 import { Tag } from './Feedback';
 import styles from './Hints.module.css';
 import Mixed from './Mixed';
+import Lang from './Lang';
 
 /**
  * Guidance for a second try: what to look at, never the fix itself. The tense
@@ -46,7 +47,7 @@ function TenseButton({ issue, tense }: { issue: AnswerIssue; tense: string }) {
   return (
     <>
       <button type="button" className={styles.tense} aria-haspopup="dialog" onClick={() => setOpen(true)}>
-        <span lang={language.code}>{info.native}</span> ({info.en})
+        <Lang>{info.native}</Lang> ({info.en})
       </button>
       {open && <ConjugationDialog issue={issue} tense={tense} onClose={() => setOpen(false)} />}
     </>
@@ -80,10 +81,10 @@ function ConjugationDialog({ issue, tense, onClose }: { issue: AnswerIssue; tens
           <h2 id="conj-title" className={styles.dialogTitle}>
             {c && (
               <>
-                <span lang={language.code}>{c.verb}</span> ·{' '}
+                <Lang>{c.verb}</Lang> ·{' '}
               </>
             )}
-            <span lang={language.code}>{info.native}</span>
+            <Lang>{info.native}</Lang>
           </h2>
           <button type="button" className={styles.close} aria-label="Close" onClick={onClose}>
             ×
@@ -98,10 +99,10 @@ function ConjugationDialog({ issue, tense, onClose }: { issue: AnswerIssue; tens
             <tbody>
               {language.grammar.persons.map((p) => (
                 <tr key={p}>
-                  <th scope="row" lang={language.code}>
+                  <Lang as="th" scope="row">
                     {p}
-                  </th>
-                  <td lang={language.code}>{c.forms[p]}</td>
+                  </Lang>
+                  <Lang as="td">{c.forms[p]}</Lang>
                 </tr>
               ))}
             </tbody>

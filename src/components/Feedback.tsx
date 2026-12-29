@@ -4,6 +4,7 @@ import type { AnswerIssue } from '../types';
 import styles from './Feedback.module.css';
 import Mixed from './Mixed';
 import { language } from '../languages';
+import Lang from './Lang';
 
 /** Pieces of feedback shared by the lesson results and the exercises. */
 
@@ -23,7 +24,7 @@ export function WrongRight({ wrong, right }: { wrong: string; right: string }) {
         <span className={styles.icon} aria-label="right">
           ✓
         </span>
-        {right}
+        <Lang>{right}</Lang>
       </span>
     </span>
   );

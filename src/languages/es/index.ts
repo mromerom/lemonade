@@ -165,6 +165,8 @@ export const spanish: LanguagePack = {
     answerNarrator: 'so answer with tú',
     howDoYouSay: (gloss) => `¿Cómo se dice «${gloss}» en español?`,
     inLanguage: 'En español',
+    answerBox: { short: 'Una o dos palabras', sentence: 'Una frase corta' },
+    stressExample: '',
     dictionaryForms: {
       verb: 'This is the infinitive. The form you need depends on who does it and when.',
       noun: 'The singular, without its article.',

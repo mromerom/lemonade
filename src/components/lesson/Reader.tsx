@@ -13,6 +13,8 @@ import styles from './Reader.module.css';
 import { lower } from '../../lib/locale';
 import { language } from '../../languages';
 import Mixed from '../Mixed';
+import Lang from '../Lang';
+import { useStressMarks } from '../../lib/useStressMarks';
 
 interface Props {
   text: Text;
@@ -32,9 +34,10 @@ function Part({ n, title, hint, children }: { n: number; title: string; hint: st
     <section className={styles.part} aria-labelledby={`part-${n}`}>
       <header className={styles.partHead}>
         <span className={styles.partNum}>Part {n}</span>
-        <h2 id={`part-${n}`} className={styles.partTitle}>
+        {/* The title is the language's own: "Історія" */}
+        <Lang as="h2" id={`part-${n}`} className={styles.partTitle}>
           {title}
-        </h2>
+        </Lang>
         <p className={styles.partHint}>{hint}</p>
       </header>
       {children}
@@ -44,6 +47,7 @@ function Part({ n, title, hint, children }: { n: number; title: string; hint: st
 
 export default function Reader({ text, mode = 'lesson', onDone }: Props) {
   const { state, dispatch } = useLearner();
+  const mark = useStressMarks();
   const [selection, setSelection] = useState<Selection | null>(null);
   // On touch screens there's no shift key, so the card offers an "add words" mode.
   const [adding, setAdding] = useState(false);
@@ -121,7 +125,7 @@ export default function Reader({ text, mode = 'lesson', onDone }: Props) {
           ) : (
             <span key={r} className={styles.run}>
               {run.segments.map((seg, j) => {
-                if (seg.kind === 'other') return <span key={j}>{seg.text}</span>;
+                if (seg.kind === 'other') return <span key={j}>{mark(seg.text)}</span>;
                 const idx = indexOf.get(seg) ?? -1;
                 const status = lookupTerm(seg.key)?.name ? 'known' : wordStatus(state, seg.key, seg.sense);
                 const picked = selection?.block === block && selection.items.some((i) => i.idx === idx);
@@ -141,7 +145,7 @@ export default function Reader({ text, mode = 'lesson', onDone }: Props) {
                     data-term
                     onClick={(e) => onTermClick(e, block, { idx, key: seg.key, sense: seg.sense, text: seg.text })}
                   >
-                    {seg.text}
+                    {mark(seg.text)}
                   </button>
                 );
               })}
@@ -181,8 +185,8 @@ export default function Reader({ text, mode = 'lesson', onDone }: Props) {
     return (
       <div className={`${styles.question} ${flagged ? styles.questionMissing : ''}`}>
         <label htmlFor={`answer-${q.id}`} className={styles.questionText}>
-          <span className={styles.questionTag} lang={language.code}>{language.phrases.question}</span>
-          {q.question.text}
+          <Lang className={styles.questionTag}>{language.phrases.question}</Lang>
+          {mark(q.question.text)}
         </label>
         <button
           type="button"
@@ -206,7 +210,7 @@ export default function Reader({ text, mode = 'lesson', onDone }: Props) {
           autoCapitalize="sentences"
           spellCheck={false}
           maxLength={200}
-          placeholder={text.level.startsWith('A') ? 'Una o dos palabras' : 'Una frase corta'}
+          placeholder={text.level.startsWith('A') ? language.phrases.answerBox.short : language.phrases.answerBox.sentence}
           value={value}
           readOnly={locked}
           aria-invalid={flagged || undefined}

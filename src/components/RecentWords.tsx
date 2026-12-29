@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { useLearner } from '../store/learnerStore';
 import { groupKeyOf, recentEntries } from '../lib/wordBank';
 import styles from './RecentWords.module.css';
-import { language } from '../languages';
+import Lang from './Lang';
 
 /** The ten most recently added terms, newest on the left. Scrolls sideways when they don't fit. */
 export default function RecentWords() {
@@ -19,9 +19,9 @@ export default function RecentWords() {
         {recent.map((e) => (
           <li key={e.key}>
             <Link to={`/words?w=${encodeURIComponent(e.userPhrase ? e.key : groupKeyOf(e.key))}`} className={styles.chip}>
-              <span className={styles.term} lang={language.code}>
+              <Lang className={styles.term}>
                 {e.text}
-              </span>
+              </Lang>
               <span className={styles.en}>{e.en}</span>
             </Link>
           </li>

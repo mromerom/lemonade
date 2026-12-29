@@ -1,4 +1,5 @@
 import type { SpellingConfusion } from '../lib/spellingConfusions';
+import type { StressData } from '../lib/stress';
 import type { Unit } from '../content/curriculumParse';
 import type { Grade, GradeContext, LearnerState, ReviewAttempt, Text } from '../types';
 
@@ -19,6 +20,8 @@ export interface LanguageRules {
   variety: string;
   /** Characters that join letters inside one word (Ukrainian ’ in м’ясо); "" if none */
   wordJoiners: string;
+  /** Marks shown only to help reading, never typed, so ignored whenever text is compared (Ukrainian stress, U+0301); "" if none */
+  readingMarks: string;
 
   grammar: GrammarRules;
   issues: IssueRules;
@@ -230,6 +233,10 @@ export interface Phrases {
   howDoYouSay: (gloss: string) => string;
   /** Placeholder for a translation box: "En español" */
   inLanguage: string;
+  /** Placeholders for a reading question's answer box: at A levels, and above */
+  answerBox: { short: string; sentence: string };
+  /** A word to show a stress mark on, in the Settings page; only languages with a stress list use it */
+  stressExample: string;
   /** What a key word's dictionary form is, by part of speech, in English: "The singular, without its article." */
   dictionaryForms: Record<'noun' | 'verb' | 'adjective' | 'adverb', string>;
 }
@@ -247,6 +254,11 @@ export interface LanguagePack extends LanguageRules {
    * ?lang=<code> in the address, for trying it out before it's ready.
    */
   listed: boolean;
+  /**
+   * Where each word is stressed, for languages whose spelling doesn't show it
+   * (Ukrainian): marked when the learner has "Show stress marks" on.
+   */
+  stress?: StressData;
   /** The language's own grading of typed answers, in place of the core's (lib/grade.ts) */
   grade?: (answer: string, accepted: readonly string[], context: GradeContext) => Grade;
 }

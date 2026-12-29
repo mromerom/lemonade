@@ -31,7 +31,7 @@ export const language: LanguagePack =
   LANGUAGES.find((l) => l.code === chosen()) ?? LANGUAGES.find((l) => l.code === DEFAULT_LANGUAGE)!;
 
 // Lowercasing, sorting and word splitting follow the language from here on.
-setTextRules({ code: language.code, wordJoiners: language.wordJoiners });
+setTextRules({ code: language.code, wordJoiners: language.wordJoiners, readingMarks: language.readingMarks });
 
 /** The languages to offer: the listed ones, and the one in use even if it isn't listed yet. */
 export const OFFERED: readonly LanguagePack[] = LANGUAGES.filter((l) => l.listed || l === language);

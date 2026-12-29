@@ -12,7 +12,7 @@ import Comparison from '../components/lesson/Comparison';
 import DevBar from '../components/lesson/DevBar';
 import { useDevMode } from '../lib/devMode';
 import styles from './Lesson.module.css';
-import { language } from '../languages';
+import Lang from '../components/Lang';
 
 export default function Lesson() {
   const { textId = '' } = useParams();
@@ -46,9 +46,9 @@ export default function Lesson() {
     <article className={styles.lesson}>
       <header className={styles.header}>
         <BackLink />
-        <h1 lang={language.code} className={styles.title}>
+        <Lang as="h1" className={styles.title}>
           {text.title}
-        </h1>
+        </Lang>
         <p className={styles.subtitle}>
           {text.titleEn} · {text.level}
         </p>

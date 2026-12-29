@@ -2,6 +2,7 @@ import { mainGloss } from '../../lib/vocabulary';
 import { displayForm, type WordQuestion } from '../../lib/vocabAssessment';
 import styles from './WordPrompt.module.css';
 import { language } from '../../languages';
+import Lang from '../Lang';
 
 /** What a word question asks, in either direction, with the box to answer in. */
 export default function WordPrompt({
@@ -24,9 +25,9 @@ export default function WordPrompt({
       ) : (
         <p className={styles.prompt}>
           What does{' '}
-          <span lang={language.code} className={styles.spanish}>
+          <Lang className={styles.spanish}>
             {displayForm(word)}
-          </span>{' '}
+          </Lang>{' '}
           mean?
         </p>
       )}

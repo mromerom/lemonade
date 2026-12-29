@@ -10,9 +10,11 @@ export interface TextRules {
   code: string;
   /** Characters that join letters inside a word (Ukrainian ’ in м’ясо); none for Spanish */
   wordJoiners: string;
+  /** Marks that only help reading (Ukrainian stress): never part of a word when comparing */
+  readingMarks: string;
 }
 
-let rules: TextRules = { code: 'und', wordJoiners: '' };
+let rules: TextRules = { code: 'und', wordJoiners: '', readingMarks: '' };
 
 export function setTextRules(next: TextRules) {
   rules = next;
@@ -20,6 +22,11 @@ export function setTextRules(next: TextRules) {
 
 export function textRules(): TextRules {
   return rules;
+}
+
+/** Text without the marks that only help reading: ка́ва → кава. */
+export function withoutReadingMarks(s: string): string {
+  return rules.readingMarks ? s.replace(new RegExp(`[${rules.readingMarks}]`, 'gu'), '') : s;
 }
 
 /** Lowercase, by the language's own case rules. */

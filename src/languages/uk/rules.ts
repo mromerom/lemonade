@@ -37,6 +37,8 @@ export const rules: LanguageRules = {
   variety: 'Ukrainian (beta)',
   // м'ясо, п'ять: the apostrophe is part of the word
   wordJoiners: "'’ʼ",
+  // Stress marks (ка́ва), shown with the "Show stress marks" setting
+  readingMarks: '\u0301',
 
   grammar: {
     persons: ['я', 'ти', 'він/вона', 'ми', 'ви', 'вони'],

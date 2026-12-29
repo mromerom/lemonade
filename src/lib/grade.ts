@@ -1,7 +1,7 @@
 import { language } from '../languages';
 import type { Grade, GradeContext, Verdict } from '../types';
 import { findConfusions, type NamedSlip } from './spellingConfusions';
-import { lower, textRules } from './locale';
+import { lower, textRules, withoutReadingMarks } from './locale';
 
 /**
  * Grading for typed comprehension answers.
@@ -26,7 +26,8 @@ const RANK: Record<Verdict, number> = { correct: 5, accent: 4, spelling: 3, typo
 /** Lowercase, punctuation gone, but a word's own joiners kept (the Ukrainian apostrophe in *п'ю*), written one way. */
 export function normalize(s: string): string {
   const { wordJoiners } = textRules();
-  const text = lower(s);
+  // A stress mark copied from the text isn't part of the answer.
+  const text = lower(withoutReadingMarks(s));
   const joined = wordJoiners
     ? text
         .replace(new RegExp(`[${wordJoiners}]`, 'g'), "'")

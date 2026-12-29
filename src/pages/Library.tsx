@@ -17,6 +17,7 @@ import styles from './Library.module.css';
 import Mixed from '../components/Mixed';
 import { plain } from '../lib/mixed';
 import { language } from '../languages';
+import Lang from '../components/Lang';
 
 const STAGE_LABEL: Record<LessonStage, string> = {
   pre: 'Guess',
@@ -83,7 +84,7 @@ export default function Library() {
                 </div>
                 {lesson && (
                   <Link to={lesson.to} className={`btn btn-primary ${styles.pathGo}`}>
-                    Next: {lesson.text ? <span lang={language.code}>{lesson.label}</span> : <Mixed text={lesson.label} />}
+                    Next: {lesson.text ? <Lang>{lesson.label}</Lang> : <Mixed text={lesson.label} />}
                   </Link>
                 )}
               </div>
@@ -222,9 +223,9 @@ function ReadingCard({ text }: { text: Text }) {
         <span className={styles.level}>{text.level}</span>
         {lesson && <span className={styles.stage}>{STAGE_LABEL[lesson.stage]}</span>}
       </div>
-      <h3 lang={language.code} className={styles.title}>
+      <Lang as="h3" className={styles.title}>
         {text.title}
-      </h3>
+      </Lang>
       <p className={styles.summary}>{text.summaryEn}</p>
       <div className={styles.counts} aria-label="Words in this text">
         <span className={styles.countNew}>{counts.new} new</span>

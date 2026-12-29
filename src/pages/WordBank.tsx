@@ -20,6 +20,8 @@ import { useDismiss } from '../lib/useDismiss';
 import type { PartOfSpeech, WordSource, WordStatus } from '../types';
 import styles from './WordBank.module.css';
 import { language } from '../languages';
+import Lang from '../components/Lang';
+import { useStressMarks } from '../lib/useStressMarks';
 
 /** Which side of a card shows first: the language being learned, or English */
 type Direction = 'toEnglish' | 'fromEnglish';
@@ -371,6 +373,7 @@ function MeaningBody({
   showNote: boolean;
 }) {
   const { state } = useLearner();
+  const mark = useStressMarks();
   const contexts = meaningContexts(meaning);
   const single = meaning.forms.length === 1 && meaning.forms[0].key === entry.key;
   const listForms = entry.verb && !single;
@@ -388,9 +391,9 @@ function MeaningBody({
             {meaning.forms.map((f) => (
               <li key={f.key} className={styles.form}>
                 <div className={styles.formText}>
-                  <span className={styles.formEs} lang={language.code}>
+                  <Lang className={styles.formEs}>
                     {f.key}
-                  </span>
+                  </Lang>
                   <span className={styles.formEn}>{f.en}</span>
                   {f.form && <span className={styles.formTag}>{formLabel(f.form)}</span>}
                   {f.status === 'new' && <span className={styles.formNew}>not saved yet</span>}
@@ -420,11 +423,11 @@ function MeaningBody({
           <ul className={styles.contexts}>
             {contexts.map((c, i) => (
               <li key={i}>
-                <p className={styles.sentence} lang={language.code}>
+                <Lang as="p" className={styles.sentence}>
                   {highlightSegments(c.sentence, c.formKey).map(({ seg, hit }, j) =>
-                    hit ? <mark key={j}>{seg.text}</mark> : <span key={j}>{seg.text}</span>,
+                    hit ? <mark key={j}>{mark(seg.text)}</mark> : <span key={j}>{mark(seg.text)}</span>,
                   )}
-                </p>
+                </Lang>
                 <p className={styles.source}>
                   {label(c) && <>{label(c)} · </>}
                   <Link to={`/read/${c.textId}${state.lessons[c.textId]?.stage === 'done' ? '?view=text' : ''}`}>
@@ -458,9 +461,9 @@ function Detail({ entry, onClose, onStatus }: { entry: BankGroup; onClose: () =>
     <div className={styles.card}>
       <div className={styles.cardHead}>
         <div>
-          <p className={styles.cardTerm} lang={language.code}>
+          <Lang as="p" className={styles.cardTerm}>
             {entry.text}
-          </p>
+          </Lang>
           {entry.verb
             ? one &&
               one.forms.length > 1 && (
@@ -473,7 +476,7 @@ function Detail({ entry, onClose, onStatus }: { entry: BankGroup; onClose: () =>
                   {others.map((f, i) => (
                     <span key={f}>
                       {i > 0 && ' · '}
-                      {inflectionLabel(entry.key, f)}: <span lang={language.code}>{f}</span>
+                      {inflectionLabel(entry.key, f)}: <Lang>{f}</Lang>
                     </span>
                   ))}
                 </p>

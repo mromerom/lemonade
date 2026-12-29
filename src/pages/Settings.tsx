@@ -5,12 +5,13 @@ import { setDevMode, useDevMode } from '../lib/devMode';
 import { settingsOf } from '../lib/settings';
 import LanguagePicker from '../components/LanguagePicker';
 import RoundLength from '../components/RoundLength';
-import { OFFERED } from '../languages';
+import { language, OFFERED } from '../languages';
+import { withStress } from '../lib/stress';
 import { useLearner } from '../store/learnerStore';
 import styles from './Settings.module.css';
 
 /** One setting: the control, then a sentence or two on what it does. */
-function Setting({ children, about, note }: { children: (aboutId: string) => ReactNode; about: string; note?: string }) {
+function Setting({ children, about, note }: { children: (aboutId: string) => ReactNode; about: ReactNode; note?: string }) {
   const aboutId = useId();
   return (
     <li className={styles.setting}>
@@ -83,6 +84,32 @@ export default function Settings() {
           </Setting>
         </ul>
       </section>
+
+      {language.stress && (
+        <section aria-labelledby="settings-reading" className={styles.group}>
+          <h2 id="settings-reading">Reading</h2>
+          <ul className={styles.list}>
+            <Setting
+              about={
+                <>
+                  {language.name} spelling doesn’t show which syllable is stressed, so Lemonade can mark it, as in{' '}
+                  <i lang={language.code}>{withStress(language.phrases.stressExample, language.stress.marks)}</i>. Real texts leave
+                  the marks out, and you never type them.
+                </>
+              }
+            >
+              {(id) => (
+                <Switch
+                  checked={settings.stressMarks}
+                  onChange={(on) => change({ stressMarks: on })}
+                  label="Show stress marks"
+                  describedBy={id}
+                />
+              )}
+            </Setting>
+          </ul>
+        </section>
+      )}
 
       <section aria-labelledby="settings-squeeze" className={styles.group}>
         <h2 id="settings-squeeze">The Squeeze</h2>

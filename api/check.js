@@ -509,6 +509,7 @@ var rules = {
   name: "Spanish",
   variety: "Castilian Spanish (Spain)",
   wordJoiners: "",
+  readingMarks: "",
   grammar: {
     persons: PERSONS,
     // "él", "ella", "usted" all mean él/ella in the lexicon.
@@ -686,6 +687,8 @@ var rules2 = {
   variety: "Ukrainian (beta)",
   // м'ясо, п'ять: the apostrophe is part of the word
   wordJoiners: "'\u2019\u02BC",
+  // Stress marks (ка́ва), shown with the "Show stress marks" setting
+  readingMarks: "\u0301",
   grammar: {
     persons: ["\u044F", "\u0442\u0438", "\u0432\u0456\u043D/\u0432\u043E\u043D\u0430", "\u043C\u0438", "\u0432\u0438", "\u0432\u043E\u043D\u0438"],
     personAliases: { \u0432\u0456\u043D: "\u0432\u0456\u043D/\u0432\u043E\u043D\u0430", \u0432\u043E\u043D\u0430: "\u0432\u0456\u043D/\u0432\u043E\u043D\u0430", \u0432\u043E\u043D\u043E: "\u0432\u0456\u043D/\u0432\u043E\u043D\u0430" },

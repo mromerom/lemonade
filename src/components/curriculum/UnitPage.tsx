@@ -5,7 +5,6 @@ import { currentUnit, isReached, isVisible, nextLesson, unitPath, unitPractice, 
 import { dueMistakes, whenLabel } from '../../lib/review';
 import { unitCheckState, unitMistakes } from '../../lib/unitCheck';
 import { plain } from '../../lib/mixed';
-import { language } from '../../languages';
 import { useLearner } from '../../store/learnerStore';
 import type { LearnerState } from '../../types';
 import BackLink from '../BackLink';
@@ -16,6 +15,8 @@ import { UnitProgressBar } from '../PathProgress';
 import { LessonList } from './Lessons';
 import Pointers from './Pointers';
 import styles from './Curriculum.module.css';
+import Lang from '../Lang';
+import { useStressMarks } from '../../lib/useStressMarks';
 
 const TABS: { id: UnitTab; label: string }[] = [
   { id: 'about', label: 'About' },
@@ -95,6 +96,7 @@ function About({ unit }: { unit: Unit }) {
   const lesson = nextLesson(unit, state);
   const { done } = unitProgress(unit, state);
   const builds = unit.requires.map(unitById).filter((u): u is Unit => !!u);
+  const mark = useStressMarks();
   return (
     <div className={styles.about}>
       {unit.can && <p className={styles.can}>{unit.can}</p>}
@@ -102,9 +104,9 @@ function About({ unit }: { unit: Unit }) {
         <ul className={styles.examples}>
           {unit.examples.map((e) => (
             <li key={e.text}>
-              <span lang={language.code} className={styles.exampleText}>
-                {e.text.split('==').map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part))}
-              </span>
+              <Lang className={styles.exampleText}>
+                {e.text.split('==').map((part, i) => (i % 2 ? <strong key={i}>{mark(part)}</strong> : mark(part)))}
+              </Lang>
               <span className={styles.exampleEn}>{e.en}</span>
               {e.form && (
                 <span className={styles.exampleForm}>
@@ -170,7 +172,7 @@ function About({ unit }: { unit: Unit }) {
               {done ? 'Continue' : 'Start'}
             </Link>
             <span className={styles.hint}>
-              {done ? 'Next' : 'First'}: {lesson.text ? <span lang={language.code}>{lesson.label}</span> : <Mixed text={lesson.label} />}
+              {done ? 'Next' : 'First'}: {lesson.text ? <Lang>{lesson.label}</Lang> : <Mixed text={lesson.label} />}
             </span>
           </div>
         )

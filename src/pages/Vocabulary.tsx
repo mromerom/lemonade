@@ -19,7 +19,7 @@ import ProgressBar from '../components/ProgressBar';
 import { isFilled, displayForm, statusFilterOf, topicProgress, type StatusFilter } from '../lib/vocabAssessment';
 import { useLearner } from '../store/learnerStore';
 import styles from './Vocabulary.module.css';
-import { language } from '../languages';
+import Lang from '../components/Lang';
 
 const STATUS_LABEL = { new: 'Not in your word bank', learning: 'Learning', known: 'Known', mixed: 'Partly known' } as const;
 
@@ -216,9 +216,9 @@ function WordRow({
         onClick={canHide ? onToggle : undefined}
         disabled={!canHide}
       >
-        <span className={styles.term} lang={language.code}>
+        <Lang className={styles.term}>
           {displayForm(word)}
-        </span>
+        </Lang>
         <span className={styles.pos}>{word.pos}</span>
         <span className={styles.en}>
           {open ? mainGloss(word) : <span className={styles.hidden}>Tap to show</span>}

@@ -4,6 +4,8 @@ import vocabulary from './content/vocabulary.txt?raw';
 import prompts from './content/exercises/prompts.txt?raw';
 import proofread from './content/exercises/proofread.txt?raw';
 import unitChecks from './content/exercises/unit-checks.txt?raw';
+import stressList from './content/stress.txt?raw';
+import { parseStress } from '../../content/stressParse';
 import type { LanguagePack } from '../types';
 import { demo } from './demo';
 import { grade } from './grade';
@@ -31,6 +33,7 @@ export const ukrainian: LanguagePack = {
   grade,
 
   content: { lexicon, curriculum, vocabulary, prompts, proofread, unitChecks },
+  stress: { marks: parseStress(stressList).marks, vowels: 'аеєиіїоуюя' },
   texts,
 
   curriculum: {
@@ -141,6 +144,8 @@ export const ukrainian: LanguagePack = {
     answerNarrator: 'so answer with ти',
     howDoYouSay: (gloss) => `Як сказати «${gloss}» українською?`,
     inLanguage: 'Українською',
+    answerBox: { short: 'Одне чи два слова', sentence: 'Коротке речення' },
+    stressExample: 'кава',
     dictionaryForms: {
       verb: 'This is the infinitive. The form you need depends on who does it and when.',
       noun: 'The dictionary form: the nominative singular. The ending you need depends on what it does in your sentence.',

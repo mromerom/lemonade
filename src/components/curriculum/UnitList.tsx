@@ -5,13 +5,13 @@ import { currentUnit, isReached, isVisible, nextLesson, orderVisibility, unitPat
 import { dueMistakes } from '../../lib/review';
 import { settingsOf } from '../../lib/settings';
 import { plain } from '../../lib/mixed';
-import { language } from '../../languages';
 import { useLearner } from '../../store/learnerStore';
 import Cited from '../Cited';
 import Mixed from '../Mixed';
 import Switch from '../Switch';
 import TestingBar, { TestButton } from '../TestingBar';
 import styles from './Curriculum.module.css';
+import Lang from '../Lang';
 
 const LEVEL_NAME: Record<Level, string> = {
   A1: 'Getting started',
@@ -123,7 +123,7 @@ function CurrentCard({ unit }: { unit: Unit }) {
       </h2>
       {lesson && done > 0 && (
         <p className={styles.hint}>
-          Next: {lesson.text ? <span lang={language.code}>{lesson.label}</span> : <Mixed text={lesson.label} />}
+          Next: {lesson.text ? <Lang>{lesson.label}</Lang> : <Mixed text={lesson.label} />}
         </p>
       )}
       <Link to={to} className={`btn btn-primary ${styles.currentAction}`}>

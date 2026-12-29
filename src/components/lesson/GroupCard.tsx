@@ -4,7 +4,7 @@ import { wordStatus } from '../../lib/textWords';
 import { useLearner } from '../../store/learnerStore';
 import styles from './Reader.module.css';
 import { lower } from '../../lib/locale';
-import { language } from '../../languages';
+import Lang from '../Lang';
 
 /** One selected term: its position in the paragraph, lexicon key, sense and text. */
 export interface GroupItem {
@@ -43,9 +43,9 @@ export default function GroupCard({ items, adding, onDoneAdding, onClose }: Prop
   return (
     <div className={styles.card}>
       <div className={styles.cardHead}>
-        <p className={styles.cardWord} lang={language.code}>
+        <Lang as="p" className={styles.cardWord}>
           {text}
-        </p>
+        </Lang>
         <button type="button" className={styles.close} aria-label="Close" onClick={onClose}>
           ×
         </button>
@@ -67,7 +67,7 @@ export default function GroupCard({ items, adding, onDoneAdding, onClose }: Prop
             <ul className={styles.parts}>
               {items.map((i) => (
                 <li key={i.idx}>
-                  <span lang={language.code}>{i.text}</span>
+                  <Lang>{i.text}</Lang>
                   <span>{senseOf(lookupTerm(i.key), i.sense)?.gloss ?? '?'}</span>
                 </li>
               ))}

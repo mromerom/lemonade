@@ -22,6 +22,7 @@ import { mainGloss, vocabGroup, WORD_TYPES, type VocabWord, type WordType } from
 import { useLearner } from '../store/learnerStore';
 import styles from './VocabAssessment.module.css';
 import { language } from '../languages';
+import Lang from '../components/Lang';
 
 /** Filters from the address: ?group=travel&types=noun,verb&status=learning */
 function filtersFrom(params: URLSearchParams): AssessmentFilters {
@@ -197,9 +198,9 @@ function WordResult({ word, rows }: { word: VocabWord; rows: Graded[] }) {
   return (
     <li className={styles.word}>
       <p className={styles.wordHead}>
-        <span lang={language.code} className={styles.term}>
+        <Lang className={styles.term}>
           {displayForm(word)}
-        </span>{' '}
+        </Lang>{' '}
         · {mainGloss(word)}
       </p>
       <ul className={styles.rows}>

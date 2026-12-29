@@ -4,6 +4,7 @@ import { useLearner } from '../store/learnerStore';
 import type { KeyWord } from '../types';
 import styles from './WordLookup.module.css';
 import { language } from '../languages';
+import Lang from './Lang';
 
 const FORM_NOTE = language.phrases.dictionaryForms;
 
@@ -73,9 +74,9 @@ function LookupDialog({ word, sentence, onClose }: { word: KeyWord; sentence: st
             ×
           </button>
         </div>
-        <h2 id="lookup-title" className={styles.term} lang={language.code}>
+        <Lang as="h2" id="lookup-title" className={styles.term}>
           {word.lemma}
-        </h2>
+        </Lang>
         <p className={styles.meta}>
           <span className={styles.pos}>{word.pos}</span> {word.gloss}
         </p>

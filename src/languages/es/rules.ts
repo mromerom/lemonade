@@ -99,6 +99,7 @@ export const rules: LanguageRules = {
   name: 'Spanish',
   variety: 'Castilian Spanish (Spain)',
   wordJoiners: '',
+  readingMarks: '',
 
   grammar: {
     persons: PERSONS,

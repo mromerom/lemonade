@@ -515,6 +515,8 @@ export interface Settings {
   earnedOpensNext: boolean;
   /** How many items a round of The Squeeze has */
   squeezeRound: SqueezeRoundSize;
+  /** Mark each word's stressed vowel, in languages that have a stress list (Ukrainian) */
+  stressMarks: boolean;
 }
 
 /** A number of items, or every item that's due */

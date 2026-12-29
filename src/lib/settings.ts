@@ -5,6 +5,7 @@ export const DEFAULT_SETTINGS: Settings = {
   recommendedOrder: true,
   earnedOpensNext: false,
   squeezeRound: 8,
+  stressMarks: true,
 };
 
 /** The round lengths the learner can pick for The Squeeze. */
