@@ -17,7 +17,7 @@ export default function Pointers({ items }: { items: Pointer[] }) {
               <>
                 {' '}
                 <span aria-hidden="true">→ </span>
-                <Link to={unitPath(unit.id)} className={styles.pointerLink}>
+                <Link to={unitPath(unit.id)}>
                   <Mixed text={unit.title} /> ({unit.level})
                 </Link>
               </>

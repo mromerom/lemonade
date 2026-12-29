@@ -651,7 +651,7 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
   gap: 0.6rem;
 }
 .examples li {
@@ -686,7 +686,7 @@
 }
 .context {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
   gap: 1rem;
 }
 .pointers {
@@ -697,14 +697,16 @@
   gap: 0.35rem;
   line-height: 1.5;
 }
-.pointerLink {
-  white-space: nowrap;
-}
 .whySources {
   margin: 0.5rem 0 0;
   padding-left: 1.1rem;
   font-size: 0.85rem;
   color: var(--muted);
+}
+/* A reference's long URL breaks to fit, rather than running off the screen. */
+.whySources li,
+.refs li {
+  overflow-wrap: anywhere;
 }
 .whySources li:focus {
   outline: 2px solid var(--focus);
@@ -750,7 +752,7 @@
 }
 .notes {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
   gap: 0.6rem;
 }
 .note {

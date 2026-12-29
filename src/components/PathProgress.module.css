@@ -2,6 +2,8 @@
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
+  /* The dots shrink with the space they have (the queries below), not the window's. */
+  container-type: inline-size;
 }
 .summary {
   margin: 0;
@@ -96,7 +98,7 @@
   height: 3px;
 }
 
-@media (max-width: 480px) {
+@container (max-width: 540px) {
   .dot {
     width: 20px;
     height: 20px;
@@ -111,7 +113,7 @@
   }
 }
 
-@media (max-width: 400px) {
+@container (max-width: 340px) {
   .dot,
   .compact .dot {
     width: 17px;

@@ -11,7 +11,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  /* If the links don't fit beside the name, they wrap below it rather than off the screen. */
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
   padding: 0.6rem 1.5rem;
   background: var(--header-bg);
   color: var(--header-fg);
@@ -44,6 +46,8 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  /* On the right even when a wide font pushes it onto a line of its own */
+  margin-left: auto;
 }
 
 .profile {
@@ -151,7 +155,7 @@
 .right :global(.btn) {
   white-space: nowrap;
 }
-@media (max-width: 480px) {
+@media (max-width: 560px) {
   .brand {
     font-size: 1.45rem;
   }
@@ -223,7 +227,7 @@
 .short {
   display: none;
 }
-@media (max-width: 480px) {
+@media (max-width: 560px) {
   .short {
     display: inline;
   }

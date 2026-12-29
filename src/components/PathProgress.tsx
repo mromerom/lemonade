@@ -32,7 +32,7 @@ export default function PathProgress({ compact = false }: { compact?: boolean })
           </>
         )}
       </p>
-      <div className={styles.bar} style={{ gridTemplateColumns: `repeat(${units.length}, 1fr)` }}>
+      <div className={styles.bar} style={{ gridTemplateColumns: `repeat(${units.length}, minmax(0, 1fr))` }}>
         <div className={styles.track} aria-hidden="true">
           <div className={styles.fill} style={{ width: `${fill * 100}%` }} />
         </div>
