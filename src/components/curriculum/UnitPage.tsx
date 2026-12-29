@@ -19,27 +19,20 @@ import styles from './Curriculum.module.css';
 
 const TABS: { id: UnitTab; label: string }[] = [
   { id: 'about', label: 'About' },
-  { id: 'how', label: 'How it works' },
   { id: 'practice', label: 'Practice' },
   { id: 'check', label: 'Check' },
 ];
 
 const unitById = (id: string) => curriculum.units.find((u) => u.id === id);
 
-/** Whether a unit has its "How it works" written yet. */
-const hasHowItWorks = (unit: Unit) => unit.table.length > 0 || unit.notes.length > 0 || unit.exceptions.length > 0;
-
 /**
- * A unit's page (/curriculum/unit/:unitId), in four tabs: what it's about,
- * how it works, its lessons, and its check. A unit already completed opens
- * on How it works, to look something up; any other on About.
+ * A unit's page (/curriculum/unit/:unitId), in three tabs: what it's about
+ * and how it works, its lessons, and its check.
  */
 export default function UnitPage({ unit }: { unit: Unit }) {
   const { state } = useLearner();
   const [params, setParams] = useSearchParams();
-  const tabs = TABS.filter((t) => t.id !== 'how' || hasHowItWorks(unit));
-  const fallback: UnitTab = isReached(unit, state) && hasHowItWorks(unit) ? 'how' : 'about';
-  const tab = tabs.find((t) => t.id === params.get('tab'))?.id ?? fallback;
+  const tab = TABS.find((t) => t.id === params.get('tab'))?.id ?? 'about';
   const tabRefs = useRef<Partial<Record<UnitTab, HTMLButtonElement | null>>>({});
 
   const choose = (id: UnitTab) => setParams({ tab: id }, { replace: true });
@@ -47,7 +40,7 @@ export default function UnitPage({ unit }: { unit: Unit }) {
   const onKeyDown = (e: KeyboardEvent) => {
     const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
     if (!step) return;
-    const next = tabs[(tabs.findIndex((t) => t.id === tab) + step + tabs.length) % tabs.length].id;
+    const next = TABS[(TABS.findIndex((t) => t.id === tab) + step + TABS.length) % TABS.length].id;
     choose(next);
     tabRefs.current[next]?.focus();
   };
@@ -62,7 +55,7 @@ export default function UnitPage({ unit }: { unit: Unit }) {
         <Mixed text={unit.title} />
       </h2>
       <div role="tablist" aria-label="About this unit" className={styles.tabs} onKeyDown={onKeyDown}>
-        {tabs.map((t) => (
+        {TABS.map((t) => (
           <button
             key={t.id}
             ref={(el) => {
@@ -83,7 +76,6 @@ export default function UnitPage({ unit }: { unit: Unit }) {
       </div>
       <div role="tabpanel" id="unit-panel" aria-labelledby={`tab-${tab}`} className={styles.panel}>
         {tab === 'about' && <About unit={unit} />}
-        {tab === 'how' && <HowItWorks unit={unit} />}
         {tab === 'practice' && <Practice unit={unit} />}
         {tab === 'check' && <CheckBlock unit={unit} />}
       </div>
@@ -130,6 +122,7 @@ function About({ unit }: { unit: Unit }) {
           <Mixed text={unit.about} />
         </p>
       )}
+      <Explanation unit={unit} />
       {(builds.length > 0 || unit.later.length > 0) && (
         <div className={styles.context}>
           {builds.length > 0 && (
@@ -154,7 +147,7 @@ function About({ unit }: { unit: Unit }) {
           )}
         </div>
       )}
-      {!hasHowItWorks(unit) && <Provenance unit={unit} />}
+      <Provenance unit={unit} />
       <details className={styles.why}>
         <summary>Why it’s here</summary>
         <p>
@@ -186,10 +179,12 @@ function About({ unit }: { unit: Unit }) {
   );
 }
 
-function HowItWorks({ unit }: { unit: Unit }) {
+/** How the unit's grammar works: a table of forms, short notes, and what to watch out for. */
+function Explanation({ unit }: { unit: Unit }) {
   const [head, ...rows] = unit.table;
+  if (!head && !unit.notes.length && !unit.exceptions.length) return null;
   return (
-    <div className={styles.how}>
+    <section className={styles.how} aria-label="How it works">
       {head && (
         <div className={styles.tableWrap}>
           <table className={styles.table}>
@@ -236,8 +231,7 @@ function HowItWorks({ unit }: { unit: Unit }) {
           <Pointers items={unit.exceptions} />
         </div>
       )}
-      <Provenance unit={unit} />
-    </div>
+    </section>
   );
 }
 

@@ -20,6 +20,23 @@ title: Gender and *мій, моя, моє*
 about: Every noun is he, she or it, and the words around it match.
 why: Gender comes first because nearly every later ending depends on it: you can't pick a case ending without knowing whether a noun is masculine, feminine or neuter. English has no grammatical gender, but in Ukrainian the noun's ending almost always gives it away: a consonant for masculine, *-а* or *-я* for feminine, *-о* or *-е* for neuter. Nouns ending in *-ь* can be masculine or feminine, so those are the ones to learn word by word. The state standard opens the A1 noun system with it {standard2024}.
 practice: reading kava | reading kit | writing addon=gender | proofread gender
+can: You’ll be able to tell whether a noun is masculine, feminine or neuter, and say “my” and describe things to match.
+example: ==Мій== брат ==високий==. | My brother is tall. | *брат* is masculine: *мій*, *високий*
+example: Це ==моя== ==нова== адреса. | This is my new address. | *адреса* is feminine: *моя*, *нова*
+intro: Every Ukrainian noun is masculine, feminine or neuter, things included. This is its [[gender]], and you can usually read it from the ending: *брат* and *паспорт* are masculine, *книжка* feminine, *місто* neuter.
+intro: Words that describe a noun change to match it: *мій брат*, *моя сестра*, *моє місто*. Adjectives do the same: *новий*, *нова*, *нове*.
+table: | Masculine | Feminine | Neuter | More than one
+table: Noun ends in | a consonant: *брат* | *-а*, *-я*: *книжка*, *вулиця* | *-о*, *-е*: *місто*, *яйце* | (next unit)
+table: My | *мій* | *моя* | *моє* | *мої*
+table: New | *новий* | *нова* | *нове* | *нові*
+note: No word for “is” | Ukrainian usually leaves out “is” in the present: *Мій брат високий* is “My brother (is) tall”.
+rule: A consonant at the end: masculine. *-а* or *-я*: feminine. *-о* or *-е*: neuter.
+rule: *Мій*, *моя*, *моє*, *мої*, and adjectives in *-ий*, *-а*, *-е*, *-і*, match their noun.
+exception: Nouns in *-ь* can be either: *готель* (masculine), *осінь* (feminine). Learn them with the word.
+exception: Some feminine nouns end in a consonant: *ніч*, *річ*, and every noun in *-ість*: *молодість*.
+exception: Men are masculine whatever the ending: *тато*, *батько*, *Микола*.
+exception: Borrowed words like *кафе* and *меню* are neuter and never change.
+checked: Each rule and example on this page was checked against an open textbook for English speakers {wallo2022} and, for the adjective forms, Wiktionary’s tables {wiktionary}.
 
 ## unit a1-present
 level: A1
@@ -27,6 +44,26 @@ title: The present tense
 about: What you do and are doing: the two verb patterns.
 why: Ukrainian has one present tense where English has two (*я читаю* is both "I read" and "I'm reading"), so it gives you the most to say for the least grammar. There are only two sets of endings, and the *ви* and *ми* forms tell you which one you're in. The standard places it at A1 {standard2024}.
 practice: reading kava | reading ranok | reading rynok | writing topic=present | proofread person
+can: You’ll be able to say what you and other people do, every day or right now.
+example: Я ==працюю== в офісі. | I work in an office. | *працювати → працюю*
+example: Ти ==говориш== українською? | Do you speak Ukrainian? | *говорити → говориш*
+intro: Ukrainian verbs change their ending for who’s doing the action. This is called [[conjugation]]. English does it only with the -s in “she reads”; Ukrainian does it for every person: *я читаю*, *ти читаєш*, *вона читає*…
+intro: There are only two sets of endings. The *ти* form tells you which one a verb uses: *-єш* or *-еш* for the first, *-иш* for the second. And one present covers both English ones: *я читаю* is “I read” and “I’m reading”.
+table: Person | First: *читати* | Second: *говорити*
+table: *я* | *читаю* | *говорю*
+table: *ти* | *читаєш* | *говориш*
+table: *він*, *вона*, *воно* | *читає* | *говорить*
+table: *ми* | *читаємо* | *говоримо*
+table: *ви* | *читаєте* | *говорите*
+table: *вони* | *читають* | *говорять*
+note: Verbs in -увати, -ювати | They drop *-ва-* and then follow *читати*: *працювати → працюю*, *працюєш*; *готувати → готую*.
+note: The hard first pattern | Some first-pattern verbs take *-у*, *-еш*, *-е*, *-уть*: *жити → живу*, *живеш*, *живе*, *живуть*; *писати → пишу*, *пишеш*.
+rule: First pattern: *-ю*, *-єш*, *-є*, *-ємо*, *-єте*, *-ють*: *читаю*, *читаєш*.
+rule: Second pattern: *-ю*, *-иш*, *-ить*, *-имо*, *-ите*, *-ять*: *говорю*, *говориш*.
+rule: Verbs in *-увати* and *-ювати* drop *-ва-*: *працюю*.
+exception: Some second-pattern verbs add *л* for *я* and *вони*: *любити → люблю*, *люблять*; *дивитися → дивлюся*, *дивляться*.
+later: The verbs that don’t follow either pattern. | a1-irregular
+checked: Each form on this page was checked against an open textbook for English speakers {wallo2022}.
 
 ## unit a1-irregular
 level: A1
@@ -35,6 +72,27 @@ about: *Бути, їсти, дати, хотіти, могти, іти, їхат
 why: Ukrainian has very few truly irregular verbs, but they're among the ones you use most. *Їсти* and *дати* keep endings no other verbs have. The others change a consonant in the middle, which looks irregular until you see that the endings are the normal ones.
 requires: a1-present
 practice: reading kava | reading ranok | reading rynok | writing topic=present | proofread person
+can: You’ll be able to say what you want, what you can do, and what you eat and drink.
+example: Я ==хочу== каву. | I want coffee. | *хотіти → хочу*
+example: Ми не ==можемо== прийти. | We can’t come. | *могти → можемо*
+intro: Most Ukrainian verbs fit one of the two present patterns. The ones in this unit look irregular, but only *бути*, *їсти* and *дати* really are: they have endings no other verb has. The rest change a letter in the middle and then take the normal endings.
+table: Person | *їсти* (eat) | *хотіти* (want) | *могти* (can)
+table: *я* | *їм* | *хочу* | *можу*
+table: *ти* | *їси* | *хочеш* | *можеш*
+table: *він*, *вона* | *їсть* | *хоче* | *може*
+table: *ми* | *їмо* | *хочемо* | *можемо*
+table: *ви* | *їсте* | *хочете* | *можете*
+table: *вони* | *їдять* | *хочуть* | *можуть*
+note: Хотіти and могти | Every present form has *ч* (*хоч-*) or *ж* (*мож-*), with the hard first-pattern endings: *хочу*, *хочеш*.
+note: Пити | Write it with an apostrophe: *п’ю*, *п’єш*, *п’є*.
+note: Іти and їхати | Both mean “go”: *іти* on foot (*я йду*, *ти ідеш*), *їхати* by vehicle (*вона їде*, *ви їдете*).
+note: Бути | In the present there’s one form, *є*, and it’s mostly left out: *Ми в кіно*, “We’re at the cinema”. You need it for “there is”: *В університеті є бібліотека*.
+rule: *Їсти*: *їм*, *їси*, *їсть*, *їмо*, *їсте*, *їдять*.
+rule: *Хотіти* and *могти* keep *ч* and *ж* in every present form: *хочу*, *можуть*.
+rule: *Пити* takes an apostrophe: *п’ю*, *п’єш*.
+exception: *Дати* (give) looks like a present, but its forms mean the future: *дам* is “I’ll give”. That’s because *дати* is perfective, a difference that comes back with aspect. | a2-aspect
+later: More verbs of motion, and going somewhere versus going regularly. | a2-motion
+checked: Each form and rule on this page was checked against an open textbook for English speakers {wallo2022} and Wiktionary’s tables {wiktionary}. The *йду* form isn’t in either; it rests on our own knowledge of Ukrainian.
 
 ## unit a1-plural
 level: A1
@@ -43,6 +101,27 @@ about: Nominative plurals: *столи, книги, міста*.
 why: Plurals are the gentlest introduction to changing endings: no new meaning to learn, only a new last letter. They're also where *и* and *і* compete most directly, so it's good spelling practice. The standard includes them, with vowel changes like *рік – роки*, at A1 {standard2024}.
 requires: a1-gender
 practice: proofread plural
+can: You’ll be able to talk about more than one of something, and describe them.
+example: У місті є старі ==парки==. | There are old parks in the city. | *парк → парки*
+example: Мої ==друзі== живуть у Канаді. | My friends live in Canada. | *друг → друзі*
+intro: Plurals change only the last letter or two of a noun, and which one depends on the ending, much as gender does. It’s also the clearest place to see *и* and *і* side by side: *книжки* but *вулиці*.
+table: Ending | One | More than one
+table: Consonant | *паспорт* | *паспорти*
+table: *-ь* | *готель* | *готелі*
+table: *-а* | *книжка* | *книжки*
+table: *-я* | *вулиця* | *вулиці*
+table: *-о* | *дерево* | *дерева*
+table: *-е* | *яйце* | *яйця*
+note: Adjectives | In the plural they end in *-і*, whatever the gender: *нові*, *старі*, *дорогі*.
+note: After ж, ч, ш, щ | Masculine nouns take *-і*: *ключ → ключі*.
+note: Words that don’t change | Borrowed neuter nouns stay the same: *два кафе*, *два меню*.
+rule: Masculine and feminine nouns take *-и* after a hard consonant and *-і* after a soft one: *паспорти*, *книжки*; *готелі*, *вулиці*.
+rule: Neuter *-о* becomes *-а*, and *-е* becomes *-я*: *дерева*, *яйця*.
+rule: Plural adjectives end in *-і*: *нові парки*.
+exception: Some nouns with *і* change it to *о*: *кіт → коти*, *ніч → ночі*.
+exception: Some nouns lose a vowel: *день → дні*, *квиток → квитки*.
+exception: *Друг* becomes *друзі*.
+checked: Each form on this page was checked against an open textbook for English speakers {wallo2022} and Wiktionary’s tables {wiktionary}.
 
 ## unit a1-locative
 level: A1
@@ -187,6 +266,9 @@ about: Grandparents, presents, and doing things together.
 
 # ---------- Sources ----------
 
+## term conjugation
+Changing a verb’s ending for who does the action: *я читаю* (I read), *ти читаєш* (you read), *вона читає* (she reads). English barely does this; Ukrainian does it for every person.
+
 ## term grammar case
 A form of a noun that shows what it’s doing in the sentence. English keeps cases only in its pronouns: *she* sees *me*, *I* see *her*. Ukrainian has seven, and almost every noun changes its ending for each one. The form in the dictionary is the nominative, the case for the subject.
 
@@ -209,7 +291,7 @@ National Commission on State Language Standards. (2024). Ukrainian as a foreign 
 Wallo, O. (2022). Добра форма [Dobra forma]. University of Kansas Open Language Resource Center. https://opentext.ku.edu/dobraforma/
 
 ## source wiktionary
-Wiktionary contributors. (n.d.). Ukrainian declension tables. In Wiktionary, the free dictionary. https://en.wiktionary.org
+Wiktionary contributors. (n.d.). Ukrainian declension and conjugation tables. In Wiktionary, the free dictionary. https://en.wiktionary.org
 
 ## source wilkins1972
 Wilkins, D. A. (1972). Linguistics in language teaching. Edward Arnold.

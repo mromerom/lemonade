@@ -382,7 +382,7 @@ function Conclusion({ unit, passed }: { unit: Unit; passed: boolean }) {
       )}
       {!passed && (
         <p>
-          <Link to={unitPath(unit.id, 'how')}>See how it works</Link>, practice a little more, and take the check again
+          <Link to={unitPath(unit.id)}>Look over the unit</Link>, practice a little more, and take the check again
           whenever you’re ready. There’s no limit on tries.
         </p>
       )}

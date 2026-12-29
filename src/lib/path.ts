@@ -3,7 +3,7 @@ import { curriculum, LEVELS, type Level, type Practice, type Unit } from '../con
 export { LEVELS };
 
 /** The tabs of a unit's page. */
-export type UnitTab = 'about' | 'how' | 'practice' | 'check';
+export type UnitTab = 'about' | 'practice' | 'check';
 
 /** A unit's page, on a tab or on the tab that suits where the learner is. */
 export const unitPath = (id: string, tab?: UnitTab) => `/curriculum/unit/${id}${tab ? `?tab=${tab}` : ''}`;
