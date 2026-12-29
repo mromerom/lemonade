@@ -51,11 +51,6 @@
 .switch:hover:not(:disabled) .track {
   border-color: var(--accent-strong);
 }
-.state {
-  font-size: 0.85rem;
-  color: var(--muted);
-  min-width: 5.5rem;
-}
 @media (prefers-reduced-motion: reduce) {
   .track,
   .thumb {

@@ -10,6 +10,18 @@
   flex-direction: column;
   gap: 0.75rem;
 }
+/* On a wide screen the list stays in view as the page scrolls, scrolling on its own if it's taller than the window. */
+@media (min-width: 821px) {
+  .side {
+    position: sticky;
+    top: 4.5rem;
+    max-height: calc(100vh - 5.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 0.5rem 1rem 0.25rem;
+    margin-left: -0.25rem;
+  }
+}
 .pane {
   min-width: 0;
   scroll-margin-top: 5rem;
@@ -423,13 +435,24 @@
   text-underline-offset: 3px;
 }
 .lock {
-  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.lockRow {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
-  margin-bottom: 0.75rem;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.lockState {
+  margin: 0;
+  padding-left: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--muted);
 }
 .infoBtn {
+  flex: none;
   display: grid;
   place-items: center;
   width: 1.6rem;
@@ -449,16 +472,11 @@
   outline-offset: 2px;
 }
 .lockInfo {
-  position: absolute;
-  z-index: 5;
-  right: 0;
-  top: calc(100% + 0.4rem);
-  width: min(420px, calc(100vw - 2rem));
+  margin-top: 0.4rem;
   padding: 0.9rem 1rem;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  box-shadow: 0 8px 24px rgb(0 0 0 / 0.15);
   font-size: 0.9rem;
   line-height: 1.5;
 }
