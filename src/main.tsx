@@ -7,8 +7,9 @@ import { LearnerProvider } from './store/learnerStore';
 import App from './App';
 import { language } from './languages';
 
-// A language with stress marks shows its text in the font that places them (index.css).
-if (language.stress) document.documentElement.dataset.stressMarks = '';
+// How the language's text looks, inside English text included (index.css).
+if (language.textStyle?.readingFont) document.documentElement.dataset.languageFont = 'reading';
+if (language.textStyle?.upright) document.documentElement.dataset.languageUpright = '';
 
 // Hash routing for hosts that don't rewrite routes to index.html (e.g. in-chat previews).
 const Router = import.meta.env.VITE_HASH_ROUTER === 'true' ? HashRouter : BrowserRouter;

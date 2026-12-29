@@ -42,6 +42,7 @@ A pack can change these without touching the core (Ukrainian uses each):
 - **Levels.** Only the levels a curriculum has units in are shown (Ukrainian stops at A2).
 - **Readings.** A story can have a `notice`, something to point out under it, and a prompt can be in English with the language marked (`promptLang: 'en'`).
 - **Stress marks.** A pack with `stress` (a stress list and its vowels) gets a "Show stress marks" setting, and `readingMarks` in its rules lists the marks to ignore when comparing, so a copied *ка́ва* is still *кава*. Marks are added only when text is shown, and only to Lemonade's own text (the `Lang` component, `Mixed`, the reader), never to what the learner typed or the AI wrote. Choices are marked all together or not at all, and a Proofread sentence isn't marked until it's answered, so a mark never gives away an answer. The content check lists reading words with no stress.
+- **How the text looks.** `textStyle` in the pack puts the language's text in the reading font (`readingFont`, which places stress marks over their letters) and keeps it upright (`upright`), inside English text included. Ukrainian sets both: its italic letters take cursive shapes (*т* written like *m*, *д* like *g*), which beginners read poorly. Practice reading cursive, when it comes, sets its own style.
 
 ## What the core assumes
 

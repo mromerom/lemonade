@@ -56,7 +56,7 @@ table: *він*, *вона*, *воно* | *читає* | *говорить*
 table: *ми* | *читаємо* | *говоримо*
 table: *ви* | *читаєте* | *говорите*
 table: *вони* | *читають* | *говорять*
-note: Verbs ending in -увати, -ювати | They drop *-ва-* and then follow *читати*: *працювати → працюю*, *працюєш*; *готувати → готую*.
+note: Verbs ending in *-увати*, *-ювати* | They drop *-ва-* and then follow *читати*: *працювати → працюю*, *працюєш*; *готувати → готую*.
 note: The hard first pattern | Some first-pattern verbs take *-у*, *-еш*, *-е*, *-уть*: *жити → живу*, *живеш*, *живе*, *живуть*; *писати → пишу*, *пишеш*.
 rule: First pattern: *-ю*, *-єш*, *-є*, *-ємо*, *-єте*, *-ють*: *читаю*, *читаєш*.
 rule: Second pattern: *-ю*, *-иш*, *-ить*, *-имо*, *-ите*, *-ять*: *говорю*, *говориш*.
@@ -83,10 +83,10 @@ table: *він*, *вона* | *їсть* | *хоче* | *може*
 table: *ми* | *їмо* | *хочемо* | *можемо*
 table: *ви* | *їсте* | *хочете* | *можете*
 table: *вони* | *їдять* | *хочуть* | *можуть*
-note: Хотіти and могти | Every present form has *ч* (*хоч-*) or *ж* (*мож-*), with the hard first-pattern endings: *хочу*, *хочеш*.
-note: Пити | Write it with an apostrophe: *п’ю*, *п’єш*, *п’є*.
-note: Іти and їхати | Both mean “go”: *іти* on foot (*я йду*, *ти ідеш*), *їхати* by vehicle (*вона їде*, *ви їдете*).
-note: Бути | In the present there’s one form, *є*, and it’s mostly left out: *Ми в кіно*, “We’re at the cinema”. You need it for “there is”: *В університеті є бібліотека*.
+note: *Хотіти* and *могти* | Every present form has *ч* (*хоч-*) or *ж* (*мож-*), with the hard first-pattern endings: *хочу*, *хочеш*.
+note: *Пити* | Write it with an apostrophe: *п’ю*, *п’єш*, *п’є*.
+note: *Іти* and *їхати* | Both mean “go”: *іти* on foot (*я йду*, *ти ідеш*), *їхати* by vehicle (*вона їде*, *ви їдете*).
+note: *Бути* | In the present there’s one form, *є*, and it’s mostly left out: *Ми в кіно*, “We’re at the cinema”. You need it for “there is”: *В університеті є бібліотека*.
 rule: *Їсти*: *їм*, *їси*, *їсть*, *їмо*, *їсте*, *їдять*.
 rule: *Хотіти* and *могти* keep *ч* and *ж* in every present form: *хочу*, *можуть*.
 rule: *Пити* takes an apostrophe: *п’ю*, *п’єш*.
@@ -113,7 +113,7 @@ table: *-я* | *вулиця* | *вулиці*
 table: *-о* | *дерево* | *дерева*
 table: *-е* | *яйце* | *яйця*
 note: Adjectives | In the plural they end in *-і*, whatever the gender: *нові*, *старі*, *дорогі*.
-note: After ж, ч, ш, щ | Masculine nouns take *-і*: *ключ → ключі*.
+note: After *ж*, *ч*, *ш*, *щ* | Masculine nouns take *-і*: *ключ → ключі*.
 note: Words that don’t change | Borrowed neuter nouns stay the same: *два кафе*, *два меню*.
 rule: Masculine and feminine nouns take *-и* after a hard consonant and *-і* after a soft one: *паспорти*, *книжки*; *готелі*, *вулиці*.
 rule: Neuter *-о* becomes *-а*, and *-е* becomes *-я*: *дерева*, *яйця*.
@@ -136,13 +136,13 @@ example: Телефон лежить ==на столі==. | The phone is on the 
 intro: The locative is a [[grammar case]] for where something is. It only ever comes after *у/в* (in, at) and *на* (on, at), so as soon as you see one of those, you know which ending to reach for.
 intro: Almost every noun takes *-і*, whatever its [[gender]]. Your work in this unit is the handful of spelling changes that come with it.
 table: Dictionary form | Ending | Where
-table: *стіл* (masculine) | -і | *на столі*
-table: *школа* (feminine) | -і | *у школі*
-table: *місто* (neuter) | -і | *у місті*
-table: *лабораторія* (-ія) | -ії | *у лабораторії*
+table: *стіл* (masculine) | *-і* | *на столі*
+table: *школа* (feminine) | *-і* | *у школі*
+table: *місто* (neuter) | *-і* | *у місті*
+table: *лабораторія* (*-ія*) | *-ії* | *у лабораторії*
 note: Consonants that change | Before *-і*, *к* becomes *ц*, *г* becomes *з* and *х* becomes *с*: *рука → у руці*, *нога → на нозі*, *вухо → у вусі*.
 note: Adjectives | Masculine and neuter adjectives end in *-ому* (*у великому місті*), and feminine ones in *-ій* (*у новій школі*).
-note: у or в? | They mean the same; the choice is about sound. After a vowel, write *в*: *вона в школі*. Between consonants, *у*: *брат у школі*. Before *в* or *ф*, always *у*: *вона у Вінниці*.
+note: *у* or *в*? | They mean the same; the choice is about sound. After a vowel, write *в*: *вона в школі*. Between consonants, *у*: *брат у школі*. Before *в* or *ф*, always *у*: *вона у Вінниці*.
 rule: Most nouns take *-і*: *стіл → на столі*, *школа → у школі*.
 rule: Nouns ending in *-ія* take *-ії*: *лабораторія → у лабораторії*.
 rule: Before *-і*, *к → ц*, *г → з*, *х → с*: *рука → у руці*.

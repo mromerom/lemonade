@@ -259,6 +259,16 @@ export interface LanguagePack extends LanguageRules {
    * (Ukrainian): marked when the learner has "Show stress marks" on.
    */
   stress?: StressData;
+  /**
+   * How the language's text looks wherever it's shown, inside English text
+   * included. Left out: in the interface font, and italic inside English.
+   */
+  textStyle?: {
+    /** In the reading font, which places stress marks over their letters (the interface font doesn't) */
+    readingFont: boolean;
+    /** Never italic: Ukrainian italic letters take cursive shapes (т written as m, д as g), harder to read for a beginner */
+    upright: boolean;
+  };
   /** The language's own grading of typed answers, in place of the core's (lib/grade.ts) */
   grade?: (answer: string, accepted: readonly string[], context: GradeContext) => Grade;
 }

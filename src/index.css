@@ -178,12 +178,17 @@ body {
 }
 
 /*
- * A language with stress marks (Ukrainian) shows all its text in the reading
- * font, as the Ukrainian beta did: the interface font doesn't place the marks
- * over Cyrillic letters. main.tsx sets the attribute.
+ * How the language's text looks, from its pack's textStyle (main.tsx sets the
+ * attributes). Ukrainian is in the reading font everywhere, as in the beta,
+ * since the interface font doesn't place stress marks over Cyrillic letters;
+ * and upright, since its italic letters take cursive shapes. Practice reading
+ * cursive, when it comes, sets its own font.
  */
-:root[data-stress-marks] [lang]:not([lang='en']) {
+:root[data-language-font='reading'] [lang]:not([lang='en']) {
   font-family: var(--font-read);
+}
+:root[data-language-upright] [lang]:not([lang='en']) {
+  font-style: normal;
 }
 
 h1,
