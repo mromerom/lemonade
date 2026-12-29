@@ -211,6 +211,9 @@ for (const text of texts) {
     for (const key of ['title', 'about', 'why'] as const) if (!u[key]) errors.push(`${file}  unit "${u.id}" has no ${key}`);
     if (!citations(u.why).length) warnings.push(`${file}  unit "${u.id}": the why cites no source`);
     citations(u.why).forEach((c) => cited.add(c));
+    citations(u.checked ?? '').forEach((c) => cited.add(c));
+    const written = u.intro.length > 0 || u.table.length > 0 || u.rules.length > 0;
+    if (written && !u.checked) warnings.push(`${file}  unit "${u.id}": its page isn't checked against any source yet (checked:)`);
     if (!u.practice.length) warnings.push(`${file}  unit "${u.id}" has nowhere to practice`);
     for (const p of u.practice) {
       if (p.kind === 'reading' && !texts.some((t) => t.id === p.textId)) errors.push(`${file}  unit "${u.id}": no reading "${p.textId}"`);

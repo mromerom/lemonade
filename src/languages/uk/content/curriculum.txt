@@ -63,16 +63,17 @@ table: *місто* (neuter) | -і | *у місті*
 table: *лабораторія* (-ія) | -ії | *у лабораторії*
 note: Consonants that change | Before *-і*, *к* becomes *ц*, *г* becomes *з* and *х* becomes *с*: *рука → у руці*, *нога → на нозі*, *вухо → у вусі*.
 note: Adjectives | Masculine and neuter adjectives end in *-ому* (*у великому місті*), feminine ones in *-ій* (*у новій школі*).
-note: у or в? | They mean the same. Use *у* after a consonant and *в* after a vowel, so the sentence flows: *вона в школі*, *брат у школі*.
+note: у or в? | They mean the same; the choice is about sound. After a vowel, write *в*: *вона в школі*. Between consonants, *у*: *брат у школі*. Before *в* or *ф*, always *у*: *вона у Вінниці*.
 rule: Most nouns take *-і*: *стіл → на столі*, *школа → у школі*.
 rule: Nouns in *-ія* take *-ії*: *лабораторія → у лабораторії*.
 rule: Before *-і*, *к → ц*, *г → з*, *х → с*: *рука → у руці*.
 rule: Adjectives take *-ому* (masculine and neuter) or *-ій* (feminine): *у новій школі*.
-exception: Some masculine nouns take *-у* instead, and you learn them with the word: *у парку*, *на ринку*.
-exception: Masculine nouns for people can take *-ові*: *на братові*. You’ll meet that ending again in the dative. | a2-dative
+exception: Masculine nouns ending in *-к* or *-ок* usually take *-у* instead: *у парку*, *на ринку*. A handful of others do too (*в саду*, *в аеропорту*), and those you learn with the word.
+exception: Masculine nouns for people and animals can take *-ові*: *на братові*. You’ll meet that ending again in the dative. | a2-dative
 exception: Plurals have their own endings (*у містах*), which aren’t on the path yet.
 later: Going somewhere, not being there: *я йду в школу*. That’s the next unit. | a1-accusative
 later: Plural places: *у містах*.
+checked: Each form on this page was checked against Wiktionary’s declension tables {wiktionary}, and each rule against the official spelling rules, §12, §23 and §86 {pravopys2019}, and an open textbook for English speakers {wallo2022}.
 
 ## unit a1-accusative
 level: A1
@@ -195,11 +196,20 @@ Every Ukrainian noun is masculine, feminine or neuter, and you can usually tell 
 ## source cherepovskaia2022
 Cherepovskaia, N., Slioussar, N., & Denissenko Denissenko, A. (2022). Acquisition of the nominal case system in Russian as a second language. Second Language Research, 38(3), 555–580.
 
+## source pravopys2019
+Ukrainian National Commission on Orthography. (2019). Український правопис [Ukrainian orthography]. Naukova Dumka. https://mon.gov.ua/static-objects/mon/sites/1/zagalna%20serednya/Pravopys.2019/ukr.pravopys-2019.pdf
+
 ## source saturno2023
 Saturno, J. (2023). L2 Polish developmental sequences in an intercomprehension context. European Journal of Applied Linguistics, 11(2), 374–409.
 
 ## source standard2024
 National Commission on State Language Standards. (2024). Ukrainian as a foreign language: Levels of general proficiency A1–C2 [Українська мова як іноземна. Рівні загального володіння А1–С2]. https://mova.gov.ua
+
+## source wallo2022
+Wallo, O. (2022). Добра форма [Dobra forma]. University of Kansas Open Language Resource Center. https://opentext.ku.edu/dobraforma/
+
+## source wiktionary
+Wiktionary contributors. (n.d.). Ukrainian declension tables. In Wiktionary, the free dictionary. https://en.wiktionary.org
 
 ## source wilkins1972
 Wilkins, D. A. (1972). Linguistics in language teaching. Edward Arnold.

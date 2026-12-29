@@ -28,6 +28,9 @@
 #   rule: ...               a rule, as the conclusion sums it up
 #   exception: ... | <id>   an exception, and the unit that covers it (optional)
 #   later: ... | <id>       what the unit leaves out, and where it's covered
+#   checked: ...            what the page was checked against, citing {key}
+#   reviewed: ...           who reviewed it as a native speaker; until then
+#                           the page says it hasn't been
 #
 #   ## term <words>         a grammar term, and what it means, in English
 #

@@ -740,6 +740,16 @@
   font-size: 0.92rem;
   line-height: 1.5;
 }
+.provenance {
+  font-size: 0.85rem;
+  color: var(--muted);
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+.provenance p {
+  margin: 0;
+  line-height: 1.5;
+}
 .unitMistakes {
   margin: 0;
   line-height: 1.5;

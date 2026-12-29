@@ -47,6 +47,10 @@ export interface Unit {
   exceptions: Pointer[];
   /** What it leaves out, and where that's covered */
   later: Pointer[];
+  /** What the content was checked against, with {sourceKey} citations */
+  checked?: string;
+  /** Who has reviewed the content as a native speaker, if anyone */
+  reviewed?: string;
 }
 
 export interface Topic {
@@ -163,6 +167,8 @@ export function parseCurriculum(source: string): Curriculum {
       case 'about':
       case 'why':
       case 'can':
+      case 'checked':
+      case 'reviewed':
         u[name] = value;
         break;
       case 'intro':

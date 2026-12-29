@@ -154,6 +154,7 @@ function About({ unit }: { unit: Unit }) {
           )}
         </div>
       )}
+      {!hasHowItWorks(unit) && <Provenance unit={unit} />}
       <details className={styles.why}>
         <summary>Why it’s here</summary>
         <p>
@@ -235,7 +236,34 @@ function HowItWorks({ unit }: { unit: Unit }) {
           <Pointers items={unit.exceptions} />
         </div>
       )}
+      <Provenance unit={unit} />
     </div>
+  );
+}
+
+/**
+ * Where a unit's explanation comes from, and whether a native speaker has
+ * reviewed it, so a learner knows how far to trust it. Units with nothing
+ * written beyond their summary say nothing.
+ */
+function Provenance({ unit }: { unit: Unit }) {
+  if (!unit.intro.length && !unit.table.length && !unit.rules.length) return null;
+  return (
+    <aside className={styles.provenance} aria-label="Where this comes from">
+      <p>
+        {unit.checked ? <Cited text={unit.checked} /> : 'Not yet checked against a published grammar.'}{' '}
+        {unit.reviewed ? `Reviewed by ${unit.reviewed}.` : 'Not yet reviewed by a native speaker.'}
+      </p>
+      {unit.checked && citations(unit.checked).length > 0 && (
+        <ul className={styles.whySources}>
+          {[...new Set(citations(unit.checked))].map((key) => (
+            <li key={key} id={`ref-${key}`} tabIndex={-1}>
+              {curriculum.sources[key]}
+            </li>
+          ))}
+        </ul>
+      )}
+    </aside>
   );
 }
 
