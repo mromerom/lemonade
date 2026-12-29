@@ -56,6 +56,30 @@ title: The present tense
 about: What you do, have and are: regular -ar, -er, -ir verbs and the common irregular ones.
 why: Most of what adults first want to say is in the present: who they are, what they do, what they have. The most frequent Spanish verbs are irregular ones such as *ser*, *estar*, *tener*, *ir* and *hacer* {davies2006}, so they come first, next to the regular patterns. The present is also where the Plan Curricular del Instituto Cervantes starts {cervantes2006}.
 practice: reading un-sabado-en-el-mercado | reading andres-busca-trabajo | reading elena-va-a-madrid | reading elena-coge-el-metro | reading un-hotel-en-toledo | writing topic=present | writing addon=irregular
+can: You’ll be able to say what you and other people do, have and are, day to day.
+example: Elena ==trabaja== en un hospital. | Elena works in a hospital. | *trabajar → trabaja*
+example: Los sábados ==hago== la compra. | On Saturdays I do the shopping. | *hacer → hago*
+intro: Spanish verbs change their ending for who’s doing the action. This is called [[conjugation]]. English does it only once, with the -s in "she works"; Spanish does it for every person: *trabajo*, *trabajas*, *trabaja*… The ending alone tells you who it is, so *yo*, *tú* or *ella* are often left out.
+intro: Verbs come in three groups, by how the infinitive ends: *-ar*, *-er* and *-ir*. Learn the pattern for each, then the handful of very common verbs that break it.
+table: Person | -ar: *trabajar* | -er: *comer* | -ir: *vivir*
+table: *yo* | *trabajo* | *como* | *vivo*
+table: *tú* | *trabajas* | *comes* | *vives*
+table: *él*, *ella*, *usted* | *trabaja* | *come* | *vive*
+table: *nosotros* | *trabajamos* | *comemos* | *vivimos*
+table: *vosotros* | *trabajáis* | *coméis* | *vivís*
+table: *ellos*, *ellas*, *ustedes* | *trabajan* | *comen* | *viven*
+note: Irregular only for yo | Some common verbs change only in the *yo* form: *hacer → hago*, *saber → sé*, *salir → salgo*, *poner → pongo*. The other forms follow the pattern: *haces*, *sabes*.
+note: Irregular all through | *Ser*, *estar* and *ir* have forms of their own, best learned as words: *soy*, *eres*, *es*…; *estoy*, *estás*, *está*…; *voy*, *vas*, *va*…
+note: vosotros | In Spain, "you" for more than one person is *vosotros*: *¿sabéis…?* Latin America, the Canary Islands and parts of Andalusia use *ustedes* instead. Lemonade follows the rest of Spain.
+rule: *-ar* verbs end in *-o*, *-as*, *-a*, *-amos*, *-áis*, *-an*.
+rule: *-er* verbs end in *-o*, *-es*, *-e*, *-emos*, *-éis*, *-en*.
+rule: *-ir* verbs are like *-er* ones, except *-imos* and *-ís*: *vivimos*, *vivís*.
+rule: Some verbs are irregular only for *yo*: *hago*, *sé*, *salgo*, *pongo*.
+exception: Some verbs change the vowel in their stem: *dormir → duermo*, *jugar → juego*, *tener → tienes*. Not for *nosotros* and *vosotros*: *dormimos*, *jugamos*, *tenemos*.
+exception: *Tener* does both: *tengo* for *yo*, and *tienes*, *tiene*, *tienen* with the vowel change.
+later: What happened yesterday or last year. | a2-preterite
+later: Plans: *voy a trabajar*. | a2-future-ir
+checked: Each form on this page was checked against the RAE’s conjugation models {raeconjugacion}, and each rule against them and the Plan Curricular’s grammar inventory for A1–A2 {cervantes2006}.
 # Review: Davies ranks ser, estar, tener, hacer, ir among the most frequent
 # verbs; worth checking exact ranks if you quote them.
 
@@ -65,6 +89,25 @@ title: Gender and agreement
 about: *El* or *la*, *un* or *una*, and adjectives that match their noun.
 why: Every Spanish noun has a gender, and the articles and adjectives around it have to match. English has nothing like it, and studies find English speakers still make agreement mistakes at advanced levels, most of all when speaking {montrul2008}. That's why it starts early and keeps coming back as a small add-on, instead of being finished in one unit.
 practice: reading un-sabado-en-el-mercado | writing addon=gender | writing addon=adjectives | proofread gender | proofread agreement
+can: You’ll be able to put *el*, *la*, *un* or *una* in front of a noun, and make adjectives match it.
+example: ==La== casa es muy ==bonita==. | The house is very pretty. | *casa* is feminine: *la*, *bonita*
+example: Compramos unos tomates ==rojos==. | We buy some red tomatoes. | *tomates* is masculine plural: *rojos*
+intro: Every Spanish noun is masculine or feminine, things included: *el libro*, *la mesa*. This is its [[gender]]. It isn’t about meaning, so it’s part of learning the word, but the ending usually gives it away.
+intro: The words around a noun change to match it. This is called [[agreement]]: the article (*el*, *la*) and the adjectives take its gender and its number. *La casa blanca*, *las casas blancas*.
+table: | Masculine | Feminine
+table: The | *el*, *los* | *la*, *las*
+table: A, some | *un*, *unos* | *una*, *unas*
+table: Adjective | *alto*, *altos* | *alta*, *altas*
+note: Telling the gender | Nouns in *-o* are usually masculine (*el amigo*), and nouns in *-a* usually feminine (*la amiga*). Nouns ending in a consonant can be either: *el árbol*, *la catedral*.
+note: More than one | Add *-s* after a vowel and *-es* after a consonant: *alta → altas*, *fácil → fáciles*.
+note: Adjectives with one form | Some adjectives are the same for both genders: *un hombre feliz*, *una mujer feliz*. Only the number changes: *felices*.
+rule: Articles and adjectives take the noun’s gender and number: *la casa blanca*, *los coches blancos*.
+rule: Nouns in *-o* are usually masculine, nouns in *-a* usually feminine.
+rule: Plurals add *-s* after a vowel, *-es* after a consonant.
+exception: A few go against their ending: *el día* is masculine, *la mano* feminine.
+exception: Many nouns in *-ma* are masculine: *el problema*, *el tema*.
+exception: Feminine nouns that start with a stressed *a* take *el*: *el agua*. They’re still feminine, so adjectives are too: *el agua fría*.
+checked: Each rule and example on this page was checked against the Plan Curricular’s grammar inventory for A1–A2 {cervantes2006}, the RAE’s *Diccionario panhispánico de dudas* {raedpd} and its glossary of grammar terms {raegtg}.
 
 ## unit a1-serestar
 level: A1
@@ -72,6 +115,24 @@ title: *Ser* and *estar*, the basics
 about: *Ser* for who and what something is, *estar* for where it is.
 why: English has one verb, to be; Spanish has two. Learners go through predictable stages with them, and *estar* with adjectives (*está cansada*) tends to come last {vanpatten2010}. So this unit starts with the clearest uses, *ser* for identity, origin and jobs and *estar* for location, and how something is right now comes back later.
 practice: reading andres-busca-trabajo | writing topic=serestar | proofread ser-estar
+can: You’ll be able to say who people are, where they’re from, where things are, and how someone is feeling.
+example: Mi madre ==es== enfermera. | My mother is a nurse.
+example: El museo ==está== al lado de la catedral. | The museum is next to the cathedral.
+intro: English has one verb, "to be", where Spanish has two. *Ser* says what something is: who, what kind, where from. *Estar* says where something is, and how someone is right now.
+table: What you’re saying | Verb | Example
+table: Who someone is | *ser* | *Soy Elena.*
+table: Their job, or where they’re from | *ser* | *Es estudiante.* *Soy español.*
+table: The day | *ser* | *Es lunes.*
+table: Where something is | *estar* | *El museo está aquí.*
+table: How someone feels right now | *estar* | *Está contento.*
+note: Jobs | Use *ser* with no article in front of the job: *es enfermera*, not *es una enfermera*.
+note: Buildings too | Places use *estar* for where they are, even though they never move: *la estación está cerca*.
+rule: *Ser* for who someone is, their job and where they’re from: *soy Elena*, *es estudiante*, *soy español*.
+rule: *Estar* for where something is: *el museo está aquí*.
+rule: *Estar* for how someone is right now: *está contento*.
+exception: Events use *ser*, even for where they take place: *la fiesta es en mi casa*.
+later: Adjectives that mean something different with each verb come later in your Spanish, and aren’t on the path yet.
+checked: Each rule and example on this page was checked against the Plan Curricular’s grammar inventory for A1–A2 {cervantes2006}, and the event rule against a recent study of *ser* and *estar* with places {devis2026}.
 # Review: VanPatten (2010) reanalyses his 1985 and 1987 studies; cite those
 # directly if you'd rather point to the original data.
 
@@ -81,6 +142,28 @@ title: Asking questions
 about: Question words with their accents (*qué*, *dónde*, *cuándo*) and question word order.
 why: Savignon describes communication as the negotiation of meaning {savignon1997}: asking, checking and clarifying, not only producing correct sentences. Questions are the main tool for that from the very start, so they come early: the question words, their written accents, and how the order of words changes.
 practice: reading un-sabado-en-el-mercado | reading andres-busca-trabajo
+can: You’ll be able to ask who, where, when, how much and why, and write the question correctly.
+example: ¿==Dónde== vives? | Where do you live?
+example: ¿==A qué hora== sale el tren? | What time does the train leave?
+intro: Spanish questions open with *¿* as well as closing with *?*, so you know from the start that it’s a question.
+intro: Question words always carry a written accent: *qué*, *dónde*, *cuándo*… Without it, they’re different words: *que* is "that", and *porque* is "because".
+table: Word | Asks | Example
+table: *qué* | what | *¿Qué quieres?*
+table: *quién* | who | *¿Quién es?*
+table: *dónde* | where | *¿Dónde vives?*
+table: *cuándo* | when | *¿Cuándo llegas?*
+table: *cuánto* | how much | *¿Cuánto cuesta?*
+table: *cómo* | how | *¿Cómo te llamas?*
+table: *cuál* | which | *¿Cuál es tu hermano?*
+table: *por qué* | why | *¿Por qué estudias español?*
+note: Why and because | Asking: *por qué*, two words, with an accent. Answering: *porque*, one word, no accent.
+note: Prepositions go first | English often leaves the preposition at the end: "Who do you live with?" Spanish puts it first: *¿Con quién vives?* *¿A qué hora…?*
+note: Inside a sentence | The accent stays when the question is part of a longer sentence: *no sé dónde está*.
+rule: Questions open with *¿* and close with *?*.
+rule: Question words carry an accent: *qué*, *dónde*, *cuánto*, *por qué*.
+rule: "Why" is *por qué*; "because" is *porque*.
+rule: The preposition goes before the question word: *¿con quién?*, *¿a qué hora?*
+checked: The accent and punctuation rules on this page were checked against the RAE’s *Diccionario panhispánico de dudas* {raedpd}, and the question words against the Plan Curricular’s grammar inventory for A1–A2 {cervantes2006}. The note on prepositions going first isn’t covered by either; it rests on our own knowledge of Spanish.
 # The "ask the question" exercise (The Squeeze) will be this unit's main
 # practice once it exists.
 
@@ -91,6 +174,25 @@ about: *Me gusta*, *me gustan*: the verb agrees with what is liked.
 why: *Me gusta* works the other way round from "I like": what's liked is the subject, so the verb agrees with it (*me gusta el mercado*, *me gustan las flores*). The Plan Curricular lists "*(no) me gusta* + noun" for expressing likes and interests at A1 {cervantes2006}, because it's one of the first things adults want to say about themselves.
 requires: a1-present
 practice: reading un-sabado-en-el-mercado | reading andres-busca-trabajo | reading elena-va-a-madrid | reading un-hotel-en-toledo | proofread number
+can: You’ll be able to say what you and other people like and love, and what hurts.
+example: ==Me gusta== el café. | I like coffee.
+example: ==Me gustan== las películas de miedo. | I like horror films.
+intro: *Gustar* works the other way round from "to like". The thing that’s liked is the subject, and the person who likes it is an [[indirect object]]: *me gusta el café* is closer to "coffee pleases me".
+intro: So the verb matches the thing that’s liked: *gusta* for one thing, *gustan* for more than one.
+table: Who likes it | One thing, or doing something | More than one thing
+table: *(a mí)* | *me gusta* | *me gustan*
+table: *(a ti)* | *te gusta* | *te gustan*
+table: *(a él, a ella, a usted)* | *le gusta* | *le gustan*
+table: *(a nosotros)* | *nos gusta* | *nos gustan*
+table: *(a vosotros)* | *os gusta* | *os gustan*
+table: *(a ellos, a ellas, a ustedes)* | *les gusta* | *les gustan*
+note: Doing something | With a verb, it’s always *gusta*: *me gusta cocinar*, *le gusta montar en bicicleta*.
+note: a mí, a Elena | Add *a mí*, *a ti* or a name to stress who, or to make it clear. The pronoun stays: *a mí me gusta*, never *a mí gusta*.
+note: Verbs like gustar | *Encantar* (to love), *interesar* and *doler* (to hurt) work the same way: *me encantan los gatos*, *me duele la cabeza*.
+rule: The thing liked is the subject: *gusta* for one thing or for doing something, *gustan* for more than one.
+rule: The person who likes it is *me*, *te*, *le*, *nos*, *os* or *les*.
+rule: With *a mí*, *a ti* or a name, the pronoun stays: *a mí me gusta*.
+checked: Each rule and example on this page was checked against the RAE’s *Diccionario panhispánico de dudas* {raedpd}, the RAE’s student dictionary {raeestudiante} and the Plan Curricular’s grammar inventory for A1–A2 {cervantes2006}.
 
 ## unit a2-future-ir
 level: A2
@@ -189,6 +291,18 @@ about: Airports, trains, the metro, hotels, museums and cathedrals.
 
 # ---------- Sources ----------
 
+## term conjugation
+Changing a verb’s ending for who does the action and when: *trabajo* (I work), *trabajas* (you work), *trabajó* (he worked). English barely does this; Spanish does it for every person and tense.
+
+## term gender
+Every Spanish noun is masculine or feminine, things included: *el libro*, *la mesa*. The words that go with it, like *el*/*la* and adjectives, change to match.
+
+## term agreement
+Words changing to match each other. In Spanish, articles and adjectives take the gender and number of their noun: *la casa blanca*, *los coches blancos*.
+
+## term indirect object
+The person something is given, said or done to: in "she gives me the book", "me". In Spanish it’s *me*, *te*, *le*, *nos*, *os* or *les*.
+
 ## source andersen1991
 Andersen, R. W. (1991). Developmental sequences: The emergence of aspect marking in second language acquisition. In T. Huebner & C. A. Ferguson (Eds.), Crosscurrents in second language acquisition and linguistic theories (pp. 305–324). John Benjamins.
 
@@ -209,6 +323,21 @@ Collentine, J. (1995). The development of complex syntax and mood-selection abil
 
 ## source davies2006
 Davies, M. (2006). A frequency dictionary of Spanish: Core vocabulary for learners. Routledge.
+
+## source devis2026
+Devís Márquez, P. P. (2026). Ser/estar + sintagma locativo inlativo de ubicación espacial en español. Nueva Revista de Filología Hispánica, 74(1), 3–38.
+
+## source raeconjugacion
+Real Academia Española. (n.d.). Modelos de conjugación verbal. https://www.rae.es/modelos-de-conjugacion-verbal
+
+## source raedpd
+Real Academia Española & Asociación de Academias de la Lengua Española. (n.d.). Diccionario panhispánico de dudas (2nd ed.). https://www.rae.es/dpd
+
+## source raeestudiante
+Real Academia Española. (n.d.). Diccionario del estudiante. https://www.rae.es/diccionario-estudiante
+
+## source raegtg
+Real Academia Española & Asociación de Academias de la Lengua Española. (2019). Glosario de términos gramaticales. https://www.rae.es/gtg
 
 ## source montrul2008
 Montrul, S., Foote, R., & Perpiñán, S. (2008). Gender agreement in adult second language learners and Spanish heritage speakers: The effects of age and context of acquisition. Language Learning, 58(3), 503–553.

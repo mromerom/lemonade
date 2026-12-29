@@ -197,7 +197,7 @@ function HowItWorks({ unit }: { unit: Unit }) {
               <tr>
                 {head.map((cell) => (
                   <th key={cell} scope="col">
-                    {cell}
+                    <Mixed text={cell} />
                   </th>
                 ))}
               </tr>
