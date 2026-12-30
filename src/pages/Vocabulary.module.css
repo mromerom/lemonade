@@ -4,12 +4,7 @@
   gap: 1.5rem;
   max-width: 900px;
 }
-.intro h1 {
-  font-family: var(--font-read);
-  font-size: 2rem;
-  margin-bottom: 0.5rem;
-}
-.intro p {
+.intro {
   margin: 0;
   color: var(--muted);
   max-width: 680px;

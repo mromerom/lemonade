@@ -1,0 +1,83 @@
+/* Shown only on phones; above that, the header has its links (Layout.module.css). */
+.toggle {
+  display: none;
+}
+@media (max-width: 760px) {
+  .toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    margin-left: auto;
+    padding: 0 0.6rem;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: var(--header-fg);
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .toggle:hover {
+    background: rgb(255 255 255 / 0.08);
+  }
+  .toggle:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+}
+
+/* The panel hangs from the bottom of the (sticky) header; the page below is dimmed. */
+.panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--header-border);
+  box-shadow: 0 12px 28px rgb(0 0 0 / 0.3);
+}
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: rgb(20 19 16 / 0.55);
+}
+.link {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 0 1.25rem;
+  border-top: 1px solid var(--header-border);
+  color: var(--header-fg);
+  font-size: 1.1rem;
+  text-decoration: none;
+}
+.link:hover {
+  background: rgb(255 255 255 / 0.06);
+}
+.link:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.linkOn {
+  color: var(--accent);
+  font-weight: 600;
+}
+.linkOn::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--accent);
+}
+@media (min-width: 761px) {
+  .panel,
+  .backdrop {
+    display: none;
+  }
+}

@@ -14,6 +14,7 @@ import Mixed from '../Mixed';
 import { UnitProgressBar } from '../PathProgress';
 import { LessonList } from './Lessons';
 import Pointers from './Pointers';
+import { Explanation, Provenance } from './Explanation';
 import styles from './Curriculum.module.css';
 import Lang from '../Lang';
 import { useStressMarks } from '../../lib/useStressMarks';
@@ -149,7 +150,9 @@ function About({ unit }: { unit: Unit }) {
           )}
         </div>
       )}
-      <Provenance unit={unit} />
+      {(unit.intro.length > 0 || unit.table.length > 0 || unit.rules.length > 0) && (
+        <Provenance checked={unit.checked} reviewed={unit.reviewed} />
+      )}
       <details className={styles.why}>
         <summary>Why it’s here</summary>
         <p>
@@ -178,88 +181,6 @@ function About({ unit }: { unit: Unit }) {
         )
       )}
     </div>
-  );
-}
-
-/** How the unit's grammar works: a table of forms, short notes, and what to watch out for. */
-function Explanation({ unit }: { unit: Unit }) {
-  const [head, ...rows] = unit.table;
-  if (!head && !unit.notes.length && !unit.exceptions.length) return null;
-  return (
-    <section className={styles.how} aria-label="How it works">
-      {head && (
-        <div className={styles.tableWrap}>
-          <table className={styles.table}>
-            <thead>
-              <tr>
-                {head.map((cell) => (
-                  <th key={cell} scope="col">
-                    <Mixed text={cell} />
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row) => (
-                <tr key={row.join('|')}>
-                  {row.map((cell, i) => (
-                    <td key={i}>
-                      <Mixed text={cell} />
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-      {unit.notes.length > 0 && (
-        <div className={styles.notes}>
-          {unit.notes.map((n) => (
-            <section key={n.title} className={styles.note}>
-              <h3 className={styles.listTitle}>
-                <Mixed text={n.title} />
-              </h3>
-              <p>
-                <Mixed text={n.body} />
-              </p>
-            </section>
-          ))}
-        </div>
-      )}
-      {unit.exceptions.length > 0 && (
-        <div>
-          <h3 className={styles.listTitle}>Watch out for</h3>
-          <Pointers items={unit.exceptions} />
-        </div>
-      )}
-    </section>
-  );
-}
-
-/**
- * Where a unit's explanation comes from, and whether a native speaker has
- * reviewed it, so a learner knows how far to trust it. Units with nothing
- * written beyond their summary say nothing.
- */
-function Provenance({ unit }: { unit: Unit }) {
-  if (!unit.intro.length && !unit.table.length && !unit.rules.length) return null;
-  return (
-    <aside className={styles.provenance} aria-label="Where this comes from">
-      <p>
-        {unit.checked ? <Cited text={unit.checked} /> : 'Not yet checked against a published grammar.'}{' '}
-        {unit.reviewed ? `Reviewed by ${unit.reviewed}.` : 'Not yet reviewed by a native speaker.'}
-      </p>
-      {unit.checked && citations(unit.checked).length > 0 && (
-        <ul className={styles.whySources}>
-          {[...new Set(citations(unit.checked))].map((key) => (
-            <li key={key} id={`ref-${key}`} tabIndex={-1}>
-              {curriculum.sources[key]}
-            </li>
-          ))}
-        </ul>
-      )}
-    </aside>
   );
 }
 

@@ -4,7 +4,8 @@
 #
 # What belongs in A1 and A2 follows Ukraine's state standard (2024); which
 # unit builds on which (requires:) is a judgment call, open to review.
-# Put Ukrainian between asterisks: it's shown in italics.
+# Put Ukrainian between asterisks: it's marked as Ukrainian, and shown upright
+# in the reading font.
 
 ## intro
 text: Sixteen units, from gender to prepositions. What belongs in A1 and A2 follows Ukraine's state standard for Ukrainian as a foreign language {standard2024}. Knowing another language changes the order you learn the cases in less than you'd expect. In a study of Polish, learners whose first language was Slavic and learners whose first language wasn't followed largely the same sequence; the Slavic speakers were just further along {saturno2023}.
@@ -242,6 +243,32 @@ why: Prepositions don't map one to one onto English, and in Ukrainian each one a
 requires: a2-genitive, a2-instrumental
 practice: proofread preposition
 
+# ---------- Cheat sheets ----------
+
+## sheet prepositions
+title: Prepositions and their cases
+about: Each preposition picks the case of the noun after it. Some take two cases, with different meanings: usually one for where something is, the other for where it's going.
+unit: a2-prepositions
+tags: Locative, Accusative, Genitive, Instrumental
+table: Preposition | Meaning | Case | Examples
+table: *в*, *у* | in, at | Locative | *в центрі міста* – in the city centre
+table:  | into, to; on (a day) | Accusative | *підемо в кіно* – we'll go to the movies; *у п'ятницю* – on Friday
+table:  | at someone's; having | Genitive | *у мене є* – I have
+table: *на* | on, at | Locative | *на роботі* – at work; *на вокзалі* – at the station
+table:  | to, onto; for | Accusative | *на роботу* – to work; *на день народження* – for a birthday
+table: *до* | to (a place or person) | Genitive | *до магазину* – to the shop; *до батьків* – to (my) parents'
+table: *з*, *із*, *зі* | with | Instrumental | *з сестрою* – with (my) sister; *вареники з картоплею* – varenyky with potato
+table:  | from, out of | Genitive | *з Києва* – from Kyiv
+table: *про* | about | Accusative | *говорити про життя* – to talk about life; *про музику* – about music
+table: *за* | behind; at (a table) | Instrumental | *за столом* – at the table
+table:  | within (a time); for (a reason) | Accusative | *за місяць* – within a month; *дякую за допомогу* – thanks for the help
+table: *без* | without | Genitive | *без цукру* – without sugar
+table: *для* | for (someone) | Genitive | *подарунок для дідуся* – a present for grandpa
+table: *після* | after | Genitive | *після роботи* – after work
+table: *біля* | near, by | Genitive | *біля театру* – near the theatre
+note: *У* or *в*? | Which one depends on the sounds around it, as with *з*, *із* and *зі*. The locative unit has the rule for *у* and *в*.
+checked: Each case and meaning on this sheet was checked against an open textbook for English speakers, in its chapters on cases after prepositions {wallo2022}, and those of *за* against a reading course for beginners {jenkala2007}.
+
 # ---------- Topics ----------
 
 ## topic home
@@ -277,6 +304,9 @@ Every Ukrainian noun is masculine, feminine or neuter, and you can usually tell 
 
 ## source cherepovskaia2022
 Cherepovskaia, N., Slioussar, N., & Denissenko Denissenko, A. (2022). Acquisition of the nominal case system in Russian as a second language. Second Language Research, 38(3), 555–580.
+
+## source jenkala2007
+Jenkala, M. (2007). Cases with prepositions (2). In Read Ukrainian! A reading course for beginners (Unit 16.5). UkrainianLanguage.uk. https://www.ukrainianlanguage.org.uk/read/unit16/page16-5.htm
 
 ## source pravopys2019
 Ukrainian National Commission on Orthography. (2019). Український правопис [Ukrainian orthography]. Naukova Dumka. https://mon.gov.ua/static-objects/mon/sites/1/zagalna%20serednya/Pravopys.2019/ukr.pravopys-2019.pdf

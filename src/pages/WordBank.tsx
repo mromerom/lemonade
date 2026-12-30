@@ -138,7 +138,7 @@ export default function WordBank() {
         <h1 className={styles.title}>Word bank</h1>
         <p className={styles.subtitle}>
           {all.length} words and phrases · {all.filter((e) => e.status !== 'known').length} still learning ·{' '}
-          <Link to="/vocabulary">Browse all vocabulary</Link>
+          <Link to="/resources/vocabulary">Browse all vocabulary</Link>
         </p>
       </header>
 

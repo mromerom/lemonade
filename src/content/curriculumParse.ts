@@ -53,6 +53,30 @@ export interface Unit {
   reviewed?: string;
 }
 
+/**
+ * A cheat sheet that isn't one unit's explanation: a reference table, like
+ * prepositions and the cases they take. It shows with the unit it belongs to.
+ */
+export interface Sheet {
+  id: string;
+  title: string;
+  about: string;
+  /** The unit it belongs to: the sheet shows when the unit does */
+  unit: string;
+  /** Short labels used as table cells (Locative, Genitive…): shown as coloured tags, in this order */
+  tags: string[];
+  /**
+   * The table: the first row is the header. A row whose first cell is empty
+   * belongs to the row above it (another use of the same preposition, say).
+   */
+  table: string[][];
+  notes: { title: string; body: string }[];
+  /** What the content was checked against, with {sourceKey} citations */
+  checked?: string;
+  /** Who has reviewed the content as a native speaker, if anyone */
+  reviewed?: string;
+}
+
 export interface Topic {
   id: string;
   title: string;
@@ -64,6 +88,7 @@ export interface Curriculum {
   /** What the recommended order (the lock) is based on */
   lock: string;
   units: Unit[];
+  sheets: Sheet[];
   topics: Topic[];
   /** key → APA reference */
   sources: Record<string, string>;
@@ -87,11 +112,38 @@ function parsePractice(item: string): Practice | string {
   return `Can't read practice "${item.trim()}"`;
 }
 
+function parseSheetField(sheet: Sheet, name: string, value: string, error: (message: string) => void) {
+  switch (name) {
+    case 'title':
+    case 'about':
+    case 'unit':
+    case 'checked':
+    case 'reviewed':
+      sheet[name] = value;
+      break;
+    case 'tags':
+      sheet.tags = value.split(',').map((t) => t.trim()).filter(Boolean);
+      break;
+    case 'table':
+      sheet.table.push(cells(value));
+      break;
+    case 'note': {
+      const [title, body] = cells(value);
+      if (!body) error('note: is "title | text"');
+      else sheet.notes.push({ title, body });
+      break;
+    }
+    default:
+      error(`Unknown sheet field "${name}"`);
+  }
+}
+
 export function parseCurriculum(source: string): Curriculum {
-  const out: Curriculum = { intro: '', lock: '', units: [], topics: [], sources: {}, terms: {}, errors: [] };
+  const out: Curriculum = { intro: '', lock: '', units: [], sheets: [], topics: [], sources: {}, terms: {}, errors: [] };
   type Section =
     | { kind: 'unit'; unit: Unit }
     | { kind: 'topic'; topic: Topic }
+    | { kind: 'sheet'; sheet: Sheet }
     | { kind: 'source' | 'term'; key: string }
     | { kind: 'intro' | 'lock' };
   let section: Section | null = null;
@@ -105,7 +157,7 @@ export function parseCurriculum(source: string): Curriculum {
       section = { kind: 'term', key: term[1].trim().toLowerCase() };
       return;
     }
-    const head = /^## (unit|topic|source) ([a-z0-9-]+)$/.exec(line);
+    const head = /^## (unit|sheet|topic|source) ([a-z0-9-]+)$/.exec(line);
     if (head) {
       if (head[1] === 'unit') {
         const unit: Unit = {
@@ -126,6 +178,10 @@ export function parseCurriculum(source: string): Curriculum {
         };
         out.units.push(unit);
         section = { kind: 'unit', unit };
+      } else if (head[1] === 'sheet') {
+        const sheet: Sheet = { id: head[2], title: '', about: '', unit: '', tags: [], table: [], notes: [] };
+        out.sheets.push(sheet);
+        section = { kind: 'sheet', sheet };
       } else if (head[1] === 'topic') {
         const topic: Topic = { id: head[2], title: '', about: '' };
         out.topics.push(topic);
@@ -147,6 +203,10 @@ export function parseCurriculum(source: string): Curriculum {
     const field = /^([a-z]+):\s*(.*)$/.exec(line);
     if (!field) return out.errors.push({ line: n, message: `Can't read "${line}"` }) && undefined;
     const [, name, value] = field;
+    if (s.kind === 'sheet') {
+      parseSheetField(s.sheet, name, value, (message) => out.errors.push({ line: n, message }));
+      return;
+    }
     if (s.kind !== 'unit' && s.kind !== 'topic') {
       if (name === 'text') out[s.kind] = value;
       else out.errors.push({ line: n, message: `Unknown ${s.kind} field "${name}"` });

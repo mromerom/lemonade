@@ -136,7 +136,7 @@ export default function Library() {
           title="Vocabulary"
           summary={`${vocabCount} words · by topic and by function`}
           actions={
-            <Link to="/vocabulary" className="btn">
+            <Link to="/resources/vocabulary" className="btn">
               Open vocabulary
             </Link>
           }
@@ -147,7 +147,7 @@ export default function Library() {
               .map((g) => (
                 <li key={g.id}>
                   <Link
-                    to={`/vocabulary?${g.kind === 'function' ? 'by=function&' : ''}group=${g.id}`}
+                    to={`/resources/vocabulary?${g.kind === 'function' ? 'by=function&' : ''}group=${g.id}`}
                     className={styles.exerciseCard}
                   >
                     <span className={styles.nextLabel}>{g.kind === 'topic' ? 'Topic' : 'Function'}</span>

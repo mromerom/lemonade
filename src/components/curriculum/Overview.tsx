@@ -128,7 +128,7 @@ function ReadingTopics() {
                 <span className={styles.topicAbout}>{t.about}</span>
               </button>
               {words.total > 0 && (
-                <Link to={`/vocabulary?group=${t.id}`} className={styles.topicWords}>
+                <Link to={`/resources/vocabulary?group=${t.id}`} className={styles.topicWords}>
                   <ProgressBar
                     done={words.filled}
                     total={words.total}

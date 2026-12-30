@@ -105,7 +105,7 @@ export default function Exercises() {
             <Link to="/vocabulary/assessment" className="btn btn-primary">
               Start an assessment
             </Link>
-            <Link to="/vocabulary" className="btn btn-quiet">
+            <Link to="/resources/vocabulary" className="btn btn-quiet">
               Browse the word lists
             </Link>
           </div>

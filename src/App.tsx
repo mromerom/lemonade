@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Layout from './components/Layout';
 import Library from './pages/Library';
 import Lesson from './pages/Lesson';
@@ -9,6 +9,9 @@ import Proofread from './pages/Proofread';
 import Path from './pages/Path';
 import Squeeze from './pages/Squeeze';
 import Vocabulary from './pages/Vocabulary';
+import Resources from './pages/Resources';
+import Texts from './pages/resources/Texts';
+import Sheets from './pages/resources/Sheets';
 import VocabAssessment from './pages/VocabAssessment';
 import Settings from './pages/Settings';
 import Limoncello from './pages/Limoncello';
@@ -28,7 +31,15 @@ export default function App() {
         <Route path="curriculum/unit/:unitId/:kind" element={<UnitCheck />} />
         {/* The old address, for links from before the rename */}
         <Route path="path" element={<Navigate to="/curriculum" replace />} />
-        <Route path="vocabulary" element={<Vocabulary />} />
+        <Route path="resources" element={<Resources />}>
+          <Route index element={<Navigate to="texts" replace />} />
+          <Route path="texts" element={<Texts />} />
+          <Route path="sheets" element={<Sheets />} />
+          <Route path="sheets/:sheetId" element={<Sheets />} />
+          <Route path="vocabulary" element={<Vocabulary />} />
+        </Route>
+        {/* Vocabulary's address before Resources, with its group and filters */}
+        <Route path="vocabulary" element={<KeepQuery to="/resources/vocabulary" />} />
         <Route path="vocabulary/assessment" element={<VocabAssessment />} />
         {/* The old address of the vocabulary exercise */}
         <Route path="vocabulary/practice" element={<Navigate to="/vocabulary/assessment" replace />} />
@@ -45,4 +56,10 @@ export default function App() {
       </Route>
     </Routes>
   );
+}
+
+/** A redirect that keeps the query string (?group=…). */
+function KeepQuery({ to }: { to: string }) {
+  const { search } = useLocation();
+  return <Navigate to={{ pathname: to, search }} replace />;
 }

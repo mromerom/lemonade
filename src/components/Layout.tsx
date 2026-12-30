@@ -2,8 +2,17 @@ import { useState } from 'react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import { useDevMode } from '../lib/devMode';
 import { useLearner } from '../store/learnerStore';
+import MainMenu from './MainMenu';
 import styles from './Layout.module.css';
 import Welcome from './Welcome';
+
+/** The header's links; on a phone they're in the menu, with Settings. */
+const MAIN_LINKS = [
+  { to: '/curriculum', label: 'Curriculum' },
+  { to: '/exercises', label: 'Exercises' },
+  { to: '/resources', label: 'Resources' },
+  { to: '/words', label: 'Word bank' },
+];
 
 export default function Layout() {
   const { state, dispatch } = useLearner();
@@ -18,20 +27,12 @@ export default function Layout() {
           {/* Reznor Broken draws capital N as a mirrored lowercase n. */}
           <span aria-hidden="true">lemoNade</span>
         </Link>
-        <div className={styles.right}>
-          <NavLink to="/curriculum" className={({ isActive }) => `${styles.nav} ${isActive ? styles.navActive : ''}`}>
-            Curriculum
-          </NavLink>
-          <NavLink to="/exercises" className={({ isActive }) => `${styles.nav} ${isActive ? styles.navActive : ''}`}>
-            Exercises
-          </NavLink>
-          <NavLink to="/vocabulary" className={({ isActive }) => `${styles.nav} ${styles.wide} ${isActive ? styles.navActive : ''}`}>
-            Vocabulary
-          </NavLink>
-          <NavLink to="/words" className={({ isActive }) => `${styles.nav} ${isActive ? styles.navActive : ''}`}>
-            <span className={styles.long}>Word bank</span>
-            <span className={styles.short}>Words</span>
-          </NavLink>
+        <nav aria-label="Main" className={styles.right}>
+          {MAIN_LINKS.map((l) => (
+            <NavLink key={l.to} to={l.to} className={({ isActive }) => `${styles.nav} ${isActive ? styles.navActive : ''}`}>
+              {l.label}
+            </NavLink>
+          ))}
           <NavLink
             to="/settings"
             aria-label="Settings"
@@ -43,7 +44,8 @@ export default function Layout() {
               Settings
             </span>
           </NavLink>
-        </div>
+        </nav>
+        <MainMenu links={[...MAIN_LINKS, { to: '/settings', label: 'Settings' }]} />
       </header>
       <main className={styles.main}>
         <Outlet />

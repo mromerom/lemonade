@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import Switch from '../components/Switch';
 import { Link, useSearchParams } from 'react-router-dom';
-import BackLink from '../components/BackLink';
 import Cited from '../components/Cited';
 import Mixed from '../components/Mixed';
 import {
@@ -30,9 +29,9 @@ const STATUS_FILTERS: { id: StatusFilter; label: string }[] = [
 ];
 
 /**
- * Browse the words Lemonade teaches, by topic or by function, filtered by
- * word type and status, with the English hidden or shown. The assessment
- * takes the same filters.
+ * Vocabulary, a tab of Resources (/resources/vocabulary): browse the words
+ * Lemonade teaches, by topic or by function, filtered by word type and status,
+ * with the English hidden or shown. The assessment takes the same filters.
  */
 export default function Vocabulary() {
   const { state } = useLearner();
@@ -65,13 +64,9 @@ export default function Vocabulary() {
 
   return (
     <div className={styles.page}>
-      <section className={styles.intro}>
-        <BackLink />
-        <h1>Vocabulary</h1>
-        <p>
-          <Cited text={vocabIntro} />
-        </p>
-      </section>
+      <p className={styles.intro}>
+        <Cited text={vocabIntro} />
+      </p>
 
       <div className={styles.controls}>
         <div className={styles.tabs} role="group" aria-label="Group words">

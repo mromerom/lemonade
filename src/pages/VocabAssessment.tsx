@@ -56,7 +56,7 @@ export default function VocabAssessment() {
   const filters = filtersFrom(params);
   const [questions, setQuestions] = useState(() => assessmentQuestions(assessmentWords(state, filters)));
   const [graded, setGraded] = useState<Graded[]>();
-  const back = filters.group ? `/vocabulary?group=${filters.group}` : '/vocabulary';
+  const back = filters.group ? `/resources/vocabulary?group=${filters.group}` : '/resources/vocabulary';
 
   function submit(answers: Record<string, string>) {
     const results = questions.map((question) => {

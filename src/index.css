@@ -84,6 +84,17 @@
   --bad: #a3342b;
   --bad-bg: #fbe5e2;
   --focus: #1d4f91;
+  /* Tags on cheat sheets (SheetTable) */
+  --tag-0-bg: #e6eefa;
+  --tag-0-fg: #1d4f91;
+  --tag-1-bg: #fdf0d8;
+  --tag-1-fg: #7a4a00;
+  --tag-2-bg: #e3f2e7;
+  --tag-2-fg: #2a6139;
+  --tag-3-bg: #f1e8f7;
+  --tag-3-fg: #5e3475;
+  --tag-4-bg: #fbe7ea;
+  --tag-4-fg: #8a2433;
   --radius: 10px;
   --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-read: 'Literata', Georgia, serif;
@@ -111,6 +122,16 @@
     --bad: #f0a59d;
     --bad-bg: #3d2220;
     --focus: #8fb8f0;
+    --tag-0-bg: #20354f;
+    --tag-0-fg: #bcd5f7;
+    --tag-1-bg: #3a2f17;
+    --tag-1-fg: #f2c97a;
+    --tag-2-bg: #1f3426;
+    --tag-2-fg: #8fd3a3;
+    --tag-3-bg: #33243d;
+    --tag-3-fg: #d9bdf0;
+    --tag-4-bg: #3d2228;
+    --tag-4-fg: #f4b0bc;
     color-scheme: dark;
   }
 }
@@ -136,6 +157,16 @@
   --bad: #f0a59d;
   --bad-bg: #3d2220;
   --focus: #8fb8f0;
+  --tag-0-bg: #20354f;
+  --tag-0-fg: #bcd5f7;
+  --tag-1-bg: #3a2f17;
+  --tag-1-fg: #f2c97a;
+  --tag-2-bg: #1f3426;
+  --tag-2-fg: #8fd3a3;
+  --tag-3-bg: #33243d;
+  --tag-3-fg: #d9bdf0;
+  --tag-4-bg: #3d2228;
+  --tag-4-fg: #f4b0bc;
   color-scheme: dark;
 }
 

@@ -34,6 +34,16 @@
 #
 #   ## term <words>         a grammar term, and what it means, in English
 #
+#   ## sheet <id>           a cheat sheet that isn't one unit's explanation,
+#   title: ...              such as a reference table
+#   about: ...
+#   unit: <id>              the unit it belongs to: it shows when the unit does
+#   tags: A, B, C           cells that are labels, shown as coloured tags
+#   table: ... | ...        the first line is the header; a line whose first
+#                           cell is empty belongs to the line above
+#   note: <title> | ...
+#   checked: / reviewed:    as for a unit
+#
 #   ## topic <id>           a subject the readings are about; each topic has
 #   title: ...              versions of a reading at different levels
 #   about: ...
