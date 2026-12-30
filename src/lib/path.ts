@@ -20,6 +20,8 @@ export interface PracticeItem {
   kind: string;
   to: string;
   done: boolean;
+  /** Readings: begun but not finished */
+  started?: boolean;
   /** Exercises: a line on what it is, Mixed text */
   about?: string;
   /** Readings: the text */
@@ -57,6 +59,7 @@ function practiceItem(p: Practice, state: LearnerState): PracticeItem | null {
       kind: `Reading · ${text.level}`,
       to: `/read/${text.id}`,
       done: state.lessons[text.id]?.stage === 'done',
+      started: !!state.lessons[text.id] && state.lessons[text.id].stage !== 'done',
       text,
     };
   }

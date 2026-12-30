@@ -23,7 +23,6 @@ export default function UnitReadings({ unit }: { unit: Unit }) {
   const saved = pathState(state).readingTopic?.[unit.id];
   const topic = topics.find((t) => t.id === saved) ?? topics[0];
   const shown = readings.filter((r) => r.text.topic === topic.id);
-  const next = shown.find((r) => !r.done);
 
   return (
     <section aria-labelledby="readings-title" className={styles.readings}>
@@ -55,8 +54,11 @@ export default function UnitReadings({ unit }: { unit: Unit }) {
                 <span className={styles.kindTag}>
                   {topic.title} · {r.text.level}
                 </span>
-                <span className={r.done ? styles.lessonDone : styles.lessonTodo}>{r.done ? '✓ Done' : 'Not done'}</span>
-                <span className={`btn ${r === next ? 'btn-primary' : ''}`}>{r.done ? 'Read again' : 'Start'}</span>
+                <span className={r.done ? styles.lessonDone : styles.lessonTodo}>
+                  {r.done ? '✓ Done' : r.started ? 'In progress' : 'Not started'}
+                </span>
+                {/* Something to do is yellow; reading again isn't */}
+                <span className={`btn ${r.done ? '' : 'btn-primary'}`}>{r.done ? 'Read again' : r.started ? 'Continue' : 'Start'}</span>
               </span>
             </Link>
           </li>

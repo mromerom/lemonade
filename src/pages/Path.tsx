@@ -38,8 +38,10 @@ export default function Path() {
 
   return (
     <div className={`${styles.layout} ${named ? styles.unitOpen : ''}`}>
-      <div className={styles.headArea}>
+      <div className={styles.back}>
         <BackLink />
+      </div>
+      <div className={styles.headArea}>
         <CurriculumHead />
         <WhereYouAre />
       </div>
