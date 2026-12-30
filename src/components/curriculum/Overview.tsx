@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { curriculum, levels } from '../../content/curriculum';
-import { checkpoints, currentUnit, pathState, placementOf, PLACEMENTS } from '../../lib/path';
+import { checkpoints, currentUnit, DEMO_CHECKPOINTS, pathState, placementOf, PLACEMENTS } from '../../lib/path';
 import { settingsOf } from '../../lib/settings';
 import { topicProgress } from '../../lib/vocabAssessment';
 import { language } from '../../languages';
@@ -55,7 +55,7 @@ function WhereYouAre() {
         <TestButton disabled={!reached.length} onClick={() => dispatch({ type: 'setCheckpoints', ids: reached.slice(0, -1) })}>
           Undo last checkpoint
         </TestButton>
-        <TestButton onClick={() => dispatch({ type: 'setCheckpoints', ids: undefined })}>Demo checkpoints</TestButton>
+        <TestButton onClick={() => dispatch({ type: 'setCheckpoints', ids: DEMO_CHECKPOINTS })}>Example checkpoints</TestButton>
         <TestButton onClick={() => dispatch({ type: 'addWeekLaterExamples' })}>Add two “back in 7 days” mistakes</TestButton>
         {PLACEMENTS.length > 1 && (
           <TestButton
@@ -96,8 +96,7 @@ function WhereYouAre() {
         </p>
         <p>
           Each dot is a checkpoint. You reach it by completing the unit: passing its check, which has three parts (fill
-          in the blank, Proofread, and writing sentences). The demo learner starts with the A1 checkpoints reached. With
-          the recommended order off, each level shows a plain bar of the units you’ve completed instead.
+          in the blank, Proofread, and writing sentences). With the recommended order off, each level shows a plain bar of the units you’ve completed instead.
         </p>
       </details>
     </section>

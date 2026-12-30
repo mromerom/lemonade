@@ -27,12 +27,21 @@ import { migrate } from './migrate';
 const STORAGE_KEY = language.code === 'es' ? 'lemonade:learner:v2' : `lemonade:learner:v2:${language.code}`;
 const DAY = 24 * 60 * 60 * 1000;
 
-function createDemoState(): LearnerState {
+/** A first visit: nothing done yet. */
+function createFreshState(): LearnerState {
+  return { version: 2, words: {}, lessons: {}, reviewQueue: [] };
+}
+
+/**
+ * Testing tools: a learner with some progress already, so a reading looks like
+ * a real learner's and the path shows checkpoints. Until the app had no demo
+ * learner, every first visit started like this.
+ */
+function createExampleState(): LearnerState {
   const now = Date.now();
   const { knownWords: DEMO_KNOWN, learningWords: DEMO_LEARNING } = language.demo;
   return {
     version: 2,
-    profile: { name: 'Demo learner' },
     words: Object.fromEntries([
       // Stagger the added times a minute apart so "order added" has an order.
       ...DEMO_KNOWN.map((w, i) => [
@@ -46,6 +55,7 @@ function createDemoState(): LearnerState {
     ]),
     lessons: {},
     reviewQueue: [],
+    path: { topics: [], checkpoints: DEMO_CHECKPOINTS },
     ...language.demo.history(now),
   };
 }
@@ -58,9 +68,9 @@ function load(): LearnerState {
       if (parsed.version === 2) return migrate(parsed);
     }
   } catch {
-    // Storage blocked or corrupt: fall through to a fresh demo profile.
+    // Storage blocked or corrupt: fall through to a first visit.
   }
-  return createDemoState();
+  return createFreshState();
 }
 
 function save(state: LearnerState) {
@@ -125,7 +135,9 @@ type Action =
   | { type: 'unitAnswers'; answers: { unit: string; correct: boolean }[] }
   | { type: 'setCurrentUnit'; id?: string }
   /** Placeholder for the mastery assessment: testing tools set these */
-  | { type: 'setCheckpoints'; ids?: string[] }
+  | { type: 'setCheckpoints'; ids: string[] }
+  /** Testing tools: replace the learner with the example one */
+  | { type: 'loadExample' }
   | { type: 'resetAll' };
 
 function emptyPath(state: LearnerState): PathState {
@@ -380,9 +392,9 @@ function reducer(state: LearnerState, action: Action): LearnerState {
         openedAt: kind === 'unlock' && passed ? (prev.openedAt ?? now) : prev.openedAt,
       };
       const path = emptyPath(state);
-      // A completed unit is a checkpoint on the path (the demo's placeholder ones start the list).
+      // A completed unit is a checkpoint on the path.
       const completed = kind === 'check' && passed;
-      const reached = new Set(path.checkpoints ?? DEMO_CHECKPOINTS);
+      const reached = new Set(path.checkpoints);
       if (completed) reached.add(action.unit);
       return {
         ...state,
@@ -430,7 +442,7 @@ function reducer(state: LearnerState, action: Action): LearnerState {
       delete settings.recommendedOrder;
       return {
         ...state,
-        path: { topics: emptyPath(state).topics },
+        path: { topics: emptyPath(state).topics, checkpoints: emptyPath(state).checkpoints },
         review: state.review ? { ...state.review, unitAnswers: {} } : state.review,
         settings,
       };
@@ -482,8 +494,11 @@ function reducer(state: LearnerState, action: Action): LearnerState {
         },
       };
     }
+    case 'loadExample':
+      // Not a first visit: the welcome tour isn't shown again.
+      return { ...createExampleState(), settings: state.settings, onboarded: state.onboarded };
     case 'resetAll':
-      return { ...createDemoState(), settings: state.settings };
+      return { ...createFreshState(), settings: state.settings };
   }
 }
 

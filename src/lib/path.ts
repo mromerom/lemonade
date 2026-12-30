@@ -25,8 +25,9 @@ export interface PracticeItem {
 }
 
 /**
- * The demo learner's checkpoints: the A1 units, so the path shows progress in
- * the demo. Placeholder until the mastery assessment exists.
+ * The example learner's checkpoints (testing tools): the A1 units, so the path
+ * shows progress. Learners saved before there was no demo learner have these
+ * too, as they were shown them (store/migrate.ts).
  */
 export const DEMO_CHECKPOINTS = language.curriculum.demoCheckpoints(curriculum.units);
 
@@ -35,7 +36,7 @@ export function pathState(state: LearnerState): PathState {
 }
 
 export function checkpoints(state: LearnerState): Set<string> {
-  return new Set(pathState(state).checkpoints ?? DEMO_CHECKPOINTS);
+  return new Set(pathState(state).checkpoints);
 }
 
 export function isReached(unit: Unit, state: LearnerState): boolean {

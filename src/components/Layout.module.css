@@ -50,11 +50,6 @@
   margin-left: auto;
 }
 
-.profile {
-  font-size: 0.875rem;
-  color: var(--header-muted);
-}
-
 /* Header buttons sit on the dark bar in both themes. */
 .right :global(.btn-quiet) {
   color: var(--header-fg);
@@ -74,9 +69,6 @@
 @media (max-width: 640px) {
   .header {
     padding: 0.5rem 1rem;
-  }
-  .profile {
-    display: none;
   }
   .main {
     padding: 1.25rem 1rem 3rem;

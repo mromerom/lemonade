@@ -32,7 +32,6 @@ export default function Layout() {
             <span className={styles.long}>Word bank</span>
             <span className={styles.short}>Words</span>
           </NavLink>
-          <span className={styles.profile}>{state.profile.name}</span>
           <NavLink
             to="/settings"
             aria-label="Settings"

@@ -391,7 +391,6 @@ export interface UserPhrase {
 
 export interface LearnerState {
   version: 2;
-  profile: { name: string };
   /** keyed by lexicon term: a lowercase word or phrase */
   words: Record<string, WordRecord>;
   lessons: Record<string, LessonProgress>;
@@ -495,8 +494,7 @@ export interface PathState {
   /**
    * Units whose checkpoint is reached. Placeholder: this will be set by the
    * mastery assessment (lessons done + 90% across a set of exercises), which
-   * isn't designed yet; for now it comes from the demo data and testing tools.
-   * Undefined means "use the demo learner's checkpoints".
+   * isn't designed yet; for now completing a unit, and testing tools, set them.
    */
   checkpoints?: string[];
   /** How the learner described their level on first visit; undefined: not asked yet */

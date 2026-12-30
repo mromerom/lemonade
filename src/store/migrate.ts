@@ -1,4 +1,5 @@
 import { lexicon } from '../content';
+import { DEMO_CHECKPOINTS } from '../lib/path';
 import type { LearnerState } from '../types';
 
 /**
@@ -7,7 +8,21 @@ import type { LearnerState } from '../types';
  * data that's already current as it is.
  */
 export function migrate(state: LearnerState): LearnerState {
-  return splitSenseStatus(pruneRemovedTerms(renameSpanishFields(state)));
+  return keepDemoProgress(splitSenseStatus(pruneRemovedTerms(renameSpanishFields(state))));
+}
+
+/**
+ * Every first visit used to start as a demo learner: a word bank, a few days
+ * of history and, by default, the A1 checkpoints. The words and history were
+ * saved, so they stay; the checkpoints weren't, so save them, and they don't
+ * disappear now that a first visit starts empty. The demo's name goes.
+ */
+function keepDemoProgress(state: LearnerState): LearnerState {
+  const { profile, ...rest } = state as LearnerState & { profile?: unknown };
+  // Only demo learners have a name: a first visit since then has neither.
+  if (!profile) return state;
+  const path = rest.path ?? { topics: [] };
+  return { ...rest, path: { ...path, checkpoints: path.checkpoints ?? DEMO_CHECKPOINTS } };
 }
 
 /**
