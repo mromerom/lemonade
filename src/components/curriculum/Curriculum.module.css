@@ -802,6 +802,8 @@
 
 /* ---------- The unit open ---------- */
 .unitCard {
+  /* Room for the sticky header when a chosen unit scrolls to the top */
+  scroll-margin-top: 5rem;
   display: flex;
   flex-direction: column;
   align-items: flex-start;

@@ -23,11 +23,25 @@ export default function Path() {
   const named = curriculum.units.find((u) => u.id === unitId);
   const unit = named ?? currentUnit(state) ?? curriculum.units[curriculum.units.length - 1];
   const pane = useRef<HTMLDivElement>(null);
+  const firstRender = useRef(true);
 
-  // A new unit chosen low in the list: bring its page into view.
+  // Another unit chosen: scroll so its card is at the top of the window, under the header.
+  // On a phone the unit is a page of its own, which starts at its top.
   useEffect(() => {
-    const top = pane.current?.getBoundingClientRect().top;
-    if (top !== undefined && top < 0) pane.current?.scrollIntoView({ block: 'start' });
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    if (!window.matchMedia('(min-width: 821px)').matches) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    const card = pane.current?.querySelector<HTMLElement>(`.${styles.unitCard}`);
+    if (!card) return;
+    const margin = parseFloat(getComputedStyle(card).scrollMarginTop) || 0;
+    if (Math.abs(card.getBoundingClientRect().top - margin) < 2) return;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    card.scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' });
   }, [unitId]);
 
   // Links from before unit pages (?unit=a1-locative), and to The Squeeze when it was here (?section=review)
