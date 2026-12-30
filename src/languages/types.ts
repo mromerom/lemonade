@@ -153,7 +153,7 @@ export interface CurriculumRules {
   placements: readonly PlacementRung[];
   /** Units open whatever the recommended order says */
   alwaysOpen: readonly string[];
-  /** Demo learner: units reached before any check is passed */
+  /** The example learner's checkpoints (testing tools); learners saved as the old demo learner keep these too */
   demoCheckpoints: (units: readonly Unit[]) => string[];
   /** A verb form's tense -> the unit it belongs to */
   tenseUnit: Readonly<Record<string, string>>;

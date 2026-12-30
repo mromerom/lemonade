@@ -539,6 +539,13 @@
 }
 .panel {
   padding-top: 1.25rem;
+  /*
+   * At least a window's height below the tabs, so a short tab can't shorten
+   * the page under the reader: switching tabs keeps them where they are.
+   * (The header and the tabs themselves take about 7rem of the window.)
+   */
+  min-height: calc(100vh - 7rem);
+  box-sizing: border-box;
 }
 .about,
 .how,

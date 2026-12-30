@@ -67,7 +67,7 @@ export const spanish: LanguagePack = {
     placements: PLACEMENTS,
     // Shown whatever the order says: a sticking point at every level.
     alwaysOpen: ['a1-serestar'],
-    // Until the learner passes a check, the demo learner has the A1 checkpoints.
+    // The example learner's checkpoints (testing tools): the A1 units
     demoCheckpoints: (units) => units.filter((u) => u.level === 'A1').map((u) => u.id),
     tenseUnit: {
       present: 'a1-present',
