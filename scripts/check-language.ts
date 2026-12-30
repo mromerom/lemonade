@@ -248,12 +248,13 @@ for (const text of texts) {
     const where = `${file}  sheet "${sh.id}"`;
     if (sheetIds.has(sh.id) || unitIds.has(sh.id)) errors.push(`${where}: the id is already a sheet's or a unit's (they share links)`);
     sheetIds.add(sh.id);
-    if (!sh.title || !sh.table.length) errors.push(`${where} needs a title and a table`);
+    if (!sh.title || !sh.rows.length) errors.push(`${where} needs a title and a table`);
     if (!unitIds.has(sh.unit)) errors.push(`${where} belongs to unit "${sh.unit}", which isn't a unit (unit:)`);
-    const [head, ...rows] = sh.table;
-    if (sh.table.some((row) => row.length !== head.length)) errors.push(`${where}: every table: row needs ${head.length} cells, like its header`);
-    if (rows[0] && !rows[0][0]) errors.push(`${where}: the first row after the header can't start empty (an empty first cell continues the row above)`);
-    for (const tag of sh.tags) if (!rows.some((row) => row.includes(tag))) warnings.push(`${where}: the tag "${tag}" isn't in the table`);
+    const { head, rows } = sh;
+    if (rows.some((row) => row.cells.length !== head.length)) errors.push(`${where}: every table: row needs ${head.length} cells, like its header`);
+    if (rows[0] && !rows[0].cells[0]) errors.push(`${where}: the first row after the header can't start empty (an empty first cell continues the row above)`);
+    for (const row of rows) if (!unitIds.has(row.unit)) errors.push(`${where}: a row comes with "${row.unit}", which isn't a unit`);
+    for (const tag of sh.tags) if (!rows.some((row) => row.cells.includes(tag))) warnings.push(`${where}: the tag "${tag}" isn't in the table`);
     if (!sh.checked) warnings.push(`${where} isn't checked against any source yet (checked:)`);
     citations(sh.checked ?? '').forEach((c) => cited.add(c));
   }
@@ -329,7 +330,7 @@ if (language.stress) {
   );
   if (elsewhere.size) warnings.push(`${file}  ${elsewhere.size} word(s) on unit pages have no stress: ${[...elsewhere].join(', ')}`);
   const onSheets = new Set(
-    parseCurriculum(language.content.curriculum).sheets.flatMap((sh) => [sh.about, ...sh.table.flat(), ...sh.notes.flatMap((n) => [n.title, n.body])].flatMap(marked).flatMap(unmarked)),
+    parseCurriculum(language.content.curriculum).sheets.flatMap((sh) => [sh.about, ...sh.head, ...sh.rows.flatMap((r) => r.cells), ...sh.notes.flatMap((n) => [n.title, n.body])].flatMap(marked).flatMap(unmarked)),
   );
   if (onSheets.size) warnings.push(`${file}  ${onSheets.size} word(s) on cheat sheets have no stress: ${[...onSheets].join(', ')}`);
 }

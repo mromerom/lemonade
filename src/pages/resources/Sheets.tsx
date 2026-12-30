@@ -1,10 +1,11 @@
 import { Link, useParams } from 'react-router-dom';
+import type { Sheet } from '../../content/curriculum';
 import Mixed from '../../components/Mixed';
 import { Explanation, Provenance } from '../../components/curriculum/Explanation';
 import SheetTable from '../../components/resources/SheetTable';
 import { unitPath } from '../../lib/path';
 import { settingsOf } from '../../lib/settings';
-import { cheatSheets, sheetPath, sheetShown, type CheatSheet } from '../../lib/sheets';
+import { cheatSheets, sheetLevel, sheetPath, sheetShown, shownRows, type CheatSheet } from '../../lib/sheets';
 import { useLearner } from '../../store/learnerStore';
 import styles from './Resources.module.css';
 
@@ -67,7 +68,7 @@ function SheetGroup({ title, sheets, open }: { title: string; sheets: CheatSheet
               <span>
                 <Mixed text={s.kind === 'reference' ? s.sheet.title : s.unit.title} />
               </span>
-              <span className={styles.level}>{s.unit.level}</span>
+              <span className={styles.level}>{sheetLevel(s)}</span>
             </Link>
           </li>
         ))}
@@ -97,7 +98,7 @@ function SheetView({ sheet }: { sheet: CheatSheet }) {
       </div>
       {sheet.kind === 'reference' ? (
         <>
-          <SheetTable sheet={sheet.sheet} />
+          <ReferenceTable sheet={sheet.sheet} />
           {sheet.sheet.notes.map((n) => (
             <p key={n.title} className={styles.sheetNote}>
               <strong>
@@ -139,5 +140,21 @@ function SheetView({ sheet }: { sheet: CheatSheet }) {
         )}
       </p>
     </article>
+  );
+}
+
+/** A reference sheet's table, as far as the units the learner has opened go. */
+function ReferenceTable({ sheet }: { sheet: Sheet }) {
+  const { state } = useLearner();
+  const { groups, toCome } = shownRows(sheet, state);
+  return (
+    <>
+      <SheetTable head={sheet.head} groups={groups} tags={sheet.tags} />
+      {toCome > 0 && (
+        <p className={styles.toCome}>
+          {toCome} more {toCome === 1 ? 'use comes' : 'uses come'} with later units: the sheet grows as you go.
+        </p>
+      )}
+    </>
   );
 }

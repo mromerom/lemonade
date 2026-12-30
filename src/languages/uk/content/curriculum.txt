@@ -248,24 +248,25 @@ practice: proofread preposition
 ## sheet prepositions
 title: Prepositions and their cases
 about: Each preposition picks the case of the noun after it. Some take two cases, with different meanings: usually one for where something is, the other for where it's going.
+# It grows with the path: each row comes with the unit that teaches its case.
 unit: a2-prepositions
 tags: Locative, Accusative, Genitive, Instrumental
 table: Preposition | Meaning | Case | Examples
-table: *в*, *у* | in, at | Locative | *в центрі міста* – in the city centre
-table:  | into, to; on (a day) | Accusative | *підемо в кіно* – we'll go to the movies; *у п'ятницю* – on Friday
-table:  | at someone's; having | Genitive | *у мене є* – I have
-table: *на* | on, at | Locative | *на роботі* – at work; *на вокзалі* – at the station
-table:  | to, onto; for | Accusative | *на роботу* – to work; *на день народження* – for a birthday
-table: *до* | to (a place or person) | Genitive | *до магазину* – to the shop; *до батьків* – to (my) parents'
-table: *з*, *із*, *зі* | with | Instrumental | *з сестрою* – with (my) sister; *вареники з картоплею* – varenyky with potato
-table:  | from, out of | Genitive | *з Києва* – from Kyiv
-table: *про* | about | Accusative | *говорити про життя* – to talk about life; *про музику* – about music
-table: *за* | behind; at (a table) | Instrumental | *за столом* – at the table
-table:  | within (a time); for (a reason) | Accusative | *за місяць* – within a month; *дякую за допомогу* – thanks for the help
-table: *без* | without | Genitive | *без цукру* – without sugar
-table: *для* | for (someone) | Genitive | *подарунок для дідуся* – a present for grandpa
-table: *після* | after | Genitive | *після роботи* – after work
-table: *біля* | near, by | Genitive | *біля театру* – near the theatre
+table a1-locative: *в*, *у* | in, at | Locative | *в центрі міста* – in the city centre
+table a1-accusative:  | into, to; on (a day) | Accusative | *підемо в кіно* – we'll go to the movies; *у п'ятницю* – on Friday
+table a1-pronouns:  | at someone's; having | Genitive | *у мене є* – I have
+table a1-locative: *на* | on, at | Locative | *на роботі* – at work; *на вокзалі* – at the station
+table a1-accusative:  | to, onto; for | Accusative | *на роботу* – to work; *на день народження* – for a birthday
+table a2-genitive: *до* | to (a place or person) | Genitive | *до магазину* – to the shop; *до батьків* – to (my) parents'
+table a2-instrumental: *з*, *із*, *зі* | with | Instrumental | *з сестрою* – with (my) sister; *вареники з картоплею* – varenyky with potato
+table a2-genitive:  | from, out of | Genitive | *з Києва* – from Kyiv
+table a1-accusative: *про* | about | Accusative | *говорити про життя* – to talk about life; *про музику* – about music
+table a2-instrumental: *за* | behind; at (a table) | Instrumental | *за столом* – at the table
+table a2-prepositions:  | within (a time); for (a reason) | Accusative | *за місяць* – within a month; *дякую за допомогу* – thanks for the help
+table a2-genitive: *без* | without | Genitive | *без цукру* – without sugar
+table a2-genitive: *для* | for (someone) | Genitive | *подарунок для дідуся* – a present for grandpa
+table a2-genitive: *після* | after | Genitive | *після роботи* – after work
+table a2-genitive: *біля* | near, by | Genitive | *біля театру* – near the theatre
 note: *У* or *в*? | Which one depends on the sounds around it, as with *з*, *із* and *зі*. The locative unit has the rule for *у* and *в*.
 checked: Each case and meaning on this sheet was checked against an open textbook for English speakers, in its chapters on cases after prepositions {wallo2022}, and those of *за* against a reading course for beginners {jenkala2007}.
 

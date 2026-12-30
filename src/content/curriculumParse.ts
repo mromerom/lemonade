@@ -61,20 +61,27 @@ export interface Sheet {
   id: string;
   title: string;
   about: string;
-  /** The unit it belongs to: the sheet shows when the unit does */
+  /** The unit it belongs to, and that rows without one of their own come with */
   unit: string;
   /** Short labels used as table cells (Locative, Genitive…): shown as coloured tags, in this order */
   tags: string[];
+  head: string[];
   /**
-   * The table: the first row is the header. A row whose first cell is empty
-   * belongs to the row above it (another use of the same preposition, say).
+   * The table's rows, each with the unit that brings it, so the sheet grows as
+   * units open. A row whose first cell is empty belongs to the row above it
+   * (another use of the same preposition, say).
    */
-  table: string[][];
+  rows: SheetRow[];
   notes: { title: string; body: string }[];
   /** What the content was checked against, with {sourceKey} citations */
   checked?: string;
   /** Who has reviewed the content as a native speaker, if anyone */
   reviewed?: string;
+}
+
+export interface SheetRow {
+  cells: string[];
+  unit: string;
 }
 
 export interface Topic {
@@ -112,7 +119,8 @@ function parsePractice(item: string): Practice | string {
   return `Can't read practice "${item.trim()}"`;
 }
 
-function parseSheetField(sheet: Sheet, name: string, value: string, error: (message: string) => void) {
+function parseSheetField(sheet: Sheet, name: string, value: string, unit: string | undefined, error: (message: string) => void) {
+  if (unit && name !== 'table') return error(`Only table rows can name a unit ("table ${unit}: …")`);
   switch (name) {
     case 'title':
     case 'about':
@@ -125,7 +133,10 @@ function parseSheetField(sheet: Sheet, name: string, value: string, error: (mess
       sheet.tags = value.split(',').map((t) => t.trim()).filter(Boolean);
       break;
     case 'table':
-      sheet.table.push(cells(value));
+      if (!sheet.head.length) {
+        if (unit) error('The first table: line is the header, which needs no unit');
+        sheet.head = cells(value);
+      } else sheet.rows.push({ cells: cells(value), unit: unit ?? '' });
       break;
     case 'note': {
       const [title, body] = cells(value);
@@ -179,7 +190,7 @@ export function parseCurriculum(source: string): Curriculum {
         out.units.push(unit);
         section = { kind: 'unit', unit };
       } else if (head[1] === 'sheet') {
-        const sheet: Sheet = { id: head[2], title: '', about: '', unit: '', tags: [], table: [], notes: [] };
+        const sheet: Sheet = { id: head[2], title: '', about: '', unit: '', tags: [], head: [], rows: [], notes: [] };
         out.sheets.push(sheet);
         section = { kind: 'sheet', sheet };
       } else if (head[1] === 'topic') {
@@ -200,13 +211,17 @@ export function parseCurriculum(source: string): Curriculum {
       into[s.key] = into[s.key] ? `${into[s.key]} ${line}` : line;
       return;
     }
+    if (s.kind === 'sheet') {
+      // A sheet's table rows can name the unit that brings them: "table a1-locative: …"
+      const field = /^([a-z]+)(?: ([a-z0-9-]+))?:\s*(.*)$/.exec(line);
+      if (!field) return out.errors.push({ line: n, message: `Can't read "${line}"` }) && undefined;
+      const [, name, unit, value] = field;
+      parseSheetField(s.sheet, name, value, unit, (message) => out.errors.push({ line: n, message }));
+      return;
+    }
     const field = /^([a-z]+):\s*(.*)$/.exec(line);
     if (!field) return out.errors.push({ line: n, message: `Can't read "${line}"` }) && undefined;
     const [, name, value] = field;
-    if (s.kind === 'sheet') {
-      parseSheetField(s.sheet, name, value, (message) => out.errors.push({ line: n, message }));
-      return;
-    }
     if (s.kind !== 'unit' && s.kind !== 'topic') {
       if (name === 'text') out[s.kind] = value;
       else out.errors.push({ line: n, message: `Unknown ${s.kind} field "${name}"` });
@@ -272,6 +287,7 @@ export function parseCurriculum(source: string): Curriculum {
         out.errors.push({ line: n, message: `Unknown unit field "${name}"` });
     }
   });
+  for (const sheet of out.sheets) for (const row of sheet.rows) row.unit ||= sheet.unit;
   return out;
 }
 

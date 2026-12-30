@@ -1,5 +1,4 @@
 import type { CSSProperties } from 'react';
-import type { Sheet } from '../../content/curriculum';
 import Mixed from '../Mixed';
 import styles from './SheetTable.module.css';
 
@@ -9,11 +8,10 @@ import styles from './SheetTable.module.css';
  * table becomes a grid: the entry, then each use's tag and short cells on one
  * line, its last cell underneath; the tags line up down the page.
  */
-export default function SheetTable({ sheet }: { sheet: Sheet }) {
-  const [head, ...rows] = sheet.table;
-  const groups = groupRows(rows);
+export default function SheetTable({ head, groups, tags }: { head: string[]; groups: string[][][]; tags: string[] }) {
+  const rows = groups.flat();
   // On a phone: the entry, the cells on the first line, and the last cell below them
-  const firstLine = orderForPhone(head.length, rows, sheet.tags);
+  const firstLine = orderForPhone(head.length, rows, tags);
   const phoneColumns = `max-content ${'max-content '.repeat(Math.max(0, firstLine.length - 1))}1fr`;
   const linesPerRow = firstLine.length < head.length - 1 ? 2 : 1;
 
@@ -55,7 +53,7 @@ export default function SheetTable({ sheet }: { sheet: Sheet }) {
                       const style = at >= 0 ? place(line, at + 2) : place(line + 1, '2 / -1');
                       return (
                         <td key={c} style={style} className={at < 0 ? styles.below : undefined}>
-                          <Cell text={cell} tags={sheet.tags} />
+                          <Cell text={cell} tags={tags} />
                         </td>
                       );
                     })}
@@ -79,16 +77,6 @@ function Cell({ text, tags }: { text: string; tags: string[] }) {
       {text}
     </span>
   );
-}
-
-/** Rows under the entry that starts them: a row with an empty first cell joins the group above. */
-function groupRows(rows: string[][]): string[][][] {
-  const groups: string[][][] = [];
-  for (const row of rows) {
-    if (row[0] || !groups.length) groups.push([row]);
-    else groups[groups.length - 1].push(row);
-  }
-  return groups;
 }
 
 /**

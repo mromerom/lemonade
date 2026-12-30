@@ -75,6 +75,8 @@
   color: var(--muted);
 }
 .level {
+  flex: none;
+  white-space: nowrap;
   padding: 0.1rem 0.5rem;
   border-radius: 4px;
   background: var(--surface-2);
@@ -174,6 +176,11 @@
 }
 .print {
   flex: none;
+}
+.toCome {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
 }
 .sheetNote {
   margin: 0;
