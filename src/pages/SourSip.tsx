@@ -128,7 +128,7 @@ export default function SourSip() {
         </>
       )}
       <p className={styles.more}>
-        <Link to="/curriculum?section=review">See when each mistake comes back</Link>
+        <Link to="/exercises?section=review">See when each mistake comes back</Link>
       </p>
     </div>
   );

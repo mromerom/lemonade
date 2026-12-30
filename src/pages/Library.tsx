@@ -36,7 +36,7 @@ export default function Library() {
   const current = currentUnit(state);
   const lesson = current && nextLesson(current, state);
   const reached = curriculum.units.filter((u) => isReached(u, state)).length;
-  const groups = readingsByTopic(state);
+  const groups = readingsByTopic();
   const due = dueMistakes(state).length;
   const vocabCount = new Set(vocabGroups.flatMap((g) => g.words.map((w) => w.key))).size;
 
@@ -94,7 +94,7 @@ export default function Library() {
 
         <Collapsible id="library" title="Library" summary={`${texts.length} readings · ${groups.length} topics`}>
           <div className={styles.topics}>
-            {groups.map(({ topic, chosen, texts: versions }) => (
+            {groups.map(({ topic, texts: versions }) => (
               <details key={topic.id} className={styles.topic}>
                 <summary className={styles.topicSummary}>
                   <span className={styles.topicChevron} aria-hidden="true">
@@ -112,7 +112,6 @@ export default function Library() {
                   <span className={styles.topicText}>
                     <span className={styles.topicTitle}>
                       {topic.title}
-                      {chosen && <span className={styles.chosen}>Your topic</span>}
                     </span>
                     <span className={styles.topicAbout}>{topic.about}</span>
                   </span>

@@ -1,14 +1,30 @@
-/* The page: the list beside the Overview or a unit; on a phone, one at a time */
+/*
+ * The page: on a wide screen, the list on the left and, beside it, the head
+ * (title, checkpoints) above the unit open. On a phone, the head and the list
+ * are one page and a unit another.
+ */
 .layout {
   display: grid;
   grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
-  gap: 2rem;
+  grid-template-areas:
+    'side head'
+    'side pane';
+  grid-template-rows: auto 1fr;
+  gap: 1.5rem 2rem;
   align-items: start;
 }
-.side {
+.headArea {
+  grid-area: head;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 1rem;
+  min-width: 0;
+}
+.side {
+  grid-area: side;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 /* On a wide screen the list stays in view as the page scrolls, scrolling on its own if it's taller than the window. */
 @media (min-width: 821px) {
@@ -23,7 +39,11 @@
   }
 }
 .pane {
+  grid-area: pane;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
   scroll-margin-top: 5rem;
 }
 .h1 {
@@ -36,10 +56,22 @@
 }
 @media (max-width: 820px) {
   .layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'head' 'side';
+    grid-template-rows: auto;
   }
+  .pane {
+    display: none;
+  }
+  .unitOpen {
+    grid-template-areas: 'pane';
+  }
+  .unitOpen .headArea,
   .unitOpen .side {
     display: none;
+  }
+  .unitOpen .pane {
+    display: flex;
   }
   .phoneOnly {
     display: block;
@@ -91,57 +123,6 @@
   flex-direction: column;
   gap: 1rem;
 }
-.current {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.4rem;
-  padding: 0.9rem 1rem;
-  background: var(--surface);
-  border: 2px solid var(--accent-strong);
-  border-radius: var(--radius);
-}
-.current .hint {
-  margin: 0;
-}
-.currentTitle {
-  font-family: var(--font-read);
-  font-size: 1.15rem;
-  margin: 0;
-}
-.currentTitle a {
-  color: inherit;
-}
-.currentAction {
-  margin-top: 0.25rem;
-}
-.overviewRow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.25rem 0.75rem;
-  padding: 0.6rem 0.75rem;
-  color: var(--text);
-  text-decoration: none;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-}
-.overviewRow:hover {
-  border-color: var(--accent-strong);
-}
-.overviewRow[aria-current='page'] {
-  border: 2px solid var(--accent-strong);
-  padding: calc(0.6rem - 1px) calc(0.75rem - 1px);
-}
-.overviewName {
-  font-weight: 700;
-}
-.overviewMeta {
-  font-size: 0.85rem;
-  color: var(--muted);
-}
 .levelHead {
   display: flex;
   flex-wrap: wrap;
@@ -154,19 +135,6 @@
 }
 .levelCount {
   font-weight: 400;
-  color: var(--muted);
-}
-.lessonLine {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: 0.5rem;
-}
-.lessonName {
-  font-weight: 600;
-}
-.lessonKind {
-  font-size: 0.85rem;
   color: var(--muted);
 }
 
@@ -189,9 +157,11 @@
 }
 
 .unitBtn:focus-visible,
-.overviewRow:focus-visible,
+.levelToggle:focus-visible,
 .tab:focus-visible,
-.topic:focus-visible {
+.topicChip:focus-visible,
+.readingRow:focus-visible,
+.exerciseCard:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
@@ -247,28 +217,6 @@
   font-size: 0.95rem;
   margin: 0.4rem 0 0.4rem;
 }
-.lessons {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-.lesson {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.55rem 0.75rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  color: var(--text);
-  text-decoration: none;
-}
-.lesson:hover {
-  border-color: var(--accent-strong);
-}
 .lessonDone {
   flex: none;
   font-size: 0.85rem;
@@ -282,39 +230,6 @@
 }
 
 /* Reading topics */
-.topics {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-.topic {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  column-gap: 0.4rem;
-  text-align: left;
-  font: inherit;
-  color: var(--text);
-  padding: 0.6rem 0.9rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  max-width: 320px;
-}
-.topic:hover {
-  border-color: var(--accent-strong);
-}
-.topic[aria-pressed='true'] {
-  border: 2px solid var(--accent-strong);
-  padding: calc(0.6rem - 1px) calc(0.9rem - 1px);
-}
-.topicTitle {
-  font-weight: 700;
-}
-.topicAbout {
-  grid-column: 2;
-  font-size: 0.85rem;
-  color: var(--muted);
-}
 
 .refs summary {
   display: flex;
@@ -572,28 +487,12 @@
   margin: 0;
 }
 
-.topicCell {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-.topicWords {
-  color: inherit;
-  text-decoration: none;
-  padding: 0 0.25rem;
-}
-.topicWords:hover {
-  text-decoration: underline;
-}
 
 /* A unit's page: its title, then About / How it works / Practice / Check */
 .unitPage {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
-}
-.unitPage > .eyebrow {
-  margin: 0;
 }
 .unitTitle {
   font-family: var(--font-read);
@@ -668,10 +567,10 @@
   font-size: 1.1rem;
 }
 .exampleText strong {
-  background: var(--accent);
-  color: var(--accent-ink);
-  padding: 0 0.15rem;
-  border-radius: 3px;
+  text-decoration: underline;
+  text-decoration-color: var(--accent-strong);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 .exampleEn {
   color: var(--muted);
@@ -711,15 +610,6 @@
 .whySources li:focus {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
-}
-.startRow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-}
-.startRow .hint {
-  margin: 0;
 }
 .tableWrap {
   overflow-x: auto;
@@ -785,17 +675,322 @@
 }
 
 /* The Overview */
-.overview {
+
+/* ---------- The head: title, what the curriculum follows, the recommended order ---------- */
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem 1.5rem;
+}
+.standard {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+  max-width: 40rem;
+}
+.head .lock {
+  position: relative;
+  align-items: flex-end;
+  padding-top: 0.35rem;
+}
+.head .lockRow {
+  gap: 0.75rem;
+}
+/* The order's explanation opens under the switch, over the page */
+.head .lockInfo {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 5;
+  width: min(26rem, calc(100vw - 2rem));
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.15);
+}
+@media (max-width: 560px) {
+  .head .lock {
+    align-items: flex-start;
+  }
+  .head .lockInfo {
+    left: 0;
+    right: auto;
+  }
+}
+.where {
+  gap: 0.6rem;
+}
+
+/* ---------- The list's levels ---------- */
+.level + .level {
+  border-top: 1px solid var(--border);
+}
+.levelHead {
+  margin: 0;
+}
+.levelToggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.4rem 0.25rem;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+.chevron {
+  flex: none;
+  transition: transform 0.15s ease;
+}
+.levelToggle[aria-expanded='true'] .chevron {
+  transform: rotate(90deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .chevron {
+    transition: none;
+  }
+}
+.levelName {
+  flex: 1;
+}
+.level .unitList {
+  padding-bottom: 0.75rem;
+}
+
+/* ---------- The Squeeze, in brief, under the list ---------- */
+.squeezeBrief {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 0.5rem;
+  padding: 1rem 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
 }
-.overview > .unitTitle {
-  margin-bottom: -1.25rem;
-}
-.lead {
+.squeezeBrief .hint {
   margin: 0;
-  color: var(--muted);
-  line-height: 1.55;
-  max-width: 680px;
+}
+.squeezeBriefHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+}
+.squeezeBriefTitle {
+  font-family: var(--font-read);
+  font-size: 1.15rem;
+  margin: 0;
+}
+.squeezeBriefActions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* ---------- The unit open ---------- */
+.unitCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  padding: 1.1rem 1.4rem;
+  background: var(--learning);
+  color: var(--learning-ink);
+  border: 2px solid var(--accent-strong);
+  border-radius: var(--radius);
+}
+.unitCard .eyebrow {
+  margin: 0;
+  color: inherit;
+}
+.unitCard .unitTitle {
+  margin: 0;
+}
+.unitSummary {
+  margin: 0;
+}
+.makeCurrent {
+  margin-top: 0.4rem;
+}
+.sectionTitle {
+  font-size: 1.15rem;
+  margin: 0 0 0.25rem;
+}
+
+/* Pick a reading */
+.readings {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.readings .hint {
+  margin: 0;
+}
+.readingsBar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+}
+.readingsBar > .hint {
+  flex: none;
+}
+/* The topics: aligned right; when they don't fit, scrolling sideways and fading at an edge with more past it */
+.topicRow {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px;
+}
+.topicRow::-webkit-scrollbar {
+  display: none;
+}
+.topicRow > :first-child {
+  margin-left: auto;
+}
+.moreRight {
+  mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
+}
+.moreLeft {
+  mask-image: linear-gradient(to right, transparent, #000 3rem);
+}
+.moreLeft.moreRight {
+  mask-image: linear-gradient(to right, transparent, #000 3rem, #000 calc(100% - 3rem), transparent);
+}
+.topicChip {
+  flex: none;
+  min-height: 40px;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.topicChip:hover {
+  border-color: var(--accent-strong);
+}
+.topicChip[aria-pressed='true'] {
+  background: var(--learning);
+  color: var(--learning-ink);
+  border-color: var(--accent-strong);
+  font-weight: 700;
+}
+@media (max-width: 560px) {
+  .readingsBar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .topicRow > :first-child {
+    margin-left: 0;
+  }
+}
+.readingRows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.readingRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  padding: 0.85rem 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  text-decoration: none;
+}
+.readingRow:hover {
+  border-color: var(--accent-strong);
+}
+.readingText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+  flex: 1 1 18rem;
+}
+.readingTitle {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.readingMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.85rem;
+}
+.kindTag {
+  align-self: flex-start;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.readingMeta .kindTag {
+  align-self: center;
+}
+
+/* Practice: the unit's exercises, as cards */
+.exerciseCards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+  gap: 0.85rem;
+}
+.exerciseCard {
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1rem 1.15rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  text-decoration: none;
+}
+.exerciseCard:hover {
+  border-color: var(--accent-strong);
+}
+.exerciseCard .hint {
+  margin: 0;
+}
+.exerciseName {
+  font-size: 1.05rem;
+}
+.unitPage > .tabs {
+  margin-top: 1.5rem;
+}
+.unitList[hidden] {
+  display: none;
+}
+.head > :first-child {
+  flex: 1 1 22rem;
+  min-width: 0;
+}
+.head > .lock {
+  flex: none;
 }

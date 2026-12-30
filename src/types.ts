@@ -487,8 +487,8 @@ export interface UnitAnswers {
 
 /** The learner's place on the path. */
 export interface PathState {
-  /** Reading-topic ids they chose; those readings come first */
-  topics: string[];
+  /** For each unit (by id), the reading topic last chosen on its page */
+  readingTopic?: Record<string, string>;
   /** The unit they chose to work on next, if any (otherwise the first unreached one) */
   current?: string;
   /**

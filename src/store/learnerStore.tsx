@@ -55,7 +55,7 @@ function createExampleState(): LearnerState {
     ]),
     lessons: {},
     reviewQueue: [],
-    path: { topics: [], checkpoints: DEMO_CHECKPOINTS },
+    path: { checkpoints: DEMO_CHECKPOINTS },
     ...language.demo.history(now),
   };
 }
@@ -111,7 +111,7 @@ type Action =
   | { type: 'resolveProofread'; id: string }
   | { type: 'setKeywords'; setId: string; keywords: KeyWord[][] }
   | { type: 'addExerciseWord'; word: KeyWord; sentence: string }
-  | { type: 'toggleTopic'; id: string }
+  | { type: 'chooseReadingTopic'; unit: string; topic: string }
   | { type: 'reviewAttempt'; id: string; correct: boolean; isMistake: boolean }
   | { type: 'setOnboarded'; done: boolean }
   | { type: 'setPlacement'; placement: Placement; checkpoints: string[]; claimed: string[] }
@@ -141,7 +141,7 @@ type Action =
   | { type: 'resetAll' };
 
 function emptyPath(state: LearnerState): PathState {
-  return state.path ?? { topics: [] };
+  return state.path ?? {};
 }
 
 function emptyLesson(): LessonProgress {
@@ -342,10 +342,9 @@ function reducer(state: LearnerState, action: Action): LearnerState {
       return updateSet(state, action.setId, (s) =>
         s.queue.length > s.items.length && s.pos < s.items.length ? { ...s, pos: s.items.length } : s,
       );
-    case 'toggleTopic': {
+    case 'chooseReadingTopic': {
       const path = emptyPath(state);
-      const topics = path.topics.includes(action.id) ? path.topics.filter((t) => t !== action.id) : [...path.topics, action.id];
-      return { ...state, path: { ...path, topics } };
+      return { ...state, path: { ...path, readingTopic: { ...path.readingTopic, [action.unit]: action.topic } } };
     }
     case 'reviewAttempt': {
       const review = state.review ?? { log: {}, extra: {} };
@@ -442,7 +441,7 @@ function reducer(state: LearnerState, action: Action): LearnerState {
       delete settings.recommendedOrder;
       return {
         ...state,
-        path: { topics: emptyPath(state).topics, checkpoints: emptyPath(state).checkpoints },
+        path: { readingTopic: emptyPath(state).readingTopic, checkpoints: emptyPath(state).checkpoints },
         review: state.review ? { ...state.review, unitAnswers: {} } : state.review,
         settings,
       };

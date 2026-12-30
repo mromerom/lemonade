@@ -21,7 +21,7 @@ function keepDemoProgress(state: LearnerState): LearnerState {
   const { profile, ...rest } = state as LearnerState & { profile?: unknown };
   // Only demo learners have a name: a first visit since then has neither.
   if (!profile) return state;
-  const path = rest.path ?? { topics: [] };
+  const path = rest.path ?? {};
   return { ...rest, path: { ...path, checkpoints: path.checkpoints ?? DEMO_CHECKPOINTS } };
 }
 

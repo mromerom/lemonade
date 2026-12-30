@@ -143,3 +143,32 @@ function ReviewLink({ unit, title }: { unit?: Unit; title: string }) {
     </span>
   );
 }
+
+/** The Squeeze in brief, under the curriculum's list: what's due, and a way to start. Its full section is on Exercises. */
+export function SqueezeCompact() {
+  const { state } = useLearner();
+  const due = dueMistakes(state);
+  const waiting = waitingMistakes(state);
+  const status = due.length
+    ? `${due.length} due now`
+    : waiting.length
+      ? `Next back ${whenLabel(waiting[0].dueAt)}`
+      : 'No mistakes yet';
+  return (
+    <section aria-labelledby="squeeze-brief" className={styles.squeezeBrief}>
+      <div className={styles.squeezeBriefHead}>
+        <h2 id="squeeze-brief" className={styles.squeezeBriefTitle}>
+          The Squeeze
+        </h2>
+        <span className={due.length ? styles.dueNow : styles.hint}>{status}</span>
+      </div>
+      <p className={styles.hint}>Your mistakes come back here to check they’ve stuck, mixed with practice.</p>
+      <div className={styles.squeezeBriefActions}>
+        <Link to="/exercises/squeeze" className="btn btn-primary">
+          Start a round
+        </Link>
+        <Link to="/exercises?section=review">More</Link>
+      </div>
+    </section>
+  );
+}

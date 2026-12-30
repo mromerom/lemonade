@@ -1,20 +1,19 @@
 import { Link } from 'react-router-dom';
 import { RUN_SIZE } from '../lib/vocabAssessment';
 import BackLink from '../components/BackLink';
+import SqueezeSection from '../components/curriculum/SqueezeSection';
 import { poolSize } from '../lib/proofread';
 import { addonById, currentSet, topicById } from '../lib/writing';
 import { useLearner } from '../store/learnerStore';
 import styles from './Exercises.module.css';
 import Mixed from '../components/Mixed';
-import { dueMistakes, limoncelloMistakes, mistakes, SHOTS, waitingMistakes, whenLabel } from '../lib/review';
+import { limoncelloMistakes, mistakes, SHOTS } from '../lib/review';
 import { language } from '../languages';
 
 /** The exercises: practice that isn't a reading. */
 export default function Exercises() {
   const { state } = useLearner();
   const pool = poolSize(state);
-  const due = dueMistakes(state);
-  const waiting = waitingMistakes(state);
   const fermented = limoncelloMistakes(state);
   const open = mistakes(state).filter((m) => !m.retired);
   const current = currentSet(state);
@@ -27,6 +26,8 @@ export default function Exercises() {
         <h1>Exercises</h1>
         <p>Practice outside the readings: write about your own life, and proofread sentences, some of them your own.</p>
       </section>
+
+      <SqueezeSection />
 
       <ul className={styles.list}>
         <li className={styles.card}>
@@ -111,26 +112,6 @@ export default function Exercises() {
           </div>
         </li>
 
-        <li className={styles.card}>
-          <h2 className={styles.title}>The Squeeze</h2>
-          <p className={styles.about}>
-            A mixed round. Your mistakes come back three days after you make them, the most recent first, even the ones
-            you fixed on a second try, so you can check they’ve stuck. The rest is practice, more of it where you make the
-            most mistakes.
-          </p>
-          <p className={styles.status}>
-            {due.length
-              ? `${due.length} ${due.length === 1 ? 'mistake' : 'mistakes'} to try again`
-              : waiting.length
-                ? `No mistakes due yet; the next is back ${whenLabel(waiting[0].dueAt)}. You can still practice.`
-                : 'No mistakes to review yet. You can still practice.'}
-          </p>
-          <div className={styles.actions}>
-            <Link to="/exercises/squeeze" className="btn btn-primary">
-              Start a round
-            </Link>
-          </div>
-        </li>
 
         <li className={styles.card}>
           <h2 className={styles.title}>The Sour Sip</h2>

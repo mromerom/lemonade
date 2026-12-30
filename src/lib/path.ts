@@ -20,6 +20,8 @@ export interface PracticeItem {
   kind: string;
   to: string;
   done: boolean;
+  /** Exercises: a line on what it is, Mixed text */
+  about?: string;
   /** Readings: the text */
   text?: Text;
 }
@@ -32,7 +34,7 @@ export interface PracticeItem {
 export const DEMO_CHECKPOINTS = language.curriculum.demoCheckpoints(curriculum.units);
 
 export function pathState(state: LearnerState): PathState {
-  return state.path ?? { topics: [] };
+  return state.path ?? {};
 }
 
 export function checkpoints(state: LearnerState): Set<string> {
@@ -63,10 +65,11 @@ function practiceItem(p: Practice, state: LearnerState): PracticeItem | null {
     const q = new URLSearchParams();
     if (p.topic) q.set('topic', p.topic);
     if (p.addon) q.set('addon', p.addon);
-    const title = p.topic ? topicById(p.topic)?.title : addonById(p.addon ?? '')?.title;
+    const about = p.topic ? topicById(p.topic) : addonById(p.addon ?? '');
     return {
       practice: p,
-      label: title ?? 'Write and translate',
+      label: about?.title ?? 'Write and translate',
+      about: about?.about,
       kind: p.addon ? 'Writing add-on' : 'Writing',
       to: `/exercises/write?${q}`,
       done: sets.some((s) => (p.topic ? s.topic === p.topic : s.addon === p.addon)),
@@ -78,6 +81,7 @@ function practiceItem(p: Practice, state: LearnerState): PracticeItem | null {
     practice: p,
     label: `Proofread: ${AREA_LABEL[p.area] ?? p.area}`,
     kind: 'Proofread',
+    about: 'Sentences with mistakes to find and fix.',
     to: '/exercises/proofread',
     done: seeds.length > 0 && seeds.some((s) => resolved.has(s.id)),
   };
@@ -88,14 +92,9 @@ function practiceItem(p: Practice, state: LearnerState): PracticeItem | null {
  * topics first, then readings closest to the unit's level, then exercises.
  */
 export function unitPractice(unit: Unit, state: LearnerState): PracticeItem[] {
-  const { topics } = pathState(state);
   const items = unit.practice.map((p) => practiceItem(p, state)).filter((x): x is PracticeItem => !!x);
-  const rank = (i: PracticeItem) => {
-    if (!i.text) return 100;
-    const chosen = topics.includes(i.text.topic) ? 0 : 10;
-    const gap = Math.abs(LEVELS.indexOf(i.text.level as Level) - LEVELS.indexOf(unit.level));
-    return chosen + gap;
-  };
+  // Readings at the unit's level first, then the nearest levels; exercises last.
+  const rank = (i: PracticeItem) => (i.text ? Math.abs(LEVELS.indexOf(i.text.level as Level) - LEVELS.indexOf(unit.level)) : 100);
   return items.map((item, i) => ({ item, i })).sort((a, b) => rank(a.item) - rank(b.item) || a.i - b.i).map((x) => x.item);
 }
 
@@ -207,19 +206,16 @@ export function reviewLesson(unit: Unit, state: LearnerState): PracticeItem | un
   return items[0];
 }
 
-/** Readings grouped by topic, the learner's topics first; versions by level. */
-export function readingsByTopic(state: LearnerState) {
-  const { topics } = pathState(state);
+/** Readings grouped by topic; versions by level. */
+export function readingsByTopic() {
   return curriculum.topics
     .map((topic) => ({
       topic,
-      chosen: topics.includes(topic.id),
       texts: texts
         .filter((t) => t.topic === topic.id)
         .sort((a, b) => LEVELS.indexOf(a.level as Level) - LEVELS.indexOf(b.level as Level)),
     }))
-    .filter((g) => g.texts.length)
-    .sort((a, b) => Number(b.chosen) - Number(a.chosen));
+    .filter((g) => g.texts.length);
 }
 
 /** The units a reading is practice for. */

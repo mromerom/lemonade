@@ -1,50 +1,47 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { curriculum, levels } from '../../content/curriculum';
-import { checkpoints, currentUnit, DEMO_CHECKPOINTS, pathState, placementOf, PLACEMENTS } from '../../lib/path';
+import { checkpoints, currentUnit, DEMO_CHECKPOINTS, orderVisibility, placementOf, PLACEMENTS } from '../../lib/path';
+import { plain } from '../../lib/mixed';
 import { settingsOf } from '../../lib/settings';
-import { topicProgress } from '../../lib/vocabAssessment';
 import { language } from '../../languages';
 import { useLearner } from '../../store/learnerStore';
 import Cited from '../Cited';
 import LevelBars from '../LevelBars';
 import PathProgress from '../PathProgress';
 import Placement from '../Placement';
-import ProgressBar from '../ProgressBar';
+import Switch from '../Switch';
 import TestingBar, { TestButton } from '../TestingBar';
-import SqueezeSection from './SqueezeSection';
 import styles from './Curriculum.module.css';
 
 /**
- * The curriculum as a whole (/curriculum): what it is, where the learner is
- * on it, The Squeeze, the reading topics, and the references.
+ * The top of the curriculum page: its title, what it follows, and the
+ * recommended order switch.
  */
-export default function Overview() {
+export function CurriculumHead() {
   return (
-    <div className={styles.overview}>
-      <h2 className={styles.unitTitle}>Overview</h2>
-      <p className={styles.lead}>
-        <Cited text={curriculum.intro} />
-      </p>
-      <WhereYouAre />
-      <SqueezeSection />
-      <ReadingTopics />
-      <References />
-    </div>
+    <header className={styles.head}>
+      <div>
+        <h1 className={styles.h1}>Curriculum</h1>
+        <p className={styles.standard}>
+          <Cited text={curriculum.intro} />
+        </p>
+      </div>
+      <OrderLock />
+    </header>
   );
 }
 
-function WhereYouAre() {
+/** Where the learner is on the path: the checkpoints, the starting point, and what the levels mean. */
+export function WhereYouAre() {
   const { state, dispatch } = useLearner();
   const current = currentUnit(state);
   const reached = [...checkpoints(state)];
   const [placing, setPlacing] = useState(false);
   const [dismissed, setDismissed] = useState(false);
+  // Testing tools: the first unit the recommended order hides, to show the 70% rule.
+  const firstHidden = curriculum.units.find((u) => orderVisibility(u, state) === 'hidden');
   return (
-    <section aria-labelledby="where-title" className={styles.card}>
-      <h2 id="where-title" className={styles.h2}>
-        Where you are
-      </h2>
+    <section aria-label="Where you are" className={`${styles.card} ${styles.where}`}>
       <TestingBar note="Checkpoints come from passing a unit's check; these set them directly.">
         <TestButton
           disabled={!current}
@@ -57,6 +54,18 @@ function WhereYouAre() {
         </TestButton>
         <TestButton onClick={() => dispatch({ type: 'setCheckpoints', ids: DEMO_CHECKPOINTS })}>Example checkpoints</TestButton>
         <TestButton onClick={() => dispatch({ type: 'addWeekLaterExamples' })}>Add two “back in 7 days” mistakes</TestButton>
+        <TestButton
+          disabled={!firstHidden}
+          onClick={() =>
+            firstHidden &&
+            dispatch({
+              type: 'unitAnswers',
+              answers: Array.from({ length: 10 }, (_, i) => ({ unit: firstHidden.id, correct: i < 8 })),
+            })
+          }
+        >
+          {firstHidden ? `Score 8/10 in “${plain(firstHidden.title)}”` : 'Score 8/10 in a hidden unit'}
+        </TestButton>
         {PLACEMENTS.length > 1 && (
           <TestButton
             onClick={() => {
@@ -103,49 +112,8 @@ function WhereYouAre() {
   );
 }
 
-function ReadingTopics() {
-  const { state, dispatch } = useLearner();
-  const chosen = pathState(state).topics;
-  return (
-    <section aria-labelledby="topics-title">
-      <h2 id="topics-title" className={styles.h2}>
-        Reading topics
-      </h2>
-      <p className={styles.hint}>
-        Every topic has readings at different levels. The ones you choose are suggested first. Each topic’s bar shows how
-        much of its vocabulary you’ve answered right both ways in vocabulary assessments; there’s no requirement to
-        finish one before another.
-      </p>
-      <div className={styles.topics}>
-        {curriculum.topics.map((t) => {
-          const on = chosen.includes(t.id);
-          const words = topicProgress(state, t.id);
-          return (
-            <div key={t.id} className={styles.topicCell}>
-              <button type="button" className={styles.topic} aria-pressed={on} onClick={() => dispatch({ type: 'toggleTopic', id: t.id })}>
-                <span aria-hidden="true">{on ? '✓' : '+'}</span>
-                <span className={styles.topicTitle}>{t.title}</span>
-                <span className={styles.topicAbout}>{t.about}</span>
-              </button>
-              {words.total > 0 && (
-                <Link to={`/resources/vocabulary?group=${t.id}`} className={styles.topicWords}>
-                  <ProgressBar
-                    done={words.filled}
-                    total={words.total}
-                    label={`${t.title}: vocabulary answered right both ways`}
-                    text={`Vocabulary: ${words.filled} of ${words.total}`}
-                  />
-                </Link>
-              )}
-            </div>
-          );
-        })}
-      </div>
-    </section>
-  );
-}
-
-function References() {
+/** Every source the curriculum cites, at the bottom of the page. */
+export function References() {
   return (
     <details className={styles.refs}>
       <summary>
@@ -162,5 +130,51 @@ function References() {
           ))}
       </ul>
     </details>
+  );
+}
+
+/** The recommended order: on hides units the learner isn't ready for; off shows all of them. */
+function OrderLock() {
+  const { state, dispatch } = useLearner();
+  const [info, setInfo] = useState(false);
+  const { recommendedOrder } = settingsOf(state);
+  const hidden = curriculum.units.filter((u) => orderVisibility(u, state) === 'hidden').length;
+  return (
+    <div className={styles.lock}>
+      <div className={styles.lockRow}>
+        <Switch
+          checked={recommendedOrder}
+          onChange={(on) => dispatch({ type: 'changeSettings', settings: { recommendedOrder: on } })}
+          label="Recommended order"
+          describedBy="lock-state"
+        />
+        <button
+          type="button"
+          className={styles.infoBtn}
+          aria-expanded={info}
+          aria-controls="lock-info"
+          aria-label="About the recommended order"
+          onClick={() => setInfo((i) => !i)}
+        >
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <circle cx="8" cy="4" r="1.3" fill="currentColor" />
+            <path d="M8 7v6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          </svg>
+        </button>
+      </div>
+      <p id="lock-state" className={styles.lockState}>
+        {recommendedOrder ? `On${hidden > 0 ? ` · ${hidden} units hidden until you’re ready` : ''}` : 'Off · every unit shown'}
+      </p>
+      {info && (
+        <div id="lock-info" role="note" className={styles.lockInfo}>
+          <p>
+            <Cited text={curriculum.lock} />
+          </p>
+          <button type="button" className="btn btn-quiet" onClick={() => setInfo(false)}>
+            Close
+          </button>
+        </div>
+      )}
+    </div>
   );
 }

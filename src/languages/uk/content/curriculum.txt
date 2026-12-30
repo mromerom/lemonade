@@ -8,7 +8,8 @@
 # in the reading font.
 
 ## intro
-text: Sixteen units, from gender to prepositions. What belongs in A1 and A2 follows Ukraine's state standard for Ukrainian as a foreign language {standard2024}. Knowing another language changes the order you learn the cases in less than you'd expect. In a study of Polish, learners whose first language was Slavic and learners whose first language wasn't followed largely the same sequence; the Slavic speakers were just further along {saturno2023}.
+# One line under the page's title; what it cites is in the references
+text: Follows Ukraine’s state standard for Ukrainian as a foreign language {standard2024}.
 
 ## lock
 text: The recommended order shows a unit once the units it builds on are complete. What comes first follows the state standard {standard2024} and the order in which learners acquire the cases {cherepovskaia2022}. It's a recommendation, not the only order that works. Turn it off to see every unit. Turning it back on hides the units you aren't ready for yet, except units where you've scored 70% or more over at least 10 answers. Your progress is kept either way.

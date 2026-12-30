@@ -1,23 +1,21 @@
 import { useRef, type KeyboardEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { citations, curriculum, type Unit } from '../../content/curriculum';
-import { currentUnit, isReached, isVisible, nextLesson, unitPath, unitPractice, unitProgress, type UnitTab } from '../../lib/path';
+import { currentUnit, isReached, isVisible, unitPath, unitPractice, unitProgress, type UnitTab } from '../../lib/path';
 import { dueMistakes, whenLabel } from '../../lib/review';
 import { unitCheckState, unitMistakes } from '../../lib/unitCheck';
-import { plain } from '../../lib/mixed';
+import { useStressMarks } from '../../lib/useStressMarks';
 import { useLearner } from '../../store/learnerStore';
 import type { LearnerState } from '../../types';
 import BackLink from '../BackLink';
 import Cited from '../Cited';
 import Glossed from '../Glossed';
-import Mixed from '../Mixed';
-import { UnitProgressBar } from '../PathProgress';
-import { LessonList } from './Lessons';
-import Pointers from './Pointers';
-import { Explanation, Provenance } from './Explanation';
-import styles from './Curriculum.module.css';
 import Lang from '../Lang';
-import { useStressMarks } from '../../lib/useStressMarks';
+import Mixed from '../Mixed';
+import { Explanation, Provenance } from './Explanation';
+import Pointers from './Pointers';
+import UnitReadings, { LockedBlock } from './UnitReadings';
+import styles from './Curriculum.module.css';
 
 const TABS: { id: UnitTab; label: string }[] = [
   { id: 'about', label: 'About' },
@@ -28,11 +26,11 @@ const TABS: { id: UnitTab; label: string }[] = [
 const unitById = (id: string) => curriculum.units.find((u) => u.id === id);
 
 /**
- * A unit's page (/curriculum/unit/:unitId), in three tabs: what it's about
- * and how it works, its lessons, and its check.
+ * A unit's page (/curriculum/unit/:unitId): the unit, its readings to pick
+ * from, then three tabs: what it's about and how it works, its exercises, and
+ * its check.
  */
 export default function UnitPage({ unit }: { unit: Unit }) {
-  const { state } = useLearner();
   const [params, setParams] = useSearchParams();
   const tab = TABS.find((t) => t.id === params.get('tab'))?.id ?? 'about';
   const tabRefs = useRef<Partial<Record<UnitTab, HTMLButtonElement | null>>>({});
@@ -52,10 +50,8 @@ export default function UnitPage({ unit }: { unit: Unit }) {
       <div className={styles.phoneOnly}>
         <BackLink to="/curriculum" label="Curriculum" />
       </div>
-      <p className={styles.eyebrow}>{eyebrow(unit, state)}</p>
-      <h2 id="unit-title" className={styles.unitTitle}>
-        <Mixed text={unit.title} />
-      </h2>
+      <UnitCard unit={unit} />
+      <UnitReadings unit={unit} />
       <div role="tablist" aria-label="About this unit" className={styles.tabs} onKeyDown={onKeyDown}>
         {TABS.map((t) => (
           <button
@@ -85,6 +81,30 @@ export default function UnitPage({ unit }: { unit: Unit }) {
   );
 }
 
+/** The unit open on the page, highlighted: where it sits on the path, what it's about, how far along it is. */
+function UnitCard({ unit }: { unit: Unit }) {
+  const { state, dispatch } = useLearner();
+  const { done, total } = unitProgress(unit, state);
+  const canChoose = !isReached(unit, state) && currentUnit(state) !== unit && isVisible(unit, state);
+  return (
+    <section aria-labelledby="unit-title" className={styles.unitCard}>
+      <p className={styles.eyebrow}>{eyebrow(unit, state)}</p>
+      <h2 id="unit-title" className={styles.unitTitle}>
+        <Mixed text={unit.title} />
+      </h2>
+      <p className={styles.unitSummary}>
+        <Mixed text={unit.about} />
+        {total > 0 && ` · ${done} of ${total} lessons done`}
+      </p>
+      {canChoose && (
+        <button type="button" className={`btn ${styles.makeCurrent}`} onClick={() => dispatch({ type: 'setCurrentUnit', id: unit.id })}>
+          Make this my current unit
+        </button>
+      )}
+    </section>
+  );
+}
+
 /** "A1 · Unit 5 of 16 · Current unit" */
 function eyebrow(unit: Unit, state: LearnerState) {
   const n = curriculum.units.indexOf(unit) + 1;
@@ -93,9 +113,6 @@ function eyebrow(unit: Unit, state: LearnerState) {
 }
 
 function About({ unit }: { unit: Unit }) {
-  const { state } = useLearner();
-  const lesson = nextLesson(unit, state);
-  const { done } = unitProgress(unit, state);
   const builds = unit.requires.map(unitById).filter((u): u is Unit => !!u);
   const mark = useStressMarks();
   return (
@@ -150,9 +167,6 @@ function About({ unit }: { unit: Unit }) {
           )}
         </div>
       )}
-      {(unit.intro.length > 0 || unit.table.length > 0 || unit.rules.length > 0) && (
-        <Provenance checked={unit.checked} reviewed={unit.reviewed} />
-      )}
       <details className={styles.why}>
         <summary>Why it’s here</summary>
         <p>
@@ -166,48 +180,50 @@ function About({ unit }: { unit: Unit }) {
           ))}
         </ul>
       </details>
-      {!isVisible(unit, state) ? (
-        <CheckBlock unit={unit} />
-      ) : (
-        lesson && (
-          <div className={styles.startRow}>
-            <Link to={lesson.to} className="btn btn-primary">
-              {done ? 'Continue' : 'Start'}
-            </Link>
-            <span className={styles.hint}>
-              {done ? 'Next' : 'First'}: {lesson.text ? <Lang>{lesson.label}</Lang> : <Mixed text={lesson.label} />}
-            </span>
-          </div>
-        )
+      {(unit.intro.length > 0 || unit.table.length > 0 || unit.rules.length > 0) && (
+        <Provenance checked={unit.checked} reviewed={unit.reviewed} />
       )}
     </div>
   );
 }
 
 function Practice({ unit }: { unit: Unit }) {
-  const { state, dispatch } = useLearner();
-  const items = unitPractice(unit, state);
-  const readings = items.filter((i) => i.text);
-  const exercises = items.filter((i) => !i.text);
-  const { done, total } = unitProgress(unit, state);
-  const canChoose = !isReached(unit, state) && currentUnit(state) !== unit && isVisible(unit, state);
+  const { state } = useLearner();
+  const exercises = unitPractice(unit, state).filter((i) => !i.text);
   return (
     <div className={styles.practice}>
-      <UnitProgressBar done={done} total={total} label={`Lessons done in ${plain(unit.title)}`} />
-      {readings.length > 0 && <LessonList title="Readings" items={readings} />}
-      {exercises.length > 0 && <LessonList title="Exercises" items={exercises} />}
-      <UnitMistakes unit={unit} />
-      {canChoose && (
-        <button type="button" className="btn" onClick={() => dispatch({ type: 'setCurrentUnit', id: unit.id })}>
-          Make this my current unit
-        </button>
+      {exercises.length > 0 && (
+        <section aria-labelledby="exercises-title">
+          <h3 id="exercises-title" className={styles.sectionTitle}>
+            Exercises
+          </h3>
+          <ul className={styles.exerciseCards}>
+            {exercises.map((item) => (
+              <li key={item.to}>
+                <Link to={item.to} className={styles.exerciseCard}>
+                  <span className={styles.kindTag}>{item.kind}</span>
+                  <strong className={styles.exerciseName}>
+                    <Mixed text={item.label} />
+                  </strong>
+                  {item.about && (
+                    <span className={styles.hint}>
+                      <Mixed text={item.about} />
+                    </span>
+                  )}
+                  <span className={item.done ? styles.lessonDone : styles.lessonTodo}>{item.done ? '✓ Done' : 'Not done'}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
+      <UnitMistakes unit={unit} />
     </div>
   );
 }
 
 /** How many mistakes the learner has made in a unit, and when they come back. */
-export function UnitMistakes({ unit }: { unit: Unit }) {
+function UnitMistakes({ unit }: { unit: Unit }) {
   const { state } = useLearner();
   const waiting = unitMistakes(state, unit);
   if (!waiting.length) return <p className={styles.hint}>No mistakes in this unit waiting to come back.</p>;
@@ -218,7 +234,7 @@ export function UnitMistakes({ unit }: { unit: Unit }) {
       Your mistakes in this unit: <strong>{waiting.length}</strong>.{' '}
       {due ? (
         <>
-          {due} {due === 1 ? 'is' : 'are'} due now in <Link to="/curriculum?section=review">The Squeeze</Link>.
+          {due} {due === 1 ? 'is' : 'are'} due now in <Link to="/exercises?section=review">The Squeeze</Link>.
         </>
       ) : (
         <>The next comes back in The Squeeze {whenLabel(next)}.</>
@@ -232,19 +248,7 @@ export function UnitMistakes({ unit }: { unit: Unit }) {
 function CheckBlock({ unit }: { unit: Unit }) {
   const { state } = useLearner();
   const record = unitCheckState(state, unit);
-  if (!isVisible(unit, state)) {
-    return (
-      <div className={styles.checkBlock}>
-        <p>
-          <strong>Locked by the recommended order.</strong> Explore it first: passages from the readings that use it. If
-          you already know it, a short assessment there opens it.
-        </p>
-        <Link to={`/curriculum/unit/${unit.id}/preview`} className="btn">
-          Explore this unit
-        </Link>
-      </div>
-    );
-  }
+  if (!isVisible(unit, state)) return <LockedBlock unit={unit} />;
   if (record.completedAt) {
     return (
       <div className={styles.checkBlock}>
@@ -272,3 +276,4 @@ function CheckBlock({ unit }: { unit: Unit }) {
     </div>
   );
 }
+

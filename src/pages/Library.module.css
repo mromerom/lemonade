@@ -225,14 +225,6 @@
     transition: none;
   }
 }
-.chosen {
-  font-size: 0.75rem;
-  font-weight: 600;
-  padding: 0.1rem 0.5rem;
-  border-radius: 999px;
-  background: var(--learning);
-  color: var(--learning-ink);
-}
 .pathNote {
   margin: 0 0 0.75rem;
   color: var(--muted);

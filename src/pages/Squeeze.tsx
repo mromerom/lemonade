@@ -125,7 +125,7 @@ function Summary({ round, results, onAgain }: { round: RoundItem[]; results: boo
         )}
       </ul>
       <div className={styles.actions}>
-        <Link to="/curriculum?section=review" className="btn btn-quiet">
+        <Link to="/exercises?section=review" className="btn btn-quiet">
           See what’s coming back
         </Link>
         <button type="button" className="btn btn-primary" onClick={onAgain}>
