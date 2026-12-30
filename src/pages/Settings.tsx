@@ -120,21 +120,9 @@ export default function Settings() {
         </ul>
       </section>
 
-      <section aria-labelledby="settings-testing" className={styles.group}>
-        <h2 id="settings-testing">For testing</h2>
+      <section aria-labelledby="settings-progress" className={styles.group}>
+        <h2 id="settings-progress">Your progress</h2>
         <ul className={styles.list}>
-          <Setting about="Buttons for trying features quickly, such as filling in sample answers or skipping ahead. Saved in this browser only, separately from your progress.">
-            {(id) => <Switch checked={dev} onChange={setDevMode} label="Testing tools" describedBy={id} />}
-          </Setting>
-          {dev && (
-            <Setting about="Replaces your progress with a learner who already has some: known words, a few days of readings and mistakes, and the A1 checkpoints. For seeing how things build up. Your settings are kept.">
-              {(id) => (
-                <button type="button" className="btn" aria-describedby={id} onClick={() => dispatch({ type: 'loadExample' })}>
-                  Load example learner
-                </button>
-              )}
-            </Setting>
-          )}
           <Setting about="Clears your readings, exercises, mistakes and word bank, as on a first visit. Your settings are kept.">
             {(id) =>
               confirming ? (
@@ -154,6 +142,24 @@ export default function Settings() {
               )
             }
           </Setting>
+        </ul>
+      </section>
+
+      <section aria-labelledby="settings-testing" className={styles.group}>
+        <h2 id="settings-testing">For testing</h2>
+        <ul className={styles.list}>
+          <Setting about="Buttons for trying features quickly, such as filling in sample answers or skipping ahead. Saved in this browser only, separately from your progress.">
+            {(id) => <Switch checked={dev} onChange={setDevMode} label="Testing tools" describedBy={id} />}
+          </Setting>
+          {dev && (
+            <Setting about="Replaces your progress with a learner who already has some: known words, a few days of readings and mistakes, and the A1 checkpoints. For seeing how things build up. Your settings are kept.">
+              {(id) => (
+                <button type="button" className="btn" aria-describedby={id} onClick={() => dispatch({ type: 'loadExample' })}>
+                  Load example learner
+                </button>
+              )}
+            </Setting>
+          )}
         </ul>
       </section>
     </div>
