@@ -19,6 +19,24 @@
   justify-content: flex-end;
 }
 
+.helpChoice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.helpChoice legend {
+  float: left;
+  margin-right: 0.25rem;
+  padding: 0;
+  font-weight: 600;
+}
+
 .toggle {
   display: inline-flex;
   align-items: center;
@@ -112,6 +130,20 @@
 .prompt {
   display: block;
 }
+.blankEn {
+  display: inline-block;
+  margin: 0 0.1em;
+  padding: 0 0.45em;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-family: var(--font-ui);
+  font-size: 0.75em;
+  font-weight: 400;
+  line-height: 1.6;
+  vertical-align: 0.15em;
+  color: var(--muted);
+}
+
 .blank {
   display: inline-block;
   min-width: 3.5em;

@@ -1,9 +1,21 @@
 import { useState } from 'react';
 import { useLearner } from '../../store/learnerStore';
-import type { LessonProgress, Text } from '../../types';
+import type { LessonProgress, Target, Text } from '../../types';
 import TargetPrompt from './TargetPrompt';
 import shared from './shared.module.css';
 import { language } from '../../languages';
+
+/**
+ * How much English help the questions show, one step at a time: the word a
+ * blank asks for ("cat"), then the whole sentence. Off by default, and per
+ * visit, so recall is tested without it unless asked.
+ */
+type EnglishHelp = 'none' | 'word' | 'sentence';
+
+const HELP_LABEL: Record<EnglishHelp, string> = { none: 'None', word: 'The word', sentence: 'The sentence' };
+
+/** The word step only helps prompts with a blank; "How do you say «cozy»?" already names it. */
+const hasBlank = (t: Target) => t.post.prompt.includes('___');
 
 interface Props {
   text: Text;
@@ -17,7 +29,7 @@ interface Props {
  */
 export default function PostQuestions({ text, lesson, onDone }: Props) {
   const { dispatch } = useLearner();
-  const [showEnglish, setShowEnglish] = useState(false);
+  const [help, setHelp] = useState<EnglishHelp>('none');
   const blank = text.targets.filter((t) => !lesson.postAnswers[t.id]?.trim()).length;
 
   return (
@@ -29,26 +41,31 @@ export default function PostQuestions({ text, lesson, onDone }: Props) {
         <div>
           <p className={shared.noteTitle}>Now type them from memory.</p>
           <p>
-            The text is hidden on purpose: pulling a word out of memory makes it stick. Type the
-            {language.name} word, or the verb form that fills the blank. If you can't remember, leave it blank.
+            The text is hidden on purpose: pulling a word out of memory makes it stick. Type the {language.name}{' '}
+            word, or the form that fills the blank. If you can't remember, leave it blank.
           </p>
         </div>
       </div>
 
       <div className={shared.toolbar}>
-        <label className={shared.toggle}>
-          <input type="checkbox" checked={showEnglish} onChange={(e) => setShowEnglish(e.target.checked)} />
-          Show English help
-        </label>
+        <fieldset className={shared.helpChoice}>
+          <legend>English help</legend>
+          {(Object.keys(HELP_LABEL) as EnglishHelp[]).map((step) => (
+            <label key={step} className={shared.toggle}>
+              <input type="radio" name="english-help" checked={help === step} onChange={() => setHelp(step)} />
+              {HELP_LABEL[step]}
+            </label>
+          ))}
+        </fieldset>
       </div>
 
       <ol className={shared.questions}>
         {text.targets.map((t, i) => (
           <li key={t.id} className={shared.question}>
             <label htmlFor={`post-${t.id}`}>
-              <TargetPrompt target={t} part="post" index={i} />
+              <TargetPrompt target={t} part="post" index={i} showWordEn={help === 'word' && hasBlank(t)} />
             </label>
-            {showEnglish && t.post.promptEn && <p className={shared.promptEn}>{t.post.promptEn}</p>}
+            {help === 'sentence' && t.post.promptEn && <p className={shared.promptEn}>{t.post.promptEn}</p>}
             <input
               id={`post-${t.id}`}
               className={shared.input}
