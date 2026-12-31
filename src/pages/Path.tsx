@@ -1,12 +1,12 @@
 import { useEffect, useRef } from 'react';
-import { Navigate, useParams, useSearchParams } from 'react-router-dom';
+import { Navigate, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import BackLink from '../components/BackLink';
 import { CurriculumHead, References, WhereYouAre } from '../components/curriculum/PathHead';
 import { SqueezeCompact } from '../components/curriculum/SqueezeSection';
 import UnitList from '../components/curriculum/UnitList';
 import UnitPage from '../components/curriculum/UnitPage';
 import { curriculum } from '../content/curriculum';
-import { currentUnit, unitPath } from '../lib/path';
+import { currentUnit, unitPath, type UnitNavState } from '../lib/path';
 import { useLearner } from '../store/learnerStore';
 import styles from '../components/curriculum/Curriculum.module.css';
 
@@ -20,29 +20,32 @@ export default function Path() {
   const { state } = useLearner();
   const { unitId } = useParams();
   const [params] = useSearchParams();
+  const stepped = (useLocation().state as UnitNavState | null)?.stepped ?? false;
   const named = curriculum.units.find((u) => u.id === unitId);
   const unit = named ?? currentUnit(state) ?? curriculum.units[curriculum.units.length - 1];
   const pane = useRef<HTMLDivElement>(null);
   const firstRender = useRef(true);
 
-  // Another unit chosen: scroll so its card is at the top of the window, under the header.
+  // Another unit chosen in the list: scroll so its card is at the top of the window, under the
+  // header. Not when stepped to with the card's arrows: the card is in view already.
   // On a phone the unit is a page of its own, which starts at its top.
   useEffect(() => {
     if (firstRender.current) {
       firstRender.current = false;
       return;
     }
+    if (stepped) return;
     if (!window.matchMedia('(min-width: 821px)').matches) {
       window.scrollTo(0, 0);
       return;
     }
-    const card = pane.current?.querySelector<HTMLElement>(`.${styles.unitCard}`);
+    const card = pane.current?.querySelector<HTMLElement>(`.${styles.unitStepper}`);
     if (!card) return;
     const margin = parseFloat(getComputedStyle(card).scrollMarginTop) || 0;
     if (Math.abs(card.getBoundingClientRect().top - margin) < 2) return;
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     card.scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' });
-  }, [unitId]);
+  }, [unitId, stepped]);
 
   // Links from before unit pages (?unit=a1-locative), and to The Squeeze when it was here (?section=review)
   const old = params.get('unit');

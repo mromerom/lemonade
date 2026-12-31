@@ -6,6 +6,11 @@ export { LEVELS };
 export type UnitTab = 'about' | 'practice' | 'check';
 
 /** A unit's page, on a tab or on the tab that suits where the learner is. */
+/** What a link to a unit can tell the page: `stepped` when it came from the card's arrows, which keep the scroll where it is. */
+export interface UnitNavState {
+  stepped?: boolean;
+}
+
 export const unitPath = (id: string, tab?: UnitTab) => `/curriculum/unit/${id}${tab ? `?tab=${tab}` : ''}`;
 import { proofreadSeeds } from '../content/exercises';
 import { texts } from '../content/texts';
