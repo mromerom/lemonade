@@ -43,8 +43,14 @@ export interface GrammarRules {
   tenses: readonly string[];
   /** The forms that have no person (infinitive, gerund…) */
   personless: readonly string[];
-  /** Labels a form can have in place of a person: the Ukrainian past agrees in gender ("past, feminine") */
+  /** Labels a form can have in place of a person: the Ukrainian past agrees in gender ("past, feminine"). Also what an adjective agrees in. */
   agreement: readonly string[];
+  /**
+   * The case of a word's dictionary form (Ukrainian: nominative). An
+   * adjective's or pronoun's dictionary form is shown in it, with the gender
+   * it agrees in: твій is the nominative masculine. See content/formTable.ts.
+   */
+  dictionaryCase?: string;
   /** Tenses a hint can point to, with the language's own name for each and a rough English equivalent */
   hintTenses: Readonly<Record<string, { native: string; en: string; roughly: string }>>;
   /** Word-bank labels for tenses whose English name alone is unclear: "preterite (indefinido)" */

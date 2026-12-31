@@ -21,8 +21,10 @@
 #     only to choose, when forms.txt gives the form more than one reading:
 #     парку can be four cases, and its lines say the readings use the
 #     genitive and the locative. The content check says when a line is
-#     needed, and when one isn't. A dictionary form writes its own (дати is
-#     the infinitive).
+#     needed, and when one isn't. An adjective's or pronoun's dictionary
+#     form takes its gender from forms.txt too (твій: nominative,
+#     masculine). Other dictionary forms write their own (дати is the
+#     infinitive).
 #     note:       a usage note
 #     gender:     nouns in their dictionary form: m, f, n, or p (plural only)
 #     name: yes   proper noun: never highlighted or tracked

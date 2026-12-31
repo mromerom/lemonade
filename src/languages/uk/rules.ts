@@ -49,6 +49,7 @@ export const rules: LanguageRules = {
     personless: ['infinitive'],
     // The past agrees in gender and number, not person: я читав, я читала
     agreement: ['masculine', 'feminine', 'neuter', 'plural'],
+    dictionaryCase: 'nominative',
     hintTenses: HINT_TENSES,
     tenseLabels: {},
   },

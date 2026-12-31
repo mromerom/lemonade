@@ -160,7 +160,7 @@ export function parseLexicon(raw: string, rules: LexiconRules, file = 'lexicon.t
     }
   });
 
-  if (rules.formReadings) errors.push(...fillFromFormTable(lexicon, rules.formReadings, file));
+  if (rules.formReadings) errors.push(...fillFromFormTable(lexicon, rules.formReadings, rules.grammar, file));
   for (const e of Object.values(lexicon)) {
     if (!e.senses.length && !e.name) errors.push({ file, line: 0, message: `"${e.term}" has no gloss` });
     // Other senses share the main part of speech unless they set their own.
