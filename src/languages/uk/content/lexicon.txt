@@ -100,7 +100,7 @@
   gloss: he has
   pos: phrase
   note: Literally "at him there is". The thing he has is the subject.
-  words: у, нього, є
+  words: у:at, нього, є
 
 даю йому
   gloss: I give him
@@ -112,7 +112,7 @@
   gloss: I have
   pos: phrase
   note: Literally "at me there is". The thing you have is the subject.
-  words: у, мене, є
+  words: у:at, мене, є
 
 йде на ринок
   gloss: goes to the market
@@ -136,7 +136,7 @@
   gloss: at my place; I have
   pos: phrase
   note: Part of *у мене є*, split up here: *мед у мене вже є*.
-  words: у, мене
+  words: у:at, мене
 
 йду на ринок
   gloss: I go to the market
@@ -2701,6 +2701,8 @@
   gloss: in; at; to; (someone) has
   pos: preposition
   note: The same word as в: chosen for sound, not meaning.
+  sense at: at
+    note: *У мене є*: "at me there is", for "I have".
 
 увечері
   gloss: in the evening
@@ -2933,7 +2935,8 @@
 є
   gloss: there is; is
   pos: verb
-  form: infinitive
+  lemma: бути
+  form: він/вона, present
   note: The present of бути. Usually left out, except to say something exists.
 
 і
