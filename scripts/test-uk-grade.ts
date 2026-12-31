@@ -7,9 +7,9 @@ import { grade } from '../src/languages/uk/grade';
 import type { Endings } from '../src/types';
 
 let failed = 0;
-function t(typed: string, accepted: string[], lemma: string | undefined, want: string, slip?: string, endings?: Endings) {
-  const g = grade(typed, accepted, { lemma, endings });
-  const loose = Boolean(g.note);
+function t(typed: string, accepted: string[], lemma: string | undefined, want: string, slip?: string, endings?: Endings, area?: string) {
+  const g = grade(typed, accepted, { lemma, endings, area });
+  const loose = Boolean(g.note?.includes('isn’t graded'));
   const verdict = g.verdict === 'correct' && loose ? 'correct (loose)' : g.verdict;
   const ok = verdict === want && (!slip || g.confusions.some((c) => c.id === slip));
   if (!ok) failed++;
@@ -18,7 +18,8 @@ function t(typed: string, accepted: string[], lemma: string | undefined, want: s
 
 // Spelling, named by kind
 t('українскій', ['український'], undefined, 'spelling', 'spelling-soft');
-t('українській', ['український'], undefined, 'form');
+// A real form that's only an і/и slip away is the slip, unless the question practices a case
+t('українській', ['український'], undefined, 'spelling', 'spelling-i');
 t('украiнський', ['український'], undefined, 'spelling', 'spelling-i');
 t('украйінський', ['український'], undefined, 'spelling', 'spelling-i');
 t('новйи', ['новий'], undefined, 'spelling', 'spelling-i');
@@ -48,7 +49,9 @@ t('Моє', ['Моя'], 'мій', 'form');
 t('схода', ['сходи'], undefined, 'form');
 t('голодно', ['голодний'], undefined, 'form');
 t('голодна', ['голодний'], undefined, 'form');
-t('голодній', ['голодний'], undefined, 'form');
+t('голодній', ['голодний'], undefined, 'spelling', 'spelling-i');
+t('голодній', ['голодний'], undefined, 'form', undefined, undefined, 'genitive');
+t('голодній', ['голодний'], undefined, 'correct (loose)', undefined, 'any');
 t('сусідко', ['сусідка'], undefined, 'form');
 
 // Right: sound variants, apostrophes, Latin look-alikes
@@ -88,6 +91,23 @@ t('Андрій', ['Твій.', 'Андрія'], 'твій', 'correct (loose)', 
 t('Андрія', ['Твій.', 'Андрія'], 'твій', 'correct', undefined, 'case');
 t('Твоя', ['Твій.', 'Андрія'], 'твій', 'form', undefined, 'case');
 t('Андрійа', ['Твій.', 'Андрія'], 'твій', 'spelling', undefined, 'case');
+
+// Sound variants: right either way, with a note when the other one is smoother
+function sound(typed: string, accepted: string[], smoother: string | null) {
+  const g = grade(typed, accepted, {});
+  const ok = g.verdict === 'correct' && (smoother ? Boolean(g.note?.includes(`*${smoother}*`)) : !g.note);
+  if (!ok) failed++;
+  console.log(ok ? 'ok  ' : 'FAIL', typed, '|', g.verdict, g.note ?? '(no note)');
+}
+sound('Рибу і воду', ['Рибу й воду'], 'рибу й воду');
+sound('Рибу й воду', ['Рибу і воду'], null);
+sound('Брат і сестра', ['Брат і сестра'], null);
+sound('Брат й сестра', ['Брат і сестра'], 'брат і сестра');
+sound('Вона і Юрій', ['Вона і Юрій'], null);
+sound('в мене', ['у мене'], 'у мене');
+sound('Вона у місті', ['Вона в місті'], 'вона в місті');
+sound('Вона у Львові', ['Вона у Львові'], null);
+sound('Рибу, і воду', ['Рибу й воду'], null);
 
 console.log(failed ? `\n${failed} failed` : '\nAll passed');
 process.exit(failed ? 1 : 0);

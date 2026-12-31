@@ -42,6 +42,57 @@ function canon(word: string): string {
 }
 const canonText = (s: string) => wordsOf(s).map(canon).join(' ');
 
+// ---------- Sound variants: which one reads more smoothly ----------
+
+const VOWELS = 'аеєиіїоуюя';
+const IOTATED = 'йєїюя';
+/** Before these, у whatever comes before (у Львові, у вікні). */
+const U_ALWAYS = /^(в|ф|льв|зв|св|дв|тв|гв|хв)/;
+
+/**
+ * The variant the spelling rules prefer between two words, and why
+ * (Український правопис 2019, §23–24), or undefined when they leave it open.
+ * і/й: й after a vowel, і between consonants. у/в: в after a vowel, у
+ * between consonants. `prev` is undefined at the start of the answer.
+ */
+function smoother(word: string, prev: string | undefined, next: string): { pick: string; why: string } | undefined {
+  const last = prev?.at(-1) ?? '';
+  const afterVowel = VOWELS.includes(last) && last !== '';
+  const nextVowel = VOWELS.includes(next[0]);
+  if (word === 'і' || word === 'й') {
+    if (IOTATED.includes(next[0])) return { pick: 'і', why: `before *${next[0]}*` };
+    if (!prev) return { pick: 'і', why: 'at the start' };
+    if (IOTATED.includes(last)) return { pick: 'і', why: `after *${last}*` };
+    if (afterVowel) return { pick: 'й', why: 'after a vowel' };
+    return nextVowel ? undefined : { pick: 'і', why: 'between consonants' };
+  }
+  if (U_ALWAYS.test(next)) return { pick: 'у', why: `before *${next.match(U_ALWAYS)![0]}*` };
+  if (afterVowel) return { pick: 'в', why: 'after a vowel' };
+  if (nextVowel) return { pick: 'в', why: 'before a vowel' };
+  return { pick: 'у', why: prev ? 'between consonants' : 'at the start, before a consonant' };
+}
+
+/**
+ * For an answer that's right: a note when it uses і/й or у/в where the other
+ * one reads more smoothly (рибу і воду, where рибу й воду is smoother). Both
+ * count, so it's only a note, and hedged: і also marks a contrast (дні і ночі).
+ */
+function soundNote(answer: string): string | undefined {
+  const tokens = answer.trim().split(/\s+/);
+  for (let k = 0; k < tokens.length - 1; k++) {
+    const word = norm(tokens[k]);
+    if (!['і', 'й', 'у', 'в'].includes(word)) continue;
+    const pause = k > 0 && /[,;:—–-]$/.test(tokens[k - 1]);
+    const prev = k > 0 && !pause ? norm(tokens[k - 1]) : undefined;
+    const next = norm(tokens[k + 1]);
+    const better = next && smoother(word, prev, next);
+    if (!better || better.pick === word) continue;
+    const phrase = [prev, better.pick, next].filter(Boolean).join(' ');
+    return `Right. *${better.pick[0].toLocaleUpperCase('uk')}* usually sounds smoother here, ${better.why}: *${phrase}*. *${word[0].toLocaleUpperCase('uk')}* isn’t wrong.`;
+  }
+  return undefined;
+}
+
 // ---------- Spelling: a letter-by-letter comparison, and its mix-ups named ----------
 
 /** One letter of the comparison. bad: wrong letter; miss: left out; extra: shouldn't be there. */
@@ -223,7 +274,17 @@ interface Graded extends Grade {
   target: string;
 }
 
-function gradeStrict(typed: string, accepted: readonly string[], lemma?: string): Graded {
+/** Two words that differ only in і, и, ї, й or е: the mix-up this grading expects most. */
+const onlyEeApart = (typed: string, right: string) =>
+  typed !== right && diff(typed, right).bits.every((b) => b.s === 'ok' || (b.s === 'bad' && `${EE}е`.includes(b.c) && `${EE}е`.includes(b.was!)));
+
+/**
+ * With `preferSlip`, a real form of the word that's only an і/и slip from the
+ * answer (голодній for голодний) is graded as that slip, with a note naming
+ * the form: for a question that doesn't practice a case, the slip is the
+ * likelier mistake.
+ */
+function gradeStrict(typed: string, accepted: readonly string[], lemma?: string, preferSlip = false): Graded {
   const none = { confusions: [] };
   const t = norm(typed);
   if (!t) return { verdict: 'incorrect', target: accepted[0], ...none };
@@ -236,9 +297,12 @@ function gradeStrict(typed: string, accepted: readonly string[], lemma?: string)
     if (aw.length !== tw.length) continue;
     const off = aw.map((w, i) => (canon(w) === canon(tw[i]) ? -1 : i)).filter((i) => i >= 0);
     const used = off.map((i) => shared(tw[i], aw[i], lemma)?.used);
-    if (off.length && off.every((i, k) => used[k] || madeUpEnding(tw[i], aw[i]))) {
-      return { verdict: 'form', target: a, ...none, usedForm: used[0] && describe(used[0]) };
+    if (!off.length || !off.every((i, k) => used[k] || madeUpEnding(tw[i], aw[i]))) continue;
+    if (preferSlip && used.every(Boolean) && off.every((i) => onlyEeApart(tw[i], aw[i]))) {
+      const forms = off.map((i, k) => `*${tw[i]}* is also a word, the ${describe(used[k]!)}, but here it’s *${aw[i]}*.`);
+      return { verdict: 'spelling', target: a, confusions: explain(diff(t, norm(a)).bits), note: forms.join(' ') };
     }
+    return { verdict: 'form', target: a, ...none, usedForm: used[0] && describe(used[0]) };
   }
 
   // The closest accepted answer, letter by letter.
@@ -269,8 +333,17 @@ function looseNote(target: string, area?: string): string {
  * counts (A1 readings, where case endings aren't graded yet); with 'case',
  * only the case ending doesn't count.
  */
-export function grade(answer: string, accepted: readonly string[], { lemma, area, endings }: GradeContext): Grade {
-  const g = gradeStrict(answer, accepted, lemma);
+export function grade(answer: string, accepted: readonly string[], context: GradeContext): Grade {
+  const g = gradeByEndings(answer, accepted, context);
+  if (g.verdict !== 'correct' || g.note) return g;
+  const note = soundNote(answer);
+  return note ? { ...g, note } : g;
+}
+
+function gradeByEndings(answer: string, accepted: readonly string[], { lemma, area, endings }: GradeContext): Grade {
+  // A real form counts with endings 'any', so it's only read as a slip where endings are graded.
+  const askedCase = area !== undefined && rules.grammar.cases.includes(area);
+  const g = gradeStrict(answer, accepted, lemma, endings !== 'any' && !askedCase);
   const loose = (target: string): Grade => ({ verdict: 'correct', confusions: [], note: looseNote(target, area) });
   if (endings === 'case' && g.verdict === 'form') {
     const target = accepted.find((a) => caseOnly(answer, a));
