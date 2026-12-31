@@ -4,6 +4,7 @@ import { citations, curriculum, type Unit } from '../../content/curriculum';
 import { currentUnit, isReached, isVisible, unitPath, unitPractice, unitProgress, type UnitTab } from '../../lib/path';
 import { dueMistakes, whenLabel } from '../../lib/review';
 import { unitCheckState, unitMistakes } from '../../lib/unitCheck';
+import { plain } from '../../lib/mixed';
 import { useStressMarks } from '../../lib/useStressMarks';
 import { useLearner } from '../../store/learnerStore';
 import type { LearnerState } from '../../types';
@@ -82,26 +83,56 @@ export default function UnitPage({ unit }: { unit: Unit }) {
 }
 
 /** The unit open on the page, highlighted: where it sits on the path, what it's about, how far along it is. */
+/**
+ * The unit open, with arrows to the units before and after it. Stepping
+ * through them highlights each in the list beside, which shows where to
+ * find them all.
+ */
 function UnitCard({ unit }: { unit: Unit }) {
   const { state, dispatch } = useLearner();
   const { done, total } = unitProgress(unit, state);
   const canChoose = !isReached(unit, state) && currentUnit(state) !== unit && isVisible(unit, state);
+  const { previous, next } = neighbours(unit, state);
   return (
     <section aria-labelledby="unit-title" className={styles.unitCard}>
-      <p className={styles.eyebrow}>{eyebrow(unit, state)}</p>
-      <h2 id="unit-title" className={styles.unitTitle}>
-        <Mixed text={unit.title} />
-      </h2>
-      <p className={styles.unitSummary}>
-        <Mixed text={unit.about} />
-        {total > 0 && ` · ${done} of ${total} lessons done`}
-      </p>
-      {canChoose && (
-        <button type="button" className={`btn ${styles.makeCurrent}`} onClick={() => dispatch({ type: 'setCurrentUnit', id: unit.id })}>
-          Make this my current unit
-        </button>
-      )}
+      <UnitStep to={previous} direction="previous" />
+      <div className={styles.unitCardBody}>
+        <p className={styles.eyebrow}>{eyebrow(unit, state)}</p>
+        <h2 id="unit-title" className={styles.unitTitle}>
+          <Mixed text={unit.title} />
+        </h2>
+        <p className={styles.unitSummary}>
+          <Mixed text={unit.about} />
+          {total > 0 && ` · ${done} of ${total} lessons done`}
+        </p>
+        {canChoose && (
+          <button type="button" className={`btn ${styles.makeCurrent}`} onClick={() => dispatch({ type: 'setCurrentUnit', id: unit.id })}>
+            Make this my current unit
+          </button>
+        )}
+      </div>
+      <UnitStep to={next} direction="next" />
     </section>
+  );
+}
+
+/** The units before and after this one that the list shows: with the recommended order on, the ones it hasn't hidden. */
+function neighbours(unit: Unit, state: LearnerState): { previous?: Unit; next?: Unit } {
+  const shown = curriculum.units.filter((u) => u === unit || isVisible(u, state));
+  const i = shown.indexOf(unit);
+  return { previous: shown[i - 1], next: shown[i + 1] };
+}
+
+/** An arrow to the unit before or after; a blank of the same size at either end, so the card keeps its shape. */
+function UnitStep({ to, direction }: { to?: Unit; direction: 'previous' | 'next' }) {
+  if (!to) return <span className={styles.unitStep} aria-hidden="true" />;
+  const label = `${direction === 'previous' ? 'Previous' : 'Next'} unit: ${plain(to.title)}`;
+  return (
+    <Link to={unitPath(to.id)} className={styles.unitStep} aria-label={label} title={label}>
+      <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false">
+        <path d={direction === 'previous' ? 'M10 3 5 8l5 5' : 'M6 3l5 5-5 5'} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </Link>
   );
 }
 

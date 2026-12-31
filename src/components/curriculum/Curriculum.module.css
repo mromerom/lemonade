@@ -812,14 +812,34 @@
   /* Room for the sticky header when a chosen unit scrolls to the top */
   scroll-margin-top: 5rem;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.35rem;
-  padding: 1.1rem 1.4rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.1rem 0.75rem;
   background: var(--learning);
   color: var(--text);
   border: 2px solid var(--accent-strong);
   border-radius: var(--radius);
+}
+.unitCardBody {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+/* The arrows to the units before and after */
+.unitStep {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  color: inherit;
+}
+a.unitStep:hover {
+  background: color-mix(in srgb, var(--text) 12%, transparent);
 }
 .unitCard .eyebrow {
   margin: 0;
