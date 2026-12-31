@@ -1,17 +1,20 @@
-import { formLabel } from '../../lib/grammar';
+import { language } from '../../languages';
+import { formLabel, nounGender } from '../../lib/grammar';
 import type { CaseForm, Sense } from '../../types';
 import GrammarTag from '../GrammarTag';
 
 /**
  * A form's grammar, inline: its verb form ("він/вона · present"), or its case
- * as a tag ("[Accusative] singular"). A form with more than one reading
- * shows them all: "[Genitive] or [Locative] singular".
+ * as a tag ("[Accusative] singular"), and a noun's gender. A form with more
+ * than one reading shows them all: "[Genitive] or [Locative] singular".
  */
 export default function FormGrammar({ sense }: { sense: Sense }) {
+  const gender = nounGender(sense);
   return (
     <>
       {sense.form && formLabel(sense.form)}
       {sense.cases && <CaseReadings cases={sense.cases} />}
+      {gender && `${sense.cases ? ' · ' : ''}${language.nouns.genderName(gender)} noun`}
     </>
   );
 }

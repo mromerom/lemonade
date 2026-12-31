@@ -15,7 +15,7 @@ const HINT_TENSES = {
   imperative: { native: 'наказовий спосіб', en: 'imperative', roughly: 'do! (an order or request)' },
 };
 
-const NAME: Record<string, string> = { m: 'masculine', f: 'feminine', n: 'neuter', p: 'plural only' };
+const NAME: Record<string, string> = { m: 'masculine', f: 'feminine', n: 'neuter', p: 'plural-only' };
 const POSSESSIVE: Record<string, string> = { m: 'мій', f: 'моя', n: 'моє', p: 'мої' };
 
 /** How to tell the noun's gender from its last letter, or why this one is an exception. */

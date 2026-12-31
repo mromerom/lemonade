@@ -559,7 +559,7 @@ var rules = {
     markers: ["el", "la", "los", "las", "un", "una", "unos", "unas"],
     fitting: (gender, plural) => gendersOf(gender).flatMap((g) => [DEFINITE[g][plural ? 1 : 0], INDEFINITE[g][plural ? 1 : 0]]),
     shown: (gender, plural) => gendersOf(gender).map((g) => DEFINITE[g][plural ? 1 : 0]).join("/"),
-    genderName: (gender) => gender === "m" ? "masculine" : "feminine",
+    genderName: (gender) => gendersOf(gender).map((g) => g === "m" ? "masculine" : "feminine").join(" or "),
     hint: nounHint,
     slip: inflectionSlip,
     genderWords: ["el", "la", "los", "las", "un", "una", "unos", "unas", "al", "del", "lo"],
@@ -670,7 +670,7 @@ var HINT_TENSES2 = {
   future: { native: "\u043C\u0430\u0439\u0431\u0443\u0442\u043D\u0456\u0439 \u0447\u0430\u0441", en: "future", roughly: "I will do, I\u2019ll be doing" },
   imperative: { native: "\u043D\u0430\u043A\u0430\u0437\u043E\u0432\u0438\u0439 \u0441\u043F\u043E\u0441\u0456\u0431", en: "imperative", roughly: "do! (an order or request)" }
 };
-var NAME = { m: "masculine", f: "feminine", n: "neuter", p: "plural only" };
+var NAME = { m: "masculine", f: "feminine", n: "neuter", p: "plural-only" };
 var POSSESSIVE = { m: "\u043C\u0456\u0439", f: "\u043C\u043E\u044F", n: "\u043C\u043E\u0454", p: "\u043C\u043E\u0457" };
 function nounHint2(noun) {
   if (!noun) return "";

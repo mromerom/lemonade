@@ -152,7 +152,7 @@ export const rules: LanguageRules = {
     markers: ['el', 'la', 'los', 'las', 'un', 'una', 'unos', 'unas'],
     fitting: (gender, plural) => gendersOf(gender).flatMap((g) => [DEFINITE[g][plural ? 1 : 0], INDEFINITE[g][plural ? 1 : 0]]),
     shown: (gender, plural) => gendersOf(gender).map((g) => DEFINITE[g][plural ? 1 : 0]).join('/'),
-    genderName: (gender) => (gender === 'm' ? 'masculine' : 'feminine'),
+    genderName: (gender) => gendersOf(gender).map((g) => (g === 'm' ? 'masculine' : 'feminine')).join(' or '),
     hint: nounHint,
     slip: inflectionSlip,
     genderWords: ['el', 'la', 'los', 'las', 'un', 'una', 'unos', 'unas', 'al', 'del', 'lo'],
