@@ -11,10 +11,10 @@
 }
 .row select {
   font: inherit;
-  padding: 0.3rem 0.5rem;
+  padding: 0.3rem 2.25rem 0.3rem 0.75rem;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  background: var(--surface);
+  background-color: var(--surface);
   color: var(--text);
 }
 .row select:focus-visible {

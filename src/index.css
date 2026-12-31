@@ -69,6 +69,8 @@
   --surface-2: #f3f1ea;
   --text: #24221d;
   --muted: #6b675d;
+  /* The select arrow, in --muted: an image can't use a variable */
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%236b675d' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --border: #e3dfd3;
   --accent: #f2cf2e;
   --accent-strong: #8a6d00;
@@ -112,6 +114,7 @@
     --surface-2: #2a2821;
     --text: #ece8dc;
     --muted: #a39e90;
+    --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23a39e90' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     --border: #3a372e;
     --accent: #f2cf2e;
     --accent-strong: #f2cf2e;
@@ -151,6 +154,7 @@
   --surface-2: #2a2821;
   --text: #ece8dc;
   --muted: #a39e90;
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23a39e90' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --border: #3a372e;
   --accent: #f2cf2e;
   --accent-strong: #f2cf2e;
@@ -239,6 +243,21 @@ h2,
 h3 {
   line-height: 1.2;
   margin: 0;
+}
+
+/*
+ * Every select draws its own chevron, with the same space on its right as
+ * its text has on its left: the browsers' own arrows sit against the edge
+ * (Safari's most). Components set the padding and colours, not the arrow.
+ */
+select {
+  appearance: none;
+  padding-right: 2.25rem;
+  background-image: var(--select-chevron);
+  background-position: right 0.75rem center;
+  background-size: 0.75rem auto;
+  background-repeat: no-repeat;
+  cursor: pointer;
 }
 
 button {
