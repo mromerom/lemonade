@@ -4,10 +4,11 @@
  * dependencies, so the content checker can run them in Node.
  */
 import type { LanguageRules } from '../languages/types';
+import { fillFromFormTable, type FormReadings } from './formTable';
 import { PARTS_OF_SPEECH, type CaseForm, type VerbForm, type Lexicon, type LexiconEntry, type Notice, type Paragraph, type PartOfSpeech, type ReadingQuestion, type Sense, type Translated } from '../types';
 
 /** What the lexicon parser needs to know about the language. */
-type LexiconRules = Pick<LanguageRules, 'code' | 'grammar' | 'nouns'>;
+type LexiconRules = Pick<LanguageRules, 'code' | 'grammar' | 'nouns'> & { formReadings?: FormReadings };
 
 export interface ParseError {
   file: string;
@@ -159,6 +160,7 @@ export function parseLexicon(raw: string, rules: LexiconRules, file = 'lexicon.t
     }
   });
 
+  if (rules.formReadings) errors.push(...fillFromFormTable(lexicon, rules.formReadings, file));
   for (const e of Object.values(lexicon)) {
     if (!e.senses.length && !e.name) errors.push({ file, line: 0, message: `"${e.term}" has no gloss` });
     // Other senses share the main part of speech unless they set their own.

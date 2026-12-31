@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { lookupTerm, senseOf } from '../../content';
 import { wordStatus } from '../../lib/textWords';
 import { useLearner } from '../../store/learnerStore';
-import type { CaseForm, Sense, WordStatus } from '../../types';
-import GrammarTag from '../GrammarTag';
+import { hasFormGrammar } from '../../lib/grammar';
+import type { LexiconEntry, Sense, WordStatus } from '../../types';
+import FormGrammar from './FormGrammar';
 import Lang from '../Lang';
 import Mixed from '../Mixed';
 import styles from './Reader.module.css';
@@ -57,29 +58,18 @@ export default function WordCard({ termKey, senseId, onClose, onAddWords }: Prop
         </p>
       )}
       <p className={styles.gloss}>{sense?.gloss ?? 'No translation yet.'}</p>
-      {sense?.cases && <CaseReadings cases={sense.cases} />}
+      {sense && hasFormGrammar(sense) && (
+        <p className={styles.noteText}>
+          <FormGrammar sense={sense} />
+        </p>
+      )}
       {sense?.note && (
         <p className={styles.noteText}>
           <Mixed text={sense.note} />
         </p>
       )}
 
-      {entry?.words && (
-        <div className={styles.cardSection}>
-          <p className={styles.cardLabel}>Word by word</p>
-          <ul className={styles.parts}>
-            {entry.words.map((w) => {
-              const part = senseOf(lookupTerm(w.word), w.sense);
-              return (
-                <li key={w.word}>
-                  <Lang>{w.word}</Lang>
-                  <span>{part?.gloss ?? '?'}</span>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      )}
+      {entry?.words && <WordByWord words={entry.words} />}
 
       {seen.length > 0 && (
         <div className={styles.cardSection}>
@@ -149,27 +139,48 @@ function SenseList({ senses }: { senses: Sense[] }) {
 }
 
 /**
- * Which case a form is, as tags: "[Accusative] singular", or for a form with
- * more than one reading, "[Genitive] or [Locative] singular".
+ * A phrase's words, each with what it means inside the phrase and which form
+ * it is: read down, the meanings give the literal sense ("gives" "(to) him"),
+ * and the grammar says why each word has its shape.
  */
-function CaseReadings({ cases }: { cases: CaseForm[] }) {
-  // Readings that differ only in case share their number or gender.
-  const groups = new Map<string, string[]>();
-  for (const c of cases) groups.set(c.features.join(' '), [...(groups.get(c.features.join(' ')) ?? []), c.case]);
+function WordByWord({ words }: { words: NonNullable<LexiconEntry['words']> }) {
+  const parts = words.map((w) => ({ word: w.word, sense: senseOf(lookupTerm(w.word), w.sense) }));
+  const anyGrammar = parts.some(({ sense }) => sense && (hasFormGrammar(sense) || sense.lemma));
+  const labelId = useId();
   return (
-    <p className={styles.noteText}>
-      {[...groups].map(([features, names], g) => (
-        <span key={features}>
-          {g > 0 && '; '}
-          {names.map((name, i) => (
-            <span key={name}>
-              {i > 0 && ' or '}
-              <GrammarTag label={name[0].toLocaleUpperCase('en') + name.slice(1)} />
-            </span>
+    <div className={styles.cardSection}>
+      <p className={styles.cardLabel} id={labelId}>
+        Word by word
+      </p>
+      <table className={styles.parts} aria-labelledby={labelId}>
+        <thead>
+          <tr>
+            <th scope="col">Word</th>
+            <th scope="col">Meaning here</th>
+            {anyGrammar && <th scope="col">Grammar</th>}
+          </tr>
+        </thead>
+        <tbody>
+          {parts.map(({ word, sense }) => (
+            <tr key={word}>
+              <th scope="row">
+                <Lang>{word}</Lang>
+              </th>
+              <td>{sense?.gloss ?? '?'}</td>
+              {anyGrammar && (
+                <td className={styles.partGrammar}>
+                  {sense && <FormGrammar sense={sense} />}
+                  {sense?.lemma && (
+                    <span className={styles.partLemma}>
+                      from <Lang>{sense.lemma}</Lang>
+                    </span>
+                  )}
+                </td>
+              )}
+            </tr>
           ))}
-          {features && ` ${features}`}
-        </span>
-      ))}
-    </p>
+        </tbody>
+      </table>
+    </div>
   );
 }

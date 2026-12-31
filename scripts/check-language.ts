@@ -61,6 +61,11 @@ for (const entry of Object.values(lexicon)) {
     if (s.lemma && (s.pos === 'verb' || s.pos === 'phrase') && !lexicon[s.lemma]) {
       errors.push(`lexicon.txt  ${where} has lemma "${s.lemma}", which isn't in the lexicon`);
     }
+    // A conjugated form means something of its own: "gives", not "to give".
+    const lemmaGloss = s.lemma ? lexicon[s.lemma]?.senses[0]?.gloss : undefined;
+    if (s.pos === 'verb' && s.form?.tense !== 'infinitive' && s.gloss === lemmaGloss) {
+      errors.push(`lexicon.txt  ${where} has its dictionary form's gloss, "${s.gloss}": write what this form means`);
+    }
   }
 }
 

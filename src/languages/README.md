@@ -42,6 +42,7 @@ A pack can change these without touching the core (Ukrainian uses each):
 - **Levels.** Only the levels a curriculum has units in are shown (Ukrainian stops at A2).
 - **Readings.** A story can have a `notice`, something to point out under it, and a prompt can be in English with the language marked (`promptLang: 'en'`).
 - **Stress marks.** A pack with `stress` (a stress list and its vowels) gets a "Show stress marks" setting, and `readingMarks` in its rules lists the marks to ignore when comparing, so a copied *ка́ва* is still *кава*. Marks are added only when text is shown, and only to Lemonade's own text (the `Lang` component, `Mixed`, the reader), never to what the learner typed or the AI wrote. Choices are marked all together or not at all, and a Proofread sentence isn't marked until it's answered, so a mark never gives away an answer. The content check lists reading words with no stress.
+- **The grammar of forms.** A pack with `formReadings`, a table of every form of each word (Ukrainian: `forms.ts` reading `content/forms.txt`), fills in the lexicon's forms: a form with a `lemma:` takes its `form:` or `case:` from the table, and the lexicon writes one only to choose when the table gives the form more than one reading (see the top of the Ukrainian lexicon). Spanish has no table and writes them all.
 - **How the text looks.** `textStyle` in the pack puts the language's text in the reading font (`readingFont`, which places stress marks over their letters) and keeps it upright (`upright`), inside English text included. Ukrainian sets both: its italic letters take cursive shapes (*т* written like *m*, *д* like *g*), which beginners read poorly. Practice reading cursive, when it comes, sets its own style.
 
 ## What the core assumes
@@ -51,3 +52,17 @@ These are built into the app, so a language that differs needs a change outside 
 - Issue categories: `spelling`, `meaning` and `other` always exist; `accent` if the language writes accents. Others are the language's own.
 - Readings are a story and a retelling by one of its characters, with a question under each paragraph.
 - The levels are CEFR's, from A1 to B1.
+
+## Meanings of forms
+
+Each form in the lexicon has its own English meaning, written in its `gloss:` line: *дає* is "gives", *дав* is "gave", *йому* is "(to) him". The content check stops a conjugated verb that repeats its dictionary form's meaning ("to give").
+
+The meanings are written, not worked out from the dictionary form's meaning and the form's grammar ("to give" + present, він/вона → "gives"), although the table of forms would make that possible. That was considered and turned down, in December 2026:
+
+- **What a learner reads would be hidden.** No file would hold "gives": to know what a card says, you'd have to run the rules in your head. Content should be readable, searchable and fixable where it's used.
+- **One word would be decided in three places.** English spelling rules (*gives*, *goes*, *tries*, *stopped*), a list of irregular verbs, and overrides in the lexicon for what the rules get wrong (*to look at*, *to get up*). When a card is wrong, you'd first have to find which of them did it.
+- **The app would grow an English grammar engine**, gaining special cases with each new verb: a module that only ever grows, for a job content does better.
+- **It can't be checked.** The content check reads lines; it can't review what a function will say for every verb.
+- **It isn't duplication.** The table holds Ukrainian grammar and the lexicon holds English meanings: different facts, each written once.
+
+The first meanings were written by a one-off script (December 2026) from a hand-made list of English verb forms, then reviewed. A new form gets its meaning written like any other line. Pronouns can't be worked out at all: *йому* is "(to) him", not a form of "he".

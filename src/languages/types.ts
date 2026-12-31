@@ -1,7 +1,7 @@
 import type { SpellingConfusion } from '../lib/spellingConfusions';
 import type { StressData } from '../lib/stress';
 import type { Unit } from '../content/curriculumParse';
-import type { Grade, GradeContext, LearnerState, ReviewAttempt, Text } from '../types';
+import type { FormReading, Grade, GradeContext, LearnerState, ReviewAttempt, Text } from '../types';
 
 /**
  * What Lemonade needs to know about a language. Each language is a pack in
@@ -279,6 +279,12 @@ export interface LanguagePack extends LanguageRules {
     /** Never italic: Ukrainian italic letters take cursive shapes (т written as m, д as g), harder to read for a beginner */
     upright: boolean;
   };
+  /**
+   * What a form of a word can be, from the language's table of every form
+   * (forms.txt for Ukrainian); undefined when the table doesn't have the word.
+   * The lexicon's forms take their grammar from it: see content/formTable.ts.
+   */
+  formReadings?: (lemma: string, form: string) => FormReading[] | undefined;
   /** The language's own grading of typed answers, in place of the core's (lib/grade.ts) */
   grade?: (answer: string, accepted: readonly string[], context: GradeContext) => Grade;
 }

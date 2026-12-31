@@ -8,6 +8,7 @@ import stressList from './content/stress.txt?raw';
 import { parseStress } from '../../content/stressParse';
 import type { LanguagePack } from '../types';
 import { demo } from './demo';
+import { readingsOf } from './forms';
 import { grade } from './grade';
 import { rules } from './rules';
 import { texts } from './texts';
@@ -31,6 +32,7 @@ export const ukrainian: LanguagePack = {
   ...rules,
   listed: false,
   grade,
+  formReadings: readingsOf,
 
   content: { lexicon, curriculum, vocabulary, prompts, proofread, unitChecks },
   stress: { marks: parseStress(stressList).marks, vowels: 'аеєиіїоуюя' },

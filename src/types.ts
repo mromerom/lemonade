@@ -28,6 +28,12 @@ export interface CaseForm {
   features: string[];
 }
 
+/**
+ * One thing a form can be, as a language's table of every form gives it
+ * (forms.txt for Ukrainian): a verb form, or a case.
+ */
+export type FormReading = { verb: VerbForm } | { case: CaseForm };
+
 /** A gender code from the language's nouns.genders: "m", "f", "m/f" (either) for Spanish */
 export type NounGender = string;
 

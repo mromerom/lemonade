@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import BackLink from '../components/BackLink';
+import { formLabel } from '../lib/grammar';
 import { useLearner } from '../store/learnerStore';
 import {
   bankGroups,
-  formLabel,
   meaningContexts,
   groupKeyOf,
   inflectionLabel,

@@ -7,14 +7,22 @@
 #     pos:        noun, verb, adjective, adverb, pronoun, preposition,
 #                 conjunction, number, particle, name, or phrase
 #     lemma:      the dictionary form, if different: the word bank groups
-#                 forms under it
+#                 forms under it, and forms.txt gives the form's grammar
+#     gloss:      for a form, what this form means: "gives" for дає, not
+#                 "to give" (see "Meanings of forms" in src/languages/README.md)
 #     form:       verbs: person and tense, "я, present", "feminine, past",
 #                 "ви, imperative", "infinitive". The past agrees in gender
 #                 and number instead of person.
 #     case:       nouns, adjectives and pronouns: the case of this form, then
 #                 its number or the gender it agrees in: "accusative,
-#                 singular", "nominative, feminine". One line per reading:
-#                 парку has a genitive and a locative line.
+#                 singular", "nominative, feminine". One line per reading.
+#
+#     A form with a lemma takes its form: or case: from forms.txt. Write one
+#     only to choose, when forms.txt gives the form more than one reading:
+#     парку can be four cases, and its lines say the readings use the
+#     genitive and the locative. The content check says when a line is
+#     needed, and when one isn't. A dictionary form writes its own (дати is
+#     the infinitive).
 #     note:       a usage note
 #     gender:     nouns in their dictionary form: m, f, n, or p (plural only)
 #     name: yes   proper noun: never highlighted or tracked
@@ -83,7 +91,7 @@
 дає йому
   gloss: gives him
   pos: phrase
-  note: *Йому* is "to him". For now, learn it whole.
+  note: *Йому* is "to him": the dative of *він*, which comes at A2. For now, learn it whole.
   words: дає, йому
 
 у нього є
@@ -95,7 +103,7 @@
 даю йому
   gloss: I give him
   pos: phrase
-  note: *Йому* is "to him". For now, learn it whole.
+  note: *Йому* is "to him": the dative of *він*, which comes at A2. For now, learn it whole.
   words: даю, йому
 
 у мене є
@@ -412,7 +420,6 @@
   gloss: balcony
   pos: noun
   lemma: балкон
-  case: locative, singular
 
 банк
   gloss: bank
@@ -438,16 +445,14 @@
   note: Done once, as a result: *побачити* (perfective).
 
 бачить
-  gloss: to see
+  gloss: sees
   pos: verb
   lemma: бачити
-  form: він/вона, present
 
 бачу
-  gloss: to see
+  gloss: I see
   pos: verb
   lemma: бачити
-  form: я, present
 
 без
   gloss: without
@@ -455,16 +460,14 @@
   note: Always followed by the genitive.
 
 бере
-  gloss: to take
+  gloss: takes
   pos: verb
   lemma: брати
-  form: він/вона, present
 
 беру
-  gloss: to take
+  gloss: I take
   pos: verb
   lemma: брати
-  form: я, present
 
 бо
   gloss: because
@@ -489,16 +492,14 @@
   note: Done once, as a result: *взяти* (perfective).
 
 буде
-  gloss: to be
+  gloss: will be
   pos: verb
   lemma: бути
-  form: він/вона, future
 
 будемо
-  gloss: to be
+  gloss: we will be
   pos: verb
   lemma: бути
-  form: ми, future
 
 будинку
   gloss: building; house
@@ -512,22 +513,19 @@
   gender: m
 
 буду
-  gloss: to be
+  gloss: I will be
   pos: verb
   lemma: бути
-  form: я, future
 
 будуть
-  gloss: to be
+  gloss: they will be
   pos: verb
   lemma: бути
-  form: вони, future
 
 була
-  gloss: to be
+  gloss: was
   pos: verb
   lemma: бути
-  form: feminine, past
 
 буряк
   gloss: beet
@@ -614,10 +612,9 @@
   pos: pronoun
 
 вирішив
-  gloss: to decide
+  gloss: decided
   pos: verb
   lemma: вирішити
-  form: masculine, past
 
 вирішити
   gloss: to decide
@@ -640,7 +637,6 @@
   gloss: water
   pos: noun
   lemma: вода
-  case: accusative, singular
 
 вокзал
   gloss: (train) station
@@ -651,7 +647,6 @@
   gloss: (train) station
   pos: noun
   lemma: вокзал
-  case: locative, singular
 
 вона
   gloss: she; it
@@ -698,16 +693,14 @@
   note: Done once, as a result: *відповісти* (perfective).
 
 відповідаю
-  gloss: to answer
+  gloss: I answer
   pos: verb
   lemma: відповідати
-  form: я, present
 
 відповідає
-  gloss: to answer
+  gloss: answers
   pos: verb
   lemma: відповідати
-  form: він/вона, present
 
 відпустка
   gloss: vacation (from work)
@@ -715,10 +708,9 @@
   gender: f
 
 візьміть
-  gloss: to take
+  gloss: take!
   pos: verb
   lemma: взяти
-  form: ви, imperative
 
 вікно
   gloss: window
@@ -749,10 +741,9 @@
   pos: adjective
 
 говоримо
-  gloss: to speak; to talk
+  gloss: we speak; we talk
   pos: verb
   lemma: говорити
-  form: ми, present
 
 говорити
   gloss: to speak; to talk
@@ -761,10 +752,9 @@
   note: Done once, as a result: *сказати* (perfective).
 
 говорять
-  gloss: to speak; to talk
+  gloss: they speak; they talk
   pos: verb
   lemma: говорити
-  form: вони, present
 
 голодний
   gloss: hungry
@@ -781,7 +771,6 @@
   gloss: voice
   pos: noun
   lemma: голос
-  case: instrumental, singular
 
 готова
   gloss: ready
@@ -800,22 +789,19 @@
   note: Done once, as a result: *приготувати* (perfective).
 
 готую
-  gloss: to cook; to make
+  gloss: I cook; I make
   pos: verb
   lemma: готувати
-  form: я, present
 
 готує
-  gloss: to cook; to make
+  gloss: cooks; makes
   pos: verb
   lemma: готувати
-  form: він/вона, present
 
 грала
-  gloss: to play
+  gloss: played
   pos: verb
   lemma: грати
-  form: feminine, past
 
 грати
   gloss: to play
@@ -847,16 +833,14 @@
   note: Done once, as a result: *погуляти* (perfective).
 
 гулятимемо
-  gloss: to go for a walk; to hang out
+  gloss: we will go for a walk; we will hang out
   pos: verb
   lemma: гуляти
-  form: ми, future
 
 гулятимуть
-  gloss: to go for a walk; to hang out
+  gloss: they will go for a walk; they will hang out
   pos: verb
   lemma: гуляти
-  form: вони, future
 
 гітара
   gloss: guitar
@@ -867,7 +851,6 @@
   gloss: guitar
   pos: noun
   lemma: гітара
-  case: instrumental, singular
 
 гітарі
   gloss: guitar
@@ -888,16 +871,14 @@
   note: The process or habit: *давати* (imperfective).
 
 даю
-  gloss: to give
+  gloss: I give
   pos: verb
   lemma: давати
-  form: я, present
 
 дає
-  gloss: to give
+  gloss: gives
   pos: verb
   lemma: давати
-  form: він/вона, present
 
 двері
   gloss: door
@@ -930,7 +911,6 @@
   gloss: couch
   pos: noun
   lemma: диван
-  case: locative, singular
 
 дивитися
   gloss: to watch; to look
@@ -952,14 +932,12 @@
   gloss: Dmytro
   pos: name
   lemma: дмитро
-  case: instrumental, singular
   name: yes
 
 дня
   gloss: day
   pos: noun
   lemma: день
-  case: genitive, singular
 
 до
   gloss: to; until
@@ -977,16 +955,14 @@
   note: The process or habit: *допомагати* (imperfective).
 
 допоможе
-  gloss: to help
+  gloss: will help
   pos: verb
   lemma: допомогти
-  form: він/вона, future
 
 допоможу
-  gloss: to help
+  gloss: I will help
   pos: verb
   lemma: допомогти
-  form: я, future
 
 дорогий
   gloss: expensive; dear
@@ -1018,10 +994,9 @@
   pos: adverb
 
 думав
-  gloss: to think
+  gloss: thought
   pos: verb
   lemma: думати
-  form: masculine, past
 
 думати
   gloss: to think
@@ -1030,16 +1005,14 @@
   note: Done once, as a result: *подумати* (perfective).
 
 думаю
-  gloss: to think
+  gloss: I think
   pos: verb
   lemma: думати
-  form: я, present
 
 думає
-  gloss: to think
+  gloss: thinks
   pos: verb
   lemma: думати
-  form: він/вона, present
 
 дякую
   gloss: thank you
@@ -1064,16 +1037,14 @@
   gender: p
 
 живе
-  gloss: to live
+  gloss: lives
   pos: verb
   lemma: жити
-  form: він/вона, present
 
 живу
-  gloss: to live
+  gloss: I live
   pos: verb
   lemma: жити
-  form: я, present
 
 жити
   gloss: to live
@@ -1110,10 +1081,9 @@
   pos: adverb
 
 записав
-  gloss: to record; to write down
+  gloss: recorded; wrote down
   pos: verb
   lemma: записати
-  form: masculine, past
 
 записати
   gloss: to record; to write down
@@ -1122,10 +1092,9 @@
   note: The process or habit: *записувати* (imperfective).
 
 записував
-  gloss: to record; to write down
+  gloss: recorded; wrote down
   pos: verb
   lemma: записувати
-  form: masculine, past
 
 записувати
   gloss: to record; to write down
@@ -1134,10 +1103,9 @@
   note: Done once, as a result: *записати* (perfective).
 
 заплакав
-  gloss: to start crying
+  gloss: started crying
   pos: verb
   lemma: заплакати
-  form: masculine, past
 
 заплакати
   gloss: to start crying
@@ -1161,22 +1129,19 @@
   note: The process or habit: *знаходити* (imperfective).
 
 знайшов
-  gloss: to find
+  gloss: found
   pos: verb
   lemma: знайти
-  form: masculine, past
 
 зустрінеться
-  gloss: to meet up
+  gloss: will meet up
   pos: verb
   lemma: зустрітися
-  form: він/вона, future
 
 зустрінуся
-  gloss: to meet up
+  gloss: I will meet up
   pos: verb
   lemma: зустрітися
-  form: я, future
 
 зустрітися
   gloss: to meet up
@@ -1190,10 +1155,9 @@
   note: The same word as з, before some clusters: зі мною.
 
 зібралася
-  gloss: to gather
+  gloss: gathered
   pos: verb
   lemma: зібратися
-  form: feminine, past
 
 зібратися
   gloss: to gather
@@ -1207,26 +1171,23 @@
   note: The same word as і, used after a vowel because it's easier to say.
 
 йде
-  gloss: to go (on foot)
+  gloss: goes (on foot)
   pos: verb
   lemma: йти
-  form: він/вона, present
 
 йду
-  gloss: to go (on foot)
+  gloss: I go (on foot)
   pos: verb
   lemma: йти
-  form: я, present
 
 його
   gloss: his
   pos: pronoun
 
 йому
-  gloss: he; it
+  gloss: (to) him; (to) it
   pos: pronoun
   lemma: він
-  case: dative
 
 йти
   gloss: to go (on foot)
@@ -1243,13 +1204,11 @@
   gloss: coffee
   pos: noun
   lemma: кава
-  case: accusative, singular
 
 кав'ярню
   gloss: café
   pos: noun
   lemma: кав'ярня
-  case: accusative, singular
 
 кав'ярня
   gloss: café
@@ -1263,10 +1222,9 @@
   case: locative, singular
 
 каже
-  gloss: to say
+  gloss: says
   pos: verb
   lemma: казати
-  form: він/вона, present
 
 казати
   gloss: to say
@@ -1283,19 +1241,16 @@
   gloss: cabbage
   pos: noun
   lemma: капуста
-  case: accusative, singular
 
 картоплею
   gloss: potatoes
   pos: noun
   lemma: картопля
-  case: instrumental, singular
 
 картоплю
   gloss: potatoes
   pos: noun
   lemma: картопля
-  case: accusative, singular
 
 картопля
   gloss: potatoes
@@ -1311,7 +1266,6 @@
   gloss: apartment
   pos: noun
   lemma: квартира
-  case: accusative, singular
 
 квартирі
   gloss: apartment
@@ -1330,7 +1284,6 @@
   gloss: Kyiv
   pos: name
   lemma: київ
-  case: locative, singular
   name: yes
 
 київ
@@ -1339,16 +1292,14 @@
   name: yes
 
 кладе
-  gloss: to put
+  gloss: puts
   pos: verb
   lemma: класти
-  form: він/вона, present
 
 кладу
-  gloss: to put
+  gloss: I put
   pos: verb
   lemma: класти
-  form: я, present
 
 класти
   gloss: to put
@@ -1376,7 +1327,6 @@
   gloss: book
   pos: noun
   lemma: книжка
-  case: accusative, singular
 
 коли
   gloss: when
@@ -1404,16 +1354,14 @@
   pos: adverb
 
 купила
-  gloss: to buy
+  gloss: bought
   pos: verb
   lemma: купити
-  form: feminine, past
 
 купили
-  gloss: to buy
+  gloss: bought
   pos: verb
   lemma: купити
-  form: plural, past
 
 купити
   gloss: to buy
@@ -1428,16 +1376,14 @@
   note: Done once, as a result: *купити* (perfective).
 
 купую
-  gloss: to buy
+  gloss: I buy
   pos: verb
   lemma: купувати
-  form: я, present
 
 купує
-  gloss: to buy
+  gloss: buys
   pos: verb
   lemma: купувати
-  form: він/вона, present
 
 куртка
   gloss: jacket
@@ -1448,7 +1394,6 @@
   gloss: jacket
   pos: noun
   lemma: куртка
-  case: accusative, singular
 
 кухня
   gloss: kitchen
@@ -1494,7 +1439,6 @@
   gloss: lamp
   pos: noun
   lemma: лампа
-  case: accusative, singular
 
 лесю
   gloss: Lesia
@@ -1512,7 +1456,6 @@
   gloss: Lviv
   pos: name
   lemma: львів
-  case: genitive, singular
   name: yes
 
 львів
@@ -1526,16 +1469,14 @@
   form: infinitive
 
 любить
-  gloss: to love; to like
+  gloss: loves; likes
   pos: verb
   lemma: любити
-  form: він/вона, present
 
 люблю
-  gloss: to love; to like
+  gloss: I love; I like
   pos: verb
   lemma: любити
-  form: я, present
 
 людей
   gloss: people
@@ -1626,7 +1567,6 @@
   gloss: Mariia
   pos: name
   lemma: марія
-  case: accusative, singular
   name: yes
 
 марія
@@ -1649,7 +1589,6 @@
   gloss: furniture
   pos: noun
   lemma: меблі
-  case: genitive, plural
 
 мед
   gloss: honey
@@ -1659,13 +1598,13 @@
   gender: m
 
 мене
-  gloss: I
+  gloss: me
   pos: pronoun
   lemma: я
   case: genitive, singular
 
 мені
-  gloss: I
+  gloss: (to) me
   pos: pronoun
   lemma: я
   case: dative, singular
@@ -1685,10 +1624,9 @@
   case: genitive, masculine
 
 мною
-  gloss: I
+  gloss: me
   pos: pronoun
   lemma: я
-  case: instrumental, singular
 
 могти
   gloss: can; to be able to
@@ -1732,7 +1670,6 @@
   gloss: music
   pos: noun
   lemma: музика
-  case: accusative, singular
 
 м'ясо
   gloss: meat
@@ -1767,7 +1704,6 @@
   gloss: month; moon
   pos: noun
   lemma: місяць
-  case: genitive, singular
 
 на
   gloss: on; at; to
@@ -1807,7 +1743,6 @@
   gloss: Sunday
   pos: noun
   lemma: неділя
-  case: accusative, singular
 
 неділя
   gloss: Sunday
@@ -1821,10 +1756,9 @@
   note: Always followed by the genitive.
 
 нею
-  gloss: she; it
+  gloss: her; it
   pos: pronoun
   lemma: вона
-  case: instrumental
 
 новий
   gloss: new
@@ -1842,10 +1776,9 @@
   gloss: new
   pos: adjective
   lemma: новий
-  case: accusative, feminine
 
 нього
-  gloss: he; it
+  gloss: him; it
   pos: pronoun
   lemma: він
   case: genitive
@@ -1977,16 +1910,14 @@
   note: Done once, as a result: *спитати* (perfective).
 
 питаю
-  gloss: to ask
+  gloss: I ask
   pos: verb
   lemma: питати
-  form: я, present
 
 питає
-  gloss: to ask
+  gloss: asks
   pos: verb
   lemma: питати
-  form: він/вона, present
 
 пити
   gloss: to drink
@@ -2010,7 +1941,6 @@
   gloss: floor (story of a building)
   pos: noun
   lemma: поверх
-  case: locative, singular
 
 поверх
   gloss: floor (story of a building)
@@ -2027,16 +1957,14 @@
   gender: f
 
 подарував
-  gloss: to give (as a present)
+  gloss: gave (as a present)
   pos: verb
   lemma: подарувати
-  form: masculine, past
 
 подарувала
-  gloss: to give (as a present)
+  gloss: gave (as a present)
   pos: verb
   lemma: подарувати
-  form: feminine, past
 
 подарувати
   gloss: to give (as a present)
@@ -2064,13 +1992,11 @@
   gloss: friend (a woman)
   pos: noun
   lemma: подруга
-  case: instrumental, singular
 
 подругу
   gloss: friend (a woman)
   pos: noun
   lemma: подруга
-  case: accusative, singular
 
 поруч
   gloss: next to; nearby
@@ -2081,10 +2007,9 @@
   pos: adverb
 
 почув
-  gloss: to hear
+  gloss: heard
   pos: verb
   lemma: почути
-  form: masculine, past
 
 почути
   gloss: to hear
@@ -2093,16 +2018,14 @@
   note: The process or habit: *чути* (imperfective).
 
 поїде
-  gloss: to go; to leave (by vehicle)
+  gloss: will go; will leave (by vehicle)
   pos: verb
   lemma: поїхати
-  form: він/вона, future
 
 поїду
-  gloss: to go; to leave (by vehicle)
+  gloss: I will go; I will leave (by vehicle)
   pos: verb
   lemma: поїхати
-  form: я, future
 
 поїзд
   gloss: train
@@ -2113,25 +2036,21 @@
   gloss: train
   pos: noun
   lemma: поїзд
-  case: instrumental, singular
 
 поїзді
   gloss: train
   pos: noun
   lemma: поїзд
-  case: locative, singular
 
 поїхав
-  gloss: to go; to leave (by vehicle)
+  gloss: went; left (by vehicle)
   pos: verb
   lemma: поїхати
-  form: masculine, past
 
 поїхала
-  gloss: to go; to leave (by vehicle)
+  gloss: went; left (by vehicle)
   pos: verb
   lemma: поїхати
-  form: feminine, past
 
 поїхати
   gloss: to go; to leave (by vehicle)
@@ -2145,22 +2064,19 @@
   form: infinitive
 
 працюю
-  gloss: to work
+  gloss: I work
   pos: verb
   lemma: працювати
-  form: я, present
 
 працює
-  gloss: to work
+  gloss: works
   pos: verb
   lemma: працювати
-  form: він/вона, present
 
 приготувала
-  gloss: to cook; to make
+  gloss: cooked; made
   pos: verb
   lemma: приготувати
-  form: feminine, past
 
 приготувати
   gloss: to cook; to make
@@ -2169,16 +2085,14 @@
   note: The process or habit: *готувати* (imperfective).
 
 приготую
-  gloss: to cook; to make
+  gloss: I will cook; I will make
   pos: verb
   lemma: приготувати
-  form: я, future
 
 приготує
-  gloss: to cook; to make
+  gloss: will cook; will make
   pos: verb
   lemma: приготувати
-  form: він/вона, future
 
 приходити
   gloss: to come; to arrive (on foot)
@@ -2187,16 +2101,14 @@
   note: Done once, as a result: *прийти* (perfective).
 
 приходить
-  gloss: to come; to arrive (on foot)
+  gloss: comes; arrives (on foot)
   pos: verb
   lemma: приходити
-  form: він/вона, present
 
 приїхав
-  gloss: to arrive (by vehicle)
+  gloss: arrived (by vehicle)
   pos: verb
   lemma: приїхати
-  form: masculine, past
 
 приїхати
   gloss: to arrive (by vehicle)
@@ -2215,22 +2127,19 @@
   gender: m
 
 п'ю
-  gloss: to drink
+  gloss: I drink
   pos: verb
   lemma: пити
-  form: я, present
 
 п'ють
-  gloss: to drink
+  gloss: they drink
   pos: verb
   lemma: пити
-  form: вони, present
 
 п'ятницю
   gloss: Friday
   pos: noun
   lemma: п'ятниця
-  case: accusative, singular
 
 п'ятниця
   gloss: Friday
@@ -2238,22 +2147,19 @@
   gender: f
 
 п'є
-  gloss: to drink
+  gloss: drinks
   pos: verb
   lemma: пити
-  form: він/вона, present
 
 п'ємо
-  gloss: to drink
+  gloss: we drink
   pos: verb
   lemma: пити
-  form: ми, present
 
 підемо
-  gloss: to go; to leave (on foot)
+  gloss: we will go; we will leave (on foot)
   pos: verb
   lemma: піти
-  form: ми, future
 
 підлога
   gloss: floor (you stand on)
@@ -2267,10 +2173,9 @@
   case: locative, singular
 
 підуть
-  gloss: to go; to leave (on foot)
+  gloss: they will go; they will leave (on foot)
   pos: verb
   lemma: піти
-  form: вони, future
 
 після
   gloss: after
@@ -2293,10 +2198,9 @@
   pos: adverb
 
 пішла
-  gloss: to go; to leave (on foot)
+  gloss: went; left (on foot)
   pos: verb
   lemma: піти
-  form: feminine, past
 
 радий
   gloss: glad
@@ -2337,7 +2241,6 @@
   gloss: fish
   pos: noun
   lemma: риба
-  case: accusative, singular
 
 ринку
   gloss: market
@@ -2367,7 +2270,6 @@
   gloss: work; job
   pos: noun
   lemma: робота
-  case: accusative, singular
 
 роботі
   gloss: work; job
@@ -2381,10 +2283,9 @@
   gender: f
 
 розмовляли
-  gloss: to talk (with someone)
+  gloss: talked (with someone)
   pos: verb
   lemma: розмовляти
-  form: plural, past
 
 розмовляти
   gloss: to talk (with someone)
@@ -2392,10 +2293,9 @@
   form: infinitive
 
 розповіла
-  gloss: to tell
+  gloss: told
   pos: verb
   lemma: розповісти
-  form: feminine, past
 
 розповісти
   gloss: to tell
@@ -2407,7 +2307,6 @@
   gloss: year
   pos: noun
   lemma: рік
-  case: genitive, plural
 
 рік
   gloss: year
@@ -2457,10 +2356,9 @@
   form: infinitive
 
 світить
-  gloss: to shine
+  gloss: shines
   pos: verb
   lemma: світити
-  form: він/вона, present
 
 світла
   gloss: bright; light
@@ -2486,13 +2384,11 @@
   gloss: sister
   pos: noun
   lemma: сестра
-  case: instrumental, singular
 
 сидів
-  gloss: to sit; to be sitting
+  gloss: sat; was sitting
   pos: verb
   lemma: сидіти
-  form: masculine, past
 
 сидіти
   gloss: to sit; to be sitting
@@ -2500,16 +2396,14 @@
   form: infinitive
 
 сидітимемо
-  gloss: to sit; to be sitting
+  gloss: we will sit; we will be sitting
   pos: verb
   lemma: сидіти
-  form: ми, future
 
 сидітимуть
-  gloss: to sit; to be sitting
+  gloss: they will sit; they will be sitting
   pos: verb
   lemma: сидіти
-  form: вони, future
 
 син
   gloss: son
@@ -2573,28 +2467,24 @@
   form: infinitive
 
 спатиме
-  gloss: to sleep
+  gloss: will sleep
   pos: verb
   lemma: спати
-  form: він/вона, future
 
 спатиму
-  gloss: to sleep
+  gloss: I will sleep
   pos: verb
   lemma: спати
-  form: я, future
 
 спить
-  gloss: to sleep
+  gloss: sleeps
   pos: verb
   lemma: спати
-  form: він/вона, present
 
 сплю
-  gloss: to sleep
+  gloss: I sleep
   pos: verb
   lemma: спати
-  form: я, present
 
 спочатку
   gloss: first; at first
@@ -2626,7 +2516,6 @@
   gloss: table
   pos: noun
   lemma: стіл
-  case: instrumental, singular
 
 стояти
   gloss: to stand
@@ -2634,10 +2523,9 @@
   form: infinitive
 
 стоїть
-  gloss: to stand
+  gloss: stands
   pos: verb
   lemma: стояти
-  form: він/вона, present
 
 студент
   gloss: student (a man)
@@ -2676,7 +2564,6 @@
   gloss: Saturday
   pos: noun
   lemma: субота
-  case: accusative, singular
 
 сумка
   gloss: bag
@@ -2687,7 +2574,6 @@
   gloss: bag
   pos: noun
   lemma: сумка
-  case: accusative, singular
 
 сусід
   gloss: neighbor (a man)
@@ -2703,13 +2589,11 @@
   gloss: neighbor (a woman)
   pos: noun
   lemma: сусідка
-  case: accusative, singular
 
 сходах
   gloss: stairs
   pos: noun
   lemma: сходи
-  case: locative, plural
 
 сходи
   gloss: stairs
@@ -2787,7 +2671,6 @@
   gloss: warm
   pos: adjective
   lemma: теплий
-  case: accusative, feminine
 
 ти
   gloss: you
@@ -2884,16 +2767,14 @@
   note: Done once, as a result: *захотіти* (perfective).
 
 хоче
-  gloss: to want
+  gloss: wants
   pos: verb
   lemma: хотіти
-  form: він/вона, present
 
 хочу
-  gloss: to want
+  gloss: I want
   pos: verb
   lemma: хотіти
-  form: я, present
 
 хто
   gloss: who
@@ -2916,7 +2797,6 @@
   gloss: center
   pos: noun
   lemma: центр
-  case: locative, singular
 
 церква
   gloss: church
@@ -2947,10 +2827,9 @@
   pos: pronoun
 
 читав
-  gloss: to read
+  gloss: read
   pos: verb
   lemma: читати
-  form: masculine, past
 
 читати
   gloss: to read
@@ -2959,16 +2838,14 @@
   note: Done once, as a result: *прочитати* (perfective).
 
 читаю
-  gloss: to read
+  gloss: I read
   pos: verb
   lemma: читати
-  form: я, present
 
 читає
-  gloss: to read
+  gloss: reads
   pos: verb
   lemma: читати
-  form: він/вона, present
 
 чоловік
   gloss: man; husband
@@ -3062,16 +2939,14 @@
   pos: conjunction
 
 ідемо
-  gloss: to go (on foot)
+  gloss: we go (on foot)
   pos: verb
   lemma: іти
-  form: ми, present
 
 ідуть
-  gloss: to go (on foot)
+  gloss: they go (on foot)
   pos: verb
   lemma: іти
-  form: вони, present
 
 із
   gloss: with; from
@@ -3090,10 +2965,9 @@
   note: Done once, as a result: *піти* (perfective).
 
 їдять
-  gloss: to eat
+  gloss: they eat
   pos: verb
   lemma: їсти
-  form: вони, present
 
 їздити
   gloss: to go (by vehicle, often)
@@ -3101,22 +2975,19 @@
   form: infinitive
 
 їй
-  gloss: she; it
+  gloss: (to) her; (to) it
   pos: pronoun
   lemma: вона
-  case: dative
 
 їм
-  gloss: to eat
+  gloss: I eat
   pos: verb
   lemma: їсти
-  form: я, present
 
 їмо
-  gloss: to eat
+  gloss: we eat
   pos: verb
   lemma: їсти
-  form: ми, present
 
 їсти
   gloss: to eat
@@ -3125,22 +2996,19 @@
   note: Done once, as a result: *з'їсти* (perfective).
 
 їсть
-  gloss: to eat
+  gloss: eats
   pos: verb
   lemma: їсти
-  form: він/вона, present
 
 їхав
-  gloss: to go (by vehicle)
+  gloss: went (by vehicle)
   pos: verb
   lemma: їхати
-  form: masculine, past
 
 їхала
-  gloss: to go (by vehicle)
+  gloss: went (by vehicle)
   pos: verb
   lemma: їхати
-  form: feminine, past
 
 їхати
   gloss: to go (by vehicle)

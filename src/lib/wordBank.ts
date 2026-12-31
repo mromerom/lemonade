@@ -180,10 +180,6 @@ for (const term of Object.keys(lexicon)) {
 }
 
 /** "yo · preterite (indefinido)" */
-export function formLabel(form: VerbForm): string {
-  return [form.person, language.grammar.tenseLabels[form.tense] ?? form.tense].filter(Boolean).join(' · ');
-}
-
 function formOrder(f?: VerbForm): number {
   if (!f) return 999;
   const { tenses, persons } = language.grammar;
