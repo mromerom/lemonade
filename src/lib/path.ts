@@ -53,6 +53,7 @@ export function isReached(unit: Unit, state: LearnerState): boolean {
 }
 
 const AREA_LABEL = language.curriculum.areaLabel;
+const sentenceCase = (s: string) => s[0].toLocaleUpperCase('en') + s.slice(1);
 
 function practiceItem(p: Practice, state: LearnerState): PracticeItem | null {
   if (p.kind === 'reading') {
@@ -87,7 +88,7 @@ function practiceItem(p: Practice, state: LearnerState): PracticeItem | null {
   const seeds = proofreadSeeds.filter((s) => s.area === p.area);
   return {
     practice: p,
-    label: `Proofread: ${AREA_LABEL[p.area] ?? p.area}`,
+    label: sentenceCase(AREA_LABEL[p.area] ?? p.area),
     kind: 'Proofread',
     about: 'Sentences with mistakes to find and fix.',
     to: '/exercises/proofread',
@@ -176,11 +177,34 @@ export function unitProgress(unit: Unit, state: LearnerState): { done: number; t
   return { done: items.filter((i) => i.done).length, total: items.length };
 }
 
-/** The unit being worked on: the one the learner chose, or the first without its checkpoint. */
+/**
+ * The unit being worked towards: the last one worked on from the Curriculum
+ * (see focusUnit), unless it's been reached or hidden since; else the first
+ * without its checkpoint. Home's next lesson, the ring on the progress bar,
+ * the "Current unit" label and The Squeeze's probes of what's coming follow it.
+ */
 export function currentUnit(state: LearnerState): Unit | undefined {
   const chosen = curriculum.units.find((u) => u.id === pathState(state).current);
   if (chosen && !isReached(chosen, state) && isVisible(chosen, state)) return chosen;
   return curriculum.units.find((u) => !isReached(u, state) && isVisible(u, state));
+}
+
+/**
+ * The unit the Curriculum page opens on: the last one worked on there (a
+ * reading started, one of its exercises, its check taken, recorded by the
+ * store's `workOnUnit` and `recordUnitCheck`), even one already reached when
+ * it's being reread; else the current unit. Readings opened from elsewhere,
+ * and The Squeeze, don't move it.
+ */
+export function focusUnit(state: LearnerState): Unit | undefined {
+  const last = curriculum.units.find((u) => u.id === pathState(state).current);
+  return last && isVisible(last, state) ? last : currentUnit(state);
+}
+
+/** The first unit after this one, in path order, still to reach and shown: where passing its check moves the learner. */
+export function unitAfter(id: string, state: LearnerState): Unit | undefined {
+  const units = curriculum.units;
+  return units.slice(units.findIndex((u) => u.id === id) + 1).find((u) => !isReached(u, state) && isVisible(u, state));
 }
 
 function ready(unit: Unit, state: LearnerState): boolean {

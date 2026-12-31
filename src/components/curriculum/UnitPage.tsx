@@ -90,9 +90,8 @@ export default function UnitPage({ unit }: { unit: Unit }) {
  * "next unit", not as "go".
  */
 function UnitCard({ unit }: { unit: Unit }) {
-  const { state, dispatch } = useLearner();
+  const { state } = useLearner();
   const { done, total } = unitProgress(unit, state);
-  const canChoose = !isReached(unit, state) && currentUnit(state) !== unit && isVisible(unit, state);
   const { previous, next } = neighbours(unit, state);
   return (
     <div className={styles.unitStepper}>
@@ -109,11 +108,6 @@ function UnitCard({ unit }: { unit: Unit }) {
           <p className={styles.unitDone}>
             {done} of {total} lessons done
           </p>
-        )}
-        {canChoose && (
-          <button type="button" className={`btn ${styles.makeCurrent}`} onClick={() => dispatch({ type: 'setCurrentUnit', id: unit.id })}>
-            Make this my current unit
-          </button>
         )}
       </section>
       <UnitStep to={next} direction="next" />
@@ -227,7 +221,7 @@ function About({ unit }: { unit: Unit }) {
 }
 
 function Practice({ unit }: { unit: Unit }) {
-  const { state } = useLearner();
+  const { state, dispatch } = useLearner();
   const exercises = unitPractice(unit, state).filter((i) => !i.text);
   return (
     <div className={styles.practice}>
@@ -239,17 +233,19 @@ function Practice({ unit }: { unit: Unit }) {
           <ul className={styles.exerciseCards}>
             {exercises.map((item) => (
               <li key={item.to}>
-                <Link to={item.to} className={styles.exerciseCard}>
-                  <span className={styles.kindTag}>{item.kind}</span>
-                  <strong className={styles.exerciseName}>
+                <Link to={item.to} className={styles.exerciseCard} onClick={() => dispatch({ type: 'workOnUnit', id: unit.id })}>
+                  <strong className={styles.exerciseName}>{item.kind}</strong>
+                  <span className={styles.exerciseTopic}>
                     <Mixed text={item.label} />
-                  </strong>
+                  </span>
                   {item.about && (
                     <span className={styles.hint}>
                       <Mixed text={item.about} />
                     </span>
                   )}
-                  <span className={item.done ? styles.lessonDone : styles.lessonTodo}>{item.done ? '✓ Done' : 'Not done'}</span>
+                  <span className={`${styles.exerciseStatus} ${item.done ? styles.lessonDone : styles.lessonTodo}`}>
+                    {item.done ? '✓ Done' : 'Not done'}
+                  </span>
                 </Link>
               </li>
             ))}

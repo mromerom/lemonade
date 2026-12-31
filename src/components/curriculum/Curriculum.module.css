@@ -867,9 +867,6 @@ a.unitStep:hover {
 .unitDone {
   font-size: 0.9rem;
 }
-.makeCurrent {
-  margin-top: 0.4rem;
-}
 .sectionTitle {
   font-size: 1.15rem;
   margin: 0 0 0.25rem;
@@ -1033,6 +1030,16 @@ a.unitStep:hover {
 }
 .exerciseName {
   font-size: 1.05rem;
+}
+.exerciseTopic {
+  margin-top: -0.25rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+/* At the foot of the card, level across a row of cards */
+.exerciseStatus {
+  margin-top: auto;
+  padding-top: 0.2rem;
 }
 .unitPage > .tabs {
   margin-top: 1.5rem;

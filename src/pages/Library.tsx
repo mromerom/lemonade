@@ -84,7 +84,7 @@ export default function Library() {
                 </div>
                 {lesson && (
                   <Link to={lesson.to} className={`btn btn-primary ${styles.pathGo}`}>
-                    Next: {lesson.text ? <Lang>{lesson.label}</Lang> : <Mixed text={lesson.label} />}
+                    Next: {lesson.text ? <Lang>{lesson.label}</Lang> : <Mixed text={`${lesson.kind}: ${lesson.label}`} />}
                   </Link>
                 )}
               </div>

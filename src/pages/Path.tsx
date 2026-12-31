@@ -6,7 +6,7 @@ import { SqueezeCompact } from '../components/curriculum/SqueezeSection';
 import UnitList from '../components/curriculum/UnitList';
 import UnitPage from '../components/curriculum/UnitPage';
 import { curriculum } from '../content/curriculum';
-import { currentUnit, unitPath, type UnitNavState } from '../lib/path';
+import { focusUnit, unitPath, type UnitNavState } from '../lib/path';
 import { useLearner } from '../store/learnerStore';
 import styles from '../components/curriculum/Curriculum.module.css';
 
@@ -22,7 +22,7 @@ export default function Path() {
   const [params] = useSearchParams();
   const stepped = (useLocation().state as UnitNavState | null)?.stepped ?? false;
   const named = curriculum.units.find((u) => u.id === unitId);
-  const unit = named ?? currentUnit(state) ?? curriculum.units[curriculum.units.length - 1];
+  const unit = named ?? focusUnit(state) ?? curriculum.units[curriculum.units.length - 1];
   const pane = useRef<HTMLDivElement>(null);
   const firstRender = useRef(true);
 

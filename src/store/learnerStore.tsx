@@ -19,7 +19,7 @@ import type {
 import { isRightTranslation } from '../lib/writing';
 import { settingsOf } from '../lib/settings';
 import { language } from '../languages';
-import { DEMO_CHECKPOINTS } from '../lib/path';
+import { DEMO_CHECKPOINTS, unitAfter } from '../lib/path';
 import { ageHistory } from '../dev/ageHistory';
 import { migrate } from './migrate';
 
@@ -133,7 +133,8 @@ type Action =
   | { type: 'ageHistory'; days: number }
   /** Answers tied to units, counted for "keep it unlocked" */
   | { type: 'unitAnswers'; answers: { unit: string; correct: boolean }[] }
-  | { type: 'setCurrentUnit'; id?: string }
+  /** Work started on a unit from the Curriculum: a reading, one of its exercises (see currentUnit) */
+  | { type: 'workOnUnit'; id: string }
   /** Placeholder for the mastery assessment: testing tools set these */
   | { type: 'setCheckpoints'; ids: string[] }
   /** Testing tools: replace the learner with the example one */
@@ -395,11 +396,10 @@ function reducer(state: LearnerState, action: Action): LearnerState {
       const completed = kind === 'check' && passed;
       const reached = new Set(path.checkpoints);
       if (completed) reached.add(action.unit);
-      return {
-        ...state,
-        unitChecks: { ...state.unitChecks, [action.unit]: record },
-        path: completed ? { ...path, checkpoints: [...reached] } : path,
-      };
+      const next = { ...state, unitChecks: { ...state.unitChecks, [action.unit]: record }, path: { ...path, checkpoints: [...reached] } };
+      // Taking a check is working on the unit; passing it moves on to the next one.
+      const current = completed ? unitAfter(action.unit, next)?.id : action.unit;
+      return { ...next, path: { ...next.path, current } };
     }
     case 'settleMistakes': {
       const review = state.review ?? { log: {}, extra: {} };
@@ -464,8 +464,8 @@ function reducer(state: LearnerState, action: Action): LearnerState {
     }
     case 'setOnboarded':
       return { ...state, onboarded: action.done };
-    case 'setCurrentUnit':
-      return { ...state, path: { ...emptyPath(state), current: action.id } };
+    case 'workOnUnit':
+      return state.path?.current === action.id ? state : { ...state, path: { ...emptyPath(state), current: action.id } };
     case 'setCheckpoints':
       return { ...state, path: { ...emptyPath(state), checkpoints: action.ids } };
     case 'resolveProofread': {

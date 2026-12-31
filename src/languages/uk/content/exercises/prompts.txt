@@ -7,7 +7,7 @@
 
 ## topic present
 title: The present
-about: What you do, have and like, with the two verb patterns.
+about: What you do, have and like, with the two verb patterns (*читати* and *говорити*).
 - Write about what you usually do on a weekday morning.
 - Write about where you live and who you live with.
 - Write about what you want to eat tonight.

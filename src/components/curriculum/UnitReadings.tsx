@@ -43,7 +43,7 @@ export default function UnitReadings({ unit }: { unit: Unit }) {
         {shown.map((r) => (
           <li key={r.text.id}>
             {/* A reading done before opens without its questions, so its scores stay those of the first read. */}
-            <Link to={r.done ? `${r.to}?view=text` : r.to} className={styles.readingRow}>
+            <Link to={r.done ? `${r.to}?view=text` : r.to} className={styles.readingRow} onClick={() => dispatch({ type: 'workOnUnit', id: unit.id })}>
               <span className={styles.readingText}>
                 <Lang className={styles.readingTitle}>{r.text.title}</Lang>
                 <span className={styles.hint}>

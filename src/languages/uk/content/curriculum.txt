@@ -43,7 +43,7 @@ checked: Each rule and example on this page was checked against an open textbook
 ## unit a1-present
 level: A1
 title: The present tense
-about: What you do and are doing: the two verb patterns.
+about: What you do and are doing: the two verb patterns (*читати* and *говорити*).
 why: Ukrainian has one present tense where English has two (*я читаю* is both "I read" and "I'm reading"), so it gives you the most to say for the least grammar. There are only two sets of endings, and the *ви* and *ми* forms tell you which one you're in. The standard places it at A1 {standard2024}.
 practice: reading kava | reading ranok | reading rynok | writing topic=present | proofread person
 can: You’ll be able to say what you and other people do, every day or right now.
