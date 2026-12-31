@@ -511,7 +511,12 @@
   display: flex;
   gap: 0.25rem;
   overflow-x: auto;
-  border-bottom: 1px solid var(--border);
+  /*
+   * The line under the tabs is a shadow, not a border, so the chosen tab's
+   * underline can cover it without hanging below the box: overflow-x: auto
+   * makes the box scroll vertically too, by whatever hangs out.
+   */
+  box-shadow: inset 0 -1px var(--border);
 }
 .tab {
   flex: none;
@@ -522,7 +527,6 @@
   border: none;
   border-bottom: 3px solid transparent;
   padding: 0.55rem 0.8rem;
-  margin-bottom: -1px;
   cursor: pointer;
 }
 .tab:hover {
