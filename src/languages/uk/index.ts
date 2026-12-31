@@ -35,6 +35,7 @@ export const ukrainian: LanguagePack = {
   content: { lexicon, curriculum, vocabulary, prompts, proofread, unitChecks },
   stress: { marks: parseStress(stressList).marks, vowels: 'аеєиіїоуюя' },
   textStyle: { readingFont: true, upright: true },
+  caseColors: { locative: 0, accusative: 1, genitive: 2, instrumental: 3, dative: 4, nominative: 5, vocative: 6 },
   texts,
 
   curriculum: {

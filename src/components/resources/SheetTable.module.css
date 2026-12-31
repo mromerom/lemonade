@@ -38,23 +38,6 @@
   font-style: normal;
 }
 
-.tag {
-  display: inline-block;
-  padding: 0.1rem 0.55rem;
-  border-radius: 6px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  white-space: nowrap;
-  background: var(--tag-bg);
-  color: var(--tag-fg);
-}
-/* Five tag colours, told apart by lightness as well as hue; dark themes in index.css */
-.tag[data-tag='0'] { --tag-bg: var(--tag-0-bg); --tag-fg: var(--tag-0-fg); }
-.tag[data-tag='1'] { --tag-bg: var(--tag-1-bg); --tag-fg: var(--tag-1-fg); }
-.tag[data-tag='2'] { --tag-bg: var(--tag-2-bg); --tag-fg: var(--tag-2-fg); }
-.tag[data-tag='3'] { --tag-bg: var(--tag-3-bg); --tag-fg: var(--tag-3-fg); }
-.tag[data-tag='4'] { --tag-bg: var(--tag-4-bg); --tag-fg: var(--tag-4-fg); }
-
 /*
  * On a phone, one grid for the whole table, so the tags line up down the page:
  * the entry, then each use's tag and meaning, its examples underneath.
@@ -88,10 +71,6 @@
   }
   .table td.below {
     padding: 0.15rem 0 0.4rem;
-  }
-  /* Tags hold their line's height, not the whole grid row's */
-  .tag {
-    vertical-align: top;
   }
   .lastUse td.below {
     padding-bottom: 0.8rem;

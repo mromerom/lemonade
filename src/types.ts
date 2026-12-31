@@ -16,6 +16,16 @@ export interface Sense {
   form?: VerbForm;
   /** Nouns in their dictionary form: their gender (the article they take, in Spanish) */
   gender?: NounGender;
+  /** Nouns, adjectives and pronouns in a language with cases: which case this form is, one per reading ("парку": genitive or locative) */
+  cases?: CaseForm[];
+}
+
+/** One reading of a declined form: its case, and its number or gender when they're part of it. */
+export interface CaseForm {
+  /** From the language's grammar.cases: "accusative" */
+  case: string;
+  /** From grammar.caseFeatures: "singular", "feminine"… */
+  features: string[];
 }
 
 /** A gender code from the language's nouns.genders: "m", "f", "m/f" (either) for Spanish */

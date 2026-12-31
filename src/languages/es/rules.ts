@@ -102,6 +102,8 @@ export const rules: LanguageRules = {
   readingMarks: '',
 
   grammar: {
+    cases: [],
+    caseFeatures: [],
     persons: PERSONS,
     // "él", "ella", "usted" all mean él/ella in the lexicon.
     personAliases: { él: 'él/ella', ella: 'él/ella', usted: 'él/ella', ellos: 'ellos/ellas', ellas: 'ellos/ellas', ustedes: 'ellos/ellas' },

@@ -11,8 +11,11 @@
 #     form:       verbs: person and tense, "я, present", "feminine, past",
 #                 "ви, imperative", "infinitive". The past agrees in gender
 #                 and number instead of person.
-#     note:       for nouns, adjectives and pronouns, the case and number
-#                 of this form; any usage note after it
+#     case:       nouns, adjectives and pronouns: the case of this form, then
+#                 its number or the gender it agrees in: "accusative,
+#                 singular", "nominative, feminine". One line per reading:
+#                 парку has a genitive and a locative line.
+#     note:       a usage note
 #     gender:     nouns in their dictionary form: m, f, n, or p (plural only)
 #     name: yes   proper noun: never highlighted or tracked
 #     words:      phrases only: the words in it
@@ -260,7 +263,8 @@
 своїм голосом
   gloss: in one's own voice
   pos: phrase
-  note: Instrumental, with no preposition: the voice is the tool.
+  case: instrumental, singular
+  note: With no preposition: the voice is the tool.
   words: своїм, голосом
 
 читав уголос
@@ -408,7 +412,7 @@
   gloss: balcony
   pos: noun
   lemma: балкон
-  note: Locative singular.
+  case: locative, singular
 
 банк
   gloss: bank
@@ -425,7 +429,7 @@
   gloss: parents
   pos: noun
   lemma: батьки
-  note: Genitive plural.
+  case: genitive, plural
 
 бачити
   gloss: to see
@@ -469,7 +473,8 @@
 борщ
   gloss: borshch
   pos: noun
-  note: Also the accusative singular: the same form.
+  case: nominative, singular
+  case: accusative, singular
   gender: m
 
 брат
@@ -499,7 +504,7 @@
   gloss: building; house
   pos: noun
   lemma: будинок
-  note: Locative singular.
+  case: locative, singular
 
 будинок
   gloss: building; house
@@ -527,13 +532,15 @@
 буряк
   gloss: beet
   pos: noun
-  note: Also the accusative singular: the same form.
+  case: nominative, singular
+  case: accusative, singular
   gender: m
 
 бутерброд
   gloss: sandwich
   pos: noun
-  note: Also the accusative singular: the same form.
+  case: nominative, singular
+  case: accusative, singular
   gender: m
 
 бути
@@ -560,19 +567,19 @@
   gloss: varenyk (filled dumpling)
   pos: noun
   lemma: вареник
-  note: Accusative plural.
+  case: accusative, plural
 
 велика
   gloss: big
   pos: adjective
   lemma: великий
-  note: Nominative feminine.
+  case: nominative, feminine
 
 велике
   gloss: big
   pos: adjective
   lemma: великий
-  note: Nominative neuter.
+  case: nominative, neuter
 
 великий
   gloss: big
@@ -633,7 +640,7 @@
   gloss: water
   pos: noun
   lemma: вода
-  note: Accusative singular.
+  case: accusative, singular
 
 вокзал
   gloss: (train) station
@@ -644,7 +651,7 @@
   gloss: (train) station
   pos: noun
   lemma: вокзал
-  note: Locative singular.
+  case: locative, singular
 
 вона
   gloss: she; it
@@ -662,7 +669,7 @@
   gloss: all; the whole
   pos: pronoun
   lemma: весь
-  note: Nominative feminine.
+  case: nominative, feminine
 
 вулиця
   gloss: street
@@ -735,7 +742,7 @@
   gloss: beautiful; nice
   pos: adjective
   lemma: гарний
-  note: Nominative feminine.
+  case: nominative, feminine
 
 гарний
   gloss: beautiful; nice
@@ -766,20 +773,21 @@
 голос
   gloss: voice
   pos: noun
-  note: Also the accusative singular: the same form.
+  case: nominative, singular
+  case: accusative, singular
   gender: m
 
 голосом
   gloss: voice
   pos: noun
   lemma: голос
-  note: Instrumental singular.
+  case: instrumental, singular
 
 готова
   gloss: ready
   pos: adjective
   lemma: готовий
-  note: Nominative feminine.
+  case: nominative, feminine
 
 готовий
   gloss: ready
@@ -830,7 +838,7 @@
   gloss: pear
   pos: noun
   lemma: груша
-  note: Accusative plural.
+  case: accusative, plural
 
 гуляти
   gloss: to go for a walk; to hang out
@@ -859,13 +867,13 @@
   gloss: guitar
   pos: noun
   lemma: гітара
-  note: Instrumental singular.
+  case: instrumental, singular
 
 гітарі
   gloss: guitar
   pos: noun
   lemma: гітара
-  note: Locative singular.
+  case: locative, singular
 
 давати
   gloss: to give
@@ -909,7 +917,8 @@
 день
   gloss: day
   pos: noun
-  note: Also the accusative singular: the same form.
+  case: nominative, singular
+  case: accusative, singular
   gender: m
 
 диван
@@ -921,7 +930,7 @@
   gloss: couch
   pos: noun
   lemma: диван
-  note: Locative singular.
+  case: locative, singular
 
 дивитися
   gloss: to watch; to look
@@ -943,14 +952,14 @@
   gloss: Dmytro
   pos: name
   lemma: дмитро
-  note: Instrumental singular.
+  case: instrumental, singular
   name: yes
 
 дня
   gloss: day
   pos: noun
   lemma: день
-  note: Genitive singular.
+  case: genitive, singular
 
 до
   gloss: to; until
@@ -987,7 +996,7 @@
   gloss: expensive; dear
   pos: adjective
   lemma: дорогий
-  note: Nominative plural.
+  case: nominative, plural
 
 дочка
   gloss: daughter
@@ -1041,7 +1050,7 @@
   gloss: grandpa
   pos: noun
   lemma: дідусь
-  note: Dative singular.
+  case: dative, singular
 
 дідусь
   gloss: grandpa
@@ -1074,7 +1083,8 @@
 життя
   gloss: life
   pos: noun
-  note: Also the accusative singular: the same form.
+  case: nominative, singular
+  case: accusative, singular
   gender: n
 
 жінка
@@ -1216,7 +1226,7 @@
   gloss: he; it
   pos: pronoun
   lemma: він
-  note: Dative.
+  case: dative
 
 йти
   gloss: to go (on foot)
@@ -1233,13 +1243,13 @@
   gloss: coffee
   pos: noun
   lemma: кава
-  note: Accusative singular.
+  case: accusative, singular
 
 кав'ярню
   gloss: café
   pos: noun
   lemma: кав'ярня
-  note: Accusative singular.
+  case: accusative, singular
 
 кав'ярня
   gloss: café
@@ -1250,7 +1260,7 @@
   gloss: café
   pos: noun
   lemma: кав'ярня
-  note: Locative singular.
+  case: locative, singular
 
 каже
   gloss: to say
@@ -1273,19 +1283,19 @@
   gloss: cabbage
   pos: noun
   lemma: капуста
-  note: Accusative singular.
+  case: accusative, singular
 
 картоплею
   gloss: potatoes
   pos: noun
   lemma: картопля
-  note: Instrumental singular.
+  case: instrumental, singular
 
 картоплю
   gloss: potatoes
   pos: noun
   lemma: картопля
-  note: Accusative singular.
+  case: accusative, singular
 
 картопля
   gloss: potatoes
@@ -1301,25 +1311,26 @@
   gloss: apartment
   pos: noun
   lemma: квартира
-  note: Accusative singular.
+  case: accusative, singular
 
 квартирі
   gloss: apartment
   pos: noun
   lemma: квартира
-  note: Locative singular.
+  case: locative, singular
 
 квиток
   gloss: ticket
   pos: noun
-  note: Also the accusative singular: the same form.
+  case: nominative, singular
+  case: accusative, singular
   gender: m
 
 києві
   gloss: Kyiv
   pos: name
   lemma: київ
-  note: Locative singular.
+  case: locative, singular
   name: yes
 
 київ
@@ -1365,7 +1376,7 @@
   gloss: book
   pos: noun
   lemma: книжка
-  note: Accusative singular.
+  case: accusative, singular
 
 коли
   gloss: when
@@ -1378,14 +1389,15 @@
 концерт
   gloss: concert
   pos: noun
-  note: Also the accusative singular: the same form.
+  case: nominative, singular
+  case: accusative, singular
   gender: m
 
 кота
   gloss: cat
   pos: noun
   lemma: кіт
-  note: Accusative singular.
+  case: accusative, singular
 
 куди
   gloss: where to
@@ -1436,7 +1448,7 @@
   gloss: jacket
   pos: noun
   lemma: куртка
-  note: Accusative singular.
+  case: accusative, singular
 
 кухня
   gloss: kitchen
@@ -1447,7 +1459,7 @@
   gloss: kitchen
   pos: noun
   lemma: кухня
-  note: Locative singular.
+  case: locative, singular
 
 кімната
   gloss: room
@@ -1458,12 +1470,14 @@
   gloss: room
   pos: noun
   lemma: кімната
-  note: Nominative plural.
+  case: nominative, plural
 
 кіно
   gloss: movies; cinema
   pos: noun
-  note: Also the accusative singular: the same form. Never changes its form: *у кіно*.
+  case: nominative, singular
+  case: accusative, singular
+  note: Never changes its form: *у кіно*.
   gender: n
 
 кіт
@@ -1480,13 +1494,13 @@
   gloss: lamp
   pos: noun
   lemma: лампа
-  note: Accusative singular.
+  case: accusative, singular
 
 лесю
   gloss: Lesia
   pos: name
   lemma: леся
-  note: Vocative singular.
+  case: vocative, singular
   name: yes
 
 леся
@@ -1498,7 +1512,7 @@
   gloss: Lviv
   pos: name
   lemma: львів
-  note: Genitive singular.
+  case: genitive, singular
   name: yes
 
 львів
@@ -1527,7 +1541,7 @@
   gloss: people
   pos: noun
   lemma: люди
-  note: Genitive plural.
+  case: genitive, plural
 
 люди
   gloss: people
@@ -1539,12 +1553,13 @@
   gloss: bed
   pos: noun
   lemma: ліжко
-  note: Genitive singular.
+  case: genitive, singular
 
 ліжко
   gloss: bed
   pos: noun
-  note: Also the accusative singular: the same form.
+  case: nominative, singular
+  case: accusative, singular
   gender: n
 
 лікар
@@ -1561,7 +1576,7 @@
   gloss: hospital
   pos: noun
   lemma: лікарня
-  note: Locative singular.
+  case: locative, singular
 
 літак
   gloss: plane
@@ -1582,18 +1597,19 @@
   gloss: store
   pos: noun
   lemma: магазин
-  note: Genitive singular.
+  case: genitive, singular
 
 маленька
   gloss: small
   pos: adjective
   lemma: маленький
-  note: Nominative feminine.
+  case: nominative, feminine
 
 маленький
   gloss: small
   pos: adjective
-  note: Also the accusative masculine: the same form.
+  case: nominative, masculine
+  case: accusative, masculine
 
 мама
   gloss: mom
@@ -1604,13 +1620,13 @@
   gloss: mom
   pos: noun
   lemma: мама
-  note: Dative singular.
+  case: dative, singular
 
 марію
   gloss: Mariia
   pos: name
   lemma: марія
-  note: Accusative singular.
+  case: accusative, singular
   name: yes
 
 марія
@@ -1633,25 +1649,26 @@
   gloss: furniture
   pos: noun
   lemma: меблі
-  note: Genitive plural.
+  case: genitive, plural
 
 мед
   gloss: honey
   pos: noun
-  note: Also the accusative singular: the same form.
+  case: nominative, singular
+  case: accusative, singular
   gender: m
 
 мене
   gloss: I
   pos: pronoun
   lemma: я
-  note: Genitive singular.
+  case: genitive, singular
 
 мені
   gloss: I
   pos: pronoun
   lemma: я
-  note: Dative singular.
+  case: dative, singular
 
 ми
   gloss: we
@@ -1665,13 +1682,13 @@
   gloss: last; past
   pos: adjective
   lemma: минулий
-  note: Genitive masculine.
+  case: genitive, masculine
 
 мною
   gloss: I
   pos: pronoun
   lemma: я
-  note: Instrumental singular.
+  case: instrumental, singular
 
 могти
   gloss: can; to be able to
@@ -1693,13 +1710,13 @@
   gloss: my
   pos: pronoun
   lemma: мій
-  note: Nominative feminine.
+  case: nominative, feminine
 
 моєму
   gloss: my
   pos: pronoun
   lemma: мій
-  note: Dative masculine.
+  case: dative, masculine
 
 музей
   gloss: museum
@@ -1715,7 +1732,7 @@
   gloss: music
   pos: noun
   lemma: музика
-  note: Accusative singular.
+  case: accusative, singular
 
 м'ясо
   gloss: meat
@@ -1725,13 +1742,14 @@
 мій
   gloss: my
   pos: pronoun
-  note: Also the accusative masculine: the same form.
+  case: nominative, masculine
+  case: accusative, masculine
 
 міста
   gloss: city
   pos: noun
   lemma: місто
-  note: Genitive singular.
+  case: genitive, singular
 
 місто
   gloss: city
@@ -1741,14 +1759,15 @@
 місяць
   gloss: month; moon
   pos: noun
-  note: Also the accusative singular: the same form.
+  case: nominative, singular
+  case: accusative, singular
   gender: m
 
 місяця
   gloss: month; moon
   pos: noun
   lemma: місяць
-  note: Genitive singular.
+  case: genitive, singular
 
 на
   gloss: on; at; to
@@ -1762,7 +1781,8 @@
 народження
   gloss: birth
   pos: noun
-  note: Also the genitive singular: the same form.
+  case: nominative, singular
+  case: genitive, singular
   gender: n
 
 наступний
@@ -1773,7 +1793,7 @@
   gloss: next
   pos: adjective
   lemma: наступний
-  note: Genitive masculine.
+  case: genitive, masculine
 
 не
   gloss: not
@@ -1787,7 +1807,7 @@
   gloss: Sunday
   pos: noun
   lemma: неділя
-  note: Accusative singular.
+  case: accusative, singular
 
 неділя
   gloss: Sunday
@@ -1804,7 +1824,7 @@
   gloss: she; it
   pos: pronoun
   lemma: вона
-  note: Instrumental.
+  case: instrumental
 
 новий
   gloss: new
@@ -1813,20 +1833,22 @@
 новини
   gloss: news
   pos: noun
-  note: Also the accusative plural: the same form. Usually plural.
+  case: nominative, plural
+  case: accusative, plural
+  note: Usually plural.
   gender: p
 
 нову
   gloss: new
   pos: adjective
   lemma: новий
-  note: Accusative feminine.
+  case: accusative, feminine
 
 нього
   gloss: he; it
   pos: pronoun
   lemma: він
-  note: Genitive.
+  case: genitive
 
 ні
   gloss: no; neither, nor
@@ -1849,19 +1871,22 @@
 обід
   gloss: lunch
   pos: noun
-  note: Also the accusative singular: the same form.
+  case: nominative, singular
+  case: accusative, singular
   gender: m
 
 обіду
   gloss: lunch
   pos: noun
   lemma: обід
-  note: Genitive singular.
+  case: genitive, singular
 
 овочі
   gloss: vegetables
   pos: noun
-  note: Also the accusative plural: the same form. The plural of овоч.
+  case: nominative, plural
+  case: accusative, plural
+  note: The plural of овоч.
   gender: p
 
 озеро
@@ -1883,7 +1908,7 @@
   gloss: Oleh
   pos: name
   lemma: олег
-  note: Genitive singular.
+  case: genitive, singular
   name: yes
 
 онук
@@ -1895,13 +1920,13 @@
   gloss: grandson
   pos: noun
   lemma: онук
-  note: Genitive singular.
+  case: genitive, singular
 
 особливе
   gloss: special
   pos: adjective
   lemma: особливий
-  note: Accusative neuter.
+  case: accusative, neuter
 
 особливий
   gloss: special
@@ -1921,7 +1946,8 @@
   gloss: park
   pos: noun
   lemma: парк
-  note: Genitive or locative singular.
+  case: genitive, singular
+  case: locative, singular
 
 паспорт
   gloss: passport
@@ -1936,7 +1962,7 @@
   gloss: first
   pos: adjective
   lemma: перший
-  note: Locative masculine.
+  case: locative, masculine
 
 писати
   gloss: to write
@@ -1976,14 +2002,15 @@
 плеєр
   gloss: player (for audio)
   pos: noun
-  note: Also the accusative singular: the same form.
+  case: nominative, singular
+  case: accusative, singular
   gender: m
 
 поверсі
   gloss: floor (story of a building)
   pos: noun
   lemma: поверх
-  note: Locative singular.
+  case: locative, singular
 
 поверх
   gloss: floor (story of a building)
@@ -2037,13 +2064,13 @@
   gloss: friend (a woman)
   pos: noun
   lemma: подруга
-  note: Instrumental singular.
+  case: instrumental, singular
 
 подругу
   gloss: friend (a woman)
   pos: noun
   lemma: подруга
-  note: Accusative singular.
+  case: accusative, singular
 
 поруч
   gloss: next to; nearby
@@ -2086,13 +2113,13 @@
   gloss: train
   pos: noun
   lemma: поїзд
-  note: Instrumental singular.
+  case: instrumental, singular
 
 поїзді
   gloss: train
   pos: noun
   lemma: поїзд
-  note: Locative singular.
+  case: locative, singular
 
 поїхав
   gloss: to go; to leave (by vehicle)
@@ -2203,7 +2230,7 @@
   gloss: Friday
   pos: noun
   lemma: п'ятниця
-  note: Accusative singular.
+  case: accusative, singular
 
 п'ятниця
   gloss: Friday
@@ -2237,7 +2264,7 @@
   gloss: floor (you stand on)
   pos: noun
   lemma: підлога
-  note: Locative singular.
+  case: locative, singular
 
 підуть
   gloss: to go; to leave (on foot)
@@ -2279,7 +2306,7 @@
   gloss: joy
   pos: noun
   lemma: радість
-  note: Genitive singular.
+  case: genitive, singular
 
 радість
   gloss: joy
@@ -2310,18 +2337,19 @@
   gloss: fish
   pos: noun
   lemma: риба
-  note: Accusative singular.
+  case: accusative, singular
 
 ринку
   gloss: market
   pos: noun
   lemma: ринок
-  note: Locative singular.
+  case: locative, singular
 
 ринок
   gloss: market
   pos: noun
-  note: Also the accusative singular: the same form.
+  case: nominative, singular
+  case: accusative, singular
   gender: m
 
 робота
@@ -2333,19 +2361,19 @@
   gloss: work; job
   pos: noun
   lemma: робота
-  note: Genitive singular.
+  case: genitive, singular
 
 роботу
   gloss: work; job
   pos: noun
   lemma: робота
-  note: Accusative singular.
+  case: accusative, singular
 
 роботі
   gloss: work; job
   pos: noun
   lemma: робота
-  note: Locative singular.
+  case: locative, singular
 
 родина
   gloss: family
@@ -2379,7 +2407,7 @@
   gloss: year
   pos: noun
   lemma: рік
-  note: Genitive plural.
+  case: genitive, plural
 
 рік
   gloss: year
@@ -2400,13 +2428,13 @@
   gloss: garden; orchard
   pos: noun
   lemma: сад
-  note: Locative singular.
+  case: locative, singular
 
 своїм
   gloss: one's own
   pos: pronoun
   lemma: свій
-  note: Instrumental masculine.
+  case: instrumental, masculine
 
 свіжий
   gloss: fresh
@@ -2416,7 +2444,7 @@
   gloss: fresh
   pos: adjective
   lemma: свіжий
-  note: Accusative plural.
+  case: accusative, plural
 
 свій
   gloss: one's own
@@ -2438,7 +2466,7 @@
   gloss: bright; light
   pos: adjective
   lemma: світлий
-  note: Nominative feminine.
+  case: nominative, feminine
 
 світлий
   gloss: bright; light
@@ -2458,7 +2486,7 @@
   gloss: sister
   pos: noun
   lemma: сестра
-  note: Instrumental singular.
+  case: instrumental, singular
 
 сидів
   gloss: to sit; to be sitting
@@ -2519,7 +2547,8 @@
 сніданок
   gloss: breakfast
   pos: noun
-  note: Also the accusative singular: the same form.
+  case: nominative, singular
+  case: accusative, singular
   gender: m
 
 собака
@@ -2579,25 +2608,25 @@
   gloss: old
   pos: adjective
   lemma: старий
-  note: Locative masculine.
+  case: locative, masculine
 
 старі
   gloss: old
   pos: adjective
   lemma: старий
-  note: Accusative plural.
+  case: accusative, plural
 
 стола
   gloss: table
   pos: noun
   lemma: стіл
-  note: Genitive singular.
+  case: genitive, singular
 
 столом
   gloss: table
   pos: noun
   lemma: стіл
-  note: Instrumental singular.
+  case: instrumental, singular
 
 стояти
   gloss: to stand
@@ -2623,7 +2652,8 @@
 стіл
   gloss: table
   pos: noun
-  note: Also the accusative singular: the same form.
+  case: nominative, singular
+  case: accusative, singular
   gender: m
 
 стілець
@@ -2635,7 +2665,7 @@
   gloss: chair
   pos: noun
   lemma: стілець
-  note: Accusative plural.
+  case: accusative, plural
 
 субота
   gloss: Saturday
@@ -2646,7 +2676,7 @@
   gloss: Saturday
   pos: noun
   lemma: субота
-  note: Accusative singular.
+  case: accusative, singular
 
 сумка
   gloss: bag
@@ -2657,7 +2687,7 @@
   gloss: bag
   pos: noun
   lemma: сумка
-  note: Accusative singular.
+  case: accusative, singular
 
 сусід
   gloss: neighbor (a man)
@@ -2673,13 +2703,13 @@
   gloss: neighbor (a woman)
   pos: noun
   lemma: сусідка
-  note: Accusative singular.
+  case: accusative, singular
 
 сходах
   gloss: stairs
   pos: noun
   lemma: сходи
-  note: Locative plural.
+  case: locative, plural
 
 сходи
   gloss: stairs
@@ -2718,7 +2748,7 @@
   gloss: Taras
   pos: name
   lemma: тарас
-  note: Genitive singular.
+  case: genitive, singular
   name: yes
 
 тато
@@ -2739,7 +2769,7 @@
   gloss: theater
   pos: noun
   lemma: театр
-  note: Genitive singular.
+  case: genitive, singular
 
 теж
   gloss: too; also
@@ -2757,7 +2787,7 @@
   gloss: warm
   pos: adjective
   lemma: теплий
-  note: Accusative feminine.
+  case: accusative, feminine
 
 ти
   gloss: you
@@ -2770,7 +2800,8 @@
 торт
   gloss: cake
   pos: noun
-  note: Also the accusative singular: the same form.
+  case: nominative, singular
+  case: accusative, singular
   gender: m
 
 туди
@@ -2802,7 +2833,7 @@
   gloss: all; the whole
   pos: pronoun
   lemma: весь
-  note: Accusative feminine.
+  case: accusative, feminine
 
 учора
   gloss: yesterday
@@ -2811,7 +2842,9 @@
 фрукти
   gloss: fruit
   pos: noun
-  note: Also the accusative plural: the same form. The plural of фрукт.
+  case: nominative, plural
+  case: accusative, plural
+  note: The plural of фрукт.
   gender: p
 
 фільм
@@ -2823,7 +2856,7 @@
   gloss: film
   pos: noun
   lemma: фільм
-  note: Accusative plural.
+  case: accusative, plural
 
 хліб
   gloss: bread
@@ -2883,7 +2916,7 @@
   gloss: center
   pos: noun
   lemma: центр
-  note: Locative singular.
+  case: locative, singular
 
 церква
   gloss: church
@@ -2954,7 +2987,7 @@
   gloss: wonderful
   pos: adjective
   lemma: чудовий
-  note: Nominative feminine.
+  case: nominative, feminine
 
 чудовий
   gloss: wonderful
@@ -2988,7 +3021,8 @@
 щось
   gloss: something
   pos: pronoun
-  note: Also the accusative neuter: the same form.
+  case: nominative, neuter
+  case: accusative, neuter
 
 я
   gloss: I
@@ -2998,7 +3032,7 @@
   gloss: apple
   pos: noun
   lemma: яблуко
-  note: Nominative plural.
+  case: nominative, plural
 
 яблуко
   gloss: apple
@@ -3070,7 +3104,7 @@
   gloss: she; it
   pos: pronoun
   lemma: вона
-  note: Dative.
+  case: dative
 
 їм
   gloss: to eat

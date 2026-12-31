@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import GrammarTag from '../GrammarTag';
 import Mixed from '../Mixed';
 import styles from './SheetTable.module.css';
 
@@ -68,15 +69,10 @@ export default function SheetTable({ head, groups, tags }: { head: string[]; gro
   );
 }
 
-/** A cell: a tag, if its text is one of the sheet's tags; otherwise text. */
+/** A cell: a tag, if its text is one of the sheet's tags (a case in its own colour); otherwise text. */
 function Cell({ text, tags }: { text: string; tags: string[] }) {
   const tag = tags.indexOf(text);
-  if (tag < 0) return <Mixed text={text} />;
-  return (
-    <span className={styles.tag} data-tag={tag % 5}>
-      {text}
-    </span>
-  );
+  return tag < 0 ? <Mixed text={text} /> : <GrammarTag label={text} slot={tag} />;
 }
 
 /**

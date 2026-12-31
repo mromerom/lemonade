@@ -41,6 +41,8 @@ export const rules: LanguageRules = {
   readingMarks: '\u0301',
 
   grammar: {
+    cases: ['nominative', 'genitive', 'dative', 'accusative', 'instrumental', 'locative', 'vocative'],
+    caseFeatures: ['singular', 'plural', 'masculine', 'feminine', 'neuter'],
     persons: ['я', 'ти', 'він/вона', 'ми', 'ви', 'вони'],
     personAliases: { він: 'він/вона', вона: 'він/вона', воно: 'він/вона' },
     tenses: ['present', 'past', 'future', 'imperative', 'infinitive'],

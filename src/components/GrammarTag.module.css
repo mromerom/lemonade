@@ -1,0 +1,19 @@
+.tag {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  background: var(--tag-bg);
+  color: var(--tag-fg);
+}
+/* Seven tag colours, told apart by lightness as well as hue; dark themes in index.css */
+.tag[data-tag='0'] { --tag-bg: var(--tag-0-bg); --tag-fg: var(--tag-0-fg); }
+.tag[data-tag='1'] { --tag-bg: var(--tag-1-bg); --tag-fg: var(--tag-1-fg); }
+.tag[data-tag='2'] { --tag-bg: var(--tag-2-bg); --tag-fg: var(--tag-2-fg); }
+.tag[data-tag='3'] { --tag-bg: var(--tag-3-bg); --tag-fg: var(--tag-3-fg); }
+.tag[data-tag='4'] { --tag-bg: var(--tag-4-bg); --tag-fg: var(--tag-4-fg); }
+.tag[data-tag='5'] { --tag-bg: var(--tag-5-bg); --tag-fg: var(--tag-5-fg); }
+.tag[data-tag='6'] { --tag-bg: var(--tag-6-bg); --tag-fg: var(--tag-6-fg); }

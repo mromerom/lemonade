@@ -31,6 +31,10 @@ export interface LanguageRules {
 }
 
 export interface GrammarRules {
+  /** Grammatical cases, in the order of a declension table; [] for a language without them */
+  cases: readonly string[];
+  /** What else a case form can name: number, and the gender an adjective agrees in */
+  caseFeatures: readonly string[];
   /** Persons, in the order of a conjugation table ("yo", "tú", …) */
   persons: readonly string[];
   /** Other ways the lexicon may write a person: "él" for "él/ella" */
@@ -259,6 +263,12 @@ export interface LanguagePack extends LanguageRules {
    * (Ukrainian): marked when the learner has "Show stress marks" on.
    */
   stress?: StressData;
+  /**
+   * The colour of each case (by grammar.cases name) wherever it's shown as a
+   * tag, a slot of the tag palette (--tag-N- in index.css), so a case looks
+   * the same on a cheat sheet and in a word's card.
+   */
+  caseColors?: Readonly<Record<string, number>>;
   /**
    * How the language's text looks wherever it's shown, inside English text
    * included. Left out: in the interface font, and italic inside English.

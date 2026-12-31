@@ -4,7 +4,7 @@
  * dependencies, so the content checker can run them in Node.
  */
 import type { LanguageRules } from '../languages/types';
-import { PARTS_OF_SPEECH, type VerbForm, type Lexicon, type LexiconEntry, type Notice, type Paragraph, type PartOfSpeech, type ReadingQuestion, type Sense, type Translated } from '../types';
+import { PARTS_OF_SPEECH, type CaseForm, type VerbForm, type Lexicon, type LexiconEntry, type Notice, type Paragraph, type PartOfSpeech, type ReadingQuestion, type Sense, type Translated } from '../types';
 
 /** What the lexicon parser needs to know about the language. */
 type LexiconRules = Pick<LanguageRules, 'code' | 'grammar' | 'nouns'>;
@@ -33,6 +33,17 @@ export function parseForm(value: string, grammar: LexiconRules['grammar']): Verb
   }
   if (grammar.personless.includes(tense)) return `An ${tense} has no person: write "form: ${tense}"`;
   return { person, tense };
+}
+
+/** "accusative, singular" → CaseForm, or an error message. Cases and features are the language's. */
+export function parseCase(value: string, grammar: LexiconRules['grammar']): CaseForm | string {
+  const [name, ...features] = value.split(',').map((p) => p.trim());
+  if (!grammar.cases.includes(name)) {
+    return grammar.cases.length ? `Unknown case "${name}". Use one of: ${grammar.cases.join(', ')}` : 'This language has no cases';
+  }
+  const unknown = features.find((f) => !grammar.caseFeatures.includes(f));
+  if (unknown) return `Unknown "${unknown}" in case. Use: ${grammar.caseFeatures.join(', ')}`;
+  return { case: name, features };
 }
 
 export function parseLexicon(raw: string, rules: LexiconRules, file = 'lexicon.txt'): { lexicon: Lexicon; errors: ParseError[] } {
@@ -112,6 +123,15 @@ export function parseLexicon(raw: string, rules: LexiconRules, file = 'lexicon.t
         if (typeof parsed === 'string') errors.push({ file, line, message: parsed });
         else if (!s) errors.push({ file, line, message: `"form" before "gloss" for "${entry.term}"` });
         else s.form = parsed;
+        break;
+      }
+      case 'case': {
+        // One line per reading: "парку" has "case: genitive, singular" and "case: locative, singular"
+        const s = target ?? entry.senses.find((x) => x.id === 'default');
+        const parsed = parseCase(value, rules.grammar);
+        if (typeof parsed === 'string') errors.push({ file, line, message: parsed });
+        else if (!s) errors.push({ file, line, message: `"case" before "gloss" for "${entry.term}"` });
+        else (s.cases ??= []).push(parsed);
         break;
       }
       case 'gender': {

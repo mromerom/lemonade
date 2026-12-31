@@ -2,9 +2,11 @@ import { useState } from 'react';
 import { lookupTerm, senseOf } from '../../content';
 import { wordStatus } from '../../lib/textWords';
 import { useLearner } from '../../store/learnerStore';
-import type { Sense, WordStatus } from '../../types';
-import styles from './Reader.module.css';
+import type { CaseForm, Sense, WordStatus } from '../../types';
+import GrammarTag from '../GrammarTag';
 import Lang from '../Lang';
+import Mixed from '../Mixed';
+import styles from './Reader.module.css';
 
 const STATUS_LABEL: Record<Exclude<WordStatus, 'new'>, string> = {
   learning: 'Learning',
@@ -55,7 +57,12 @@ export default function WordCard({ termKey, senseId, onClose, onAddWords }: Prop
         </p>
       )}
       <p className={styles.gloss}>{sense?.gloss ?? 'No translation yet.'}</p>
-      {sense?.note && <p className={styles.noteText}>{sense.note}</p>}
+      {sense?.cases && <CaseReadings cases={sense.cases} />}
+      {sense?.note && (
+        <p className={styles.noteText}>
+          <Mixed text={sense.note} />
+        </p>
+      )}
 
       {entry?.words && (
         <div className={styles.cardSection}>
@@ -130,9 +137,39 @@ function SenseList({ senses }: { senses: Sense[] }) {
               from <Lang>{s.lemma}</Lang>
             </span>
           )}
-          {s.note && <span className={styles.senseNote}>{s.note}</span>}
+          {s.note && (
+            <span className={styles.senseNote}>
+              <Mixed text={s.note} />
+            </span>
+          )}
         </li>
       ))}
     </ul>
+  );
+}
+
+/**
+ * Which case a form is, as tags: "[Accusative] singular", or for a form with
+ * more than one reading, "[Genitive] or [Locative] singular".
+ */
+function CaseReadings({ cases }: { cases: CaseForm[] }) {
+  // Readings that differ only in case share their number or gender.
+  const groups = new Map<string, string[]>();
+  for (const c of cases) groups.set(c.features.join(' '), [...(groups.get(c.features.join(' ')) ?? []), c.case]);
+  return (
+    <p className={styles.noteText}>
+      {[...groups].map(([features, names], g) => (
+        <span key={features}>
+          {g > 0 && '; '}
+          {names.map((name, i) => (
+            <span key={name}>
+              {i > 0 && ' or '}
+              <GrammarTag label={name[0].toLocaleUpperCase('en') + name.slice(1)} />
+            </span>
+          ))}
+          {features && ` ${features}`}
+        </span>
+      ))}
+    </p>
   );
 }

@@ -511,6 +511,8 @@ var rules = {
   wordJoiners: "",
   readingMarks: "",
   grammar: {
+    cases: [],
+    caseFeatures: [],
     persons: PERSONS,
     // "él", "ella", "usted" all mean él/ella in the lexicon.
     personAliases: { \u00E9l: "\xE9l/ella", ella: "\xE9l/ella", usted: "\xE9l/ella", ellos: "ellos/ellas", ellas: "ellos/ellas", ustedes: "ellos/ellas" },
@@ -690,6 +692,8 @@ var rules2 = {
   // Stress marks (ка́ва), shown with the "Show stress marks" setting
   readingMarks: "\u0301",
   grammar: {
+    cases: ["nominative", "genitive", "dative", "accusative", "instrumental", "locative", "vocative"],
+    caseFeatures: ["singular", "plural", "masculine", "feminine", "neuter"],
     persons: ["\u044F", "\u0442\u0438", "\u0432\u0456\u043D/\u0432\u043E\u043D\u0430", "\u043C\u0438", "\u0432\u0438", "\u0432\u043E\u043D\u0438"],
     personAliases: { \u0432\u0456\u043D: "\u0432\u0456\u043D/\u0432\u043E\u043D\u0430", \u0432\u043E\u043D\u0430: "\u0432\u0456\u043D/\u0432\u043E\u043D\u0430", \u0432\u043E\u043D\u043E: "\u0432\u0456\u043D/\u0432\u043E\u043D\u0430" },
     tenses: ["present", "past", "future", "imperative", "infinitive"],
