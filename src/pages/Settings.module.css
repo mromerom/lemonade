@@ -62,3 +62,21 @@
 .danger:hover {
   filter: brightness(0.96);
 }
+
+/* Loading progress from a file */
+.loadConfirm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.loadConfirm .label {
+  margin: 0;
+}
+.fileSummary {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+.fileError {
+  margin: 0;
+  color: var(--bad);
+}

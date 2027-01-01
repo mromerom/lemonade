@@ -1,4 +1,4 @@
-import { useId, useState, type ReactNode } from 'react';
+import { useId, useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Switch from '../components/Switch';
 import { setDevMode, useDevMode } from '../lib/devMode';
@@ -6,6 +6,7 @@ import { settingsOf } from '../lib/settings';
 import LanguagePicker from '../components/LanguagePicker';
 import RoundLength from '../components/RoundLength';
 import { language, OFFERED } from '../languages';
+import { createBackup, downloadBackup, readBackup, restoreBackup, type Backup, type ReadBackup } from '../lib/backup';
 import { withStress } from '../lib/stress';
 import { useLearner } from '../store/learnerStore';
 import styles from './Settings.module.css';
@@ -23,6 +24,77 @@ function Setting({ children, about, note }: { children: (aboutId: string) => Rea
     </li>
   );
 }
+
+/** Choosing a progress file, then confirming what it will replace. */
+function LoadFromFile({ describedBy }: { describedBy: string }) {
+  const input = useRef<HTMLInputElement>(null);
+  const [read, setRead] = useState<ReadBackup>();
+  const [failed, setFailed] = useState(false);
+
+  async function choose(file: File | undefined) {
+    if (!file) return;
+    setFailed(false);
+    setRead(readBackup(await file.text()));
+    if (input.current) input.current.value = ''; // The same file can be chosen again.
+  }
+
+  function load(backup: Backup) {
+    try {
+      restoreBackup(backup);
+      location.reload();
+    } catch {
+      setFailed(true);
+    }
+  }
+
+  const pick = (
+    <>
+      <input ref={input} type="file" accept="application/json,.json" hidden onChange={(e) => choose(e.target.files?.[0])} />
+      <button type="button" className={`btn ${styles.resetBtn}`} aria-describedby={describedBy} onClick={() => input.current?.click()}>
+        Load from a file
+      </button>
+    </>
+  );
+  if (!read) return pick;
+  if ('error' in read) {
+    return (
+      <div className={styles.confirm}>
+        {pick}
+        <p role="alert" className={styles.fileError}>
+          {read.error}
+        </p>
+      </div>
+    );
+  }
+  const saved = new Date(read.backup.exportedAt).toLocaleDateString('en', { day: 'numeric', month: 'long', year: 'numeric' });
+  return (
+    <div className={styles.loadConfirm} role="group" aria-label="Confirm loading the file">
+      <p className={styles.label}>Replace your progress with this file’s? Saved {saved}:</p>
+      <ul className={styles.fileSummary}>
+        {read.languages.map((l) => (
+          <li key={l.name}>
+            {l.name}: {count(l.lessonsDone, 'lesson')} done, {count(l.words, 'word')} in the word bank
+          </li>
+        ))}
+      </ul>
+      <div className={styles.confirm}>
+        <button type="button" className={`btn ${styles.danger}`} onClick={() => load(read.backup)}>
+          Replace
+        </button>
+        <button type="button" className="btn btn-quiet" onClick={() => setRead(undefined)}>
+          Cancel
+        </button>
+      </div>
+      {failed && (
+        <p role="alert" className={styles.fileError}>
+          This browser won’t let Lemonade save. Nothing was replaced.
+        </p>
+      )}
+    </div>
+  );
+}
+
+const count = (n: number, noun: string) => `${n} ${noun}${n === 1 ? '' : 's'}`;
 
 export default function Settings() {
   const { state, dispatch } = useLearner();
@@ -123,7 +195,17 @@ export default function Settings() {
       <section aria-labelledby="settings-progress" className={styles.group}>
         <h2 id="settings-progress">Your progress</h2>
         <ul className={styles.list}>
-          <Setting about="Clears your readings, exercises, mistakes and word bank, as on a first visit. Your settings are kept.">
+          <Setting about="Downloads a file with your progress and settings in every language. Keep it to move your progress to another browser or device, or to bring it back later.">
+            {(id) => (
+              <button type="button" className={`btn ${styles.resetBtn}`} aria-describedby={id} onClick={() => downloadBackup(createBackup({ code: language.code, state }))}>
+                Save to a file
+              </button>
+            )}
+          </Setting>
+          <Setting about="Loads a file saved here or in another browser. It replaces your progress in each language the file has, so save a file of what’s here first if you want to keep it.">
+            {(id) => <LoadFromFile describedBy={id} />}
+          </Setting>
+          <Setting about={`Clears your readings, exercises, mistakes and word bank in ${language.name}, as on a first visit. Your settings are kept.`}>
             {(id) =>
               confirming ? (
                 <div className={styles.confirm} role="group" aria-label="Confirm reset">

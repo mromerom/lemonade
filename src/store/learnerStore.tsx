@@ -22,9 +22,10 @@ import { language } from '../languages';
 import { DEMO_CHECKPOINTS, unitAfter } from '../lib/path';
 import { ageHistory } from '../dev/ageHistory';
 import { migrate } from './migrate';
+import { learnerKey } from './storageKey';
 
-/** Each language keeps its own learner. Spanish keeps the key it had before there were others. */
-const STORAGE_KEY = language.code === 'es' ? 'lemonade:learner:v2' : `lemonade:learner:v2:${language.code}`;
+/** Each language keeps its own learner. */
+const STORAGE_KEY = learnerKey(language.code);
 const DAY = 24 * 60 * 60 * 1000;
 
 /** A first visit: nothing done yet. */
