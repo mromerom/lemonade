@@ -3022,6 +3022,6 @@
   note: Done once, as a result: *поїхати* (perfective).
 
 її
-  gloss: her
+  gloss: her; its
   pos: pronoun
-  note: As "her" (*її квартира*), it never changes.
+  note: As "her" or "its" (*її квартира*), it never changes. "Its" is for a feminine thing: *книга та її обкладинка*, the book and its cover.
