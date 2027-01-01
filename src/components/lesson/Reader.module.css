@@ -86,6 +86,28 @@
   background: var(--learning);
   color: var(--learning-ink);
 }
+/*
+ * A form of a word already saved, in another form: no highlight, a dashed
+ * underline in the colour of this form's status. Blue: this form is new.
+ * Yellow: it's being learned.
+ */
+.newForm,
+.learningForm,
+.legend .statusNewForm,
+.legend .statusLearningForm {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+}
+.newForm,
+.legend .statusNewForm {
+  text-decoration-color: var(--new-dash);
+}
+.learningForm,
+.legend .statusLearningForm {
+  text-decoration-color: var(--learning-dash);
+}
 .selected {
   outline: 2px solid var(--text);
   outline-offset: 1px;
@@ -392,6 +414,12 @@
   font-family: var(--font-read);
   font-weight: 600;
   white-space: nowrap;
+}
+.formNote {
+  margin: 0.15rem 0 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
 }
 .partGrammar {
   font-size: 0.85rem;

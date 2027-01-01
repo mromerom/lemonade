@@ -79,6 +79,9 @@
   --new-ink: #1d4f91;
   --learning: #fbeaa1;
   --learning-ink: #6b5400;
+  /* Dashed underlines on a form of a saved word: dark enough to see on the page */
+  --new-dash: #2f6fc4;
+  --learning-dash: #9a7500;
   --good: #2f7a46;
   --good-bg: #e3f2e7;
   --warn: #8a5a00;
@@ -122,6 +125,8 @@
     --new-ink: #bcd5f7;
     --learning: #4a3f12;
     --learning-ink: #f7e3a0;
+    --new-dash: #6fa6ee;
+    --learning-dash: #f2cf2e;
     --good: #8fd3a3;
     --good-bg: #1f3426;
     --warn: #f2c97a;
@@ -162,6 +167,8 @@
   --new-ink: #bcd5f7;
   --learning: #4a3f12;
   --learning-ink: #f7e3a0;
+  --new-dash: #6fa6ee;
+  --learning-dash: #f2cf2e;
   --good: #8fd3a3;
   --good-bg: #1f3426;
   --warn: #f2c97a;

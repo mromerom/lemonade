@@ -3,6 +3,7 @@ import { lookupTerm, senseOf } from '../../content';
 import { wordStatus } from '../../lib/textWords';
 import { useLearner } from '../../store/learnerStore';
 import { hasFormGrammar } from '../../lib/grammar';
+import { hasSavedForm } from '../../lib/wordBank';
 import type { LexiconEntry, Sense, WordStatus } from '../../types';
 import FormGrammar from './FormGrammar';
 import Lang from '../Lang';
@@ -36,6 +37,7 @@ export default function WordCard({ termKey, senseId, onClose, onAddWords }: Prop
   const entry = lookupTerm(termKey);
   const sense = senseOf(entry, senseId);
   const status = wordStatus(state, termKey, sense?.id);
+  const formOfSaved = status !== 'known' && hasSavedForm(state, termKey, sense?.id);
 
   const others = entry?.senses.filter((s) => s.id !== sense?.id) ?? [];
   const seenIds = new Set(state.words[termKey]?.senses ?? []);
@@ -55,6 +57,11 @@ export default function WordCard({ termKey, senseId, onClose, onAddWords }: Prop
       {sense?.lemma && (
         <p className={styles.lemma}>
           from <Lang>{sense.lemma}</Lang>
+        </p>
+      )}
+      {formOfSaved && (
+        <p className={styles.formNote}>
+          You’ve saved this word in another form. This form has a status of its own.
         </p>
       )}
       <p className={styles.gloss}>{sense?.gloss ?? 'No translation yet.'}</p>
