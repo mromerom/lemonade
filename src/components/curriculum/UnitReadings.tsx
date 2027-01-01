@@ -6,10 +6,13 @@ import { useLearner } from '../../store/learnerStore';
 import Lang from '../Lang';
 import styles from './Curriculum.module.css';
 
+/** The choice that shows every topic's readings: first of the chips, and chosen until another is. */
+const ALL: Pick<Topic, 'id' | 'title'> = { id: 'all', title: 'All' };
+
 /**
  * A unit's readings to pick from, by topic: the ones at the unit's level (or,
- * without any, its others). The topic last chosen on this unit's page stays
- * chosen; otherwise the first. With one topic, there's nothing to choose.
+ * without any, its others). The choice last made on this unit's page stays
+ * made; otherwise All. With one topic, there's nothing to choose.
  */
 export default function UnitReadings({ unit }: { unit: Unit }) {
   const { state, dispatch } = useLearner();
@@ -20,9 +23,11 @@ export default function UnitReadings({ unit }: { unit: Unit }) {
   const atLevel = all.filter((r) => r.text.level === unit.level);
   const readings = atLevel.length ? atLevel : all;
   const topics = curriculum.topics.filter((t) => readings.some((r) => r.text.topic === t.id));
+  const choices = [ALL, ...topics];
   const saved = pathState(state).readingTopic?.[unit.id];
-  const topic = topics.find((t) => t.id === saved) ?? topics[0];
-  const shown = readings.filter((r) => r.text.topic === topic.id);
+  const topic = topics.length > 1 ? (choices.find((t) => t.id === saved) ?? ALL) : topics[0];
+  const shown = topic === ALL ? readings : readings.filter((r) => r.text.topic === topic.id);
+  const topicTitle = (id: string) => topics.find((t) => t.id === id)?.title;
 
   return (
     <section aria-labelledby="readings-title" className={styles.readings}>
@@ -32,11 +37,11 @@ export default function UnitReadings({ unit }: { unit: Unit }) {
       <div className={styles.readingsBar}>
         <p className={styles.hint}>Each one uses this unit’s grammar.</p>
         {topics.length > 1 && (
-          <TopicChoice topics={topics} chosen={topic} onChoose={(t) => dispatch({ type: 'chooseReadingTopic', unit: unit.id, topic: t.id })} />
+          <TopicChoice topics={choices} chosen={topic} onChoose={(t) => dispatch({ type: 'chooseReadingTopic', unit: unit.id, topic: t.id })} />
         )}
       </div>
       <p className={styles.hint}>
-        {topic.title}
+        {topic === ALL ? 'All topics' : topic.title}
         {atLevel.length ? ` · ${unit.level}` : ''}: {shown.length} {shown.length === 1 ? 'reading' : 'readings'}
       </p>
       <ul className={styles.readingRows}>
@@ -52,7 +57,7 @@ export default function UnitReadings({ unit }: { unit: Unit }) {
               </span>
               <span className={styles.readingMeta}>
                 <span className={styles.kindTag}>
-                  {topic.title} · {r.text.level}
+                  {topicTitle(r.text.topic)} · {r.text.level}
                 </span>
                 <span className={r.done ? styles.lessonDone : styles.lessonTodo}>
                   {r.done ? '✓ Done' : r.started ? 'In progress' : 'Not started'}
@@ -69,10 +74,12 @@ export default function UnitReadings({ unit }: { unit: Unit }) {
 }
 
 /**
- * The topics, as buttons on one line, aligned right. Too many to fit, and the
+ * The topics, All first, as buttons on one line, aligned right. Too many to fit, and the
  * line scrolls sideways, fading out at an edge with more past it.
  */
-function TopicChoice({ topics, chosen, onChoose }: { topics: Topic[]; chosen: Topic; onChoose: (t: Topic) => void }) {
+type TopicOption = Pick<Topic, 'id' | 'title'>;
+
+function TopicChoice({ topics, chosen, onChoose }: { topics: TopicOption[]; chosen: TopicOption; onChoose: (t: TopicOption) => void }) {
   const row = useRef<HTMLDivElement>(null);
   const [more, setMore] = useState({ left: false, right: false });
   useEffect(() => {
