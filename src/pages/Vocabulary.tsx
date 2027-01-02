@@ -6,6 +6,7 @@ import Mixed from '../components/Mixed';
 import {
   mainGloss,
   vocabGroup,
+  allGroups,
   vocabGroups,
   vocabIntro,
   vocabStatus,
@@ -37,7 +38,8 @@ export default function Vocabulary() {
   const { state } = useLearner();
   const [params, setParams] = useSearchParams();
   const kind = params.get('by') === 'function' ? 'function' : 'topic';
-  const groups = vocabGroups.filter((g) => g.kind === kind && g.words.length);
+  // All first, as with the readings' topics, and chosen until another is.
+  const groups = [...allGroups, ...vocabGroups].filter((g) => g.kind === kind && g.words.length);
   const group = vocabGroup(params.get('group')) ?? groups[0];
   const [type, setType] = useState<WordType | 'all'>('all');
   const [status, setStatus] = useState<StatusFilter | 'all'>('all');
@@ -116,7 +118,7 @@ export default function Vocabulary() {
             <ProgressBar
               done={bar.filled}
               total={bar.total}
-              label={`${group.title}: words answered right both ways`}
+              label={`${group.title === 'All' ? 'All words' : group.title}: words answered right both ways`}
               text={`${bar.filled} of ${bar.total} words right both ways`}
             />
           )}

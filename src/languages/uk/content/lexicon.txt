@@ -104,9 +104,16 @@
   note: *Йому* is "to him": the dative of *він*, which comes at A2. For now, learn it whole.
   words: дає, йому
 
+у когось є
+  gloss: (someone) has
+  pos: phrase
+  note: Possession is "at someone there is": *у* + the owner in the genitive + *є*. *У мене є кіт*: I have a cat. The thing owned is the subject.
+  words: у:at, когось, є
+
 у нього є
   gloss: he has
   pos: phrase
+  lemma: у когось є
   note: Literally "at him there is". The thing he has is the subject.
   words: у:at, нього, є
 
@@ -120,6 +127,7 @@
 у мене є
   gloss: I have
   pos: phrase
+  lemma: у когось є
   note: Literally "at me there is". The thing you have is the subject.
   words: у:at, мене, є
 
@@ -145,6 +153,7 @@
 у мене
   gloss: at my place; I have
   pos: phrase
+  lemma: у когось є
   note: Part of *у мене є*, split up here: *мед у мене вже є*.
   words: у:at, мене
 
@@ -176,6 +185,7 @@
 в олега
   gloss: Oleh has (or doesn't)
   pos: phrase
+  lemma: у когось є
   note: *У/в* + genitive: who has it.
   words: в, олега
 
@@ -207,6 +217,7 @@
 в мене
   gloss: I have (or don't)
   pos: phrase
+  lemma: у когось є
   note: *У/в* + genitive: who has it.
   words: в, мене
 
@@ -1639,6 +1650,17 @@
 ми
   gloss: we
   pos: pronoun
+
+хтось
+  gloss: someone
+  pos: pronoun
+
+когось
+  gloss: someone
+  pos: pronoun
+  lemma: хтось
+  case: genitive
+  note: After *у*, the owner: *у когось є*, someone has.
 
 минулий
   gloss: last; past

@@ -59,15 +59,29 @@ function add(key: string): VocabWord | undefined {
   return w;
 }
 
+/**
+ * The dictionary words a term brings in: its own, and for a phrase those of
+ * its words too (минулого місяця brings минулий and місяць), so each can be
+ * learned on its own as well.
+ */
+function headsOf(key: string): string[] {
+  const parts = (lexicon[key]?.words ?? [])
+    .map((w) => groupKeyOf(w.word))
+    // Only a dictionary form: a form whose dictionary word isn't in the lexicon (ofertas) stays out.
+    .filter((head) => !lexicon[head]?.senses[0]?.lemma);
+  return [groupKeyOf(key), ...parts];
+}
+
 for (const text of texts) {
   for (const { key } of textTerms(text)) {
-    const head = groupKeyOf(key);
-    const pos = lexicon[head]?.senses[0]?.pos;
-    if (!pos || !CONTENT.includes(pos)) continue;
-    const w = add(head);
-    if (!w) continue;
-    if (!w.topics.includes(text.topic)) w.topics.push(text.topic);
-    if (!w.texts.includes(text)) w.texts.push(text);
+    for (const head of headsOf(key)) {
+      const pos = lexicon[head]?.senses[0]?.pos;
+      if (!pos || !CONTENT.includes(pos)) continue;
+      const w = add(head);
+      if (!w) continue;
+      if (!w.topics.includes(text.topic)) w.topics.push(text.topic);
+      if (!w.texts.includes(text)) w.texts.push(text);
+    }
   }
 }
 for (const [topic, extra] of Object.entries(vocabulary.topicExtras)) {
@@ -113,8 +127,17 @@ export const vocabGroups: VocabGroup[] = [
   })),
 ];
 
+/** "All", first of the topics and of the functions: every word in that kind of group, once. */
+export const allGroups: VocabGroup[] = (['topic', 'function'] as const).map((kind) => ({
+  id: `all-${kind}s`,
+  kind,
+  title: 'All',
+  about: kind === 'topic' ? 'Every word from every topic.' : 'Every word from every function.',
+  words: [...new Set(vocabGroups.filter((g) => g.kind === kind).flatMap((g) => g.words))].sort(byKey),
+}));
+
 export function vocabGroup(id: string | null | undefined): VocabGroup | undefined {
-  return vocabGroups.find((g) => g.id === id);
+  return [...allGroups, ...vocabGroups].find((g) => g.id === id);
 }
 
 /** The learner's status for a word: from its word-bank group, if they've saved any form of it. */
