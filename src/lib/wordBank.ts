@@ -180,13 +180,13 @@ for (const term of Object.keys(lexicon)) {
 }
 
 /**
- * Whether another form of this term's word is saved, in this meaning: кота
- * when кіт (or котом) is. Such a form is marked in the reader as a form of a
+ * The other forms of this term's word that are saved, in this meaning: кіт
+ * and котом for кота. A form with any is marked in the reader as a form of a
  * word you have, not as a word you don't. Phrases stand on their own.
  */
-export function hasSavedForm(state: LearnerState, term: string, sense = 'default'): boolean {
-  if (lexicon[term]?.senses[0]?.pos === 'phrase') return false;
-  return (members.get(groupKeyOf(term)) ?? []).some(
+export function savedForms(state: LearnerState, term: string, sense = 'default'): string[] {
+  if (lexicon[term]?.senses[0]?.pos === 'phrase') return [];
+  return (members.get(groupKeyOf(term)) ?? []).filter(
     (m) => m !== term && lexicon[m]?.senses[0]?.pos !== 'phrase' && wordStatus(state, m, sense) !== 'new',
   );
 }

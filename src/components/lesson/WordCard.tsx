@@ -3,7 +3,7 @@ import { lookupTerm, senseOf } from '../../content';
 import { wordStatus } from '../../lib/textWords';
 import { useLearner } from '../../store/learnerStore';
 import { hasFormGrammar } from '../../lib/grammar';
-import { hasSavedForm } from '../../lib/wordBank';
+import { savedForms } from '../../lib/wordBank';
 import type { LexiconEntry, Sense, WordStatus } from '../../types';
 import FormGrammar from './FormGrammar';
 import Lang from '../Lang';
@@ -37,7 +37,7 @@ export default function WordCard({ termKey, senseId, onClose, onAddWords }: Prop
   const entry = lookupTerm(termKey);
   const sense = senseOf(entry, senseId);
   const status = wordStatus(state, termKey, sense?.id);
-  const formOfSaved = status !== 'known' && hasSavedForm(state, termKey, sense?.id);
+  const otherForms = status !== 'known' ? savedForms(state, termKey, sense?.id) : [];
 
   const others = entry?.senses.filter((s) => s.id !== sense?.id) ?? [];
   const seenIds = new Set(state.words[termKey]?.senses ?? []);
@@ -59,9 +59,9 @@ export default function WordCard({ termKey, senseId, onClose, onAddWords }: Prop
           from <Lang>{sense.lemma}</Lang>
         </p>
       )}
-      {formOfSaved && (
+      {otherForms.length > 0 && (
         <p className={styles.formNote}>
-          You’ve saved this word in another form. This form has a status of its own.
+          You’ve saved this word as <FormList forms={otherForms} />. This form has a status of its own.
         </p>
       )}
       <p className={styles.gloss}>{sense?.gloss ?? 'No translation yet.'}</p>
@@ -190,4 +190,17 @@ function WordByWord({ words }: { words: NonNullable<LexiconEntry['words']> }) {
       </table>
     </div>
   );
+}
+
+/** "моя", "моя and мою", "моя, мою and моє"; past three, "and 2 more". */
+function FormList({ forms }: { forms: string[] }) {
+  const shown = forms.slice(0, 3);
+  const more = forms.length - shown.length;
+  return shown.map((form, i) => (
+    <span key={form}>
+      {i > 0 && (i === shown.length - 1 && !more ? ' and ' : ', ')}
+      <Lang className={styles.formNoteWord}>{form}</Lang>
+      {i === shown.length - 1 && more > 0 && ` and ${more} more`}
+    </span>
+  ));
 }

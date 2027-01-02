@@ -421,6 +421,10 @@
   font-weight: 600;
   color: var(--muted);
 }
+.formNoteWord {
+  font-family: var(--font-read);
+  color: var(--text);
+}
 .partGrammar {
   font-size: 0.85rem;
   color: var(--muted);

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { lookupTerm } from '../../content';
 import { parseMarkup, toSegmentRuns } from '../../lib/markup';
 import { readingQuestions, textTerms, wordStatus } from '../../lib/textWords';
-import { hasSavedForm } from '../../lib/wordBank';
+import { savedForms } from '../../lib/wordBank';
 import { useDismiss } from '../../lib/useDismiss';
 import { useLearner } from '../../store/learnerStore';
 import type { Paragraph, ReadingQuestion, Text } from '../../types';
@@ -132,7 +132,7 @@ export default function Reader({ text, mode = 'lesson', onDone }: Props) {
                 if (seg.kind === 'other') return <span key={j}>{mark(seg.text)}</span>;
                 const idx = indexOf.get(seg) ?? -1;
                 const status = lookupTerm(seg.key)?.name ? 'known' : wordStatus(state, seg.key, seg.sense);
-                const look = status !== 'known' && !seg.phrase && hasSavedForm(state, seg.key, seg.sense) ? FORM_LOOK[status] : status;
+                const look = status !== 'known' && !seg.phrase && savedForms(state, seg.key, seg.sense).length > 0 ? FORM_LOOK[status] : status;
                 const picked = selection?.block === block && selection.items.some((i) => i.idx === idx);
                 const inGroup = picked && selection!.items.length > 1;
                 return (
