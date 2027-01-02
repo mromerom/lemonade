@@ -6,8 +6,10 @@
 #     gloss:      the main meaning
 #     pos:        noun, verb, adjective, adverb, pronoun, preposition,
 #                 conjunction, number, particle, name, or phrase
-#     lemma:      the dictionary form, if different: the word bank groups
-#                 forms under it, and forms.txt gives the form's grammar
+#     lemma:      the dictionary form, if different: the word bank and
+#                 Vocabulary group forms under it, and forms.txt gives the
+#                 form's grammar. A phrase built on a verb takes the verb's
+#                 (дає йому, даю йому: давати), as Spanish does.
 #     gloss:      for a form, what this form means: "gives" for дає, not
 #                 "to give" (see "Meanings of forms" in src/languages/README.md)
 #     form:       verbs: person and tense, "я, present", "feminine, past",
@@ -39,12 +41,14 @@
 світить сонце
   gloss: the sun is shining
   pos: phrase
+  lemma: світити
   note: The subject can come after the verb: literally "shines the sun".
   words: світить, сонце
 
 йде на роботу
   gloss: goes to work
   pos: phrase
+  lemma: йти
   note: *На роботу* is where to: accusative.
   words: йде, на, роботу
 
@@ -63,18 +67,21 @@
 говорять про життя
   gloss: they talk about life
   pos: phrase
+  lemma: говорити
   note: *Говорити про*: to talk about.
   words: говорять, про, життя
 
 йду на роботу
   gloss: I go to work
   pos: phrase
+  lemma: йти
   note: *На роботу* is where to: accusative.
   words: йду, на, роботу
 
 говоримо про життя
   gloss: we talk about life
   pos: phrase
+  lemma: говорити
   note: *Говорити про*: to talk about.
   words: говоримо, про, життя
 
@@ -93,6 +100,7 @@
 дає йому
   gloss: gives him
   pos: phrase
+  lemma: давати
   note: *Йому* is "to him": the dative of *він*, which comes at A2. For now, learn it whole.
   words: дає, йому
 
@@ -105,6 +113,7 @@
 даю йому
   gloss: I give him
   pos: phrase
+  lemma: давати
   note: *Йому* is "to him": the dative of *він*, which comes at A2. For now, learn it whole.
   words: даю, йому
 
@@ -117,6 +126,7 @@
 йде на ринок
   gloss: goes to the market
   pos: phrase
+  lemma: йти
   note: Where to. When you're already there, it's *на ринку*.
   words: йде, на, ринок
 
@@ -141,6 +151,7 @@
 йду на ринок
   gloss: I go to the market
   pos: phrase
+  lemma: йти
   note: Where to. When you're already there, it's *на ринку*.
   words: йду, на, ринок
 
@@ -177,6 +188,7 @@
 поїхав до магазину
   gloss: went to the store (by vehicle)
   pos: phrase
+  lemma: поїхати
   note: *До* + genitive: where to.
   words: поїхав, до, магазину
 
@@ -207,6 +219,7 @@
 їхала поїздом
   gloss: went by train
   pos: phrase
+  lemma: їхати
   note: The instrumental on its own says how you travel.
   words: їхала, поїздом
 
@@ -231,12 +244,14 @@
 розмовляли про музику
   gloss: talked about music
   pos: phrase
+  lemma: розмовляти
   note: *Розмовляти про* + accusative.
   words: розмовляли, про, музику
 
 грала на гітарі
   gloss: played the guitar
   pos: phrase
+  lemma: грати
   note: *Грати на* + locative for an instrument.
   words: грала, на, гітарі
 
@@ -280,6 +295,7 @@
 читав уголос
   gloss: read aloud
   pos: phrase
+  lemma: читати
   note: *Уголос* comes from *голос*, voice.
   words: читав, уголос
 
@@ -316,6 +332,7 @@
 не буде працювати
   gloss: won't be working
   pos: phrase
+  lemma: працювати
   note: *Буде* + infinitive is the future; *не* goes in front.
   words: не, буде, працювати
 
@@ -334,48 +351,56 @@
 підуть у кіно
   gloss: they'll go to the movies
   pos: phrase
+  lemma: піти
   note: *Піти в кіно*: to go to the movies.
   words: підуть, у, кіно
 
 буде дощ
   gloss: it will rain
   pos: phrase
+  lemma: бути
   note: Literally "there will be rain".
   words: буде, дощ
 
 поїде до батьків
   gloss: will go to her parents'
   pos: phrase
+  lemma: поїхати
   note: *До* + a person: to their place.
   words: поїде, до, батьків
 
 будуть дивитися
   gloss: they'll watch
   pos: phrase
+  lemma: дивитися
   note: *Бути* in the future + infinitive.
   words: будуть, дивитися
 
 не буду працювати
   gloss: I won't be working
   pos: phrase
+  lemma: працювати
   note: *Буду* + infinitive is the future; *не* goes in front.
   words: не, буду, працювати
 
 підемо в кіно
   gloss: we'll go to the movies
   pos: phrase
+  lemma: піти
   note: *Піти в кіно*: to go to the movies.
   words: підемо, в, кіно
 
 поїду до батьків
   gloss: I'll go to my parents'
   pos: phrase
+  lemma: поїхати
   note: *До* + a person: to their place.
   words: поїду, до, батьків
 
 будемо дивитися
   gloss: we'll watch
   pos: phrase
+  lemma: дивитися
   note: *Бути* in the future + infinitive.
   words: будемо, дивитися
 
