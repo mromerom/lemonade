@@ -120,13 +120,13 @@ export const kava: Text = {
         prompt: 'Вікно ___.',
         promptEn: 'The window is big.',
         options: [
-          { id: 'a', text: 'великий', note: 'That goes with "he" words, like *стіл*.' },
+          { id: 'a', text: 'великий', note: 'That goes with masculine ("he") words, like *стіл*.' },
           {
             id: 'b',
             text: 'велике',
-            note: '*Вікно* is an "it" word, so the adjective ends in *-е*.',
+            note: '*Вікно* is neuter (an "it" word), so the adjective ends in *-е*.',
           },
-          { id: 'c', text: 'велика', note: 'That goes with "she" words, like *кухня*.' },
+          { id: 'c', text: 'велика', note: 'That goes with feminine ("she") words, like *кухня*.' },
           { id: 'd', text: 'великі', note: "That's for more than one." },
         ],
         correctOptionId: 'b',

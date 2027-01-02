@@ -611,13 +611,17 @@ function WordSlide({ text, row: r, n }: { text: Text; row: Row; n: number }) {
           <span className={styles.guessNoteLabel}>
             Why «<span lang={optionsLang(r.t)}>{inOptionsLang(r.why.answer)}</span>»
           </span>
-          <Mixed text={r.why.note} />
+          <span>
+            <Mixed text={r.why.note} />
+          </span>
         </p>
       )}
       {r.grade.variantNote && (
         <p className={styles.guessNote}>
           <span className={styles.guessNoteLabel}>Good to know</span>
-          <Mixed text={r.grade.variantNote} />
+          <span>
+            <Mixed text={r.grade.variantNote} />
+          </span>
         </p>
       )}
 
