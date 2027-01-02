@@ -161,7 +161,11 @@ export default function Reader({ text, mode = 'lesson', onDone }: Props) {
     );
   }
 
-  function translateToggle(id: string, en: string) {
+  /**
+   * A paragraph's or a question's English, behind its own button. `id` is
+   * kept apart by kind: a question's id is its paragraph's ("story-0").
+   */
+  function translateToggle(id: `paragraph:${string}` | `question:${string}`, en: string) {
     const open = translated.has(id);
     return (
       <>
@@ -184,7 +188,6 @@ export default function Reader({ text, mode = 'lesson', onDone }: Props) {
 
   /** The question under a paragraph, with its answer box. */
   function questionBlock(q: ReadingQuestion) {
-    const enOpen = translated.has(q.id);
     const value = answers[q.id] ?? '';
     const flagged = showMissing && !value.trim();
     return (
@@ -193,19 +196,7 @@ export default function Reader({ text, mode = 'lesson', onDone }: Props) {
           <Lang className={styles.questionTag}>{language.phrases.question}</Lang>
           {mark(q.question.text)}
         </label>
-        <button
-          type="button"
-          className={styles.translateBtn}
-          aria-expanded={enOpen}
-          onClick={() => setTranslated((s) => toggle(s, q.id))}
-        >
-          {enOpen ? 'Hide translation' : 'Translate'}
-        </button>
-        {enOpen && (
-          <p className={styles.translation} lang="en">
-            {q.question.en}
-          </p>
-        )}
+        {translateToggle(`question:${q.id}`, q.question.en)}
         <input
           id={`answer-${q.id}`}
           className={styles.answer}
@@ -233,7 +224,7 @@ export default function Reader({ text, mode = 'lesson', onDone }: Props) {
         {paragraphs.map((p, i) => (
           <div key={i} className={styles.paragraph}>
             <p>{tappable(p.text, `${id}-${i}`)}</p>
-            {translateToggle(`${id}-${i}`, p.en)}
+            {translateToggle(`paragraph:${id}-${i}`, p.en)}
             {p.question && questionBlock(p.question)}
           </div>
         ))}
