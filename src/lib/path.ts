@@ -171,10 +171,22 @@ export function isVisible(unit: Unit, state: LearnerState): boolean {
   return !settingsOf(state).recommendedOrder || orderVisibility(unit, state) !== 'hidden';
 }
 
-/** Lessons done in a unit, out of all its lessons. */
-export function unitProgress(unit: Unit, state: LearnerState): { done: number; total: number } {
+export interface UnitProgress {
+  /** Readings and exercises together, for a bar */
+  done: number;
+  total: number;
+  /** The same, said by kind: "2 of 2 readings · 0 of 2 exercises done" */
+  text: string;
+}
+
+/** What's done in a unit, out of its readings and exercises. */
+export function unitProgress(unit: Unit, state: LearnerState): UnitProgress {
   const items = unitPractice(unit, state);
-  return { done: items.filter((i) => i.done).length, total: items.length };
+  const count = (list: PracticeItem[], noun: string) => `${list.filter((i) => i.done).length} of ${list.length} ${noun}${list.length === 1 ? '' : 's'}`;
+  const readings = items.filter((i) => i.text);
+  const exercises = items.filter((i) => !i.text);
+  const parts = [readings.length && count(readings, 'reading'), exercises.length && count(exercises, 'exercise')].filter(Boolean);
+  return { done: items.filter((i) => i.done).length, total: items.length, text: `${parts.join(' · ')} done` };
 }
 
 /**

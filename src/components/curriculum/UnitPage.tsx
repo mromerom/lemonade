@@ -91,7 +91,7 @@ export default function UnitPage({ unit }: { unit: Unit }) {
  */
 function UnitCard({ unit }: { unit: Unit }) {
   const { state } = useLearner();
-  const { done, total } = unitProgress(unit, state);
+  const progress = unitProgress(unit, state);
   const { previous, next } = neighbours(unit, state);
   return (
     <div className={styles.unitStepper}>
@@ -104,11 +104,7 @@ function UnitCard({ unit }: { unit: Unit }) {
         <p className={styles.unitSummary}>
           <Mixed text={unit.about} />
         </p>
-        {total > 0 && (
-          <p className={styles.unitDone}>
-            {done} of {total} lessons done
-          </p>
-        )}
+        {progress.total > 0 && <p className={styles.unitDone}>{progress.text}</p>}
       </section>
       <UnitStep to={next} direction="next" />
     </div>

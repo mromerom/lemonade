@@ -80,7 +80,7 @@ export default function Library() {
                 <div className={styles.pathUnit}>
                   <span className={styles.nextLabel}>Current unit · {current.level}</span>
                   <span className={styles.pathTitle}><Mixed text={current.title} /></span>
-                  <UnitProgressBar {...unitProgress(current, state)} label={`Lessons done in ${plain(current.title)}`} />
+                  <UnitProgressBar {...unitProgress(current, state)} label={`Readings and exercises done in ${plain(current.title)}`} />
                 </div>
                 {lesson && (
                   <Link to={lesson.to} className={`btn btn-primary ${styles.pathGo}`}>

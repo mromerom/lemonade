@@ -14,7 +14,7 @@ export default function ProgressBar({
   total: number;
   /** What the bar measures, for screen readers */
   label: string;
-  /** The count in words, e.g. "3 of 5 lessons done" */
+  /** The count in words, e.g. "2 of 2 readings · 0 of 2 exercises done" */
   text: string;
 }) {
   return (
