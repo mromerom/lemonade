@@ -8,7 +8,6 @@ import { hasSaved, keywordsForSet } from '../lib/keywords';
 import { givesAway } from '../lib/hints';
 import TestingBar, { TestButton } from '../components/TestingBar';
 import { language } from '../languages';
-import { addons, topics } from '../content/exercises';
 import {
   addonById,
   checkTranslation,
@@ -24,7 +23,8 @@ import {
   writingFocus,
 } from '../lib/writing';
 import { useLearner } from '../store/learnerStore';
-import type { TranslationCheck, WritingSet } from '../types';
+import { writingChoices } from '../lib/path';
+import type { LearnerState, TranslationCheck, WritingSet } from '../types';
 import styles from './Writing.module.css';
 import Mixed from '../components/Mixed';
 import { plain } from '../lib/mixed';
@@ -77,12 +77,15 @@ function TopicPicker({
   onAddon: (id?: string) => void;
   recommended?: { topic?: string; addon?: string };
 }) {
+  const { state } = useLearner();
+  const { topics, addons } = writingChoices(state);
+  const choices = topics.length > 1 ? [mixedTopic(topics), ...topics] : topics;
   return (
     <div className={styles.picker}>
       <fieldset className={styles.fieldset}>
         <legend>Main topic</legend>
         <div className={styles.topics}>
-          {[mixedTopic, ...topics].map((t) => (
+          {choices.map((t) => (
             <label key={t.id} className={`${styles.topic} ${topic === t.id ? styles.topicOn : ''}`}>
               <input type="radio" name="topic" value={t.id} checked={topic === t.id} onChange={() => onTopic(t.id)} />
               <span className={styles.topicTitle}>
@@ -117,13 +120,23 @@ function TopicPicker({
   );
 }
 
+/** The topic to start on: the one asked for if it's offered, else Mixed, or the only topic offered. */
+function offeredTopic(state: LearnerState, wanted?: string): string {
+  const { topics } = writingChoices(state);
+  if (topics.some((t) => t.id === wanted) || (wanted === MIXED && topics.length > 1)) return wanted!;
+  return topics.length > 1 ? MIXED : (topics[0]?.id ?? MIXED);
+}
+
+/** The add-on asked for, if it's offered. */
+const offeredAddon = (state: LearnerState, wanted?: string) => (writingChoices(state).addons.some((a) => a.id === wanted) ? wanted : undefined);
+
 function useStartSet() {
   const { state, dispatch } = useLearner();
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
   async function start(topic: string, addon?: string) {
     setBusy(true);
-    const prompts = await promptsForSet(state, topic);
+    const prompts = await promptsForSet(state, topic, writingChoices(state).topics);
     dispatch({ type: 'startWritingSet', set: newSet(topic, addon, prompts) });
     setBusy(false);
     navigate('/exercises/write');
@@ -133,14 +146,15 @@ function useStartSet() {
 }
 
 function Setup({ initialTopic, initialAddon }: { initialTopic?: string; initialAddon?: string }) {
-  const [topic, setTopic] = useState(topicById(initialTopic ?? '') ? initialTopic! : MIXED);
-  const [addon, setAddon] = useState(addonById(initialAddon) ? initialAddon : undefined);
+  const { state } = useLearner();
+  const [topic, setTopic] = useState(() => offeredTopic(state, initialTopic));
+  const [addon, setAddon] = useState(() => offeredAddon(state, initialAddon));
   const { start, busy } = useStartSet();
   return (
     <section className={styles.stage}>
       <h1 className={styles.h1}>Write and translate</h1>
       <p className={styles.lead}>
-        You’ll get five prompts about your own life. Write a sentence in English for each, then translate them into
+        You’ll get five prompts about your own life. Write a sentence in English for each, then translate them into{' '}
         {language.name} one by one. Each translation gets feedback straight away, and the ones that need work come back once at
         the end.
       </p>
@@ -449,8 +463,8 @@ function Summary({ set }: { set: WritingSet }) {
   const recommended = focus.length
     ? nextFromFocus(focus)
     : { topic: suggestions.find((s) => s.topic)?.topic, addon: suggestions.find((s) => s.addon)?.addon };
-  const [topic, setTopic] = useState(recommended.topic ?? set.topic);
-  const [addon, setAddon] = useState<string | undefined>(recommended.addon);
+  const [topic, setTopic] = useState(() => offeredTopic(state, recommended.topic ?? set.topic));
+  const [addon, setAddon] = useState(() => offeredAddon(state, recommended.addon));
   const { start, busy } = useStartSet();
   const firstRight = set.items.filter((i) => isRightTranslation(i.attempts[0]?.check)).length;
   const inProgress = currentSet(state);

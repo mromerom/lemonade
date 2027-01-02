@@ -21,7 +21,7 @@ level: A1
 title: Gender and *мій, моя, моє*
 about: Every noun is he, she or it, and the words around it match.
 why: Gender comes first because nearly every later ending depends on it: you can't pick a case ending without knowing whether a noun is masculine, feminine or neuter. English has no grammatical gender, but in Ukrainian the noun's ending almost always gives it away: a consonant for masculine, *-а* or *-я* for feminine, *-о* or *-е* for neuter. Nouns ending in *-ь* can be masculine or feminine, so those are the ones to learn word by word. The state standard opens the A1 noun system with it {standard2024}.
-practice: reading kava | reading kit | writing addon=gender | proofread gender
+practice: reading kava | reading kit | writing topic=describe addon=gender | proofread gender
 can: You’ll be able to tell whether a noun is masculine, feminine or neuter, and say “my” and describe things to match.
 example: ==Мій== брат ==високий==. | My brother is tall. | *брат* is masculine: *мій*, *високий*
 example: Це ==моя== ==нова== адреса. | This is my new address. | *адреса* is feminine: *моя*, *нова*

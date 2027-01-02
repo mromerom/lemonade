@@ -5,6 +5,18 @@
 # When a topic runs out, the AI writes more in the same style.
 # Lines starting with # are comments.
 
+## topic describe
+title: Things around you
+about: What's yours and what it's like, with *це* and *є*: no other verbs yet.
+- Write about a room in your home and one thing in it.
+- Write about your favourite cup, bag or coat.
+- Write about your phone or your computer.
+- Write about the street you live on.
+- Write about your town: is it big or small, old or new?
+- Write about something on your desk or table.
+- Write about a pet you have, or one you would like.
+- Write about a person in your family and one word that describes them.
+
 ## topic present
 title: The present
 about: What you do, have and like, with the two verb patterns (*читати* and *говорити*).

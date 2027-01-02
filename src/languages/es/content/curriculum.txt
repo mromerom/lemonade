@@ -13,7 +13,7 @@
 #   requires: a, b          units that should come first (optional)
 #   practice: ...           where to practice it, separated by |
 #                             reading <text id>
-#                             writing topic=<id>  /  writing addon=<id>
+#                             writing topic=<id>  /  writing addon=<id>  /  both
 #                             proofread <area>
 #
 # A unit's page (all optional; without them it shows the about and the why):

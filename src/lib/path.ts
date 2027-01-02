@@ -1,3 +1,4 @@
+import { addons, topics, type WritingAddon, type WritingTopic } from '../content/exercises';
 import { addonById, topicById } from './writing';
 import { curriculum, LEVELS, type Level, type Practice, type Unit } from '../content/curriculum';
 export { LEVELS };
@@ -74,14 +75,17 @@ function practiceItem(p: Practice, state: LearnerState): PracticeItem | null {
     const q = new URLSearchParams();
     if (p.topic) q.set('topic', p.topic);
     if (p.addon) q.set('addon', p.addon);
-    const about = p.topic ? topicById(p.topic) : addonById(p.addon ?? '');
+    const topic = p.topic ? topicById(p.topic) : undefined;
+    const addon = addonById(p.addon);
+    // "Things around you, with gender"; an add-on alone is "Gender".
+    const label = topic && addon ? `${topic.title}, with ${addon.title.toLocaleLowerCase('en')}` : (topic ?? addon)?.title;
     return {
       practice: p,
-      label: about?.title ?? 'Write and translate',
-      about: about?.about,
-      kind: p.addon ? 'Writing add-on' : 'Writing',
+      label: label ?? 'Write and translate',
+      about: (topic ?? addon)?.about,
+      kind: p.addon && !p.topic ? 'Writing add-on' : 'Writing',
       to: `/exercises/write?${q}`,
-      done: sets.some((s) => (p.topic ? s.topic === p.topic : s.addon === p.addon)),
+      done: sets.some((s) => (!p.topic || s.topic === p.topic) && (!p.addon || s.addon === p.addon)),
     };
   }
   const resolved = new Set(state.proofread?.resolved ?? []);
@@ -211,6 +215,23 @@ export function currentUnit(state: LearnerState): Unit | undefined {
 export function focusUnit(state: LearnerState): Unit | undefined {
   const last = curriculum.units.find((u) => u.id === pathState(state).current);
   return last && isVisible(last, state) ? last : currentUnit(state);
+}
+
+/**
+ * The writing topics and add-ons to offer. With the recommended order off,
+ * all of them. With it on, those no unit practises, and those of the units
+ * the learner has reached or is on: a new learner in the Gender unit isn't
+ * offered The present or The past yet.
+ */
+export function writingChoices(state: LearnerState): { topics: WritingTopic[]; addons: WritingAddon[] } {
+  const named = curriculum.units.flatMap((u) => u.practice.map((p) => ({ unit: u, p })).filter(({ p }) => p.kind === 'writing'));
+  const on = new Set([currentUnit(state), focusUnit(state)]);
+  const worked = (unit: Unit) => !settingsOf(state).recommendedOrder || isReached(unit, state) || on.has(unit);
+  const open = (key: 'topic' | 'addon', id: string) => {
+    const units = named.filter(({ p }) => p.kind === 'writing' && p[key] === id);
+    return !units.length || units.some(({ unit }) => worked(unit));
+  };
+  return { topics: topics.filter((t) => open('topic', t.id)), addons: addons.filter((a) => open('addon', a.id)) };
 }
 
 /** The first unit after this one, in path order, still to reach and shown: where passing its check moves the learner. */

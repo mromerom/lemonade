@@ -113,8 +113,12 @@ function parsePractice(item: string): Practice | string {
   if (kind === 'reading' && arg) return { kind: 'reading', textId: arg };
   if (kind === 'proofread' && arg) return { kind: 'proofread', area: arg };
   if (kind === 'writing') {
-    const m = /^(topic|addon)=([a-z-]+)$/.exec(arg);
-    if (m) return m[1] === 'topic' ? { kind: 'writing', topic: m[2] } : { kind: 'writing', addon: m[2] };
+    // "topic=present", "addon=gender", or both: "topic=describe addon=gender"
+    const pairs = rest.map((r) => /^(topic|addon)=([a-z-]+)$/.exec(r));
+    if (pairs.length && pairs.every(Boolean)) {
+      const get = (key: string) => pairs.find((m) => m![1] === key)?.[2];
+      return { kind: 'writing', topic: get('topic'), addon: get('addon') };
+    }
   }
   return `Can't read practice "${item.trim()}"`;
 }

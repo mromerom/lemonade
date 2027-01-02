@@ -13,15 +13,16 @@ import { askAi } from './askAi';
 export const MIXED = 'mixed';
 export const SET_SIZE = 5;
 
-export const mixedTopic: WritingTopic = {
+/** Mixed, over the topics offered: "One prompt from each topic: The present, The past." */
+export const mixedTopic = (pool: WritingTopic[]): WritingTopic => ({
   id: MIXED,
   title: 'Mixed',
-  about: 'One prompt from each topic: present, past, future, hypotheticals, ser vs estar.',
+  about: `One prompt from each topic: ${pool.map((t) => t.title.toLocaleLowerCase('en')).join(', ')}.`,
   prompts: [],
-};
+});
 
 export const topicById = (id: string): WritingTopic | undefined =>
-  id === MIXED ? mixedTopic : topics.find((t) => t.id === id);
+  id === MIXED ? mixedTopic(topics) : topics.find((t) => t.id === id);
 export const addonById = (id?: string): WritingAddon | undefined => addons.find((a) => a.id === id);
 
 /** Right meaning, and no mistakes other than accents (which are still shown). */
@@ -36,17 +37,23 @@ export function currentSet(state: LearnerState): WritingSet | undefined {
 
 /**
  * Prompts for a new set, unseen ones first: for one topic, five of its
- * prompts; for Mixed, one from each topic. `missing` says how many more are
- * needed because the topic ran out (the AI can write those).
+ * prompts; for Mixed, one from each topic in `pool` (those offered).
+ * `missing` says how many more are needed because the topic ran out (the AI
+ * can write those).
  */
-export function pickPrompts(state: LearnerState, topicId: string): { prompts: string[]; missing: number } {
+export function pickPrompts(state: LearnerState, topicId: string, pool: WritingTopic[]): { prompts: string[]; missing: number } {
   const used = new Set(state.writing?.usedPrompts ?? []);
   const fresh = (list: string[]) => list.filter((p) => !used.has(p));
   if (topicId === MIXED) {
-    return {
-      prompts: topics.slice(0, SET_SIZE).map((t) => fresh(t.prompts)[0] ?? t.prompts[Math.floor(Math.random() * t.prompts.length)]),
-      missing: 0,
-    };
+    // Round the topics until the set is full, a fresh prompt from each where there is one.
+    const prompts: string[] = [];
+    for (let i = 0; i < SET_SIZE && pool.length; i++) {
+      const topic = pool[i % pool.length];
+      const unpicked = topic.prompts.filter((p) => !prompts.includes(p));
+      const next = fresh(unpicked)[0] ?? unpicked[Math.floor(Math.random() * unpicked.length)];
+      if (next) prompts.push(next);
+    }
+    return { prompts, missing: 0 };
   }
   const topic = topicById(topicId);
   const prompts = fresh(topic?.prompts ?? []).slice(0, SET_SIZE);
@@ -60,8 +67,8 @@ export async function fetchPrompts(topic: string, count: number, avoid: string[]
 }
 
 /** Fill a set: bank prompts first, then AI prompts, then (offline) already-seen prompts again. */
-export async function promptsForSet(state: LearnerState, topicId: string): Promise<string[]> {
-  const { prompts, missing } = pickPrompts(state, topicId);
+export async function promptsForSet(state: LearnerState, topicId: string, pool: WritingTopic[]): Promise<string[]> {
+  const { prompts, missing } = pickPrompts(state, topicId, pool);
   if (!missing) return prompts;
   const topic = topicById(topicId);
   let extra: string[] = [];
