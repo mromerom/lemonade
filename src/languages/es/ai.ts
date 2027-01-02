@@ -77,7 +77,7 @@ The learner gets a second try at wrong translations, guided only by hints, so th
 
   keywords: `A learner of Castilian Spanish wrote these English sentences about their own life and is about to translate them. For each sentence, list its key words: nouns, main verbs, adjectives and adverbs that carry meaning. Skip names, numbers, pronouns, articles, prepositions, auxiliaries ("was" in "was going", "will", "would") and very common words like "very", "not", "also".
 For each key word:
-- text: the word exactly as written in the sentence (a phrasal verb like "set up" or "pick up" counts as one word)
+- text: the word exactly as written in the sentence. Words that mean one thing together count as one key word, with one lemma: a phrasal verb ("set up", "pick up"), a compound noun ("living room" is *salón*, "ice cream", "post office") or a fixed expression ("on foot"). Never split them into their parts.
 - lemma: the Spanish dictionary form for the meaning it has in this sentence: the infinitive for verbs (never conjugated), the singular for nouns without an article, the masculine singular for adjectives. Castilian usage (móvil, ordenador, coche).
 - pos: noun, verb, adjective or adverb
 - gloss: its English meaning in this sentence, at most 5 words ("to go", "mountain", "messy")

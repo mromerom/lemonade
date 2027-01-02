@@ -84,7 +84,7 @@ The learner gets a second try at wrong translations, guided only by hints, so th
 
   keywords: `A beginner learning Ukrainian wrote these English sentences about their own life and is about to translate them. For each sentence, list its key words: nouns, main verbs, adjectives and adverbs that carry meaning. Skip names, numbers, pronouns, articles, prepositions, auxiliaries ("was" in "was going", "will", "would") and very common words like "very", "not", "also".
 For each key word:
-- text: the word exactly as written in the sentence (a phrasal verb like "set up" or "pick up" counts as one word)
+- text: the word exactly as written in the sentence. Words that mean one thing together count as one key word, with one lemma: a phrasal verb ("set up", "pick up"), a compound noun ("living room" is *вітальня*, "ice cream", "post office") or a fixed expression ("on foot"). Never split them into their parts.
 - lemma: the Ukrainian dictionary form for the meaning it has in this sentence: the infinitive for verbs (never conjugated), in the aspect the sentence needs (*прочитати* for something read through once, *читати* for reading as a process or habit); the nominative singular for nouns; the masculine nominative singular for adjectives. Standard modern Ukrainian, never Russian.
 - pos: noun, verb, adjective or adverb
 - gloss: its English meaning in this sentence, at most 5 words ("to go", "mountain", "messy")

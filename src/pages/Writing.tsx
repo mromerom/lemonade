@@ -4,7 +4,7 @@ import BackLink from '../components/BackLink';
 import { FocusList, IssueList } from '../components/Feedback';
 import { HintList } from '../components/Hints';
 import { EnglishWithLookups } from '../components/WordLookup';
-import { hasSaved, keywordsForSet } from '../lib/keywords';
+import { hasSaved, keywordsForSet, lexiconKeywords } from '../lib/keywords';
 import { givesAway } from '../lib/hints';
 import TestingBar, { TestButton } from '../components/TestingBar';
 import { language } from '../languages';
@@ -313,6 +313,9 @@ function TranslateStage({ set }: { set: WritingSet }) {
     void keywordsForSet(set).then((keywords) => dispatch({ type: 'setKeywords', setId: set.id, keywords }));
   }, [set, dispatch]);
 
+  // The lexicon's matches right away, the AI's (which know more words and phrases) once they arrive.
+  const keywords = set.keywords?.[index] ?? lexiconKeywords(item.english);
+
   async function runCheck(translation: string) {
     setChecking(true);
     try {
@@ -369,9 +372,9 @@ function TranslateStage({ set }: { set: WritingSet }) {
       <div className={styles.translateCard}>
         <p className={styles.promptSmall}>{item.prompt}</p>
         <p className={styles.english}>
-          <EnglishWithLookups key={`${set.id}:${index}:${Boolean(set.keywords)}`} sentence={item.english} keywords={set.keywords?.[index]} />
+          <EnglishWithLookups key={`${set.id}:${index}:${Boolean(set.keywords)}`} sentence={item.english} keywords={keywords} />
         </p>
-        {set.keywords?.[index]?.some((k) => !hasSaved(state, k)) ? (
+        {keywords.some((k) => !hasSaved(state, k)) ? (
           <p className={styles.lookupHint}>Highlighted words aren’t in your word bank yet: tap one to look it up.</p>
         ) : null}
 

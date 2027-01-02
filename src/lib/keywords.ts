@@ -73,16 +73,24 @@ const VERB_CUES = new Set(['i', 'you', 'he', 'she', 'we', 'they', 'to', 'will', 
 /** Key words found in our lexicon only: what works without the AI. */
 export function lexiconKeywords(sentence: string): KeyWord[] {
   const found: KeyWord[] = [];
-  let previous = '';
-  for (const m of sentence.matchAll(/[A-Za-z][A-Za-z'-]*/g)) {
-    const hits = baseForms(m[0]).flatMap((b) => englishIndex.get(b) ?? []);
-    // After a subject or "to", the word is most likely a verb ("I work", "to start").
-    const verbish = VERB_CUES.has(previous);
-    previous = m[0].toLocaleLowerCase('en');
-    const hit = hits.find((h) => (h.pos === 'verb') === verbish) ?? hits[0];
-    if (hit && !found.some((k) => k.lexiconKey === hit.key)) {
-      found.push({ text: m[0], lemma: hit.key, pos: hit.pos, gloss: hit.gloss, lexiconKey: hit.key });
+  const words = [...sentence.matchAll(/[A-Za-z][A-Za-z'-]*/g)].map((m) => m[0]);
+  for (let i = 0; i < words.length; i++) {
+    // Two words the lexicon glosses as one ("living room") count as one.
+    const pair = i + 1 < words.length ? `${words[i]} ${words[i + 1]}` : '';
+    const pairHit = pair && baseForms(words[i + 1]).flatMap((b) => englishIndex.get(`${words[i].toLocaleLowerCase('en')} ${b}`) ?? [])[0];
+    if (pairHit) {
+      add(pair, pairHit);
+      i++;
+      continue;
     }
+    const hits = baseForms(words[i]).flatMap((b) => englishIndex.get(b) ?? []);
+    // After a subject or "to", the word is most likely a verb ("I work", "to start").
+    const verbish = VERB_CUES.has(words[i - 1]?.toLocaleLowerCase('en') ?? '');
+    const hit = hits.find((h) => (h.pos === 'verb') === verbish) ?? hits[0];
+    if (hit) add(words[i], hit);
+  }
+  function add(text: string, hit: IndexHit) {
+    if (!found.some((k) => k.lexiconKey === hit.key)) found.push({ text, lemma: hit.key, pos: hit.pos, gloss: hit.gloss, lexiconKey: hit.key });
   }
   return found;
 }
