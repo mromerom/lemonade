@@ -118,6 +118,9 @@
 .addonAbout {
   margin: 0.5rem 0 0;
   font-size: 0.875rem;
+  line-height: 1.5;
+  /* Room for two lines, so a longer description doesn't move the Start button either */
+  min-height: 3em;
   color: var(--muted);
 }
 .rec {

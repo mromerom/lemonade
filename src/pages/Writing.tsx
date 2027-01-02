@@ -114,7 +114,10 @@ function TopicPicker({
             </label>
           ))}
         </div>
-        {addon && <p className={styles.addonAbout}><Mixed text={addonById(addon)?.about ?? ''} /></p>}
+        {/* Always there, so choosing "Nothing extra" doesn't move what's below */}
+        <p className={styles.addonAbout} aria-live="polite">
+          <Mixed text={addon ? (addonById(addon)?.about ?? '') : 'Just the main topic’s prompts.'} />
+        </p>
       </fieldset>
     </div>
   );
