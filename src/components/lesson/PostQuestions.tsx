@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useLearner } from '../../store/learnerStore';
+import { asksForForm, blankWordEn } from '../../lib/targetWord';
 import type { LessonProgress, Target, Text } from '../../types';
 import TargetPrompt from './TargetPrompt';
 import shared from './shared.module.css';
@@ -14,8 +15,12 @@ type EnglishHelp = 'none' | 'word' | 'sentence';
 
 const HELP_LABEL: Record<EnglishHelp, string> = { none: 'None', word: 'The word', sentence: 'The sentence' };
 
-/** The word step only helps prompts with a blank; "How do you say «cozy»?" already names it. */
-const hasBlank = (t: Target) => t.post.prompt.includes('___');
+/**
+ * The word step only helps prompts with a blank that doesn't name its word
+ * already: "How do you say «cozy»?" does, and so does a question about a
+ * form, whose answer box names it (see asksForForm).
+ */
+const wordStepHelps = (t: Target) => t.post.prompt.includes('___') && !asksForForm(t);
 
 interface Props {
   text: Text;
@@ -63,7 +68,7 @@ export default function PostQuestions({ text, lesson, onDone }: Props) {
         {text.targets.map((t, i) => (
           <li key={t.id} className={shared.question}>
             <label htmlFor={`post-${t.id}`}>
-              <TargetPrompt target={t} part="post" index={i} showWordEn={help === 'word' && hasBlank(t)} />
+              <TargetPrompt target={t} part="post" index={i} showWordEn={help === 'word' && wordStepHelps(t)} />
             </label>
             {help === 'sentence' && t.post.promptEn && <p className={shared.promptEn}>{t.post.promptEn}</p>}
             <input
@@ -73,6 +78,7 @@ export default function PostQuestions({ text, lesson, onDone }: Props) {
               autoComplete="off"
               autoCapitalize="none"
               spellCheck={false}
+              placeholder={asksForForm(t) ? blankWordEn(t) : undefined}
               value={lesson.postAnswers[t.id] ?? ''}
               onChange={(e) =>
                 dispatch({ type: 'setPostAnswer', textId: text.id, targetId: t.id, answer: e.target.value })

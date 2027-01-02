@@ -1,8 +1,8 @@
 import type { Target } from '../../types';
-import { lookupTerm } from '../../content';
 import shared from './shared.module.css';
 import { language } from '../../languages';
 import { plain } from '../../lib/mixed';
+import { blankWordEn } from '../../lib/targetWord';
 import Mixed from '../Mixed';
 import { useStressMarks } from '../../lib/useStressMarks';
 
@@ -16,15 +16,6 @@ function kindLabel(target: Target): string {
   if (target.kind === 'form' && target.endings === 'any') return KIND_LABEL.meaning;
   const area = target.kind === 'form' && target.area ? language.issues.categories[target.area]?.label : undefined;
   return area ? plain(area) : KIND_LABEL[target.kind];
-}
-
-/**
- * The English of the word a blank asks for, in its dictionary form: "cat"
- * for кота. It says which word, and leaves its form to the learner.
- */
-function blankWordEn(target: Target): string | undefined {
-  if (target.kind === 'meaning') return target.gloss;
-  return lookupTerm(target.verb.toLocaleLowerCase(language.code))?.senses[0]?.gloss;
 }
 
 interface Props {

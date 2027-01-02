@@ -33,6 +33,12 @@ export const ukrainian: LanguagePack = {
   listed: false,
   grade,
   formReadings: readingsOf,
+  answerLeads: [
+    {
+      word: 'це',
+      note: (model) => `*Це* means "this is" and wants a noun after it. Without one, just *${model}*.`,
+    },
+  ],
 
   content: { lexicon, curriculum, vocabulary, prompts, proofread, unitChecks },
   stress: { marks: parseStress(stressList).marks, vowels: 'аеєиіїоуюя' },

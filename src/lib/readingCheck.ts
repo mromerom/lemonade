@@ -32,6 +32,16 @@ export function checkShort(q: ReadingQuestion, answer: string): ReadingCheck {
 
   if (candidates.includes(typed)) return { ...base, meaning: 'correct' };
 
+  // A lead-in the model answer leaves out ("Це маленька"): right if the rest is, with a note.
+  const lead = language.answerLeads?.find((l) => typed.startsWith(`${l.word} `));
+  if (lead) {
+    const rest = checkShort(q, typed.slice(lead.word.length + 1));
+    if (rest.meaning === 'correct') {
+      const model = q.answer.text.replace(/[.!?]+$/, '');
+      return { ...rest, answer, comment: rest.comment ?? lead.note(model) };
+    }
+  }
+
   // Same words with another gender or number: right meaning, grammar slip.
   const words = typed.split(' ');
   for (const c of candidates) {

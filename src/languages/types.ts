@@ -291,6 +291,12 @@ export interface LanguagePack extends LanguageRules {
    * The lexicon's forms take their grammar from it: see content/formTable.ts.
    */
   formReadings?: (lemma: string, form: string) => FormReading[] | undefined;
+  /**
+   * Words a short reading answer may start with that the model answer leaves
+   * out, each with what to tell the learner: Ukrainian "Це маленька" for
+   * "Маленька". The rest is graded as the answer.
+   */
+  answerLeads?: readonly { word: string; note: (model: string) => string }[];
   /** The language's own grading of typed answers, in place of the core's (lib/grade.ts) */
   grade?: (answer: string, accepted: readonly string[], context: GradeContext) => Grade;
 }

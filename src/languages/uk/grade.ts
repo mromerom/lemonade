@@ -88,7 +88,7 @@ function soundNote(answer: string): string | undefined {
     const better = next && smoother(word, prev, next);
     if (!better || better.pick === word) continue;
     const phrase = [prev, better.pick, next].filter(Boolean).join(' ');
-    return `Right. *${better.pick[0].toLocaleUpperCase('uk')}* usually sounds smoother here, ${better.why}: *${phrase}*. *${word[0].toLocaleUpperCase('uk')}* isn’t wrong.`;
+    return `*${better.pick[0].toLocaleUpperCase('uk')}* usually sounds smoother here, ${better.why}: *${phrase}*. *${word[0].toLocaleUpperCase('uk')}* isn’t wrong.`;
   }
   return undefined;
 }
