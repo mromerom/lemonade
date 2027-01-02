@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { correctNote, gradeTarget, targetAnswer } from '../../lib/gradeTarget';
 import { resolves, type ProofreadResult } from '../../lib/proofread';
+import { asksForForm, blankWordEn } from '../../lib/targetWord';
 import type { Exercise } from '../../lib/review';
 import { gradeWordQuestion, displayForm, type WordGrade } from '../../lib/vocabAssessment';
 import type { VocabWord } from '../../lib/vocabulary';
@@ -89,6 +90,7 @@ function Recall({ target, onResult, onNext, last }: CardProps & { target: Target
           autoComplete="off"
           autoCapitalize="off"
           spellCheck={false}
+          placeholder={asksForForm(target) ? blankWordEn(target) : undefined}
           autoFocus
         />
       </label>
