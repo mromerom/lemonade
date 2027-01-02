@@ -1,0 +1,133 @@
+"""
+Builds src/content/english-phrases.txt: everyday English phrases that mean
+one thing together ("living room", "give up"), for grouping the words of a
+learner's own English sentence in the writing exercise. Run it again only to
+change the rules or take a newer WordNet; the output is committed.
+
+    pip install pyyaml wordfreq
+    git clone --depth 1 https://github.com/globalwordnet/english-wordnet
+    python3 scripts/phrases/build-phrases.py path/to/english-wordnet
+
+Source: Open English WordNet (CC BY 4.0), derived from Princeton WordNet.
+wordfreq is used only to choose everyday phrases; none of its data ships.
+
+Each phrase is marked fixed or literal:
+- literal: its words can also mean their ordinary things side by side, so
+  the app asks the AI which reading the sentence has ("look up" at the
+  sky). Verb + particle, idioms, a phrase whose first word can be a verb
+  ("love tree" in "I love tree houses"), and adjective + noun that isn't a
+  kind of its last word (a hot dog is a sandwich, not a dog).
+- fixed: reading it as one unit is safe (post office; a living room is a
+  room either way).
+A few everyday phrases the rules get wrong are set by hand (OVERRIDES).
+"""
+import glob
+import os
+import sys
+
+import yaml
+from wordfreq import zipf_frequency
+
+ROOT = sys.argv[1] if len(sys.argv) > 1 else 'english-wordnet'
+OUT = os.path.join(os.path.dirname(__file__), '..', '..', 'src', 'content', 'english-phrases.txt')
+
+# Each word common enough for a beginner's sentence about their own life
+# (Zipf 4: about once in every 100,000 words).
+MIN_ZIPF = 4.0
+PARTICLES = {'up', 'down', 'in', 'out', 'on', 'off', 'over', 'away', 'back', 'around', 'about', 'through', 'along', 'by', 'forward', 'apart', 'together'}
+# Hand-set, for everyday phrases the rules get wrong.
+OVERRIDES = {
+    'ice cream': 'fixed', 'high school': 'fixed', 'credit card': 'fixed', 'mobile phone': 'fixed', 'cell phone': 'fixed',
+    'swimming pool': 'fixed', 'washing machine': 'fixed', 'dining room': 'fixed', 'bus stop': 'fixed',
+    'green house': 'literal', 'white house': 'literal', 'old man': 'literal', 'old woman': 'literal', 'good morning': 'fixed',
+}
+
+
+def load(pattern):
+    data = {}
+    for path in sorted(glob.glob(os.path.join(ROOT, 'src', 'yaml', pattern))):
+        with open(path, encoding='utf8') as f:
+            data.update(yaml.load(f, Loader=yaml.CSafeLoader))
+    return data
+
+
+entries = {k: v for k, v in load('entries-*.yaml').items()}
+names = set(load('entries-*-name.yaml'))
+synsets = {}
+for pos in ('noun', 'verb', 'adj', 'adv'):
+    synsets.update(load(f'{pos}.*.yaml'))
+
+# The parts of speech each single word has, to tell adjective + noun from noun + noun.
+word_pos = {}
+for lemma, by_pos in entries.items():
+    if ' ' not in lemma:
+        word_pos.setdefault(lemma.lower(), set()).update(by_pos)
+
+
+def broader(synset_id, depth=4):
+    """The synset and the ones above it, a few levels up."""
+    seen, frontier = [], [synset_id]
+    for _ in range(depth):
+        nxt = []
+        for s in frontier:
+            for h in synsets.get(s, {}).get('hypernym', []):
+                seen.append(h)
+                nxt.append(h)
+        frontier = nxt
+    return seen
+
+
+def kind_of_head(by_pos, head):
+    """
+    Is some noun sense of the phrase a kind of its last word (living room →
+    room)? Only the broader meanings count: a synset's own members can include
+    the head as a synonym (hot dog's synset lists "dog").
+    """
+    for sense in by_pos.get('n', {}).get('sense', []):
+        for s in broader(sense['synset']):
+            if head in (m.lower() for m in synsets.get(s, {}).get('members', [])):
+                return True
+    return False
+
+
+def reading(phrase, by_pos):
+    words = phrase.split()
+    if phrase in OVERRIDES:
+        return OVERRIDES[phrase]
+    if 'v' in by_pos and words[-1] in PARTICLES:
+        return 'literal'
+    if len(words) > 2 or set(by_pos) - {'n'}:
+        return 'literal'  # idioms and fixed expressions: let the AI confirm
+    first = word_pos.get(words[0], set())
+    if 'v' in first:
+        return 'literal'  # its first word can be a verb: "I love tree houses" isn't a love tree
+    if first == {'n'}:
+        return 'fixed'  # noun + noun: bus stop, art teacher
+    return 'fixed' if kind_of_head(by_pos, words[-1]) else 'literal'
+
+
+rows = []
+for lemma, by_pos in entries.items():
+    phrase = lemma.lower()
+    words = phrase.split()
+    if len(words) < 2 or len(words) > 3 or lemma in names or lemma[0].isupper():
+        continue
+    if not all(w.isalpha() or w in ("'s",) for w in words):
+        continue
+    if min(zipf_frequency(w, 'en') for w in words) < MIN_ZIPF:
+        continue
+    rows.append((phrase, reading(phrase, by_pos)))
+
+rows = sorted(set(rows))
+with open(OUT, 'w', encoding='utf8') as f:
+    f.write('# Everyday English phrases that mean one thing together, for grouping the\n')
+    f.write('# words of a learner\'s English sentence. Generated by\n')
+    f.write('# scripts/phrases/build-phrases.py: change that, not this file.\n')
+    f.write('# Each line: the phrase, a tab, then fixed (safe to read as one unit) or\n')
+    f.write('# literal (its words can also mean their ordinary things: ask the AI).\n#\n')
+    f.write('# From Open English WordNet (https://en-word.net), CC BY 4.0, by the Open\n')
+    f.write('# English WordNet team, derived from Princeton WordNet (WordNet 3.0,\n')
+    f.write('# Princeton University, 2010), under the WordNet License.\n')
+    for phrase, kind in rows:
+        f.write(f'{phrase}\t{kind}\n')
+print(len(rows), 'phrases;', sum(k == 'fixed' for _, k in rows), 'fixed', file=sys.stderr)

@@ -2,6 +2,7 @@ import { lexicon } from '../content';
 import type { KeyWord, LearnerState, PartOfSpeech, WritingSet } from '../types';
 import { isSaved } from './textWords';
 import { askAi } from './askAi';
+import { findPhrases, loadPhrases, type PhraseTable } from './englishPhrases';
 
 /**
  * Key words in the learner's English sentences (writing exercise), with
@@ -70,29 +71,73 @@ function baseForms(word: string): string[] {
 
 const VERB_CUES = new Set(['i', 'you', 'he', 'she', 'we', 'they', 'to', 'will', "i'll", "we'll", 'would', 'can', 'could']);
 
-/** Key words found in our lexicon only: what works without the AI. */
-export function lexiconKeywords(sentence: string): KeyWord[] {
-  const found: KeyWord[] = [];
-  const words = [...sentence.matchAll(/[A-Za-z][A-Za-z'-]*/g)].map((m) => m[0]);
-  for (let i = 0; i < words.length; i++) {
-    // Two words the lexicon glosses as one ("living room") count as one.
-    const pair = i + 1 < words.length ? `${words[i]} ${words[i + 1]}` : '';
-    const pairHit = pair && baseForms(words[i + 1]).flatMap((b) => englishIndex.get(`${words[i].toLocaleLowerCase('en')} ${b}`) ?? [])[0];
-    if (pairHit) {
-      add(pair, pairHit);
-      i++;
-      continue;
+/** Words that are never key words: pronouns, articles, prepositions, auxiliaries, very common adverbs. */
+const FUNCTION_WORDS = new Set(
+  `a an the this that these those my your his her its our their me him us them i you he she it we they
+  myself yourself mine yours ours theirs who whom whose which what where when why how
+  am is are was were be been being have has had do does did will would can could shall should may might must
+  i'm you're he's she's it's we're they're i've we've i'd i'll we'll don't doesn't didn't isn't aren't wasn't can't won't
+  and or but so because if than then too also not no yes very really just only still even there here
+  of in on at to for with from by about into onto over under after before up down out off around through
+  all some any every each both many much more most few lot lots one`.split(/\s+/),
+);
+
+/** The first look at a learner's sentence, without the AI. */
+export interface FirstPass {
+  /** The words and phrases the lexicon translates */
+  keywords: KeyWord[];
+  /**
+   * What the AI should settle, if anything: a content word the lexicon
+   * doesn't have, one with several meanings in it, or a phrase that can be
+   * read literally. Empty: the key words are final.
+   */
+  open: string[];
+}
+
+/**
+ * Key words from the lexicon, with phrases kept whole ("living room", "gave
+ * up"); and what's left open for the AI. Without the phrase table (not
+ * loaded yet, or offline), words are looked up one by one.
+ */
+export function firstPass(sentence: string, phrases?: PhraseTable): FirstPass {
+  const keywords: KeyWord[] = [];
+  const open: string[] = [];
+  const tokens = [...sentence.matchAll(/[A-Za-z][A-Za-z'-]*/g)];
+  const words = tokens.map((m) => m[0]);
+  const lower = words.map((w) => w.toLocaleLowerCase('en'));
+  const add = (text: string, hit: IndexHit) => {
+    if (!keywords.some((k) => k.lexiconKey === hit.key)) keywords.push({ text, lemma: hit.key, pos: hit.pos, gloss: hit.gloss, lexiconKey: hit.key });
+  };
+
+  const inPhrase = new Set<number>();
+  for (const { phrase, positions } of phrases ? findPhrases(words, phrases, baseForms) : []) {
+    // As written, from its first word to its last: "living rooms", "pick it up".
+    const first = tokens[positions[0]];
+    const last = tokens[positions[positions.length - 1]];
+    const text = sentence.slice(first.index, last.index! + last[0].length);
+    open.push(text);
+    // One that can be read literally ("looked up at the sky") stays as its words until the AI says.
+    if (phrase.kind === 'literal') continue;
+    positions.forEach((p) => inPhrase.add(p));
+    const hit = englishIndex.get(phrase.words.join(' '))?.[0];
+    if (hit) {
+      add(text, hit);
+      open.pop();
     }
+  }
+
+  for (let i = 0; i < words.length; i++) {
+    if (inPhrase.has(i) || FUNCTION_WORDS.has(lower[i])) continue;
+    // A capital mid-sentence is a name: nothing to translate.
+    if (i > 0 && /^[A-Z]/.test(words[i])) continue;
     const hits = baseForms(words[i]).flatMap((b) => englishIndex.get(b) ?? []);
     // After a subject or "to", the word is most likely a verb ("I work", "to start").
-    const verbish = VERB_CUES.has(words[i - 1]?.toLocaleLowerCase('en') ?? '');
+    const verbish = VERB_CUES.has(lower[i - 1] ?? '');
     const hit = hits.find((h) => (h.pos === 'verb') === verbish) ?? hits[0];
     if (hit) add(words[i], hit);
+    if (!hit || new Set(hits.map((h) => h.key)).size > 1) open.push(words[i]);
   }
-  function add(text: string, hit: IndexHit) {
-    if (!found.some((k) => k.lexiconKey === hit.key)) found.push({ text, lemma: hit.key, pos: hit.pos, gloss: hit.gloss, lexiconKey: hit.key });
-  }
-  return found;
+  return { keywords, open };
 }
 
 /** The AI's key words, matched to our lexicon when the dictionary form is in it. Throws if the AI can't be reached. */
@@ -101,13 +146,20 @@ export async function fetchKeywords(sentences: string[]): Promise<KeyWord[][]> {
   return keywords.map((list) => list.map((k) => (lexicon[k.lemma] ? { ...k, lexiconKey: k.lemma } : k)));
 }
 
-/** Key words for a set: the AI's if it answered, otherwise what the lexicon finds. */
+/**
+ * Key words for a set. The AI is asked only when the first pass leaves
+ * something open in one of the sentences; otherwise the first pass is final.
+ * Without the AI, it's the first pass.
+ */
 export async function keywordsForSet(set: WritingSet): Promise<KeyWord[][]> {
   const sentences = set.items.map((i) => i.english);
+  const phrases = await loadPhrases().catch(() => undefined);
+  const first = sentences.map((s) => firstPass(s, phrases));
+  if (first.every((f) => !f.open.length)) return first.map((f) => f.keywords);
   try {
     return await fetchKeywords(sentences);
   } catch {
-    return sentences.map(lexiconKeywords);
+    return first.map((f) => f.keywords);
   }
 }
 

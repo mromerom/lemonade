@@ -73,6 +73,14 @@ export default function Layout() {
             Replay first visit
           </button>
         )}
+        {/* CC BY 4.0 asks for this: the writing exercise groups English phrases with it */}
+        <p className={styles.credit}>
+          English phrases from{' '}
+          <a href="https://en-word.net" target="_blank" rel="noreferrer">
+            Open English WordNet
+          </a>{' '}
+          (CC BY 4.0), based on Princeton WordNet.
+        </p>
       </footer>
     </div>
   );

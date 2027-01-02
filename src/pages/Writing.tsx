@@ -4,7 +4,8 @@ import BackLink from '../components/BackLink';
 import { FocusList, IssueList } from '../components/Feedback';
 import { HintList } from '../components/Hints';
 import { EnglishWithLookups } from '../components/WordLookup';
-import { hasSaved, keywordsForSet, lexiconKeywords } from '../lib/keywords';
+import { firstPass, hasSaved, keywordsForSet } from '../lib/keywords';
+import { usePhrases } from '../lib/usePhrases';
 import { givesAway } from '../lib/hints';
 import TestingBar, { TestButton } from '../components/TestingBar';
 import { language } from '../languages';
@@ -313,8 +314,9 @@ function TranslateStage({ set }: { set: WritingSet }) {
     void keywordsForSet(set).then((keywords) => dispatch({ type: 'setKeywords', setId: set.id, keywords }));
   }, [set, dispatch]);
 
-  // The lexicon's matches right away, the AI's (which know more words and phrases) once they arrive.
-  const keywords = set.keywords?.[index] ?? lexiconKeywords(item.english);
+  // The first pass right away; the AI's key words, when it's asked, once they arrive.
+  const phrases = usePhrases();
+  const keywords = set.keywords?.[index] ?? firstPass(item.english, phrases).keywords;
 
   async function runCheck(translation: string) {
     setChecking(true);
